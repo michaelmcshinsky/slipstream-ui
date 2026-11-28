@@ -1080,7 +1080,7 @@
       "name": "TimePicker",
       "package": "@slipstream-ui/core",
       "tier": "molecule",
-      "description": "Native time field with an HH:MM contract and an optional clear button.",
+      "description": "Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM panel, plus minute steps and min/max bounds.",
       "docs": "https://slipstreamui.com/docs/components/time-picker",
       "registry": "/registry/time-picker.json"
     },
