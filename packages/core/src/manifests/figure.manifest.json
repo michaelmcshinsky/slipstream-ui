@@ -1,0 +1,105 @@
+{
+  "id": "figure",
+  "name": "Figure",
+  "tier": "atom",
+  "description": "Semantic figure wrapper with caption and credit line",
+  "designIntent": "Figure gives any media or illustration a semantic figure/figcaption pairing so captions are associated with content for assistive tech and SEO, with an optional credit line for attribution.",
+  "props": [
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Caption content rendered in <figcaption> below the children"
+    },
+    {
+      "name": "credit",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional source/attribution line appended under the caption"
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'center'",
+      "defaultValue": "left",
+      "required": false,
+      "description": "Caption text alignment"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Captioned chart",
+      "code": "<Figure caption=\"Signups by week\" credit=\"Internal analytics\">\n  <Chart />\n</Figure>",
+      "description": "Caption and credit associate with the figure for assistive tech"
+    },
+    {
+      "title": "Centered caption",
+      "code": "<Figure caption=\"Team photo\" align=\"center\">\n  <img src=\"/team.jpg\" alt=\"The team\" />\n</Figure>",
+      "description": "Caption centered under the media"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use Figure for layout grouping",
+      "explanation": "Figure is semantic media markup. For generic grouping use Card, Section or a plain div.",
+      "example": "// Avoid\n<Figure><div>Card content</div></Figure>\n// Prefer\n<Card>...</Card>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Semantic association",
+      "implementation": "Renders <figure> with <figcaption>, so the caption is programmatically tied to the content",
+      "userRequirements": "Ensure the media itself has alt text or an accessible name"
+    },
+    {
+      "feature": "Readable caption",
+      "implementation": "Caption uses text-xs muted styling at readable contrast",
+      "userRequirements": "Keep captions concise; put long descriptions in Prose"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Captions",
+      "guidelines": [
+        "Describe what the media shows, not 'image of'",
+        "Keep captions to one sentence",
+        "Use credit for source attribution only"
+      ],
+      "goodExamples": [
+        "Salt Lake City studio, March 2026",
+        "Source: NDCA results"
+      ],
+      "badExamples": [
+        "Picture",
+        "Click to enlarge"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Media",
+      "relationship": "Media composes Figure internally to add the aspect frame and image handling",
+      "example": "<Media src=\"/a.jpg\" alt=\"A\" caption=\"Caption\"/>"
+    },
+    {
+      "component": "CoverImage",
+      "relationship": "CoverImage renders the seeded placeholder art that typically sits inside a Figure",
+      "example": "<Figure caption=\"Cover\"><CoverImage seed={slug} mark={<Icon/>}/></Figure>"
+    }
+  ],
+  "relatedComponents": [
+    "Media",
+    "CoverImage",
+    "Prose"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "figure",
+  "exportName": "Figure"
+}

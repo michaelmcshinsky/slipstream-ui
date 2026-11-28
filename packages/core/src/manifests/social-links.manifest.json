@@ -1,0 +1,120 @@
+{
+  "id": "social-links",
+  "name": "SocialLinks",
+  "tier": "molecule",
+  "description": "Accessible row of outbound social and profile links",
+  "designIntent": "SocialLinks standardizes outbound profile links: every destination is named, external links get safe rel attributes, and icon-only links stay keyboard and screen-reader accessible.",
+  "props": [
+    {
+      "name": "links",
+      "type": "SocialLink[]",
+      "required": true,
+      "description": "Destinations: { href, label, icon? } — icon may be an SVG element or component"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "Social links",
+      "required": false,
+      "description": "Accessible name for the navigation landmark"
+    },
+    {
+      "name": "iconSize",
+      "type": "IconProps['size']",
+      "defaultValue": "md",
+      "required": false,
+      "description": "Icon size passed through to Icon"
+    },
+    {
+      "name": "iconTone",
+      "type": "IconProps['tone']",
+      "defaultValue": "muted",
+      "required": false,
+      "description": "Icon tone passed through to Icon"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Footer social row",
+      "code": "<SocialLinks\n  label=\"Follow us\"\n  links={[\n    { href: 'https://github.com/acme', label: 'GitHub', icon: GithubIcon },\n    { href: 'https://x.com/acme', label: 'X', icon: XIcon },\n  ]}\n/>",
+      "description": "Icon links named by their platform"
+    },
+    {
+      "title": "Text-only profile links",
+      "code": "<SocialLinks\n  links={[{ href: 'https://example.com/team', label: 'Team page' }]}\n/>",
+      "description": "Links without icons render as labeled text"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't reuse the platform name as the only link text",
+      "explanation": "Each link is named via aria-label or visible text; identical unlabeled icons in a row are indistinguishable to screen readers.",
+      "example": "// Avoid\nlinks.map(l => <a href={l.href}><Icon icon={l.icon} /></a>)\n// Prefer\n<SocialLinks links={links} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Named destinations",
+      "implementation": "Icon-only links get aria-label={label}; text links use visible text",
+      "userRequirements": "Give every link a distinct, meaningful label"
+    },
+    {
+      "feature": "Safe external links",
+      "implementation": "Every link renders target=_blank rel=noopener noreferrer",
+      "userRequirements": "Only use for genuinely external destinations"
+    },
+    {
+      "feature": "Keyboard operation",
+      "implementation": "Native anchors with a visible focus-visible ring",
+      "userRequirements": "Icon hit area is h-9 w-9, above the 24px minimum"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Link labels",
+      "guidelines": [
+        "Name the platform or destination",
+        "Prefer \"GitHub\" over \"our GitHub\" for icon links",
+        "Keep text-link labels short"
+      ],
+      "goodExamples": [
+        "GitHub",
+        "LinkedIn",
+        "Dribbble"
+      ],
+      "badExamples": [
+        "Click here",
+        "Social",
+        "Follow"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "SiteFooter",
+      "relationship": "SocialLinks is the standard outbound-link row for footers and contact strips",
+      "example": "<SiteFooter contact={...}><SocialLinks links={social}/></SiteFooter>"
+    },
+    {
+      "component": "Icon",
+      "relationship": "Each link icon renders through Icon with iconSize/iconTone props",
+      "example": "<SocialLinks iconSize=\"lg\" iconTone=\"default\" links={links}/>"
+    }
+  ],
+  "relatedComponents": [
+    "Icon",
+    "SiteFooter",
+    "ContactStrip"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "social-links",
+  "exportName": "SocialLinks"
+}

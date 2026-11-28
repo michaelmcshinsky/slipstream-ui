@@ -1,0 +1,107 @@
+{
+  "id": "icon-tile",
+  "name": "IconTile",
+  "tier": "atom",
+  "description": "Tinted square surface for icons with an optional corner badge",
+  "designIntent": "IconTile gives feature bullets, status markers and accent icons a consistent tinted container. Tones follow the Alert convention (ink text on a tint) so contrast is pre-audited, and sizes stay on the spacing scale.",
+  "props": [
+    {
+      "name": "tone",
+      "type": "'default' | 'primary' | 'success' | 'warning' | 'info' | 'destructive'",
+      "defaultValue": "default",
+      "required": false,
+      "description": "Tint and ink pairing; destructive uses text-destructive per the Alert convention"
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "md",
+      "required": false,
+      "description": "Tile edge length: sm h-8, md h-10, lg h-12 with proportional icon sizing"
+    },
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Count or status marker pinned to the tile's top-right corner"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Feature bullet",
+      "code": "<IconTile tone=\"primary\"><ZapIcon /></IconTile>",
+      "description": "Tinted accent next to a feature title"
+    },
+    {
+      "title": "Badge count",
+      "code": "<IconTile tone=\"info\" badge={3}><BellIcon /></IconTile>",
+      "description": "Corner marker for unread counts or status dots"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't put interactive content inside",
+      "explanation": "IconTile is a presentational span. Interactive tiles belong in a Button or link.",
+      "example": "// Avoid\n<IconTile onClick={...}><Icon /></IconTile>\n// Prefer\n<button className=\"...\"><IconTile><Icon /></IconTile></button>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Decorative surface",
+      "implementation": "Plain span with no role; meaning comes from adjacent text or an Icon label",
+      "userRequirements": "Label the Icon inside when the tile conveys status"
+    },
+    {
+      "feature": "Contrast",
+      "implementation": "Tone pairs reuse the audited Alert tint/ink tokens",
+      "userRequirements": "Do not override tone colors with arbitrary classes"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Badge values",
+      "guidelines": [
+        "Use numbers for counts",
+        "Cap long values (99+) at the call site",
+        "Use a short glyph only for status dots"
+      ],
+      "goodExamples": [
+        "3",
+        "12",
+        "•"
+      ],
+      "badExamples": [
+        "many",
+        "New!"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Icon",
+      "relationship": "Icon inside IconTile inherits the tile svg sizing; pass tone only when overriding",
+      "example": "<IconTile tone=\"success\"><Icon icon={CheckIcon}/></IconTile>"
+    },
+    {
+      "component": "FeatureRow",
+      "relationship": "IconTile pairs with feature rows for consistent marketing grids",
+      "example": "<FeatureRow icon={<IconTile tone=\"primary\"><ZapIcon/></IconTile>} title=\"Fast\"/>"
+    }
+  ],
+  "relatedComponents": [
+    "Icon",
+    "IconButton",
+    "FeatureRow"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "icon-tile",
+  "exportName": "IconTile"
+}

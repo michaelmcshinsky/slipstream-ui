@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.12.1 (2026-11-28) · manifest schema v1 · manifest v1
-> 118 components: 101 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 124 components: 107 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 118 components, each shipping a
+The AI-first React component library. 124 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 101
+## Core components (@slipstream-ui/core) — 107
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -56,6 +56,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [FeatureGrid](https://slipstreamui.com/llm/components/feature-grid.md) — Grid of feature or benefit cards with an icon, title, copy and optional link.
 - [FeatureRow](https://slipstreamui.com/llm/components/feature-row.md) — Alternating media and copy row for mid-page feature sections.
 - [Fieldset](https://slipstreamui.com/llm/components/fieldset.md) — Groups related form controls in a native fieldset with a legend, optional description, and an error slot.
+- [Figure](https://slipstreamui.com/llm/components/figure.md) — Semantic figure wrapper with caption and credit line
 - [FileUpload](https://slipstreamui.com/llm/components/file-upload.md) — Drag-and-drop file picker with a removable file list and per-file progress bars.
 - [FilterBar](https://slipstreamui.com/llm/components/filter-bar.md) — List-page filter strip: search field, filter controls, reset affordance and trailing actions.
 - [FilterChips](https://slipstreamui.com/llm/components/filter-chips.md) — Active-filter summary with removable chips and a clear-all action.
@@ -67,6 +68,9 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Grid / GridItem](https://slipstreamui.com/llm/components/grid.md) — Typed CSS grid with column counts per breakpoint (literal utilities that survive purging), auto-fit min-column mode, and GridItem spans.
 - [Heading](https://slipstreamui.com/llm/components/heading.md) — Semantic heading (h1-h6) with a safe default scale and an optional visual-size override.
 - [Hero](https://slipstreamui.com/llm/components/hero.md) — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+- [Icon](https://slipstreamui.com/llm/components/icon.md) — Consistent sizing and tinting wrapper for consumer-supplied SVG icons
+- [IconButton](https://slipstreamui.com/llm/components/icon-button.md) — Square icon-only button built on Button with a required accessible label
+- [IconTile](https://slipstreamui.com/llm/components/icon-tile.md) — Tinted square surface for icons with an optional corner badge
 - [Image](https://slipstreamui.com/llm/components/image.md) — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
 - [Input](https://slipstreamui.com/llm/components/input.md) — A text input field with support for various input types and standard HTML input attributes
 - [InputGroup](https://slipstreamui.com/llm/components/input-group.md) — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
@@ -77,6 +81,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [ListToolbar](https://slipstreamui.com/llm/components/list-toolbar.md) — Slim result bar for filtered lists: count, page position, sort note, and slots for a view switch and sort control.
 - [LoadMore](https://slipstreamui.com/llm/components/load-more.md) — Load-more control with pending and end-of-list states.
 - [LogoCloud](https://slipstreamui.com/llm/components/logo-cloud.md) — Trust strip for member, customer or partner logos with captions, columns and optional links.
+- [Media](https://slipstreamui.com/llm/components/media.md) — Aspect-ratio media frame with image fallback chain and caption/credit
 - [MediaCard](https://slipstreamui.com/llm/components/media-card.md) — Media card for event, article and listing grids: CoverImage cover, title, description, metadata, status chips and a footer, with an optional whole-card link.
 - [Menu](https://slipstreamui.com/llm/components/menu.md) — Dropdown menu with keyboard navigation, typeahead, and ARIA menu semantics
 - [MetricCard](https://slipstreamui.com/llm/components/metric-card.md) — KPI tile: label, value, directional delta (arrow + color) and supporting hint.
@@ -102,6 +107,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [SiteFooter](https://slipstreamui.com/llm/components/site-footer.md) — Marketing footer: brand + tagline column, link columns and a legal bar; router-agnostic via linkComponent.
 - [SiteHeader](https://slipstreamui.com/llm/components/site-header.md) — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - [Skeleton](https://slipstreamui.com/llm/components/skeleton.md) — A loading placeholder that mirrors the shape of upcoming content
+- [SocialLinks](https://slipstreamui.com/llm/components/social-links.md) — Accessible row of outbound social and profile links
 - [Spinner](https://slipstreamui.com/llm/components/spinner.md) — Indeterminate loading indicator with accessible status semantics.
 - [StatBand](https://slipstreamui.com/llm/components/stat-band.md) — Semantic description list of headline stats with labels, optional hints and column presets.
 - [Stepper](https://slipstreamui.com/llm/components/stepper.md) — Multi-step flow indicator: ordered list, aria-current step, text state for complete/current/upcoming, horizontal or vertical, numbered or dots.
@@ -3582,6 +3588,77 @@ Errors that belong to the whole group live on the fieldset, not each control.
 
 ---
 
+# Figure
+
+Semantic figure wrapper with caption and credit line
+
+> Component ID: `figure`
+> Import: `import { Figure } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/figure
+> Registry: https://slipstreamui.com/registry/figure.json
+> Tier: atom · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Figure gives any media or illustration a semantic figure/figcaption pairing so captions are associated with content for assistive tech and SEO, with an optional credit line for attribution.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| caption | `ReactNode` | — | no | Caption content rendered in <figcaption> below the children |
+| credit | `ReactNode` | — | no | Optional source/attribution line appended under the caption |
+| align | `'left' | 'center'` | `left` | no | Caption text alignment |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Captioned chart
+
+Caption and credit associate with the figure for assistive tech
+
+```tsx
+<Figure caption="Signups by week" credit="Internal analytics">
+  <Chart />
+</Figure>
+```
+
+### Centered caption
+
+Caption centered under the media
+
+```tsx
+<Figure caption="Team photo" align="center">
+  <img src="/team.jpg" alt="The team" />
+</Figure>
+```
+
+## Anti-patterns
+
+- **Don't use Figure for layout grouping** — Figure is semantic media markup. For generic grouping use Card, Section or a plain div.
+
+## Accessibility
+
+- **Semantic association**: Renders <figure> with <figcaption>, so the caption is programmatically tied to the content
+- **Readable caption**: Caption uses text-xs muted styling at readable contrast
+
+## Composition
+
+- Compose with **Media** — Media composes Figure internally to add the aspect frame and image handling
+  
+  ```tsx
+  <Media src="/a.jpg" alt="A" caption="Caption"/>
+  ```
+- Compose with **CoverImage** — CoverImage renders the seeded placeholder art that typically sits inside a Figure
+  
+  ```tsx
+  <Figure caption="Cover"><CoverImage seed={slug} mark={<Icon/>}/></Figure>
+  ```
+- Related: Media, CoverImage, Prose
+
+---
+
 # FileUpload
 
 Drag-and-drop file picker with a removable file list and per-file progress bars.
@@ -4433,6 +4510,218 @@ Media behind the copy; the scrim and ink invert automatically in dark mode.
 
 ---
 
+# Icon
+
+Consistent sizing and tinting wrapper for consumer-supplied SVG icons
+
+> Component ID: `icon`
+> Import: `import { Icon } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/icon
+> Registry: https://slipstreamui.com/registry/icon.json
+> Tier: atom · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Icon gives every consumer icon one sizing and color contract: spacing-scale sizes, semantic tones, and decorative-by-default semantics so icon-only UI stays accessible when a label is supplied.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| size | `'sm' | 'md' | 'lg' | 'xl'` | `md` | no | Icon edge length aligned to the spacing scale (14/16/20/24px rendered via SVG selectors) |
+| tone | `'default' | 'muted' | 'primary' | 'success' | 'warning' | 'info' | 'destructive'` | `default` | no | Semantic text color applied to the icon via currentColor |
+| icon | `ComponentType<SVGProps<SVGSVGElement>>` | — | no | Icon component to render; alternatively pass the SVG element as children |
+| label | `string` | — | no | Accessible name; when set the icon is exposed as role=img instead of hidden |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Decorative icon in a button
+
+Icon is aria-hidden; the button supplies the accessible name
+
+```tsx
+<Button variant="ghost" size="icon">
+  <Icon icon={SearchIcon} />
+</Button>
+```
+
+### Meaningful standalone icon
+
+label exposes the icon as role=img for assistive tech
+
+```tsx
+<Icon icon={CheckCircleIcon} size="lg" tone="success" label="Verified" />
+```
+
+## Anti-patterns
+
+- **Don't use Icon for text or interactive content** — Icon only sizes and tints SVG artwork. Interactive elements belong in IconButton or Button.
+
+## Accessibility
+
+- **Decorative by default**: aria-hidden=true unless label is provided, then role=img + aria-label
+- **Color contrast**: Tones use semantic ink tokens audited for AA on tinted surfaces
+
+## Composition
+
+- Compose with **IconButton** — IconButton renders Icon children inside an accessible labeled control
+  
+  ```tsx
+  <IconButton label="Search"><Icon icon={SearchIcon}/></IconButton>
+  ```
+- Compose with **IconTile** — IconTile sizes descendant svg elements itself; plain SVG children work without Icon
+  
+  ```tsx
+  <IconTile tone="primary"><ZapIcon/></IconTile>
+  ```
+- Compose with **Button** — Button already sizes descendant svg at size-4; Icon adds tone and larger sizes
+  
+  ```tsx
+  <Button><Icon size="lg" tone="primary" icon={StarIcon}/> New</Button>
+  ```
+- Related: IconButton, IconTile, SocialLinks, Button
+
+---
+
+# IconButton
+
+Square icon-only button built on Button with a required accessible label
+
+> Component ID: `icon-button`
+> Import: `import { IconButton } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/icon-button
+> Registry: https://slipstreamui.com/registry/icon-button.json
+> Tier: atom · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+IconButton removes the footgun of unlabeled icon controls: label is a required prop mapped to aria-label, and sizes stay on the spacing scale. It composes Button so variants, loading and asChild behave identically.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| label | `string` | — | yes | Accessible name for the control, rendered as aria-label |
+| size | `'sm' | 'md' | 'lg'` | `md` | no | Square edge length: sm h-8, md h-10 (Button icon size), lg h-11. All Button variants, loading and asChild are inherited. |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Toolbar action
+
+Compact ghost button in a dense toolbar
+
+```tsx
+<IconButton label="Delete row" variant="ghost" size="sm" onClick={remove}>
+  <TrashIcon />
+</IconButton>
+```
+
+### Loading state
+
+Button semantics handle disabled + aria-busy while loading
+
+```tsx
+<IconButton label="Refresh data" loading={isFetching}>
+  <RefreshIcon />
+</IconButton>
+```
+
+## Anti-patterns
+
+- **Don't pass icon-only content without label** — label is required by the type; omitting it is a compile error, not a runtime warning.
+
+## Accessibility
+
+- **Required accessible name**: label prop is required in TypeScript and rendered as aria-label
+- **Keyboard and focus**: Inherits Button's focus-visible ring and disabled semantics
+
+## Composition
+
+- Compose with **Button** — IconButton composes Button size=icon and inherits variant/loading/asChild
+  
+  ```tsx
+  <IconButton label="Refresh" variant="outline" loading={busy}><RefreshIcon/></IconButton>
+  ```
+- Compose with **Icon** — Wrap the icon child in Icon for tone and consistent sizing
+  
+  ```tsx
+  <IconButton label="Delete"><Icon icon={TrashIcon} tone="destructive"/></IconButton>
+  ```
+- Related: Icon, Button, IconTile
+
+---
+
+# IconTile
+
+Tinted square surface for icons with an optional corner badge
+
+> Component ID: `icon-tile`
+> Import: `import { IconTile } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/icon-tile
+> Registry: https://slipstreamui.com/registry/icon-tile.json
+> Tier: atom · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+IconTile gives feature bullets, status markers and accent icons a consistent tinted container. Tones follow the Alert convention (ink text on a tint) so contrast is pre-audited, and sizes stay on the spacing scale.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| tone | `'default' | 'primary' | 'success' | 'warning' | 'info' | 'destructive'` | `default` | no | Tint and ink pairing; destructive uses text-destructive per the Alert convention |
+| size | `'sm' | 'md' | 'lg'` | `md` | no | Tile edge length: sm h-8, md h-10, lg h-12 with proportional icon sizing |
+| badge | `ReactNode` | — | no | Count or status marker pinned to the tile's top-right corner |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Feature bullet
+
+Tinted accent next to a feature title
+
+```tsx
+<IconTile tone="primary"><ZapIcon /></IconTile>
+```
+
+### Badge count
+
+Corner marker for unread counts or status dots
+
+```tsx
+<IconTile tone="info" badge={3}><BellIcon /></IconTile>
+```
+
+## Anti-patterns
+
+- **Don't put interactive content inside** — IconTile is a presentational span. Interactive tiles belong in a Button or link.
+
+## Accessibility
+
+- **Decorative surface**: Plain span with no role; meaning comes from adjacent text or an Icon label
+- **Contrast**: Tone pairs reuse the audited Alert tint/ink tokens
+
+## Composition
+
+- Compose with **Icon** — Icon inside IconTile inherits the tile svg sizing; pass tone only when overriding
+  
+  ```tsx
+  <IconTile tone="success"><Icon icon={CheckIcon}/></IconTile>
+  ```
+- Compose with **FeatureRow** — IconTile pairs with feature rows for consistent marketing grids
+  
+  ```tsx
+  <FeatureRow icon={<IconTile tone="primary"><ZapIcon/></IconTile>} title="Fast"/>
+  ```
+- Related: Icon, IconButton, FeatureRow
+
+---
+
 # Image
 
 A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
@@ -5240,6 +5529,87 @@ Decorative logo art with the name supplied as accessible text.
   <Section tone="muted"><LogoCloud items={logos} /></Section>
   ```
 - Related: Section, Testimonial, StatBand
+
+---
+
+# Media
+
+Aspect-ratio media frame with image fallback chain and caption/credit
+
+> Component ID: `media`
+> Import: `import { Media } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/media
+> Registry: https://slipstreamui.com/registry/media.json
+> Tier: molecule · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Media is the figure-level primitive for article and card imagery: it reserves aspect-ratio space so layouts never shift, renders src through Image's fallback chain, accepts arbitrary media as children, and pairs caption and credit via Figure.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| aspect | `'video' | 'square' | 'wide' | string` | `video` | no | Aspect ratio preset or any CSS aspect-ratio value; reserves layout space |
+| src | `string` | — | no | Image URL rendered through Image's src -> fallback chain |
+| alt | `string` | `` | no | Alt text for src media; required for meaningful images |
+| sizes | `string` | — | no | Responsive sizes hint forwarded to the image |
+| priority | `boolean` | `false` | no | Load eagerly at high priority for the LCP image |
+| fallback | `ReactNode` | — | no | Content shown when src is absent or fails; also used when no children are provided |
+| caption | `ReactNode` | — | no | Caption rendered in figcaption below the frame |
+| credit | `ReactNode` | — | no | Optional source/attribution line under the caption |
+| align | `'left' | 'center'` | `left` | no | Caption alignment |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Article hero image
+
+Captioned hero with reserved 2:1 space
+
+```tsx
+<Media
+  src="/photos/studio.jpg"
+  alt="Dance studio floor"
+  aspect="wide"
+  caption="The practice floor at Studio West"
+  credit="Photo: Jane Doe"
+/>
+```
+
+### Embedded video
+
+Arbitrary media inside the aspect frame
+
+```tsx
+<Media aspect="video" caption="Championship final">
+  <iframe src="..." title="Final" className="h-full w-full" />
+</Media>
+```
+
+## Anti-patterns
+
+- **Don't use Media for generated placeholder art** — CoverImage adds the seeded token-gradient fallback for imageless entities; Media is for real media with captions.
+
+## Accessibility
+
+- **Caption association**: Renders figure/figcaption via Figure so captions are programmatically tied to the media
+- **Layout stability**: Aspect-ratio box reserves space before the image loads, preventing CLS
+
+## Composition
+
+- Compose with **Image** — src media renders through Image for the src -> fallbackSrc -> fallback chain
+  
+  ```tsx
+  <Media src="/a.jpg" alt="A" sizes="100vw"/>
+  ```
+- Compose with **Figure** — Media is a Figure with an aspect-ratio frame; Figure alone has no frame
+  
+  ```tsx
+  <Media aspect="square" caption="Square"><Chart/></Media>
+  ```
+- Related: Figure, CoverImage, Image
 
 ---
 
@@ -7716,6 +8086,83 @@ Announcing the loading state to screen readers
   <span role="status" className="sr-only">Loading…</span><Skeleton className="h-4 w-32" />
   ```
 - Related: Progress, Spinner
+
+---
+
+# SocialLinks
+
+Accessible row of outbound social and profile links
+
+> Component ID: `social-links`
+> Import: `import { SocialLinks } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/social-links
+> Registry: https://slipstreamui.com/registry/social-links.json
+> Tier: molecule · Package: @slipstream-ui/core@0.12.1
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+SocialLinks standardizes outbound profile links: every destination is named, external links get safe rel attributes, and icon-only links stay keyboard and screen-reader accessible.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| links | `SocialLink[]` | — | yes | Destinations: { href, label, icon? } — icon may be an SVG element or component |
+| label | `string` | `Social links` | no | Accessible name for the navigation landmark |
+| iconSize | `IconProps['size']` | `md` | no | Icon size passed through to Icon |
+| iconTone | `IconProps['tone']` | `muted` | no | Icon tone passed through to Icon |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Footer social row
+
+Icon links named by their platform
+
+```tsx
+<SocialLinks
+  label="Follow us"
+  links={[
+    { href: 'https://github.com/acme', label: 'GitHub', icon: GithubIcon },
+    { href: 'https://x.com/acme', label: 'X', icon: XIcon },
+  ]}
+/>
+```
+
+### Text-only profile links
+
+Links without icons render as labeled text
+
+```tsx
+<SocialLinks
+  links={[{ href: 'https://example.com/team', label: 'Team page' }]}
+/>
+```
+
+## Anti-patterns
+
+- **Don't reuse the platform name as the only link text** — Each link is named via aria-label or visible text; identical unlabeled icons in a row are indistinguishable to screen readers.
+
+## Accessibility
+
+- **Named destinations**: Icon-only links get aria-label={label}; text links use visible text
+- **Safe external links**: Every link renders target=_blank rel=noopener noreferrer
+- **Keyboard operation**: Native anchors with a visible focus-visible ring
+
+## Composition
+
+- Compose with **SiteFooter** — SocialLinks is the standard outbound-link row for footers and contact strips
+  
+  ```tsx
+  <SiteFooter contact={...}><SocialLinks links={social}/></SiteFooter>
+  ```
+- Compose with **Icon** — Each link icon renders through Icon with iconSize/iconTone props
+  
+  ```tsx
+  <SocialLinks iconSize="lg" iconTone="default" links={links}/>
+  ```
+- Related: Icon, SiteFooter, ContactStrip
 
 ---
 

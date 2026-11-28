@@ -1,0 +1,150 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "social-links",
+  "name": "social-links",
+  "tier": "molecule",
+  "description": "Accessible row of outbound social and profile links",
+  "designIntent": "SocialLinks standardizes outbound profile links: every destination is named, external links get safe rel attributes, and icon-only links stay keyboard and screen-reader accessible.",
+  "props": [
+    {
+      "name": "links",
+      "type": "SocialLink[]",
+      "required": true,
+      "description": "Destinations: { href, label, icon? } — icon may be an SVG element or component"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "Social links",
+      "required": false,
+      "description": "Accessible name for the navigation landmark"
+    },
+    {
+      "name": "iconSize",
+      "type": "IconProps['size']",
+      "defaultValue": "md",
+      "required": false,
+      "description": "Icon size passed through to Icon"
+    },
+    {
+      "name": "iconTone",
+      "type": "IconProps['tone']",
+      "defaultValue": "muted",
+      "required": false,
+      "description": "Icon tone passed through to Icon"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Footer social row",
+      "code": "<SocialLinks\n  label=\"Follow us\"\n  links={[\n    { href: 'https://github.com/acme', label: 'GitHub', icon: GithubIcon },\n    { href: 'https://x.com/acme', label: 'X', icon: XIcon },\n  ]}\n/>",
+      "description": "Icon links named by their platform"
+    },
+    {
+      "title": "Text-only profile links",
+      "code": "<SocialLinks\n  links={[{ href: 'https://example.com/team', label: 'Team page' }]}\n/>",
+      "description": "Links without icons render as labeled text"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't reuse the platform name as the only link text",
+      "explanation": "Each link is named via aria-label or visible text; identical unlabeled icons in a row are indistinguishable to screen readers.",
+      "example": "// Avoid\nlinks.map(l => <a href={l.href}><Icon icon={l.icon} /></a>)\n// Prefer\n<SocialLinks links={links} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Named destinations",
+      "implementation": "Icon-only links get aria-label={label}; text links use visible text",
+      "userRequirements": "Give every link a distinct, meaningful label"
+    },
+    {
+      "feature": "Safe external links",
+      "implementation": "Every link renders target=_blank rel=noopener noreferrer",
+      "userRequirements": "Only use for genuinely external destinations"
+    },
+    {
+      "feature": "Keyboard operation",
+      "implementation": "Native anchors with a visible focus-visible ring",
+      "userRequirements": "Icon hit area is h-9 w-9, above the 24px minimum"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Link labels",
+      "guidelines": [
+        "Name the platform or destination",
+        "Prefer \"GitHub\" over \"our GitHub\" for icon links",
+        "Keep text-link labels short"
+      ],
+      "goodExamples": [
+        "GitHub",
+        "LinkedIn",
+        "Dribbble"
+      ],
+      "badExamples": [
+        "Click here",
+        "Social",
+        "Follow"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "SiteFooter",
+      "relationship": "SocialLinks is the standard outbound-link row for footers and contact strips",
+      "example": "<SiteFooter contact={...}><SocialLinks links={social}/></SiteFooter>"
+    },
+    {
+      "component": "Icon",
+      "relationship": "Each link icon renders through Icon with iconSize/iconTone props",
+      "example": "<SocialLinks iconSize=\"lg\" iconTone=\"default\" links={links}/>"
+    }
+  ],
+  "relatedComponents": [
+    "Icon",
+    "SiteFooter",
+    "ContactStrip"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "social-links",
+  "exportName": "SocialLinks",
+  "componentId": "social-links",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.12.1",
+  "docs": "https://slipstreamui.com/docs/components/social-links",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/social-links/SocialLinks.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { Icon, type IconProps } from '../icon/Icon';\n\nexport type SocialLink = {\n  /** Destination URL. Rendered with safe external-link attributes. */\n  href: string;\n  /** Accessible name for the destination (e.g. \"GitHub\"). */\n  label: string;\n  /** Optional icon element or component rendered inside the link. */\n  icon?: React.ReactElement | React.ComponentType<React.SVGProps<SVGSVGElement>>;\n};\n\nexport type SocialLinksProps = React.HTMLAttributes<HTMLElement> & {\n  links: SocialLink[];\n  /** Accessible name for the navigation landmark (default \"Social links\"). */\n  label?: string;\n  /** Icon size passed through to Icon (default 'md'). */\n  iconSize?: IconProps['size'];\n  /** Icon tone (default 'muted'). */\n  iconTone?: IconProps['tone'];\n};\n\nfunction isElement(icon: SocialLink['icon']): icon is React.ReactElement {\n  return React.isValidElement(icon);\n}\n\n/**\n * Row of outbound social/profile links. Every destination is named via\n * `aria-label`, external links get `target=\"_blank\" rel=\"noopener noreferrer\"`,\n * and icon-only links stay accessible because the label is always applied.\n */\nconst SocialLinks = React.forwardRef<HTMLElement, SocialLinksProps>(\n  ({ className, links, label = 'Social links', iconSize = 'md', iconTone = 'muted', ...props }, ref) => (\n    <nav ref={ref} aria-label={label} className={cn('flex items-center gap-1', className)} {...props}>\n      <ul className=\"flex items-center gap-1\">\n        {links.map((link) => (\n          <li key={link.href}>\n            <a\n              href={link.href}\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n              aria-label={link.icon ? link.label : undefined}\n              className={cn(\n                'inline-flex items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',\n                link.icon ? 'h-9 w-9' : 'px-3 py-1.5 text-sm'\n              )}\n            >\n              {link.icon ? (\n                isElement(link.icon) ? (\n                  <Icon size={iconSize} tone={iconTone}>\n                    {link.icon}\n                  </Icon>\n                ) : (\n                  <Icon\n                    size={iconSize}\n                    tone={iconTone}\n                    icon={link.icon as React.ComponentType<React.SVGProps<SVGSVGElement>>}\n                  />\n                )\n              ) : (\n                link.label\n              )}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  )\n);\nSocialLinks.displayName = 'SocialLinks';\n\nexport { SocialLinks };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/social-links/index.ts",
+      "content": "export { SocialLinks } from './SocialLinks';\nexport type { SocialLinksProps, SocialLink } from './SocialLinks';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/social-links.manifest.json",
+      "content": "{\n  \"id\": \"social-links\",\n  \"name\": \"SocialLinks\",\n  \"tier\": \"molecule\",\n  \"description\": \"Accessible row of outbound social and profile links\",\n  \"designIntent\": \"SocialLinks standardizes outbound profile links: every destination is named, external links get safe rel attributes, and icon-only links stay keyboard and screen-reader accessible.\",\n  \"props\": [\n    {\n      \"name\": \"links\",\n      \"type\": \"SocialLink[]\",\n      \"required\": true,\n      \"description\": \"Destinations: { href, label, icon? } — icon may be an SVG element or component\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"defaultValue\": \"Social links\",\n      \"required\": false,\n      \"description\": \"Accessible name for the navigation landmark\"\n    },\n    {\n      \"name\": \"iconSize\",\n      \"type\": \"IconProps['size']\",\n      \"defaultValue\": \"md\",\n      \"required\": false,\n      \"description\": \"Icon size passed through to Icon\"\n    },\n    {\n      \"name\": \"iconTone\",\n      \"type\": \"IconProps['tone']\",\n      \"defaultValue\": \"muted\",\n      \"required\": false,\n      \"description\": \"Icon tone passed through to Icon\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Additional CSS classes to apply\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Footer social row\",\n      \"code\": \"<SocialLinks\\n  label=\\\"Follow us\\\"\\n  links={[\\n    { href: 'https://github.com/acme', label: 'GitHub', icon: GithubIcon },\\n    { href: 'https://x.com/acme', label: 'X', icon: XIcon },\\n  ]}\\n/>\",\n      \"description\": \"Icon links named by their platform\"\n    },\n    {\n      \"title\": \"Text-only profile links\",\n      \"code\": \"<SocialLinks\\n  links={[{ href: 'https://example.com/team', label: 'Team page' }]}\\n/>\",\n      \"description\": \"Links without icons render as labeled text\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't reuse the platform name as the only link text\",\n      \"explanation\": \"Each link is named via aria-label or visible text; identical unlabeled icons in a row are indistinguishable to screen readers.\",\n      \"example\": \"// Avoid\\nlinks.map(l => <a href={l.href}><Icon icon={l.icon} /></a>)\\n// Prefer\\n<SocialLinks links={links} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Named destinations\",\n      \"implementation\": \"Icon-only links get aria-label={label}; text links use visible text\",\n      \"userRequirements\": \"Give every link a distinct, meaningful label\"\n    },\n    {\n      \"feature\": \"Safe external links\",\n      \"implementation\": \"Every link renders target=_blank rel=noopener noreferrer\",\n      \"userRequirements\": \"Only use for genuinely external destinations\"\n    },\n    {\n      \"feature\": \"Keyboard operation\",\n      \"implementation\": \"Native anchors with a visible focus-visible ring\",\n      \"userRequirements\": \"Icon hit area is h-9 w-9, above the 24px minimum\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Link labels\",\n      \"guidelines\": [\n        \"Name the platform or destination\",\n        \"Prefer \\\"GitHub\\\" over \\\"our GitHub\\\" for icon links\",\n        \"Keep text-link labels short\"\n      ],\n      \"goodExamples\": [\n        \"GitHub\",\n        \"LinkedIn\",\n        \"Dribbble\"\n      ],\n      \"badExamples\": [\n        \"Click here\",\n        \"Social\",\n        \"Follow\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"SiteFooter\",\n      \"relationship\": \"SocialLinks is the standard outbound-link row for footers and contact strips\",\n      \"example\": \"<SiteFooter contact={...}><SocialLinks links={social}/></SiteFooter>\"\n    },\n    {\n      \"component\": \"Icon\",\n      \"relationship\": \"Each link icon renders through Icon with iconSize/iconTone props\",\n      \"example\": \"<SocialLinks iconSize=\\\"lg\\\" iconTone=\\\"default\\\" links={links}/>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Icon\",\n    \"SiteFooter\",\n    \"ContactStrip\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.12.1\",\n  \"sourceDir\": \"social-links\",\n  \"exportName\": \"SocialLinks\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

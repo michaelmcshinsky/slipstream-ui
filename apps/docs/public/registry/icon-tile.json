@@ -1,0 +1,137 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "icon-tile",
+  "name": "icon-tile",
+  "tier": "atom",
+  "description": "Tinted square surface for icons with an optional corner badge",
+  "designIntent": "IconTile gives feature bullets, status markers and accent icons a consistent tinted container. Tones follow the Alert convention (ink text on a tint) so contrast is pre-audited, and sizes stay on the spacing scale.",
+  "props": [
+    {
+      "name": "tone",
+      "type": "'default' | 'primary' | 'success' | 'warning' | 'info' | 'destructive'",
+      "defaultValue": "default",
+      "required": false,
+      "description": "Tint and ink pairing; destructive uses text-destructive per the Alert convention"
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "md",
+      "required": false,
+      "description": "Tile edge length: sm h-8, md h-10, lg h-12 with proportional icon sizing"
+    },
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Count or status marker pinned to the tile's top-right corner"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Feature bullet",
+      "code": "<IconTile tone=\"primary\"><ZapIcon /></IconTile>",
+      "description": "Tinted accent next to a feature title"
+    },
+    {
+      "title": "Badge count",
+      "code": "<IconTile tone=\"info\" badge={3}><BellIcon /></IconTile>",
+      "description": "Corner marker for unread counts or status dots"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't put interactive content inside",
+      "explanation": "IconTile is a presentational span. Interactive tiles belong in a Button or link.",
+      "example": "// Avoid\n<IconTile onClick={...}><Icon /></IconTile>\n// Prefer\n<button className=\"...\"><IconTile><Icon /></IconTile></button>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Decorative surface",
+      "implementation": "Plain span with no role; meaning comes from adjacent text or an Icon label",
+      "userRequirements": "Label the Icon inside when the tile conveys status"
+    },
+    {
+      "feature": "Contrast",
+      "implementation": "Tone pairs reuse the audited Alert tint/ink tokens",
+      "userRequirements": "Do not override tone colors with arbitrary classes"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Badge values",
+      "guidelines": [
+        "Use numbers for counts",
+        "Cap long values (99+) at the call site",
+        "Use a short glyph only for status dots"
+      ],
+      "goodExamples": [
+        "3",
+        "12",
+        "•"
+      ],
+      "badExamples": [
+        "many",
+        "New!"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Icon",
+      "relationship": "Icon inside IconTile inherits the tile svg sizing; pass tone only when overriding",
+      "example": "<IconTile tone=\"success\"><Icon icon={CheckIcon}/></IconTile>"
+    },
+    {
+      "component": "FeatureRow",
+      "relationship": "IconTile pairs with feature rows for consistent marketing grids",
+      "example": "<FeatureRow icon={<IconTile tone=\"primary\"><ZapIcon/></IconTile>} title=\"Fast\"/>"
+    }
+  ],
+  "relatedComponents": [
+    "Icon",
+    "IconButton",
+    "FeatureRow"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "icon-tile",
+  "exportName": "IconTile",
+  "componentId": "icon-tile",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.12.1",
+  "docs": "https://slipstreamui.com/docs/components/icon-tile",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/icon-tile/IconTile.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst iconTileVariants = cva(\n  'relative inline-flex shrink-0 items-center justify-center rounded-lg [&_svg]:shrink-0',\n  {\n    variants: {\n      tone: {\n        default: 'bg-muted text-muted-foreground',\n        primary: 'bg-primary/10 text-primary-ink',\n        success: 'bg-success/10 text-success-ink',\n        warning: 'bg-warning/10 text-warning-ink',\n        info: 'bg-info/10 text-info-ink',\n        destructive: 'bg-destructive/10 text-destructive',\n      },\n      size: {\n        sm: 'h-8 w-8 [&_svg]:h-4 [&_svg]:w-4',\n        md: 'h-10 w-10 [&_svg]:h-5 [&_svg]:w-5',\n        lg: 'h-12 w-12 [&_svg]:h-6 [&_svg]:w-6',\n      },\n    },\n    defaultVariants: {\n      tone: 'default',\n      size: 'md',\n    },\n  }\n);\n\nexport type IconTileProps = React.HTMLAttributes<HTMLSpanElement> &\n  VariantProps<typeof iconTileVariants> & {\n    /** Optional count or status marker pinned to the tile's top-right corner. */\n    badge?: React.ReactNode;\n  };\n\n/**\n * Tinted square surface for an icon — feature bullets, status markers and\n * empty-state accents. `badge` renders a small counter or dot over the\n * corner; tone pairs follow the Alert convention (ink text on a tint).\n */\nconst IconTile = React.forwardRef<HTMLSpanElement, IconTileProps>(\n  ({ className, tone, size, badge, children, ...props }, ref) => (\n    <span ref={ref} className={cn(iconTileVariants({ tone, size }), className)} {...props}>\n      {children}\n      {badge !== undefined && badge !== null && (\n        <span className=\"absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground\">\n          {badge}\n        </span>\n      )}\n    </span>\n  )\n);\nIconTile.displayName = 'IconTile';\n\nexport { IconTile, iconTileVariants };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/icon-tile/index.ts",
+      "content": "export { IconTile, iconTileVariants } from './IconTile';\nexport type { IconTileProps } from './IconTile';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/icon-tile.manifest.json",
+      "content": "{\n  \"id\": \"icon-tile\",\n  \"name\": \"IconTile\",\n  \"tier\": \"atom\",\n  \"description\": \"Tinted square surface for icons with an optional corner badge\",\n  \"designIntent\": \"IconTile gives feature bullets, status markers and accent icons a consistent tinted container. Tones follow the Alert convention (ink text on a tint) so contrast is pre-audited, and sizes stay on the spacing scale.\",\n  \"props\": [\n    {\n      \"name\": \"tone\",\n      \"type\": \"'default' | 'primary' | 'success' | 'warning' | 'info' | 'destructive'\",\n      \"defaultValue\": \"default\",\n      \"required\": false,\n      \"description\": \"Tint and ink pairing; destructive uses text-destructive per the Alert convention\"\n    },\n    {\n      \"name\": \"size\",\n      \"type\": \"'sm' | 'md' | 'lg'\",\n      \"defaultValue\": \"md\",\n      \"required\": false,\n      \"description\": \"Tile edge length: sm h-8, md h-10, lg h-12 with proportional icon sizing\"\n    },\n    {\n      \"name\": \"badge\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"description\": \"Count or status marker pinned to the tile's top-right corner\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Additional CSS classes to apply\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Feature bullet\",\n      \"code\": \"<IconTile tone=\\\"primary\\\"><ZapIcon /></IconTile>\",\n      \"description\": \"Tinted accent next to a feature title\"\n    },\n    {\n      \"title\": \"Badge count\",\n      \"code\": \"<IconTile tone=\\\"info\\\" badge={3}><BellIcon /></IconTile>\",\n      \"description\": \"Corner marker for unread counts or status dots\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't put interactive content inside\",\n      \"explanation\": \"IconTile is a presentational span. Interactive tiles belong in a Button or link.\",\n      \"example\": \"// Avoid\\n<IconTile onClick={...}><Icon /></IconTile>\\n// Prefer\\n<button className=\\\"...\\\"><IconTile><Icon /></IconTile></button>\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Decorative surface\",\n      \"implementation\": \"Plain span with no role; meaning comes from adjacent text or an Icon label\",\n      \"userRequirements\": \"Label the Icon inside when the tile conveys status\"\n    },\n    {\n      \"feature\": \"Contrast\",\n      \"implementation\": \"Tone pairs reuse the audited Alert tint/ink tokens\",\n      \"userRequirements\": \"Do not override tone colors with arbitrary classes\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Badge values\",\n      \"guidelines\": [\n        \"Use numbers for counts\",\n        \"Cap long values (99+) at the call site\",\n        \"Use a short glyph only for status dots\"\n      ],\n      \"goodExamples\": [\n        \"3\",\n        \"12\",\n        \"•\"\n      ],\n      \"badExamples\": [\n        \"many\",\n        \"New!\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Icon\",\n      \"relationship\": \"Icon inside IconTile inherits the tile svg sizing; pass tone only when overriding\",\n      \"example\": \"<IconTile tone=\\\"success\\\"><Icon icon={CheckIcon}/></IconTile>\"\n    },\n    {\n      \"component\": \"FeatureRow\",\n      \"relationship\": \"IconTile pairs with feature rows for consistent marketing grids\",\n      \"example\": \"<FeatureRow icon={<IconTile tone=\\\"primary\\\"><ZapIcon/></IconTile>} title=\\\"Fast\\\"/>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Icon\",\n    \"IconButton\",\n    \"FeatureRow\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.12.1\",\n  \"sourceDir\": \"icon-tile\",\n  \"exportName\": \"IconTile\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

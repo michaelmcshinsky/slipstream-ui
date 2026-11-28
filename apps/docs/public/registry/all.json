@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.12.1",
   "releaseDate": "2026-11-28",
-  "count": 118,
+  "count": 124,
   "counts": {
-    "core": 101,
+    "core": 107,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -419,6 +419,15 @@
       "registry": "/registry/fieldset.json"
     },
     {
+      "id": "figure",
+      "name": "Figure",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Semantic figure wrapper with caption and credit line",
+      "docs": "https://slipstreamui.com/docs/components/figure",
+      "registry": "/registry/figure.json"
+    },
+    {
       "id": "file-upload",
       "name": "FileUpload",
       "package": "@slipstream-ui/core",
@@ -518,6 +527,33 @@
       "registry": "/registry/hero.json"
     },
     {
+      "id": "icon",
+      "name": "Icon",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Consistent sizing and tinting wrapper for consumer-supplied SVG icons",
+      "docs": "https://slipstreamui.com/docs/components/icon",
+      "registry": "/registry/icon.json"
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Square icon-only button built on Button with a required accessible label",
+      "docs": "https://slipstreamui.com/docs/components/icon-button",
+      "registry": "/registry/icon-button.json"
+    },
+    {
+      "id": "icon-tile",
+      "name": "IconTile",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Tinted square surface for icons with an optional corner badge",
+      "docs": "https://slipstreamui.com/docs/components/icon-tile",
+      "registry": "/registry/icon-tile.json"
+    },
+    {
       "id": "image",
       "name": "Image",
       "package": "@slipstream-ui/core",
@@ -615,6 +651,15 @@
       "description": "Trust strip for member, customer or partner logos with captions, columns and optional links.",
       "docs": "https://slipstreamui.com/docs/components/logo-cloud",
       "registry": "/registry/logo-cloud.json"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Aspect-ratio media frame with image fallback chain and caption/credit",
+      "docs": "https://slipstreamui.com/docs/components/media",
+      "registry": "/registry/media.json"
     },
     {
       "id": "media-card",
@@ -885,6 +930,15 @@
       "description": "A loading placeholder that mirrors the shape of upcoming content",
       "docs": "https://slipstreamui.com/docs/components/skeleton",
       "registry": "/registry/skeleton.json"
+    },
+    {
+      "id": "social-links",
+      "name": "SocialLinks",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Accessible row of outbound social and profile links",
+      "docs": "https://slipstreamui.com/docs/components/social-links",
+      "registry": "/registry/social-links.json"
     },
     {
       "id": "source",

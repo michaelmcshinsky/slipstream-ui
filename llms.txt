@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.12.1 (2026-11-28) · manifest schema v1 · manifest v1
-> 118 components: 101 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 124 components: 107 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,7 +55,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 101
+## Core components (@slipstream-ui/core) — 107
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -95,6 +95,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - FeatureGrid — Grid of feature or benefit cards with an icon, title, copy and optional link.
 - FeatureRow — Alternating media and copy row for mid-page feature sections.
 - Fieldset — Groups related form controls in a native fieldset with a legend, optional description, and an error slot.
+- Figure — Semantic figure wrapper with caption and credit line
 - FileUpload — Drag-and-drop file picker with a removable file list and per-file progress bars.
 - FilterBar — List-page filter strip: search field, filter controls, reset affordance and trailing actions.
 - FilterChips — Active-filter summary with removable chips and a clear-all action.
@@ -106,6 +107,9 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Grid / GridItem — Typed CSS grid with column counts per breakpoint (literal utilities that survive purging), auto-fit min-column mode, and GridItem spans.
 - Heading — Semantic heading (h1-h6) with a safe default scale and an optional visual-size override.
 - Hero — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+- Icon — Consistent sizing and tinting wrapper for consumer-supplied SVG icons
+- IconButton — Square icon-only button built on Button with a required accessible label
+- IconTile — Tinted square surface for icons with an optional corner badge
 - Image — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
 - Input — A text input field with support for various input types and standard HTML input attributes
 - InputGroup — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
@@ -116,6 +120,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - ListToolbar — Slim result bar for filtered lists: count, page position, sort note, and slots for a view switch and sort control.
 - LoadMore — Load-more control with pending and end-of-list states.
 - LogoCloud — Trust strip for member, customer or partner logos with captions, columns and optional links.
+- Media — Aspect-ratio media frame with image fallback chain and caption/credit
 - MediaCard — Media card for event, article and listing grids: CoverImage cover, title, description, metadata, status chips and a footer, with an optional whole-card link.
 - Menu — Dropdown menu with keyboard navigation, typeahead, and ARIA menu semantics
 - MetricCard — KPI tile: label, value, directional delta (arrow + color) and supporting hint.
@@ -141,6 +146,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - SiteFooter — Marketing footer: brand + tagline column, link columns and a legal bar; router-agnostic via linkComponent.
 - SiteHeader — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - Skeleton — A loading placeholder that mirrors the shape of upcoming content
+- SocialLinks — Accessible row of outbound social and profile links
 - Spinner — Indeterminate loading indicator with accessible status semantics.
 - StatBand — Semantic description list of headline stats with labels, optional hints and column presets.
 - Stepper — Multi-step flow indicator: ordered list, aria-current step, text state for complete/current/upcoming, horizontal or vertical, numbered or dots.
