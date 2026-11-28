@@ -5,16 +5,16 @@ import { withSeo } from '@/lib/seo';
 export const metadata: Metadata = withSeo('/docs/compatibility', {
   title: 'Compatibility',
   description:
-    'Tested and expected compatibility for Slipstream UI: React 18/19, Next.js, Vite, Tailwind CSS 3.4 and 4.x, Radix UI primitives and React Server Components.',
+    'Tested and expected compatibility for Slipstream UI: React 19, Next.js, Vite, Tailwind CSS 3.4 and 4.x, Radix UI primitives and React Server Components.',
 });
 
 const ROWS = [
-  ['React', '18.2', 'Tested', 'Docs and playground builds; component test suites'],
-  ['React', '19.x', 'Expected', 'Peer range `^18.0.0 || ^19.0.0`; no dedicated fixture yet'],
-  ['Next.js (App Router)', '16.4.3', 'Tested', 'Docs and app builds'],
+  ['React', '19.x', 'Tested', 'Every app and the component test suites run React 19.3.1'],
+  ['React', '18.x', 'Expected', 'Peer range `^18.0.0 || ^19.0.0`; no dedicated fixture yet'],
+  ['Next.js (App Router)', '16.x', 'Tested', 'Docs and app builds on Next 16.4.5'],
   ['Next.js', '14 / 15', 'Expected', 'App Router APIs used are stable; no fixture'],
   ['Vite', 'Playground', 'Tested', 'Playground build'],
-  ['Tailwind CSS', '3.4', 'Tested', 'All apps build with the shared preset'],
+  ['Tailwind CSS', '3.4', 'Tested', 'All apps build with the shared preset; pnpm verify:tailwind3 in CI'],
   ['Tailwind CSS', '4.x', 'Tested', 'Theme compiled against component sources by pnpm verify:tailwind-v4 + token tests'],
   ['Radix UI primitives', 'Current', 'Tested', 'Dialog, Select, Popover, Toast and other suites'],
   ['React Server Components', 'Next 16', 'Expected', 'No RSC fixture'],
@@ -30,7 +30,7 @@ export default function CompatibilityPage() {
         test proves it. Everything else is <strong className="text-foreground">expected</strong>.
       </p>
       <p className="mb-8 leading-relaxed text-muted-foreground">
-        We do not describe React 19, Next 14/15, React Server Components or Tailwind v4 as tested
+        We do not describe React 18, Next 14/15 or React Server Components as tested
         until a fixture exists. If your stack relies on one of those, treat it as unverified.
       </p>
 
@@ -77,7 +77,7 @@ export default function CompatibilityPage() {
       <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
         <li>Browser support follows your application&apos;s browserslist; the library ships no polyfills.</li>
         <li>Accessibility is verified by automated axe and keyboard tests, not a formal VPAT or screen-reader certification.</li>
-        <li>React 19 and RSC are peer-compatible but not yet covered by a dedicated fixture.</li>
+        <li>React 18, Next 14/15 and RSC are peer-compatible but not yet covered by a dedicated fixture.</li>
       </ul>
     </div>
   );
