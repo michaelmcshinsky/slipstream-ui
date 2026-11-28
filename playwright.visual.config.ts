@@ -1,9 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Visual regression for the shell chrome. The fixture is an isolated Vite app
- * that consumes the built packages, so a layout regression in AppShell or
- * SiteHeader fails here instead of in a consumer's product.
+ * Visual regression for the shell chrome and form controls. The fixture is an
+ * isolated Vite app that consumes the built packages, so a layout regression
+ * in AppShell, SiteHeader or the form set fails here instead of in a
+ * consumer's product.
  *
  * Update baselines (review the diff before committing):
  *   pnpm test:visual:update
