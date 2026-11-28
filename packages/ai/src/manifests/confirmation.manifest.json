@@ -141,5 +141,5 @@
   "exportName": "Confirmation",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.12.1"
+  "version": "0.13.0"
 }
