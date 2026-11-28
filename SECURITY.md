@@ -18,12 +18,13 @@ two weeks. Fixes for confirmed vulnerabilities are released as soon as practical
 
 ## Open advisories
 
-- **GHSA-fc5q-39xc-vjpf (picomatch, high, reviewed 2026-11-17).** No patched
-  release exists yet (4.0.7 is the latest and is vulnerable). The path is
-  build-time only: `tailwindcss@3` → `chokidar`/`fast-glob` → `picomatch`; it is
-  not shipped in runtime bundles. `pnpm check:audit` allowlists this advisory
-  with the same reason and fails on every other high/critical finding. Remove
-  the allowlist when upstream publishes a fix.
+None as of 2026-11-28 (`pnpm check:audit` reports zero advisories).
+
+- **GHSA-fc5q-39xc-vjpf (picomatch, high, reviewed 2026-11-17; no longer
+  reproduces 2026-11-28).** Was reached only from the Tailwind build
+  watcher/fast-glob, not shipped in runtime bundles. `pnpm check:audit`
+  retains a dated allowlist entry as a safety net; remove it if the advisory
+  stays absent on the next audit.
 
 ## Supply chain
 
