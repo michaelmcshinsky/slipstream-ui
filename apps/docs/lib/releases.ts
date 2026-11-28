@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.13.0',
+    version: '0.14.0',
     date: 'November 28, 2026',
     tag: 'current',
+    highlights: [
+      'TimePicker rich mode: format="12h" renders a button trigger ("9:30 PM") opening a Popover of native Hour/Minute/AM-PM selects — input[type=time] cannot show AM/PM portably; new minuteStep, min and max props apply to both formats while value/onValueChange stay "HH:MM"',
+      'Versioned packages: core/ai 0.14.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
+    version: '0.13.0',
+    date: 'November 28, 2026',
+    tag: 'previous',
     highlights: [
       'Icons and media package (SLIP-080): six new components — Icon (spacing-scale sizing and semantic tones for consumer SVGs, decorative by default), IconButton (square icon-only Button with a required label mapped to aria-label), IconTile (tinted icon surface with tone pairs and an optional corner badge), SocialLinks (named outbound links with safe external attributes), Figure (semantic figure/figcaption with caption and credit) and Media (aspect-ratio media frame over Image\'s fallback chain with caption/credit); component count is now 124',
       'Compatibility matrix corrected: React 19.x and Next 16.x marked tested to match the actual CI matrix (React 19.3.1, Next 16.4.5, Tailwind v4 via verify:tailwind-v4)',

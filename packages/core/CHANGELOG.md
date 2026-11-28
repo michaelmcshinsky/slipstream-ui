@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.14.0
+
+### Minor Changes
+
+- [#242](https://github.com/michaelmcshinsky/slipstream-ui/pull/242) [`c85a84f`](https://github.com/michaelmcshinsky/slipstream-ui/commit/c85a84fbc730fac6f994e252fd0e5d2f748b80f2) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - TimePicker gains a rich mode: `format="12h"` renders a button trigger with an hour/minute/AM-PM Popover panel (native selects, platform keyboard and screen-reader behavior) because input[type=time] cannot show AM/PM portably. New `minuteStep`, `min` and `max` props apply to both formats — `minuteStep` also sets the native input's step attribute. The emitted contract is unchanged: `value`/`onValueChange` stay "HH:MM" in both modes.
+
 ## 0.13.0
 
 ### Minor Changes

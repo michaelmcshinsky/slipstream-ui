@@ -1,5 +1,12 @@
 # @slipstream-ui/ai
 
+## 0.14.0
+
+### Patch Changes
+
+- Updated dependencies [[`c85a84f`](https://github.com/michaelmcshinsky/slipstream-ui/commit/c85a84fbc730fac6f994e252fd0e5d2f748b80f2)]:
+  - @slipstream-ui/core@0.14.0
+
 ## 0.13.0
 
 ### Patch Changes
