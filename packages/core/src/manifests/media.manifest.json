@@ -1,0 +1,142 @@
+{
+  "id": "media",
+  "name": "Media",
+  "tier": "molecule",
+  "description": "Aspect-ratio media frame with image fallback chain and caption/credit",
+  "designIntent": "Media is the figure-level primitive for article and card imagery: it reserves aspect-ratio space so layouts never shift, renders src through Image's fallback chain, accepts arbitrary media as children, and pairs caption and credit via Figure.",
+  "props": [
+    {
+      "name": "aspect",
+      "type": "'video' | 'square' | 'wide' | string",
+      "defaultValue": "video",
+      "required": false,
+      "description": "Aspect ratio preset or any CSS aspect-ratio value; reserves layout space"
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "Image URL rendered through Image's src -> fallback chain"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "defaultValue": "",
+      "required": false,
+      "description": "Alt text for src media; required for meaningful images"
+    },
+    {
+      "name": "sizes",
+      "type": "string",
+      "required": false,
+      "description": "Responsive sizes hint forwarded to the image"
+    },
+    {
+      "name": "priority",
+      "type": "boolean",
+      "defaultValue": "false",
+      "required": false,
+      "description": "Load eagerly at high priority for the LCP image"
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content shown when src is absent or fails; also used when no children are provided"
+    },
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Caption rendered in figcaption below the frame"
+    },
+    {
+      "name": "credit",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional source/attribution line under the caption"
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'center'",
+      "defaultValue": "left",
+      "required": false,
+      "description": "Caption alignment"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Article hero image",
+      "code": "<Media\n  src=\"/photos/studio.jpg\"\n  alt=\"Dance studio floor\"\n  aspect=\"wide\"\n  caption=\"The practice floor at Studio West\"\n  credit=\"Photo: Jane Doe\"\n/>",
+      "description": "Captioned hero with reserved 2:1 space"
+    },
+    {
+      "title": "Embedded video",
+      "code": "<Media aspect=\"video\" caption=\"Championship final\">\n  <iframe src=\"...\" title=\"Final\" className=\"h-full w-full\" />\n</Media>",
+      "description": "Arbitrary media inside the aspect frame"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use Media for generated placeholder art",
+      "explanation": "CoverImage adds the seeded token-gradient fallback for imageless entities; Media is for real media with captions.",
+      "example": "// Prefer for entity covers\n<CoverImage seed={slug} mark={<Icon />} />\n// Prefer Media for captioned article imagery"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Caption association",
+      "implementation": "Renders figure/figcaption via Figure so captions are programmatically tied to the media",
+      "userRequirements": "Provide alt for src images and title/labels for embedded media"
+    },
+    {
+      "feature": "Layout stability",
+      "implementation": "Aspect-ratio box reserves space before the image loads, preventing CLS",
+      "userRequirements": "Pick an aspect that matches the real media"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Captions and credits",
+      "guidelines": [
+        "Caption describes the media; credit names the source",
+        "Keep captions to one sentence",
+        "Alt text describes the image for screen readers separately"
+      ],
+      "goodExamples": [
+        "caption: Final round, credit: USDSC 2026"
+      ],
+      "badExamples": [
+        "caption: image, credit: web"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Image",
+      "relationship": "src media renders through Image for the src -> fallbackSrc -> fallback chain",
+      "example": "<Media src=\"/a.jpg\" alt=\"A\" sizes=\"100vw\"/>"
+    },
+    {
+      "component": "Figure",
+      "relationship": "Media is a Figure with an aspect-ratio frame; Figure alone has no frame",
+      "example": "<Media aspect=\"square\" caption=\"Square\"><Chart/></Media>"
+    }
+  ],
+  "relatedComponents": [
+    "Figure",
+    "CoverImage",
+    "Image"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.12.1",
+  "sourceDir": "media",
+  "exportName": "Media"
+}

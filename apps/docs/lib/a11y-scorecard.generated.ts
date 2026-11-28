@@ -502,6 +502,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/fieldset.md"
     },
     {
+      "id": "figure",
+      "name": "Figure",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "figure",
+      "axe": true,
+      "interaction": true,
+      "notes": 2,
+      "docs": "/docs/components/figure",
+      "manifest": "/llm/components/figure.md"
+    },
+    {
       "id": "file-upload",
       "name": "FileUpload",
       "package": "@slipstream-ui/core",
@@ -623,6 +634,39 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/hero.md"
     },
     {
+      "id": "icon",
+      "name": "Icon",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "icon",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/icon",
+      "manifest": "/llm/components/icon.md"
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "icon-button",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/icon-button",
+      "manifest": "/llm/components/icon-button.md"
+    },
+    {
+      "id": "icon-tile",
+      "name": "IconTile",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "icon-tile",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/icon-tile",
+      "manifest": "/llm/components/icon-tile.md"
+    },
+    {
       "id": "image",
       "name": "Image",
       "package": "@slipstream-ui/core",
@@ -742,6 +786,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/logo-cloud",
       "manifest": "/llm/components/logo-cloud.md"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "media",
+      "axe": true,
+      "interaction": true,
+      "notes": 2,
+      "docs": "/docs/components/media",
+      "manifest": "/llm/components/media.md"
     },
     {
       "id": "media-card",
@@ -1074,6 +1129,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/skeleton.md"
     },
     {
+      "id": "social-links",
+      "name": "SocialLinks",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "social-links",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/social-links",
+      "manifest": "/llm/components/social-links.md"
+    },
+    {
       "id": "source",
       "name": "Source / Sources",
       "package": "@slipstream-ui/ai",
@@ -1306,10 +1372,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 118,
-    "withAxe": 118,
-    "withInteraction": 45,
-    "withNotes": 118,
-    "totalNotes": 257
+    "total": 124,
+    "withAxe": 124,
+    "withInteraction": 47,
+    "withNotes": 124,
+    "totalNotes": 270
   }
 };

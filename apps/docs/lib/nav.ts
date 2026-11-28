@@ -98,7 +98,10 @@ export const NAV_SECTIONS: NavSection[] = [
         items: [
           { href: '/docs/components/button', label: 'Button' },
           { href: '/docs/components/button-group', label: 'ButtonGroup' },
+          { href: '/docs/components/icon-button', label: 'IconButton' },
           { href: '/docs/components/command-palette', label: 'CommandPalette' },
+          { href: '/docs/components/icon', label: 'Icon' },
+          { href: '/docs/components/icon-tile', label: 'IconTile' },
         ],
       },
       {
@@ -146,6 +149,9 @@ export const NAV_SECTIONS: NavSection[] = [
         items: [
           { href: '/docs/components/image', label: 'Image' },
           { href: '/docs/components/cover-image', label: 'CoverImage' },
+          { href: '/docs/components/media', label: 'Media' },
+          { href: '/docs/components/figure', label: 'Figure' },
+          { href: '/docs/components/social-links', label: 'SocialLinks' },
           { href: '/docs/components/article-card', label: 'ArticleCard' },
           { href: '/docs/components/media-card', label: 'MediaCard' },
           { href: '/docs/components/newsletter', label: 'Newsletter' },

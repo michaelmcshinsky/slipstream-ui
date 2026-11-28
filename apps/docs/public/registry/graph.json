@@ -4,8 +4,8 @@
   "releaseDate": "2026-11-28",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 118,
-  "edgeCount": 446,
+  "nodeCount": 124,
+  "edgeCount": 480,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -324,6 +324,13 @@
       "docs": "https://slipstreamui.com/docs/components/fieldset"
     },
     {
+      "id": "figure",
+      "name": "Figure",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/figure"
+    },
+    {
       "id": "file-upload",
       "name": "FileUpload",
       "package": "@slipstream-ui/core",
@@ -401,6 +408,27 @@
       "docs": "https://slipstreamui.com/docs/components/hero"
     },
     {
+      "id": "icon",
+      "name": "Icon",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/icon"
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/icon-button"
+    },
+    {
+      "id": "icon-tile",
+      "name": "IconTile",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/icon-tile"
+    },
+    {
       "id": "image",
       "name": "Image",
       "package": "@slipstream-ui/core",
@@ -476,6 +504,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/logo-cloud"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/media"
     },
     {
       "id": "media-card",
@@ -686,6 +721,13 @@
       "package": "@slipstream-ui/core",
       "tier": "atom",
       "docs": "https://slipstreamui.com/docs/components/skeleton"
+    },
+    {
+      "id": "social-links",
+      "name": "SocialLinks",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/social-links"
     },
     {
       "id": "source",
@@ -1089,6 +1131,16 @@
     {
       "from": "button",
       "to": "dialog",
+      "type": "composition"
+    },
+    {
+      "from": "button",
+      "to": "icon-button",
+      "type": "related"
+    },
+    {
+      "from": "button",
+      "to": "icon",
       "type": "composition"
     },
     {
@@ -1662,6 +1714,31 @@
       "type": "related"
     },
     {
+      "from": "figure",
+      "to": "cover-image",
+      "type": "composition"
+    },
+    {
+      "from": "figure",
+      "to": "cover-image",
+      "type": "related"
+    },
+    {
+      "from": "figure",
+      "to": "media",
+      "type": "composition"
+    },
+    {
+      "from": "figure",
+      "to": "media",
+      "type": "related"
+    },
+    {
+      "from": "figure",
+      "to": "prose",
+      "type": "related"
+    },
+    {
       "from": "file-upload",
       "to": "form-field",
       "type": "composition"
@@ -1919,6 +1996,91 @@
     {
       "from": "hero",
       "to": "stat-band",
+      "type": "related"
+    },
+    {
+      "from": "icon-button",
+      "to": "button",
+      "type": "composition"
+    },
+    {
+      "from": "icon-button",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "icon-button",
+      "to": "icon-tile",
+      "type": "related"
+    },
+    {
+      "from": "icon-button",
+      "to": "icon",
+      "type": "composition"
+    },
+    {
+      "from": "icon-button",
+      "to": "icon",
+      "type": "related"
+    },
+    {
+      "from": "icon-tile",
+      "to": "feature-row",
+      "type": "composition"
+    },
+    {
+      "from": "icon-tile",
+      "to": "feature-row",
+      "type": "related"
+    },
+    {
+      "from": "icon-tile",
+      "to": "icon-button",
+      "type": "related"
+    },
+    {
+      "from": "icon-tile",
+      "to": "icon",
+      "type": "composition"
+    },
+    {
+      "from": "icon-tile",
+      "to": "icon",
+      "type": "related"
+    },
+    {
+      "from": "icon",
+      "to": "button",
+      "type": "composition"
+    },
+    {
+      "from": "icon",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "icon",
+      "to": "icon-button",
+      "type": "composition"
+    },
+    {
+      "from": "icon",
+      "to": "icon-button",
+      "type": "related"
+    },
+    {
+      "from": "icon",
+      "to": "icon-tile",
+      "type": "composition"
+    },
+    {
+      "from": "icon",
+      "to": "icon-tile",
+      "type": "related"
+    },
+    {
+      "from": "icon",
+      "to": "social-links",
       "type": "related"
     },
     {
@@ -2209,6 +2371,31 @@
     {
       "from": "media-card",
       "to": "list-toolbar",
+      "type": "related"
+    },
+    {
+      "from": "media",
+      "to": "cover-image",
+      "type": "related"
+    },
+    {
+      "from": "media",
+      "to": "figure",
+      "type": "composition"
+    },
+    {
+      "from": "media",
+      "to": "figure",
+      "type": "related"
+    },
+    {
+      "from": "media",
+      "to": "image",
+      "type": "composition"
+    },
+    {
+      "from": "media",
+      "to": "image",
       "type": "related"
     },
     {
@@ -2764,6 +2951,31 @@
     {
       "from": "skeleton",
       "to": "spinner",
+      "type": "related"
+    },
+    {
+      "from": "social-links",
+      "to": "contact-strip",
+      "type": "related"
+    },
+    {
+      "from": "social-links",
+      "to": "icon",
+      "type": "composition"
+    },
+    {
+      "from": "social-links",
+      "to": "icon",
+      "type": "related"
+    },
+    {
+      "from": "social-links",
+      "to": "site-footer",
+      "type": "composition"
+    },
+    {
+      "from": "social-links",
+      "to": "site-footer",
       "type": "related"
     },
     {
