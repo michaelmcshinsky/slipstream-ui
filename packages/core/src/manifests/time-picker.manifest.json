@@ -2,8 +2,8 @@
   "id": "time-picker",
   "name": "TimePicker",
   "tier": "molecule",
-  "description": "Native time field with an HH:MM contract and an optional clear button.",
-  "designIntent": "Like DatePicker: the platform time control is already accessible and locale-aware. TimePicker standardizes the HH:MM contract and clear affordance.",
+  "description": "Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM panel, plus minute steps and min/max bounds.",
+  "designIntent": "Like DatePicker: the platform time control is already accessible and locale-aware for 24h. The 12h format uses a Popover panel of native selects because input[type=time] cannot render AM/PM portably; both formats emit the same HH:MM string so state never changes shape.",
   "props": [
     {
       "name": "value",
@@ -36,6 +36,39 @@
       "required": false,
       "defaultValue": "Clear time",
       "description": "Accessible label for the clear button."
+    },
+    {
+      "name": "format",
+      "type": "'24h' | '12h'",
+      "required": false,
+      "defaultValue": "'24h'",
+      "description": "Display contract. '24h' renders input[type=time]; '12h' renders a button trigger with an hour/minute/AM-PM panel. Both emit HH:MM."
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Minute granularity: panel options and the native input step attribute."
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "required": false,
+      "description": "Earliest selectable time, \"HH:MM\" inclusive."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "required": false,
+      "description": "Latest selectable time, \"HH:MM\" inclusive."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Pick a time' (12h only)",
+      "description": "Text shown on the 12h trigger before a time is chosen."
     }
   ],
   "examples": [
@@ -43,20 +76,30 @@
       "title": "Time field",
       "code": "<TimePicker aria-label=\"Starts at\" value={start} onValueChange={setStart} clearable />",
       "description": "Controlled HH:MM value."
+    },
+    {
+      "title": "12-hour with minute steps",
+      "code": "<TimePicker aria-label=\"Doors open\" format=\"12h\" minuteStep={15} min=\"09:00\" max=\"23:00\" value={doors} onValueChange={setDoors} />",
+      "description": "Button trigger + hour/minute/AM-PM panel; still emits HH:MM."
     }
   ],
   "antiPatterns": [
     {
       "title": "Don't mix 12h display with 24h state",
-      "explanation": "State stays HH:MM; format for display with Intl.",
-      "example": "// Avoid: '9:30 PM' in state\n// Prefer: '21:30'"
+      "explanation": "State stays HH:MM; use format=\"12h\" for AM/PM display — never store '9:30 PM' in value.",
+      "example": "// Avoid: '9:30 PM' in state\n// Prefer: format=\"12h\" with value=\"21:30\""
     }
   ],
   "accessibility": [
     {
       "feature": "Platform input",
-      "implementation": "Renders input[type=time]",
+      "implementation": "24h renders input[type=time]; 12h renders a labelled button trigger",
       "userRequirements": "Provide a label describing the moment"
+    },
+    {
+      "feature": "12h panel",
+      "implementation": "Popover with three native selects (Hour, Minute, AM/PM) — platform keyboard and screen-reader behavior",
+      "userRequirements": "Out-of-range hours/periods are disabled rather than rejected after the fact"
     }
   ],
   "contentGuidelines": [

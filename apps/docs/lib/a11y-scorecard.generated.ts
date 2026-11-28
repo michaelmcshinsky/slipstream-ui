@@ -1322,7 +1322,7 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "sourceDir": "time-picker",
       "axe": true,
       "interaction": false,
-      "notes": 1,
+      "notes": 2,
       "docs": "/docs/components/time-picker",
       "manifest": "/llm/components/time-picker.md"
     },
@@ -1376,6 +1376,6 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     "withAxe": 124,
     "withInteraction": 47,
     "withNotes": 124,
-    "totalNotes": 270
+    "totalNotes": 271
   }
 };

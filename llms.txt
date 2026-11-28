@@ -159,7 +159,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Text — Semantic paragraph text with a controlled type scale; renders a real p (or span with inline).
 - Textarea — A multi-line text input styled to match Input, wrapping the native textarea
 - ThemeToggle — Presentational light/dark toggle with accessible labels and sun/moon state.
-- TimePicker — Native time field with an HH:MM contract and an optional clear button.
+- TimePicker — Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM panel, plus minute steps and min/max bounds.
 - Timeline — Vertical chronology for experience, activity and audit trails, built on an ordered list.
 - Toast — Accessible notifications: tree-scoped provider/hook plus an imperative toast() API rendered by <Toaster />.
 - TombstoneCard — Placeholder card for archived, closed or unavailable marketplace items.
