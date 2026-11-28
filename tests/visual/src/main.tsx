@@ -1,7 +1,24 @@
 import '@slipstream-ui/themes/styles.css';
 import '@slipstream-ui/core/styles-full.css';
 
-import { AppShell, Sidebar, SiteHeader, type SidebarSection } from '@slipstream-ui/core';
+import {
+  AppShell,
+  CheckboxGroup,
+  CheckboxGroupItem,
+  DatePicker,
+  FormField,
+  FormLayout,
+  Input,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  Sidebar,
+  SiteHeader,
+  Switch,
+  Textarea,
+  TimePicker,
+  type SidebarSection,
+} from '@slipstream-ui/core';
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -9,9 +26,17 @@ const params = new URLSearchParams(window.location.search);
 const fixture = params.get('fixture') ?? 'shell';
 const theme = params.get('theme') ?? 'light';
 const collapsed = params.get('collapsed') === '1';
+const lang = params.get('lang');
+const dir = params.get('dir');
 
 if (theme === 'dark') {
   document.documentElement.classList.add('dark');
+}
+if (lang) {
+  document.documentElement.lang = lang;
+}
+if (dir === 'rtl' || dir === 'ltr') {
+  document.documentElement.dir = dir;
 }
 
 const SECTIONS: SidebarSection[] = [
@@ -96,6 +121,71 @@ function HeaderFixture() {
   );
 }
 
+function FormsFixture() {
+  return (
+    <div className="min-h-screen bg-background">
+      <main className="mx-auto max-w-2xl p-6">
+        <h1 className="text-2xl font-semibold text-foreground">Workshop registration</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          A representative form: text, choice, date/time and toggle controls in one layout.
+        </p>
+        <FormLayout
+          as="fieldset"
+          legend="Your details"
+          description="Fields marked * are required."
+          layout="grid"
+          columns={{ base: 1, md: 2 }}
+          className="mt-6"
+        >
+          <FormField id="fx-name" label="Full name" required>
+            <Input defaultValue="Ada Lovelace" />
+          </FormField>
+          <FormField id="fx-email" label="Email" required>
+            <Input type="email" defaultValue="ada@example.com" />
+          </FormField>
+          <FormField id="fx-track" label="Track" hint="Pick the closest fit.">
+            <Select
+              defaultValue="workshop"
+              options={[
+                { value: 'workshop', label: 'Hands-on workshop' },
+                { value: 'lecture', label: 'Lecture' },
+                { value: 'panel', label: 'Panel' },
+              ]}
+            />
+          </FormField>
+          <FormField id="fx-date" label="Preferred date">
+            <DatePicker defaultValue="2026-12-05" />
+          </FormField>
+          <FormField id="fx-time" label="Arrival time">
+            <TimePicker format="12h" minuteStep={15} defaultValue="18:30" />
+          </FormField>
+          <FormField id="fx-notes" label="Notes">
+            <Textarea defaultValue="Bringing a laptop." rows={3} />
+          </FormField>
+        </FormLayout>
+        <FormLayout as="fieldset" legend="Preferences" className="mt-6">
+          <CheckboxGroup name="diets" legend="Dietary needs" defaultValue={['nuts']}>
+            <CheckboxGroupItem value="nuts" label="Tree nuts" />
+            <CheckboxGroupItem value="dairy" label="Dairy" />
+            <CheckboxGroupItem value="gluten" label="Gluten" />
+          </CheckboxGroup>
+          <RadioGroup name="shirt" legend="T-shirt size" defaultValue="m" className="mt-4">
+            <RadioGroupItem value="s" label="S" />
+            <RadioGroupItem value="m" label="M" />
+            <RadioGroupItem value="l" label="L" />
+          </RadioGroup>
+          <div className="mt-4 flex items-center gap-2 text-sm">
+            <Switch defaultChecked aria-label="Email me updates" />
+            <span>Email me updates</span>
+          </div>
+        </FormLayout>
+      </main>
+    </div>
+  );
+}
+
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>{fixture === 'header' ? <HeaderFixture /> : <ShellFixture />}</React.StrictMode>
+  <React.StrictMode>
+    {fixture === 'header' ? <HeaderFixture /> : fixture === 'forms' ? <FormsFixture /> : <ShellFixture />}
+  </React.StrictMode>
 );
