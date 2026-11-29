@@ -111,3 +111,5 @@ export * from './components/icon-tile';
 export * from './components/social-links';
 export * from './components/figure';
 export * from './components/media';
+export * from './components/json-ld';
+export * from './utils/seo';

@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.14.0",
   "releaseDate": "2026-11-28",
-  "count": 124,
+  "count": 125,
   "counts": {
-    "core": 107,
+    "core": 108,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -588,6 +588,15 @@
       "description": "Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.",
       "docs": "https://slipstreamui.com/docs/components/input-group",
       "registry": "/registry/input-group.json"
+    },
+    {
+      "id": "json-ld",
+      "name": "JsonLd",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Escape-safe JSON-LD script renderer for schema.org structured data",
+      "docs": "https://slipstreamui.com/docs/components/json-ld",
+      "registry": "/registry/json-ld.json"
     },
     {
       "id": "label",
