@@ -9,6 +9,9 @@ labels: ["epic:adoption", "type:feature", "p0"]
 depends_on: []
 ---
 
+**Status: Done (2026-11-28).** Shipped via PR #246 (`utils/seo` builders +
+`JsonLd` component + `/docs/guides/seo`); release pending.
+
 **Context.** Consumers re-implement metadata, canonical URLs, Open Graph,
 JSON-LD, FAQ/Article/Breadcrumb schema, and sitemap helpers for every site.
 
@@ -21,10 +24,10 @@ JSON-LD, FAQ/Article/Breadcrumb schema, and sitemap helpers for every site.
 
 **Acceptance criteria**
 
-- [ ] Builders are pure functions with typed inputs and tests.
-- [ ] No router or framework is a hard dependency.
-- [ ] JSON-LD output is valid and escaped safely.
-- [ ] Docs show Next, Inertia, and React Router examples.
-- [ ] Manifests/tests/docs/registry where applicable.
+- [x] Builders are pure functions with typed inputs and tests.
+- [x] No router or framework is a hard dependency.
+- [x] JSON-LD output is valid and escaped safely.
+- [x] Docs show Next, Inertia, and React Router examples.
+- [x] Manifests/tests/docs/registry where applicable.
 
 **Out of scope.** Crawling or search-console integration.
