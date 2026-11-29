@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.14.0 (2026-11-28) · manifest schema v1 · manifest v1
-> 124 components: 107 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 125 components: 108 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,7 +55,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 107
+## Core components (@slipstream-ui/core) — 108
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -113,6 +113,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Image — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
 - Input — A text input field with support for various input types and standard HTML input attributes
 - InputGroup — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
+- JsonLd — Escape-safe JSON-LD script renderer for schema.org structured data
 - Label — An accessible form label that associates with its control
 - Link — Inline link primitive with default/muted/underline/arrow/external variants, asChild router support and safe external handling.
 - LinkTabs — Route-driven navigation tabs that render real links and mark the current path with aria-current="page".

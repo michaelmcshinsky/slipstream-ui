@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.14.0 (2026-11-28) · manifest schema v1 · manifest v1
-> 124 components: 107 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 125 components: 108 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 124 components, each shipping a
+The AI-first React component library. 125 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 107
+## Core components (@slipstream-ui/core) — 108
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -74,6 +74,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Image](https://slipstreamui.com/llm/components/image.md) — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
 - [Input](https://slipstreamui.com/llm/components/input.md) — A text input field with support for various input types and standard HTML input attributes
 - [InputGroup](https://slipstreamui.com/llm/components/input-group.md) — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
+- [JsonLd](https://slipstreamui.com/llm/components/json-ld.md) — Escape-safe JSON-LD script renderer for schema.org structured data
 - [Label](https://slipstreamui.com/llm/components/label.md) — An accessible form label that associates with its control
 - [Link](https://slipstreamui.com/llm/components/link.md) — Inline link primitive with default/muted/underline/arrow/external variants, asChild router support and safe external handling.
 - [LinkTabs](https://slipstreamui.com/llm/components/link-tabs.md) — Route-driven navigation tabs that render real links and mark the current path with aria-current="page".
@@ -5058,6 +5059,79 @@ The unit sits flush right; the outline communicates editability.
   <InputGroupAddon side="right"><Button size="sm">Go</Button></InputGroupAddon>
   ```
 - Related: Input, FormField, Search, Button
+
+---
+
+# JsonLd
+
+Escape-safe JSON-LD script renderer for schema.org structured data
+
+> Component ID: `json-ld`
+> Import: `import { JsonLd } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/json-ld
+> Registry: https://slipstreamui.com/registry/json-ld.json
+> Tier: atom · Package: @slipstream-ui/core@0.14.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+JsonLd renders schema.org objects built by the seo utils (organizationJsonLd, articleJsonLd, faqJsonLd, ...) as a <script type="application/ld+json"> block. It escapes `<` inside string values so untrusted data can never close the script tag early — the failure mode plain JSON.stringify leaves open.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| data | `JsonLdObject | JsonLdObject[]` | — | yes | Schema.org object or array of objects, typically built by the utils/seo builders |
+
+## Examples
+
+### FAQ structured data
+
+FAQPage schema for visible Q&A content
+
+```tsx
+import { JsonLd, faqJsonLd } from '@slipstream-ui/core';
+
+const site = { name: 'Acme', url: 'https://acme.dev' };
+
+<JsonLd
+  data={faqJsonLd({
+    site,
+    items: [
+      { question: 'Is it free?', answer: 'Yes, MIT licensed.' },
+    ],
+  })}
+/>
+```
+
+### Multiple entities
+
+An array emits one script tag containing a JSON array
+
+```tsx
+<JsonLd
+  data={[organizationJsonLd(site), webSiteJsonLd(site)]}
+/>
+```
+
+## Anti-patterns
+
+- **Don't hand-write JSON-LD strings** — Use the utils/seo builders so ids, url resolution and required fields stay consistent, and let JsonLd handle escaping.
+- **Don't mark up invisible content** — Structured data must describe content visible on the page. FAQ/Article markup for hidden or unrelated content can earn a manual action.
+
+## Accessibility
+
+- **Script semantics**: Renders a non-executable script element; assistive tech ignores it. It adds no accessibility tree nodes.
+- **Injection safety**: Stringifies with `<` escaped to a unicode escape, so values containing markup cannot break out of the script element
+
+## Composition
+
+- Compose with **Prose** — Article/TechArticle JSON-LD should describe Prose-rendered article content
+  
+  ```tsx
+  <><JsonLd data={articleJsonLd({...})} /><Prose>...</Prose></>
+  ```
+- Related: Prose, Breadcrumb
 
 ---
 

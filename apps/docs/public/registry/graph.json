@@ -4,8 +4,8 @@
   "releaseDate": "2026-11-28",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 124,
-  "edgeCount": 480,
+  "nodeCount": 125,
+  "edgeCount": 483,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -455,6 +455,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/input-group"
+    },
+    {
+      "id": "json-ld",
+      "name": "JsonLd",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/json-ld"
     },
     {
       "id": "label",
@@ -2161,6 +2168,21 @@
     {
       "from": "input",
       "to": "textarea",
+      "type": "related"
+    },
+    {
+      "from": "json-ld",
+      "to": "breadcrumb",
+      "type": "related"
+    },
+    {
+      "from": "json-ld",
+      "to": "prose",
+      "type": "composition"
+    },
+    {
+      "from": "json-ld",
+      "to": "prose",
       "type": "related"
     },
     {

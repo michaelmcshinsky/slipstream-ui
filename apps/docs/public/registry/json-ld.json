@@ -1,0 +1,115 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "json-ld",
+  "name": "json-ld",
+  "tier": "atom",
+  "description": "Escape-safe JSON-LD script renderer for schema.org structured data",
+  "designIntent": "JsonLd renders schema.org objects built by the seo utils (organizationJsonLd, articleJsonLd, faqJsonLd, ...) as a <script type=\"application/ld+json\"> block. It escapes `<` inside string values so untrusted data can never close the script tag early — the failure mode plain JSON.stringify leaves open.",
+  "props": [
+    {
+      "name": "data",
+      "type": "JsonLdObject | JsonLdObject[]",
+      "required": true,
+      "description": "Schema.org object or array of objects, typically built by the utils/seo builders"
+    }
+  ],
+  "examples": [
+    {
+      "title": "FAQ structured data",
+      "code": "import { JsonLd, faqJsonLd } from '@slipstream-ui/core';\n\nconst site = { name: 'Acme', url: 'https://acme.dev' };\n\n<JsonLd\n  data={faqJsonLd({\n    site,\n    items: [\n      { question: 'Is it free?', answer: 'Yes, MIT licensed.' },\n    ],\n  })}\n/>",
+      "description": "FAQPage schema for visible Q&A content"
+    },
+    {
+      "title": "Multiple entities",
+      "code": "<JsonLd\n  data={[organizationJsonLd(site), webSiteJsonLd(site)]}\n/>",
+      "description": "An array emits one script tag containing a JSON array"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't hand-write JSON-LD strings",
+      "explanation": "Use the utils/seo builders so ids, url resolution and required fields stay consistent, and let JsonLd handle escaping.",
+      "example": "// Avoid\n<script type=\"application/ld+json\">{JSON.stringify(data)}</script>\n// Prefer\n<JsonLd data={articleJsonLd({...})} />"
+    },
+    {
+      "title": "Don't mark up invisible content",
+      "explanation": "Structured data must describe content visible on the page. FAQ/Article markup for hidden or unrelated content can earn a manual action.",
+      "example": "// Avoid\n<JsonLd data={faqJsonLd({ items: hiddenFaqs })} />\n// Prefer: only schema for Q&A actually rendered on the page"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Script semantics",
+      "implementation": "Renders a non-executable script element; assistive tech ignores it. It adds no accessibility tree nodes.",
+      "userRequirements": "Pair structured data with visible, accessible content — never use it as the only representation of information"
+    },
+    {
+      "feature": "Injection safety",
+      "implementation": "Stringifies with `<` escaped to a unicode escape, so values containing markup cannot break out of the script element",
+      "userRequirements": "Still sanitize/validate user-generated strings before they reach schema fields like name or description"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Schema fields",
+      "guidelines": [
+        "Keep headline/name concise and factual",
+        "Descriptions should match visible page copy",
+        "Dates must be ISO 8601"
+      ],
+      "goodExamples": [
+        "headline: 'Migrating from shadcn/ui'",
+        "dateModified: '2026-01-15'"
+      ],
+      "badExamples": [
+        "headline: 'BEST EVER GUIDE!!!'",
+        "dateModified: 'last week'"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Prose",
+      "relationship": "Article/TechArticle JSON-LD should describe Prose-rendered article content",
+      "example": "<><JsonLd data={articleJsonLd({...})} /><Prose>...</Prose></>"
+    }
+  ],
+  "relatedComponents": [
+    "Prose",
+    "Breadcrumb"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.14.0",
+  "sourceDir": "json-ld",
+  "exportName": "JsonLd",
+  "componentId": "json-ld",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.14.0",
+  "docs": "https://slipstreamui.com/docs/components/json-ld",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/json-ld/JsonLd.tsx",
+      "content": "import { serializeJsonLd, type JsonLdObject } from '../../utils/seo';\n\nexport type JsonLdProps = {\n  /**\n   * A schema.org object (or array of objects) built by the `utils/seo`\n   * builders — `organizationJsonLd`, `articleJsonLd`, `faqJsonLd`, etc.\n   */\n  data: JsonLdObject | JsonLdObject[];\n};\n\n/**\n * Renders a JSON-LD `<script type=\"application/ld+json\">` block. `<` inside\n * string values is escaped so data can never close the script tag early.\n * Render anywhere in the tree — crawlers read the markup regardless of\n * position — or use `serializeJsonLd` directly in non-React SSR.\n */\nexport function JsonLd({ data }: JsonLdProps) {\n  return (\n    <script\n      type=\"application/ld+json\"\n      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}\n    />\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/json-ld/index.ts",
+      "content": "export { JsonLd } from './JsonLd';\nexport type { JsonLdProps } from './JsonLd';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/json-ld.manifest.json",
+      "content": "{\n  \"id\": \"json-ld\",\n  \"name\": \"JsonLd\",\n  \"tier\": \"atom\",\n  \"description\": \"Escape-safe JSON-LD script renderer for schema.org structured data\",\n  \"designIntent\": \"JsonLd renders schema.org objects built by the seo utils (organizationJsonLd, articleJsonLd, faqJsonLd, ...) as a <script type=\\\"application/ld+json\\\"> block. It escapes `<` inside string values so untrusted data can never close the script tag early — the failure mode plain JSON.stringify leaves open.\",\n  \"props\": [\n    {\n      \"name\": \"data\",\n      \"type\": \"JsonLdObject | JsonLdObject[]\",\n      \"required\": true,\n      \"description\": \"Schema.org object or array of objects, typically built by the utils/seo builders\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"FAQ structured data\",\n      \"code\": \"import { JsonLd, faqJsonLd } from '@slipstream-ui/core';\\n\\nconst site = { name: 'Acme', url: 'https://acme.dev' };\\n\\n<JsonLd\\n  data={faqJsonLd({\\n    site,\\n    items: [\\n      { question: 'Is it free?', answer: 'Yes, MIT licensed.' },\\n    ],\\n  })}\\n/>\",\n      \"description\": \"FAQPage schema for visible Q&A content\"\n    },\n    {\n      \"title\": \"Multiple entities\",\n      \"code\": \"<JsonLd\\n  data={[organizationJsonLd(site), webSiteJsonLd(site)]}\\n/>\",\n      \"description\": \"An array emits one script tag containing a JSON array\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't hand-write JSON-LD strings\",\n      \"explanation\": \"Use the utils/seo builders so ids, url resolution and required fields stay consistent, and let JsonLd handle escaping.\",\n      \"example\": \"// Avoid\\n<script type=\\\"application/ld+json\\\">{JSON.stringify(data)}</script>\\n// Prefer\\n<JsonLd data={articleJsonLd({...})} />\"\n    },\n    {\n      \"title\": \"Don't mark up invisible content\",\n      \"explanation\": \"Structured data must describe content visible on the page. FAQ/Article markup for hidden or unrelated content can earn a manual action.\",\n      \"example\": \"// Avoid\\n<JsonLd data={faqJsonLd({ items: hiddenFaqs })} />\\n// Prefer: only schema for Q&A actually rendered on the page\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Script semantics\",\n      \"implementation\": \"Renders a non-executable script element; assistive tech ignores it. It adds no accessibility tree nodes.\",\n      \"userRequirements\": \"Pair structured data with visible, accessible content — never use it as the only representation of information\"\n    },\n    {\n      \"feature\": \"Injection safety\",\n      \"implementation\": \"Stringifies with `<` escaped to a unicode escape, so values containing markup cannot break out of the script element\",\n      \"userRequirements\": \"Still sanitize/validate user-generated strings before they reach schema fields like name or description\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Schema fields\",\n      \"guidelines\": [\n        \"Keep headline/name concise and factual\",\n        \"Descriptions should match visible page copy\",\n        \"Dates must be ISO 8601\"\n      ],\n      \"goodExamples\": [\n        \"headline: 'Migrating from shadcn/ui'\",\n        \"dateModified: '2026-01-15'\"\n      ],\n      \"badExamples\": [\n        \"headline: 'BEST EVER GUIDE!!!'\",\n        \"dateModified: 'last week'\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Prose\",\n      \"relationship\": \"Article/TechArticle JSON-LD should describe Prose-rendered article content\",\n      \"example\": \"<><JsonLd data={articleJsonLd({...})} /><Prose>...</Prose></>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Prose\",\n    \"Breadcrumb\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.14.0\",\n  \"sourceDir\": \"json-ld\",\n  \"exportName\": \"JsonLd\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

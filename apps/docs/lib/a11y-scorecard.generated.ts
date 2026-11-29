@@ -711,6 +711,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/input-group.md"
     },
     {
+      "id": "json-ld",
+      "name": "JsonLd",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "json-ld",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/json-ld",
+      "manifest": "/llm/components/json-ld.md"
+    },
+    {
       "id": "label",
       "name": "Label",
       "package": "@slipstream-ui/core",
@@ -1372,10 +1383,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 124,
-    "withAxe": 124,
+    "total": 125,
+    "withAxe": 125,
     "withInteraction": 47,
-    "withNotes": 124,
-    "totalNotes": 271
+    "withNotes": 125,
+    "totalNotes": 273
   }
 };
