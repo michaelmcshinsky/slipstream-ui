@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.15.0',
+    version: '0.16.0',
     date: 'November 28, 2026',
     tag: 'current',
+    highlights: [
+      'Marketing blocks III (SLIP-071): four new components — VideoTestimonial (aspect-video frame with native video controls or custom embed, Avatar attribution, quote and transcript slot), AudioEmbed (native audio controls card with title, artwork slot and transcript link), TeamGrid (responsive person cards with Avatar fallback chain, role, bio and SocialLinks; member href links the identity block for router-safe navigation) and PricingTable (tier cards with monthly/annual SegmentedControl toggle, highlight ring, feature markers and linkComponent-aware CTAs); component count is now 129',
+      'Versioned packages: core/ai 0.16.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
+    version: '0.15.0',
+    date: 'November 28, 2026',
+    tag: 'previous',
     highlights: [
       'SEO helpers (SLIP-078): router-agnostic utils/seo exports — buildSeoMetadata (title, description, canonical, robots, Open Graph, Twitter), JSON-LD builders for Organization, WebSite, SoftwareApplication, Article, FAQPage and BreadcrumbList, sitemapXml and robotsTxt serializers — plus a JsonLd component that renders schema.org objects as an escape-safe application/ld+json script; new /docs/guides/seo covers Next.js, Inertia and React Router wiring; component count is now 125',
       'Versioned packages: core/ai 0.15.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
