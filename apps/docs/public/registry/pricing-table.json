@@ -1,0 +1,160 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "pricing-table",
+  "name": "pricing-table",
+  "tier": "organism",
+  "description": "Pricing tier cards with monthly/annual toggle, highlight badge and feature lists",
+  "designIntent": "PricingTable renders conversion-focused tier cards: display-string prices (the consumer owns currency formatting), an automatic monthly/annual SegmentedControl toggle when tiers carry both prices, a highlighted tier with primary ring and badge, and CTA buttons that route through linkComponent. Cards stack to one column at 320px.",
+  "props": [
+    {
+      "name": "tiers",
+      "type": "PricingTier[]",
+      "required": true,
+      "description": "Tier definitions: name, description, monthlyPrice, annualPrice, priceSuffix, features, highlight, ctaHref, ctaLabel"
+    },
+    {
+      "name": "billing",
+      "type": "'auto' | 'monthly' | 'annual'",
+      "defaultValue": "'auto'",
+      "required": false,
+      "description": "Billing period: auto shows the toggle when any tier has both prices; monthly/annual force a period and hide it"
+    },
+    {
+      "name": "billingLabel",
+      "type": "string",
+      "defaultValue": "'Billing period'",
+      "required": false,
+      "description": "Accessible name for the billing toggle"
+    },
+    {
+      "name": "linkComponent",
+      "type": "ElementType",
+      "required": false,
+      "description": "Router link element for tier CTAs (Next Link, react-router Link)"
+    },
+    {
+      "name": "linkHrefProp",
+      "type": "'href' | 'to'",
+      "defaultValue": "'href'",
+      "required": false,
+      "description": "Prop carrying the destination on linkComponent"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Three tiers with toggle",
+      "code": "<PricingTable\n  billing=\"auto\"\n  tiers={[\n    {\n      name: 'Starter',\n      monthlyPrice: '$0',\n      annualPrice: '$0',\n      features: ['3 projects', 'Community support'],\n      ctaHref: '/signup',\n      ctaLabel: 'Start free',\n    },\n    {\n      name: 'Pro',\n      monthlyPrice: '$29',\n      annualPrice: '$23',\n      priceSuffix: '/seat/mo',\n      features: ['Unlimited projects', 'SSO'],\n      highlight: true,\n      ctaHref: '/pricing/pro',\n      ctaLabel: 'Go Pro',\n    },\n  ]}\n/>",
+      "description": "Toggle appears automatically; Pro gets the ring and badge"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't format currency inside the component",
+      "explanation": "Prices are display strings — the consumer owns locale, currency and i18n. Pass pre-formatted values like '$29' or '29 €'.",
+      "example": "// Avoid\nmonthlyPrice: 29\n// Prefer\nmonthlyPrice: formatPrice(29, 'USD')"
+    },
+    {
+      "title": "Don't highlight every tier",
+      "explanation": "The highlight ring and badge are a visual emphasis for ONE recommended tier. Multiple highlights cancel each other out.",
+      "example": "// Avoid: highlight on all three tiers\n// Prefer: highlight only the recommended plan"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Toggle semantics",
+      "implementation": "The billing control reuses SegmentedControl's radiogroup — arrow keys move between Monthly and Annual",
+      "userRequirements": "Keep billingLabel accurate for the audience"
+    },
+    {
+      "feature": "Readable at 320px",
+      "implementation": "Cards stack to a single column below md; prices use large tracking-tight type that wraps cleanly",
+      "userRequirements": "Keep priceSuffix short ('/mo', not '/month billed annually upfront')"
+    },
+    {
+      "feature": "Feature inclusion",
+      "implementation": "Excluded features render muted with a dash marker distinct from the check marker",
+      "userRequirements": "Use { label, included: false } for missing features rather than omitting them — buyers compare"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Tier names and CTAs",
+      "guidelines": [
+        "Name tiers by audience or capability, not price",
+        "CTA labels describe the action ('Start free', 'Go Pro')",
+        "Feature lists should be scannable — 3 to 6 items per tier"
+      ],
+      "goodExamples": [
+        "name: 'Pro', ctaLabel: 'Go Pro'",
+        "features: ['Unlimited projects', 'Priority support', 'SSO']"
+      ],
+      "badExamples": [
+        "name: '$29 plan'",
+        "ctaLabel: 'Click here'"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "SegmentedControl",
+      "relationship": "The billing toggle is a SegmentedControl in controlled mode",
+      "example": "options=[{value:'monthly',label:'Monthly'},{value:'annual',label:'Annual'}]"
+    },
+    {
+      "component": "Badge",
+      "relationship": "The highlight badge renders through Badge with the default variant",
+      "example": "highlightLabel defaults to 'Most popular'"
+    },
+    {
+      "component": "Button",
+      "relationship": "Tier CTAs render through Button asChild so they are real links",
+      "example": "ctaHref + ctaLabel produce <Button asChild><a href>…</a></Button>"
+    }
+  ],
+  "relatedComponents": [
+    "ComparisonTable",
+    "Badge",
+    "Button",
+    "SegmentedControl"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.15.0",
+  "sourceDir": "pricing-table",
+  "exportName": "PricingTable",
+  "componentId": "pricing-table",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.15.0",
+  "docs": "https://slipstreamui.com/docs/components/pricing-table",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/pricing-table/PricingTable.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { linkDestination, type LinkLikeProps } from '../../utils/link';\nimport { Badge } from '../badge/Badge';\nimport { Button } from '../button/Button';\nimport { SegmentedControl } from '../segmented-control/SegmentedControl';\n\nexport type PricingFeature = {\n  /** Feature label shown in the tier's list. */\n  label: string;\n  /** When false the feature renders muted with a \"not included\" marker. */\n  included?: boolean;\n};\n\nexport type PricingTier = {\n  /** Tier name, e.g. \"Pro\". */\n  name: string;\n  /** Short descriptor under the name. */\n  description?: string;\n  /**\n   * Display price strings — the consumer owns currency formatting and i18n.\n   * Provide `monthlyPrice` and/or `annualPrice`; the billing toggle appears\n   * automatically when both exist on any tier.\n   */\n  monthlyPrice?: string;\n  annualPrice?: string;\n  /** Unit suffix after the price, e.g. \"/mo\" or \"/seat/mo\". */\n  priceSuffix?: string;\n  /** Feature list. Strings are shorthand for `{ label }`. */\n  features: Array<string | PricingFeature>;\n  /** Emphasizes the tier: primary ring + \"Most popular\" badge. */\n  highlight?: boolean;\n  /** Badge text when `highlight` is set (default \"Most popular\"). */\n  highlightLabel?: string;\n  /** CTA destination. Omit for tiers without a self-serve action. */\n  ctaHref?: string;\n  ctaLabel?: string;\n};\n\nexport type PricingTableProps = React.HTMLAttributes<HTMLDivElement> &\n  LinkLikeProps & {\n    tiers: PricingTier[];\n    /**\n     * Billing toggle. 'auto' (default) shows the toggle when any tier has both\n     * prices; 'monthly'/'annual' force one period and hide the toggle.\n     */\n    billing?: 'auto' | 'monthly' | 'annual';\n    /** Accessible name for the billing toggle (default \"Billing period\"). */\n    billingLabel?: string;\n  };\n\nconst featureMarker = (\n  <svg\n    aria-hidden=\"true\"\n    viewBox=\"0 0 16 16\"\n    className=\"mt-0.5 h-4 w-4 shrink-0 text-success\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M3 8.5l3.2 3L13 4.5\" />\n  </svg>\n);\n\nconst excludedMarker = (\n  <svg\n    aria-hidden=\"true\"\n    viewBox=\"0 0 16 16\"\n    className=\"mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n  >\n    <path d=\"M4 8h8\" />\n  </svg>\n);\n\n/**\n * Pricing cards with an optional monthly/annual toggle. Tiers stack to a\n * single column on narrow screens (320px-safe) and spread across columns on\n * `md` and up. The highlighted tier gets the primary ring and a badge.\n */\nexport function PricingTable({\n  className,\n  tiers,\n  billing = 'auto',\n  billingLabel = 'Billing period',\n  linkComponent,\n  linkHrefProp = 'href',\n  ...props\n}: PricingTableProps) {\n  const [period, setPeriod] = React.useState<'monthly' | 'annual'>('monthly');\n  const LinkEl = linkComponent ?? 'a';\n\n  const hasBoth = tiers.some((tier) => tier.monthlyPrice && tier.annualPrice);\n  const showToggle = billing === 'auto' ? hasBoth : false;\n  const effectivePeriod = billing === 'monthly' || billing === 'annual' ? billing : period;\n\n  const priceFor = (tier: PricingTier): string | undefined => {\n    if (effectivePeriod === 'annual') return tier.annualPrice ?? tier.monthlyPrice;\n    return tier.monthlyPrice ?? tier.annualPrice;\n  };\n\n  return (\n    <div className={cn('w-full', className)} {...props}>\n      {showToggle && (\n        <div className=\"mb-6 flex justify-center\">\n          <SegmentedControl\n            aria-label={billingLabel}\n            options={[\n              { value: 'monthly', label: 'Monthly' },\n              { value: 'annual', label: 'Annual' },\n            ]}\n            value={period}\n            onValueChange={(value) => setPeriod(value as 'monthly' | 'annual')}\n            size=\"md\"\n          />\n        </div>\n      )}\n      <div\n        className={cn(\n          'grid grid-cols-1 gap-4',\n          tiers.length >= 2 && 'md:grid-cols-2',\n          tiers.length >= 3 && 'xl:grid-cols-3'\n        )}\n      >\n        {tiers.map((tier) => {\n          const price = priceFor(tier);\n          return (\n            <div\n              key={tier.name}\n              className={cn(\n                'relative flex h-full flex-col rounded-xl border bg-card p-6 shadow-sm',\n                tier.highlight ? 'border-primary ring-2 ring-primary/30' : 'border-border'\n              )}\n            >\n              {tier.highlight && (\n                <Badge variant=\"default\" size=\"sm\" className=\"absolute -top-2.5 left-1/2 -translate-x-1/2\">\n                  {tier.highlightLabel ?? 'Most popular'}\n                </Badge>\n              )}\n              <h3 className=\"text-base font-semibold\">{tier.name}</h3>\n              {tier.description && (\n                <p className=\"mt-1 text-sm text-muted-foreground\">{tier.description}</p>\n              )}\n              {price !== undefined && (\n                <p className=\"mt-4 flex items-baseline gap-1\">\n                  <span className=\"text-3xl font-bold tracking-tight\">{price}</span>\n                  {tier.priceSuffix && (\n                    <span className=\"text-sm text-muted-foreground\">{tier.priceSuffix}</span>\n                  )}\n                </p>\n              )}\n              {tier.features.length > 0 && (\n                <ul className=\"mt-5 flex-1 space-y-2.5\">\n                  {tier.features.map((feature) => {\n                    const { label, included = true } =\n                      typeof feature === 'string' ? { label: feature } : feature;\n                    return (\n                      <li\n                        key={label}\n                        className={cn(\n                          'flex items-start gap-2 text-sm',\n                          included ? 'text-foreground' : 'text-muted-foreground'\n                        )}\n                      >\n                        {included ? featureMarker : excludedMarker}\n                        <span>{label}</span>\n                      </li>\n                    );\n                  })}\n                </ul>\n              )}\n              {tier.ctaHref && tier.ctaLabel && (\n                <Button\n                  asChild\n                  variant={tier.highlight ? 'default' : 'outline'}\n                  className=\"mt-6 w-full\"\n                >\n                  <LinkEl {...linkDestination(tier.ctaHref, linkHrefProp)}>\n                    {tier.ctaLabel}\n                  </LinkEl>\n                </Button>\n              )}\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/pricing-table/index.ts",
+      "content": "export { PricingTable } from './PricingTable';\nexport type { PricingTableProps, PricingTier, PricingFeature } from './PricingTable';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/pricing-table.manifest.json",
+      "content": "{\n  \"id\": \"pricing-table\",\n  \"name\": \"PricingTable\",\n  \"tier\": \"organism\",\n  \"description\": \"Pricing tier cards with monthly/annual toggle, highlight badge and feature lists\",\n  \"designIntent\": \"PricingTable renders conversion-focused tier cards: display-string prices (the consumer owns currency formatting), an automatic monthly/annual SegmentedControl toggle when tiers carry both prices, a highlighted tier with primary ring and badge, and CTA buttons that route through linkComponent. Cards stack to one column at 320px.\",\n  \"props\": [\n    {\n      \"name\": \"tiers\",\n      \"type\": \"PricingTier[]\",\n      \"required\": true,\n      \"description\": \"Tier definitions: name, description, monthlyPrice, annualPrice, priceSuffix, features, highlight, ctaHref, ctaLabel\"\n    },\n    {\n      \"name\": \"billing\",\n      \"type\": \"'auto' | 'monthly' | 'annual'\",\n      \"defaultValue\": \"'auto'\",\n      \"required\": false,\n      \"description\": \"Billing period: auto shows the toggle when any tier has both prices; monthly/annual force a period and hide it\"\n    },\n    {\n      \"name\": \"billingLabel\",\n      \"type\": \"string\",\n      \"defaultValue\": \"'Billing period'\",\n      \"required\": false,\n      \"description\": \"Accessible name for the billing toggle\"\n    },\n    {\n      \"name\": \"linkComponent\",\n      \"type\": \"ElementType\",\n      \"required\": false,\n      \"description\": \"Router link element for tier CTAs (Next Link, react-router Link)\"\n    },\n    {\n      \"name\": \"linkHrefProp\",\n      \"type\": \"'href' | 'to'\",\n      \"defaultValue\": \"'href'\",\n      \"required\": false,\n      \"description\": \"Prop carrying the destination on linkComponent\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Additional CSS classes to apply\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Three tiers with toggle\",\n      \"code\": \"<PricingTable\\n  billing=\\\"auto\\\"\\n  tiers={[\\n    {\\n      name: 'Starter',\\n      monthlyPrice: '$0',\\n      annualPrice: '$0',\\n      features: ['3 projects', 'Community support'],\\n      ctaHref: '/signup',\\n      ctaLabel: 'Start free',\\n    },\\n    {\\n      name: 'Pro',\\n      monthlyPrice: '$29',\\n      annualPrice: '$23',\\n      priceSuffix: '/seat/mo',\\n      features: ['Unlimited projects', 'SSO'],\\n      highlight: true,\\n      ctaHref: '/pricing/pro',\\n      ctaLabel: 'Go Pro',\\n    },\\n  ]}\\n/>\",\n      \"description\": \"Toggle appears automatically; Pro gets the ring and badge\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't format currency inside the component\",\n      \"explanation\": \"Prices are display strings — the consumer owns locale, currency and i18n. Pass pre-formatted values like '$29' or '29 €'.\",\n      \"example\": \"// Avoid\\nmonthlyPrice: 29\\n// Prefer\\nmonthlyPrice: formatPrice(29, 'USD')\"\n    },\n    {\n      \"title\": \"Don't highlight every tier\",\n      \"explanation\": \"The highlight ring and badge are a visual emphasis for ONE recommended tier. Multiple highlights cancel each other out.\",\n      \"example\": \"// Avoid: highlight on all three tiers\\n// Prefer: highlight only the recommended plan\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Toggle semantics\",\n      \"implementation\": \"The billing control reuses SegmentedControl's radiogroup — arrow keys move between Monthly and Annual\",\n      \"userRequirements\": \"Keep billingLabel accurate for the audience\"\n    },\n    {\n      \"feature\": \"Readable at 320px\",\n      \"implementation\": \"Cards stack to a single column below md; prices use large tracking-tight type that wraps cleanly\",\n      \"userRequirements\": \"Keep priceSuffix short ('/mo', not '/month billed annually upfront')\"\n    },\n    {\n      \"feature\": \"Feature inclusion\",\n      \"implementation\": \"Excluded features render muted with a dash marker distinct from the check marker\",\n      \"userRequirements\": \"Use { label, included: false } for missing features rather than omitting them — buyers compare\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Tier names and CTAs\",\n      \"guidelines\": [\n        \"Name tiers by audience or capability, not price\",\n        \"CTA labels describe the action ('Start free', 'Go Pro')\",\n        \"Feature lists should be scannable — 3 to 6 items per tier\"\n      ],\n      \"goodExamples\": [\n        \"name: 'Pro', ctaLabel: 'Go Pro'\",\n        \"features: ['Unlimited projects', 'Priority support', 'SSO']\"\n      ],\n      \"badExamples\": [\n        \"name: '$29 plan'\",\n        \"ctaLabel: 'Click here'\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"SegmentedControl\",\n      \"relationship\": \"The billing toggle is a SegmentedControl in controlled mode\",\n      \"example\": \"options=[{value:'monthly',label:'Monthly'},{value:'annual',label:'Annual'}]\"\n    },\n    {\n      \"component\": \"Badge\",\n      \"relationship\": \"The highlight badge renders through Badge with the default variant\",\n      \"example\": \"highlightLabel defaults to 'Most popular'\"\n    },\n    {\n      \"component\": \"Button\",\n      \"relationship\": \"Tier CTAs render through Button asChild so they are real links\",\n      \"example\": \"ctaHref + ctaLabel produce <Button asChild><a href>…</a></Button>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"ComparisonTable\",\n    \"Badge\",\n    \"Button\",\n    \"SegmentedControl\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.15.0\",\n  \"sourceDir\": \"pricing-table\",\n  \"exportName\": \"PricingTable\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

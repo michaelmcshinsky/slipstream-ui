@@ -112,4 +112,8 @@ export * from './components/social-links';
 export * from './components/figure';
 export * from './components/media';
 export * from './components/json-ld';
+export * from './components/video-testimonial';
+export * from './components/team-grid';
+export * from './components/pricing-table';
+export * from './components/audio-embed';
 export * from './utils/seo';

@@ -139,9 +139,13 @@ export const NAV_SECTIONS: NavSection[] = [
           { href: '/docs/components/feature-grid', label: 'FeatureGrid' },
           { href: '/docs/components/feature-row', label: 'FeatureRow' },
           { href: '/docs/components/testimonial', label: 'Testimonial' },
+          { href: '/docs/components/video-testimonial', label: 'VideoTestimonial' },
+          { href: '/docs/components/audio-embed', label: 'AudioEmbed' },
           { href: '/docs/components/process-steps', label: 'ProcessSteps' },
           { href: '/docs/components/cta-section', label: 'CTASection' },
           { href: '/docs/components/comparison-table', label: 'ComparisonTable' },
+          { href: '/docs/components/pricing-table', label: 'PricingTable' },
+          { href: '/docs/components/team-grid', label: 'TeamGrid' },
         ],
       },
       {
