@@ -9,6 +9,11 @@ labels: ["epic:adoption", "type:feature", "p1"]
 depends_on: ["SLIP-070"]
 ---
 
+**Status: Done (2026-11-29).** Shipped via PR #249 — VideoTestimonial,
+AudioEmbed, TeamGrid and PricingTable with manifests, tests (incl.
+jest-axe), docs pages + demos, nav/search entries and registry/LLM
+output. Component count 125 -> 129.
+
 **Context.** The second marketing block set covers richer media and
 conversion surfaces that the Axial references use.
 
@@ -20,10 +25,10 @@ conversion surfaces that the Axial references use.
 
 **Acceptance criteria**
 
-- [ ] Video and audio have captions/transcripts and keyboard controls.
-- [ ] Pricing is responsive and readable at 320px.
-- [ ] No autoplay; reduced-motion respected.
-- [ ] Manifests, tests, axe, docs, registry/LLM output.
-- [ ] Theme tokens only; no hardcoded palette.
+- [x] Video and audio have captions/transcripts and keyboard controls.
+- [x] Pricing is responsive and readable at 320px.
+- [x] No autoplay; reduced-motion respected.
+- [x] Manifests, tests, axe, docs, registry/LLM output.
+- [x] Theme tokens only; no hardcoded palette.
 
 **Out of scope.** Hosting or uploading media.
