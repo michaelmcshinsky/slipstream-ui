@@ -84,6 +84,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/attachment.md"
     },
     {
+      "id": "audio-embed",
+      "name": "AudioEmbed",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "audio-embed",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/audio-embed",
+      "manifest": "/llm/components/audio-embed.md"
+    },
+    {
       "id": "auth-layout",
       "name": "AuthLayout",
       "package": "@slipstream-ui/core",
@@ -942,6 +953,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/popover.md"
     },
     {
+      "id": "pricing-table",
+      "name": "PricingTable",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "pricing-table",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/pricing-table",
+      "manifest": "/llm/components/pricing-table.md"
+    },
+    {
       "id": "process-steps",
       "name": "ProcessSteps",
       "package": "@slipstream-ui/core",
@@ -1272,6 +1294,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/tabs.md"
     },
     {
+      "id": "team-grid",
+      "name": "TeamGrid",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "team-grid",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/team-grid",
+      "manifest": "/llm/components/team-grid.md"
+    },
+    {
       "id": "testimonial",
       "name": "Testimonial",
       "package": "@slipstream-ui/core",
@@ -1380,13 +1413,24 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 3,
       "docs": "/docs/components/tooltip",
       "manifest": "/llm/components/tooltip.md"
+    },
+    {
+      "id": "video-testimonial",
+      "name": "VideoTestimonial",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "video-testimonial",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/video-testimonial",
+      "manifest": "/llm/components/video-testimonial.md"
     }
   ],
   "summary": {
-    "total": 125,
-    "withAxe": 125,
-    "withInteraction": 47,
-    "withNotes": 125,
-    "totalNotes": 273
+    "total": 129,
+    "withAxe": 129,
+    "withInteraction": 48,
+    "withNotes": 129,
+    "totalNotes": 285
   }
 };

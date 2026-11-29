@@ -1,0 +1,155 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "team-grid",
+  "name": "team-grid",
+  "tier": "organism",
+  "description": "Responsive grid of person cards with avatar, role, bio and social links",
+  "designIntent": "TeamGrid renders about/team pages: a responsive card grid where each member gets an avatar (Avatar fallback chain or a composed node), name, role, optional bio and SocialLinks. A member href links their identity block (social links stay valid siblings, never nested), and linkComponent/linkHrefProp keep it router-aware.",
+  "props": [
+    {
+      "name": "members",
+      "type": "TeamMember[]",
+      "required": true,
+      "description": "People to render: name, role, bio, href, avatarSrc, avatar, social"
+    },
+    {
+      "name": "columns",
+      "type": "2 | 3 | 4",
+      "defaultValue": "3",
+      "required": false,
+      "description": "Columns at lg and up; the grid always stacks to one column on small screens"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "Team",
+      "required": false,
+      "description": "Accessible name for the grid region"
+    },
+    {
+      "name": "linkComponent",
+      "type": "ElementType",
+      "required": false,
+      "description": "Router link element for member hrefs (Next Link, react-router Link)"
+    },
+    {
+      "name": "linkHrefProp",
+      "type": "'href' | 'to'",
+      "defaultValue": "'href'",
+      "required": false,
+      "description": "Prop carrying the destination on linkComponent"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Leadership grid",
+      "code": "<TeamGrid\n  columns={3}\n  members={[\n    {\n      name: 'Ada Lovelace',\n      role: 'CTO',\n      bio: 'Built the first compiler.',\n      avatarSrc: '/ada.jpg',\n      href: '/team/ada',\n      social: [{ href: 'https://github.com/ada', label: 'GitHub' }],\n    },\n    { name: 'Grace Hopper', role: 'VP Engineering' },\n  ]}\n/>",
+      "description": "Avatar fallback chain, linked card and social links"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't wrap the card in another link",
+      "explanation": "member.href already links the identity block. Wrapping the whole card in an anchor would nest interactive elements.",
+      "example": "// Avoid\n<a href=\"/team/ada\"><TeamGrid members={[ada]} /></a>\n// Prefer\n<TeamGrid members={[{ ...ada, href: '/team/ada' }]} />"
+    },
+    {
+      "title": "Don't use for non-person collections",
+      "explanation": "TeamGrid is person cards. For articles use ArticleCard; for generic entities use EntityCard.",
+      "example": "// Avoid\n<TeamGrid members={articles} />\n// Prefer\n<div className=\"grid ...\"><ArticleCard .../></div>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "List semantics",
+      "implementation": "Renders role=list with labelled region and role=listitem per card",
+      "userRequirements": "Set label when the page has multiple grids"
+    },
+    {
+      "feature": "Avatar fallbacks",
+      "implementation": "AvatarImage + AvatarFallback initials mean members without photos still render a named, non-empty avatar",
+      "userRequirements": "Provide avatarSrc for members with photos; initials cover the rest"
+    },
+    {
+      "feature": "Single link target",
+      "implementation": "member.href links the identity block with a visible focus ring; social links render as siblings so anchors never nest",
+      "userRequirements": "Don't also wrap the card in another link"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Bios",
+      "guidelines": [
+        "Keep bios to 1–2 sentences",
+        "Lead with role-relevant credibility",
+        "No emoji or exclamation marks"
+      ],
+      "goodExamples": [
+        "Previously led platform at a fintech scale-up.",
+        "10 years building design systems."
+      ],
+      "badExamples": [
+        "Passionate team player!!!",
+        "Loves hiking, coffee and spreadsheets"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Avatar",
+      "relationship": "avatarSrc renders through Avatar internally; member.avatar accepts a fully composed Avatar for custom fallbacks",
+      "example": "avatar: <Avatar><AvatarImage src=\"/a.jpg\"/><AvatarFallback>AL</AvatarFallback></Avatar>"
+    },
+    {
+      "component": "SocialLinks",
+      "relationship": "member.social renders through SocialLinks with per-member landmark labels",
+      "example": "social: [{ href: 'https://github.com/ada', label: 'GitHub' }]"
+    }
+  ],
+  "relatedComponents": [
+    "Avatar",
+    "SocialLinks",
+    "EntityCard",
+    "ArticleCard"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.15.0",
+  "sourceDir": "team-grid",
+  "exportName": "TeamGrid",
+  "componentId": "team-grid",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.15.0",
+  "docs": "https://slipstreamui.com/docs/components/team-grid",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/team-grid/TeamGrid.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { linkDestination, type LinkLikeProps } from '../../utils/link';\nimport { Avatar, AvatarFallback, AvatarImage } from '../avatar/Avatar';\nimport { SocialLinks, type SocialLink } from '../social-links/SocialLinks';\n\nexport type TeamMember = {\n  /** Person's full name — also the avatar fallback source. */\n  name: string;\n  /** Role or title, e.g. \"Head of Product\". */\n  role?: string;\n  /** Short bio shown under the role when provided. */\n  bio?: string;\n  /** Profile URL — links the member's name/avatar block when set. */\n  href?: string;\n  /** Avatar image URL — rendered through Avatar's fallback chain. */\n  avatarSrc?: string;\n  /** Custom avatar node (e.g. a composed Avatar) overrides `avatarSrc`. */\n  avatar?: React.ReactNode;\n  /** Outbound social/profile links rendered via SocialLinks. */\n  social?: SocialLink[];\n};\n\nexport type TeamGridProps = React.HTMLAttributes<HTMLDivElement> &\n  LinkLikeProps & {\n    members: TeamMember[];\n    /**\n     * Columns at `lg` and up. Default 3. The grid always collapses to a single\n     * column on small screens, so 320px stays readable.\n     */\n    columns?: 2 | 3 | 4;\n    /** Accessible name for the grid region (default \"Team\"). */\n    label?: string;\n  };\n\nconst columnClasses = {\n  2: 'lg:grid-cols-2',\n  3: 'lg:grid-cols-3',\n  4: 'lg:grid-cols-4',\n} as const;\n\nfunction initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((part) => part[0]?.toUpperCase() ?? '')\n    .join('');\n}\n\n/**\n * Responsive grid of person cards for about/team pages: avatar, name, role,\n * optional bio and social links. A member's `href` links their identity block\n * (valid alongside the social links — never nested anchors); `avatar` accepts\n * a composed Avatar for full control.\n */\nexport const TeamGrid = React.forwardRef<HTMLDivElement, TeamGridProps>(\n  function TeamGrid(\n    {\n      className,\n      members,\n      columns = 3,\n      label = 'Team',\n      linkComponent,\n      linkHrefProp = 'href',\n      ...props\n    },\n    ref\n  ) {\n    const LinkEl = linkComponent ?? 'a';\n    return (\n      <div\n        ref={ref}\n        role=\"list\"\n        aria-label={label}\n        className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', columnClasses[columns], className)}\n        {...props}\n      >\n        {members.map((member) => {\n          const avatar =\n            member.avatar ?? (\n              <Avatar className=\"h-14 w-14\">\n                {member.avatarSrc && <AvatarImage src={member.avatarSrc} alt=\"\" />}\n                <AvatarFallback>{initials(member.name)}</AvatarFallback>\n              </Avatar>\n            );\n          const identity = (\n            <>\n              <div className=\"flex items-center gap-3\">\n                <div className=\"shrink-0\">{avatar}</div>\n                <div className=\"min-w-0\">\n                  <p className=\"truncate text-sm font-semibold\">{member.name}</p>\n                  {member.role && (\n                    <p className=\"truncate text-xs text-muted-foreground\">{member.role}</p>\n                  )}\n                </div>\n              </div>\n              {member.bio && (\n                <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground\">{member.bio}</p>\n              )}\n            </>\n          );\n          return (\n            <div key={member.name} role=\"listitem\" className=\"h-full\">\n              <div className=\"flex h-full flex-col rounded-xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-accent/40\">\n                {member.href ? (\n                  <LinkEl\n                    {...linkDestination(member.href, linkHrefProp)}\n                    className=\"flex-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  >\n                    {identity}\n                  </LinkEl>\n                ) : (\n                  <div className=\"flex-1\">{identity}</div>\n                )}\n                {member.social && member.social.length > 0 && (\n                  <SocialLinks\n                    links={member.social}\n                    label={`${member.name} links`}\n                    className=\"mt-3\"\n                  />\n                )}\n              </div>\n            </div>\n          );\n        })}\n      </div>\n    );\n  }\n);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/team-grid/index.ts",
+      "content": "export { TeamGrid } from './TeamGrid';\nexport type { TeamGridProps, TeamMember } from './TeamGrid';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/team-grid.manifest.json",
+      "content": "{\n  \"id\": \"team-grid\",\n  \"name\": \"TeamGrid\",\n  \"tier\": \"organism\",\n  \"description\": \"Responsive grid of person cards with avatar, role, bio and social links\",\n  \"designIntent\": \"TeamGrid renders about/team pages: a responsive card grid where each member gets an avatar (Avatar fallback chain or a composed node), name, role, optional bio and SocialLinks. A member href links their identity block (social links stay valid siblings, never nested), and linkComponent/linkHrefProp keep it router-aware.\",\n  \"props\": [\n    {\n      \"name\": \"members\",\n      \"type\": \"TeamMember[]\",\n      \"required\": true,\n      \"description\": \"People to render: name, role, bio, href, avatarSrc, avatar, social\"\n    },\n    {\n      \"name\": \"columns\",\n      \"type\": \"2 | 3 | 4\",\n      \"defaultValue\": \"3\",\n      \"required\": false,\n      \"description\": \"Columns at lg and up; the grid always stacks to one column on small screens\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"defaultValue\": \"Team\",\n      \"required\": false,\n      \"description\": \"Accessible name for the grid region\"\n    },\n    {\n      \"name\": \"linkComponent\",\n      \"type\": \"ElementType\",\n      \"required\": false,\n      \"description\": \"Router link element for member hrefs (Next Link, react-router Link)\"\n    },\n    {\n      \"name\": \"linkHrefProp\",\n      \"type\": \"'href' | 'to'\",\n      \"defaultValue\": \"'href'\",\n      \"required\": false,\n      \"description\": \"Prop carrying the destination on linkComponent\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Additional CSS classes to apply\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Leadership grid\",\n      \"code\": \"<TeamGrid\\n  columns={3}\\n  members={[\\n    {\\n      name: 'Ada Lovelace',\\n      role: 'CTO',\\n      bio: 'Built the first compiler.',\\n      avatarSrc: '/ada.jpg',\\n      href: '/team/ada',\\n      social: [{ href: 'https://github.com/ada', label: 'GitHub' }],\\n    },\\n    { name: 'Grace Hopper', role: 'VP Engineering' },\\n  ]}\\n/>\",\n      \"description\": \"Avatar fallback chain, linked card and social links\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't wrap the card in another link\",\n      \"explanation\": \"member.href already links the identity block. Wrapping the whole card in an anchor would nest interactive elements.\",\n      \"example\": \"// Avoid\\n<a href=\\\"/team/ada\\\"><TeamGrid members={[ada]} /></a>\\n// Prefer\\n<TeamGrid members={[{ ...ada, href: '/team/ada' }]} />\"\n    },\n    {\n      \"title\": \"Don't use for non-person collections\",\n      \"explanation\": \"TeamGrid is person cards. For articles use ArticleCard; for generic entities use EntityCard.\",\n      \"example\": \"// Avoid\\n<TeamGrid members={articles} />\\n// Prefer\\n<div className=\\\"grid ...\\\"><ArticleCard .../></div>\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"List semantics\",\n      \"implementation\": \"Renders role=list with labelled region and role=listitem per card\",\n      \"userRequirements\": \"Set label when the page has multiple grids\"\n    },\n    {\n      \"feature\": \"Avatar fallbacks\",\n      \"implementation\": \"AvatarImage + AvatarFallback initials mean members without photos still render a named, non-empty avatar\",\n      \"userRequirements\": \"Provide avatarSrc for members with photos; initials cover the rest\"\n    },\n    {\n      \"feature\": \"Single link target\",\n      \"implementation\": \"member.href links the identity block with a visible focus ring; social links render as siblings so anchors never nest\",\n      \"userRequirements\": \"Don't also wrap the card in another link\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Bios\",\n      \"guidelines\": [\n        \"Keep bios to 1–2 sentences\",\n        \"Lead with role-relevant credibility\",\n        \"No emoji or exclamation marks\"\n      ],\n      \"goodExamples\": [\n        \"Previously led platform at a fintech scale-up.\",\n        \"10 years building design systems.\"\n      ],\n      \"badExamples\": [\n        \"Passionate team player!!!\",\n        \"Loves hiking, coffee and spreadsheets\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Avatar\",\n      \"relationship\": \"avatarSrc renders through Avatar internally; member.avatar accepts a fully composed Avatar for custom fallbacks\",\n      \"example\": \"avatar: <Avatar><AvatarImage src=\\\"/a.jpg\\\"/><AvatarFallback>AL</AvatarFallback></Avatar>\"\n    },\n    {\n      \"component\": \"SocialLinks\",\n      \"relationship\": \"member.social renders through SocialLinks with per-member landmark labels\",\n      \"example\": \"social: [{ href: 'https://github.com/ada', label: 'GitHub' }]\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Avatar\",\n    \"SocialLinks\",\n    \"EntityCard\",\n    \"ArticleCard\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.15.0\",\n  \"sourceDir\": \"team-grid\",\n  \"exportName\": \"TeamGrid\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

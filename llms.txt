@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.15.0 (2026-11-28) · manifest schema v1 · manifest v1
-> 125 components: 108 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 129 components: 112 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,7 +55,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 108
+## Core components (@slipstream-ui/core) — 112
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -63,6 +63,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - AppShell — Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.
 - AppliedFilters — Applied-filter summary with a live count, removable chips and an edit action.
 - ArticleCard — Linked article or resource card with media, eyebrow, title, summary and metadata.
+- AudioEmbed — Audio player card with native controls, title and transcript slot
 - AuthLayout — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
 - Autocomplete — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - Avatar — A user profile image component with fallback support and accessible image loading
@@ -132,6 +133,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Pagination — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - PasswordInput — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
 - Popover — Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip and collision control, closing on outside click and Escape
+- PricingTable — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - ProcessSteps — Ordered process cards with derived step numbers or custom icons.
 - Progress — A determinate progress bar with role=progressbar and exact value semantics
 - Prose — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
@@ -156,6 +158,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - TableCard — Table shell with title/description, header actions, optional toolbar, edge-to-edge body and a footer row.
 - TableOfContents — Sticky 'On this page' navigation with real anchor links, nested levels and aria-current, plus a useScrollSpy hook for the active heading.
 - Tabs — Tabbed content container with ARIA tablist semantics and keyboard navigation
+- TeamGrid — Responsive grid of person cards with avatar, role, bio and social links
 - Testimonial — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
 - Text — Semantic paragraph text with a controlled type scale; renders a real p (or span with inline).
 - Textarea — A multi-line text input styled to match Input, wrapping the native textarea
@@ -165,6 +168,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Toast — Accessible notifications: tree-scoped provider/hook plus an imperative toast() API rendered by <Toaster />.
 - TombstoneCard — Placeholder card for archived, closed or unavailable marketplace items.
 - Tooltip — Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal
+- VideoTestimonial — Video testimonial card with aspect frame, attribution and transcript slot
 <!-- generated:core:end -->
 
 <!-- generated:ai:start -->

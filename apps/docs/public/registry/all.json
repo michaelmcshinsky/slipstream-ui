@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.15.0",
   "releaseDate": "2026-11-28",
-  "count": 125,
+  "count": 129,
   "counts": {
-    "core": 108,
+    "core": 112,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -75,6 +75,15 @@
       "description": "File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
       "docs": "https://slipstreamui.com/docs/components/attachment",
       "registry": "/registry/attachment.json"
+    },
+    {
+      "id": "audio-embed",
+      "name": "AudioEmbed",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Audio player card with native controls, title and transcript slot",
+      "docs": "https://slipstreamui.com/docs/components/audio-embed",
+      "registry": "/registry/audio-embed.json"
     },
     {
       "id": "auth-layout",
@@ -779,6 +788,15 @@
       "registry": "/registry/popover.json"
     },
     {
+      "id": "pricing-table",
+      "name": "PricingTable",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Pricing tier cards with monthly/annual toggle, highlight badge and feature lists",
+      "docs": "https://slipstreamui.com/docs/components/pricing-table",
+      "registry": "/registry/pricing-table.json"
+    },
+    {
       "id": "process-steps",
       "name": "ProcessSteps",
       "package": "@slipstream-ui/core",
@@ -1049,6 +1067,15 @@
       "registry": "/registry/tabs.json"
     },
     {
+      "id": "team-grid",
+      "name": "TeamGrid",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Responsive grid of person cards with avatar, role, bio and social links",
+      "docs": "https://slipstreamui.com/docs/components/team-grid",
+      "registry": "/registry/team-grid.json"
+    },
+    {
       "id": "testimonial",
       "name": "Testimonial",
       "package": "@slipstream-ui/core",
@@ -1137,6 +1164,15 @@
       "description": "Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal",
       "docs": "https://slipstreamui.com/docs/components/tooltip",
       "registry": "/registry/tooltip.json"
+    },
+    {
+      "id": "video-testimonial",
+      "name": "VideoTestimonial",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Video testimonial card with aspect frame, attribution and transcript slot",
+      "docs": "https://slipstreamui.com/docs/components/video-testimonial",
+      "registry": "/registry/video-testimonial.json"
     }
   ]
 }

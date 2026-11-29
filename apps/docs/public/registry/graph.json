@@ -4,8 +4,8 @@
   "releaseDate": "2026-11-28",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 125,
-  "edgeCount": 483,
+  "nodeCount": 129,
+  "edgeCount": 507,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -56,6 +56,13 @@
       "package": "@slipstream-ui/ai",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/attachment"
+    },
+    {
+      "id": "audio-embed",
+      "name": "AudioEmbed",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/audio-embed"
     },
     {
       "id": "auth-layout",
@@ -604,6 +611,13 @@
       "docs": "https://slipstreamui.com/docs/components/popover"
     },
     {
+      "id": "pricing-table",
+      "name": "PricingTable",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/pricing-table"
+    },
+    {
       "id": "process-steps",
       "name": "ProcessSteps",
       "package": "@slipstream-ui/core",
@@ -814,6 +828,13 @@
       "docs": "https://slipstreamui.com/docs/components/tabs"
     },
     {
+      "id": "team-grid",
+      "name": "TeamGrid",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/team-grid"
+    },
+    {
       "id": "testimonial",
       "name": "Testimonial",
       "package": "@slipstream-ui/core",
@@ -882,6 +903,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/tooltip"
+    },
+    {
+      "id": "video-testimonial",
+      "name": "VideoTestimonial",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/video-testimonial"
     }
   ],
   "edges": [
@@ -973,6 +1001,31 @@
     {
       "from": "article-card",
       "to": "card",
+      "type": "related"
+    },
+    {
+      "from": "audio-embed",
+      "to": "cover-image",
+      "type": "composition"
+    },
+    {
+      "from": "audio-embed",
+      "to": "cover-image",
+      "type": "related"
+    },
+    {
+      "from": "audio-embed",
+      "to": "media",
+      "type": "related"
+    },
+    {
+      "from": "audio-embed",
+      "to": "video-testimonial",
+      "type": "composition"
+    },
+    {
+      "from": "audio-embed",
+      "to": "video-testimonial",
       "type": "related"
     },
     {
@@ -2631,6 +2684,41 @@
       "type": "related"
     },
     {
+      "from": "pricing-table",
+      "to": "badge",
+      "type": "composition"
+    },
+    {
+      "from": "pricing-table",
+      "to": "badge",
+      "type": "related"
+    },
+    {
+      "from": "pricing-table",
+      "to": "button",
+      "type": "composition"
+    },
+    {
+      "from": "pricing-table",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "pricing-table",
+      "to": "comparison-table",
+      "type": "related"
+    },
+    {
+      "from": "pricing-table",
+      "to": "segmented-control",
+      "type": "composition"
+    },
+    {
+      "from": "pricing-table",
+      "to": "segmented-control",
+      "type": "related"
+    },
+    {
       "from": "process-steps",
       "to": "feature-grid",
       "type": "related"
@@ -3136,6 +3224,36 @@
       "type": "related"
     },
     {
+      "from": "team-grid",
+      "to": "article-card",
+      "type": "related"
+    },
+    {
+      "from": "team-grid",
+      "to": "avatar",
+      "type": "composition"
+    },
+    {
+      "from": "team-grid",
+      "to": "avatar",
+      "type": "related"
+    },
+    {
+      "from": "team-grid",
+      "to": "entity-card",
+      "type": "related"
+    },
+    {
+      "from": "team-grid",
+      "to": "social-links",
+      "type": "composition"
+    },
+    {
+      "from": "team-grid",
+      "to": "social-links",
+      "type": "related"
+    },
+    {
       "from": "testimonial",
       "to": "avatar",
       "type": "related"
@@ -3298,6 +3416,36 @@
     {
       "from": "tooltip",
       "to": "label",
+      "type": "related"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "audio-embed",
+      "type": "related"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "avatar",
+      "type": "composition"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "avatar",
+      "type": "related"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "media",
+      "type": "related"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "testimonial",
+      "type": "composition"
+    },
+    {
+      "from": "video-testimonial",
+      "to": "testimonial",
       "type": "related"
     }
   ]

@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.15.0 (2026-11-28) · manifest schema v1 · manifest v1
-> 125 components: 108 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 129 components: 112 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 125 components, each shipping a
+The AI-first React component library. 129 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 108
+## Core components (@slipstream-ui/core) — 112
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -24,6 +24,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [AppShell](https://slipstreamui.com/llm/components/app-shell.md) — Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.
 - [AppliedFilters](https://slipstreamui.com/llm/components/applied-filters.md) — Applied-filter summary with a live count, removable chips and an edit action.
 - [ArticleCard](https://slipstreamui.com/llm/components/article-card.md) — Linked article or resource card with media, eyebrow, title, summary and metadata.
+- [AudioEmbed](https://slipstreamui.com/llm/components/audio-embed.md) — Audio player card with native controls, title and transcript slot
 - [AuthLayout](https://slipstreamui.com/llm/components/auth-layout.md) — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
 - [Autocomplete](https://slipstreamui.com/llm/components/autocomplete.md) — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - [Avatar](https://slipstreamui.com/llm/components/avatar.md) — A user profile image component with fallback support and accessible image loading
@@ -93,6 +94,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Pagination](https://slipstreamui.com/llm/components/pagination.md) — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - [PasswordInput](https://slipstreamui.com/llm/components/password-input.md) — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
 - [Popover](https://slipstreamui.com/llm/components/popover.md) — Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip and collision control, closing on outside click and Escape
+- [PricingTable](https://slipstreamui.com/llm/components/pricing-table.md) — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - [ProcessSteps](https://slipstreamui.com/llm/components/process-steps.md) — Ordered process cards with derived step numbers or custom icons.
 - [Progress](https://slipstreamui.com/llm/components/progress.md) — A determinate progress bar with role=progressbar and exact value semantics
 - [Prose](https://slipstreamui.com/llm/components/prose.md) — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
@@ -117,6 +119,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [TableCard](https://slipstreamui.com/llm/components/table-card.md) — Table shell with title/description, header actions, optional toolbar, edge-to-edge body and a footer row.
 - [TableOfContents](https://slipstreamui.com/llm/components/table-of-contents.md) — Sticky 'On this page' navigation with real anchor links, nested levels and aria-current, plus a useScrollSpy hook for the active heading.
 - [Tabs](https://slipstreamui.com/llm/components/tabs.md) — Tabbed content container with ARIA tablist semantics and keyboard navigation
+- [TeamGrid](https://slipstreamui.com/llm/components/team-grid.md) — Responsive grid of person cards with avatar, role, bio and social links
 - [Testimonial](https://slipstreamui.com/llm/components/testimonial.md) — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
 - [Text](https://slipstreamui.com/llm/components/text.md) — Semantic paragraph text with a controlled type scale; renders a real p (or span with inline).
 - [Textarea](https://slipstreamui.com/llm/components/textarea.md) — A multi-line text input styled to match Input, wrapping the native textarea
@@ -126,6 +129,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Toast](https://slipstreamui.com/llm/components/toast.md) — Accessible notifications: tree-scoped provider/hook plus an imperative toast() API rendered by <Toaster />.
 - [TombstoneCard](https://slipstreamui.com/llm/components/tombstone-card.md) — Placeholder card for archived, closed or unavailable marketplace items.
 - [Tooltip](https://slipstreamui.com/llm/components/tooltip.md) — Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal
+- [VideoTestimonial](https://slipstreamui.com/llm/components/video-testimonial.md) — Video testimonial card with aspect frame, attribution and transcript slot
 
 ## AI components (@slipstream-ui/ai) — 17
 
@@ -648,6 +652,74 @@ Show what files are part of a conversation turn (name, size, type, thumbnail, up
 - **Remove control**: Icon-only remove button has an aria-label including the file name.
 - **Upload status**: Uploading state is announced via role=status.
 - **Decorative thumbnails**: Preview images are aria-hidden; the file name carries the meaning.
+
+---
+
+# AudioEmbed
+
+Audio player card with native controls, title and transcript slot
+
+> Component ID: `audio-embed`
+> Import: `import { AudioEmbed } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/audio-embed
+> Registry: https://slipstreamui.com/registry/audio-embed.json
+> Tier: molecule · Package: @slipstream-ui/core@0.15.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+AudioEmbed wraps a consumer-hosted audio file in a card with native <audio controls> — keyboard accessible and never autoplaying — plus a title and a transcript slot for the text alternative WCAG expects for meaningful audio.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| src | `string` | — | yes | Audio file URL (mp3/ogg/m4a) hosted by the consumer |
+| title | `string` | — | yes | Visible title and accessible name for the player |
+| description | `string` | — | no | Supporting line under the title (episode summary, duration) |
+| transcript | `ReactNode` | — | no | Transcript link or inline text — provide one for meaningful audio |
+| artwork | `ReactNode` | — | no | Cover art slot rendered beside the player on wider screens |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Podcast episode
+
+Native controls, summary line and transcript link
+
+```tsx
+<AudioEmbed
+  src="/episodes/1.mp3"
+  title="Episode 1: Foundations"
+  description="A walkthrough of the core primitives."
+  transcript={<a href="/episodes/1/transcript">Read the transcript</a>}
+/>
+```
+
+## Anti-patterns
+
+- **Don't autoplay** — The component never sets autoplay — audio that starts on page load is hostile and fails WCAG. Keep it that way for custom players too.
+- **Don't skip the transcript** — Meaningful audio needs a text alternative. Provide transcript as a link or inline text.
+
+## Accessibility
+
+- **Keyboard playback**: Native <audio controls> is fully keyboard operable
+- **Named player**: The audio element carries aria-label={title} and the title renders visibly
+- **Text alternative**: The transcript slot renders consumer-provided text or a link
+
+## Composition
+
+- Compose with **VideoTestimonial** — Sibling media-proof components; VideoTestimonial adds video + attribution, AudioEmbed is the audio-only card
+  
+  ```tsx
+  <AudioEmbed ... /> vs <VideoTestimonial ... />
+  ```
+- Compose with **CoverImage** — artwork accepts any node — CoverImage gives episode art a seeded fallback
+  
+  ```tsx
+  artwork={<CoverImage seed={episode.slug} className="h-16 w-16 rounded-lg" />}
+  ```
+- Related: VideoTestimonial, CoverImage, Media
 
 ---
 
@@ -6692,6 +6764,96 @@ PopoverAnchor places the panel against the field, not the wrapper.
 
 ---
 
+# PricingTable
+
+Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
+
+> Component ID: `pricing-table`
+> Import: `import { PricingTable } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/pricing-table
+> Registry: https://slipstreamui.com/registry/pricing-table.json
+> Tier: organism · Package: @slipstream-ui/core@0.15.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+PricingTable renders conversion-focused tier cards: display-string prices (the consumer owns currency formatting), an automatic monthly/annual SegmentedControl toggle when tiers carry both prices, a highlighted tier with primary ring and badge, and CTA buttons that route through linkComponent. Cards stack to one column at 320px.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| tiers | `PricingTier[]` | — | yes | Tier definitions: name, description, monthlyPrice, annualPrice, priceSuffix, features, highlight, ctaHref, ctaLabel |
+| billing | `'auto' | 'monthly' | 'annual'` | `'auto'` | no | Billing period: auto shows the toggle when any tier has both prices; monthly/annual force a period and hide it |
+| billingLabel | `string` | `'Billing period'` | no | Accessible name for the billing toggle |
+| linkComponent | `ElementType` | — | no | Router link element for tier CTAs (Next Link, react-router Link) |
+| linkHrefProp | `'href' | 'to'` | `'href'` | no | Prop carrying the destination on linkComponent |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Three tiers with toggle
+
+Toggle appears automatically; Pro gets the ring and badge
+
+```tsx
+<PricingTable
+  billing="auto"
+  tiers={[
+    {
+      name: 'Starter',
+      monthlyPrice: '$0',
+      annualPrice: '$0',
+      features: ['3 projects', 'Community support'],
+      ctaHref: '/signup',
+      ctaLabel: 'Start free',
+    },
+    {
+      name: 'Pro',
+      monthlyPrice: '$29',
+      annualPrice: '$23',
+      priceSuffix: '/seat/mo',
+      features: ['Unlimited projects', 'SSO'],
+      highlight: true,
+      ctaHref: '/pricing/pro',
+      ctaLabel: 'Go Pro',
+    },
+  ]}
+/>
+```
+
+## Anti-patterns
+
+- **Don't format currency inside the component** — Prices are display strings — the consumer owns locale, currency and i18n. Pass pre-formatted values like '$29' or '29 €'.
+- **Don't highlight every tier** — The highlight ring and badge are a visual emphasis for ONE recommended tier. Multiple highlights cancel each other out.
+
+## Accessibility
+
+- **Toggle semantics**: The billing control reuses SegmentedControl's radiogroup — arrow keys move between Monthly and Annual
+- **Readable at 320px**: Cards stack to a single column below md; prices use large tracking-tight type that wraps cleanly
+- **Feature inclusion**: Excluded features render muted with a dash marker distinct from the check marker
+
+## Composition
+
+- Compose with **SegmentedControl** — The billing toggle is a SegmentedControl in controlled mode
+  
+  ```tsx
+  options=[{value:'monthly',label:'Monthly'},{value:'annual',label:'Annual'}]
+  ```
+- Compose with **Badge** — The highlight badge renders through Badge with the default variant
+  
+  ```tsx
+  highlightLabel defaults to 'Most popular'
+  ```
+- Compose with **Button** — Tier CTAs render through Button asChild so they are real links
+  
+  ```tsx
+  ctaHref + ctaLabel produce <Button asChild><a href>…</a></Button>
+  ```
+- Related: ComparisonTable, Badge, Button, SegmentedControl
+
+---
+
 # ProcessSteps
 
 Ordered process cards with derived step numbers or custom icons.
@@ -8977,6 +9139,82 @@ Tabs driven by parent state
 
 ---
 
+# TeamGrid
+
+Responsive grid of person cards with avatar, role, bio and social links
+
+> Component ID: `team-grid`
+> Import: `import { TeamGrid } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/team-grid
+> Registry: https://slipstreamui.com/registry/team-grid.json
+> Tier: organism · Package: @slipstream-ui/core@0.15.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+TeamGrid renders about/team pages: a responsive card grid where each member gets an avatar (Avatar fallback chain or a composed node), name, role, optional bio and SocialLinks. A member href links their identity block (social links stay valid siblings, never nested), and linkComponent/linkHrefProp keep it router-aware.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| members | `TeamMember[]` | — | yes | People to render: name, role, bio, href, avatarSrc, avatar, social |
+| columns | `2 | 3 | 4` | `3` | no | Columns at lg and up; the grid always stacks to one column on small screens |
+| label | `string` | `Team` | no | Accessible name for the grid region |
+| linkComponent | `ElementType` | — | no | Router link element for member hrefs (Next Link, react-router Link) |
+| linkHrefProp | `'href' | 'to'` | `'href'` | no | Prop carrying the destination on linkComponent |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Leadership grid
+
+Avatar fallback chain, linked card and social links
+
+```tsx
+<TeamGrid
+  columns={3}
+  members={[
+    {
+      name: 'Ada Lovelace',
+      role: 'CTO',
+      bio: 'Built the first compiler.',
+      avatarSrc: '/ada.jpg',
+      href: '/team/ada',
+      social: [{ href: 'https://github.com/ada', label: 'GitHub' }],
+    },
+    { name: 'Grace Hopper', role: 'VP Engineering' },
+  ]}
+/>
+```
+
+## Anti-patterns
+
+- **Don't wrap the card in another link** — member.href already links the identity block. Wrapping the whole card in an anchor would nest interactive elements.
+- **Don't use for non-person collections** — TeamGrid is person cards. For articles use ArticleCard; for generic entities use EntityCard.
+
+## Accessibility
+
+- **List semantics**: Renders role=list with labelled region and role=listitem per card
+- **Avatar fallbacks**: AvatarImage + AvatarFallback initials mean members without photos still render a named, non-empty avatar
+- **Single link target**: member.href links the identity block with a visible focus ring; social links render as siblings so anchors never nest
+
+## Composition
+
+- Compose with **Avatar** — avatarSrc renders through Avatar internally; member.avatar accepts a fully composed Avatar for custom fallbacks
+  
+  ```tsx
+  avatar: <Avatar><AvatarImage src="/a.jpg"/><AvatarFallback>AL</AvatarFallback></Avatar>
+  ```
+- Compose with **SocialLinks** — member.social renders through SocialLinks with per-member landmark labels
+  
+  ```tsx
+  social: [{ href: 'https://github.com/ada', label: 'GitHub' }]
+  ```
+- Related: Avatar, SocialLinks, EntityCard, ArticleCard
+
+---
+
 # Testimonial
 
 Semantic written testimonial with quote, person, role, company, avatar and logo slots.
@@ -9682,3 +9920,89 @@ Tooltip placed to the right with a short delay
   <Tooltip content="Close"><Button aria-label="Close">×</Button></Tooltip>
   ```
 - Related: Button, Label
+
+---
+
+# VideoTestimonial
+
+Video testimonial card with aspect frame, attribution and transcript slot
+
+> Component ID: `video-testimonial`
+> Import: `import { VideoTestimonial } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/video-testimonial
+> Registry: https://slipstreamui.com/registry/video-testimonial.json
+> Tier: organism · Package: @slipstream-ui/core@0.15.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+VideoTestimonial pairs customer-proof video with the attribution and quote that make it persuasive. It renders native <video controls> (or a consumer embed) so playback is keyboard accessible and never autoplays, and reserves an explicit transcript slot because WCAG expects a text alternative for meaningful video.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| src | `string` | — | no | Video file URL (mp4/webm) rendered with native controls and preload=none |
+| poster | `string` | — | no | Poster frame shown before playback; also renders as the frame image when src is absent |
+| name | `string` | — | yes | Name of the person quoted — also labels the video region |
+| role | `string` | — | no | Role or title, e.g. "Head of Product" |
+| company | `string` | — | no | Company or organization name |
+| avatarSrc | `string` | — | no | Avatar image URL rendered through Avatar's fallback chain |
+| avatarFallback | `ReactNode` | — | no | Fallback content shown when avatarSrc is absent or fails (defaults to initials) |
+| quote | `string` | — | no | Testimonial copy rendered as a blockquote under the attribution |
+| transcript | `ReactNode` | — | no | Transcript link or inline text — provide one for WCAG caption coverage |
+| children | `ReactNode` | — | no | Custom embed (iframe, etc.) rendered inside the aspect frame instead of src |
+| className | `string` | — | no | Additional CSS classes to apply |
+
+## Examples
+
+### Hosted video testimonial
+
+Native controls, poster frame and a transcript link
+
+```tsx
+<VideoTestimonial
+  src="/talks/ada.mp4"
+  poster="/talks/ada.jpg"
+  name="Ada Lovelace"
+  role="CTO"
+  company="Acme"
+  quote="It cut our review time in half."
+  transcript={<a href="/talks/ada/transcript">Read transcript</a>}
+/>
+```
+
+### Custom embed
+
+Children replace the native video inside the same aspect frame
+
+```tsx
+<VideoTestimonial name="Grace Hopper" role="VP Engineering">
+  <iframe title="Interview" src="https://player.example.com/v/123" allowFullScreen />
+</VideoTestimonial>
+```
+
+## Anti-patterns
+
+- **Don't autoplay or hide controls** — The component never sets autoplay and always renders controls. For custom embeds, keep equivalent user control — a muted autoplaying background loop is not a testimonial.
+- **Don't skip the transcript** — Meaningful video needs a text alternative. Provide transcript as a link to a transcript page or inline text.
+
+## Accessibility
+
+- **Keyboard playback**: Native <video controls> is fully keyboard operable; custom embeds must provide equivalent controls
+- **Captions and transcript**: The transcript slot renders consumer-provided text or a link; native <track> captions can be added inside a custom embed
+- **Named region**: The aspect frame carries aria-label={name} so the video region has an accessible name
+
+## Composition
+
+- Compose with **Testimonial** — Use Testimonial for written quotes; VideoTestimonial adds the video frame
+  
+  ```tsx
+  <VideoTestimonial ... /> vs <Testimonial quote="..." name="..." />
+  ```
+- Compose with **Avatar** — avatarSrc renders through Avatar internally; pass a composed Avatar via avatarFallback content when you need custom fallbacks
+  
+  ```tsx
+  <VideoTestimonial avatarSrc="/ada.jpg" name="Ada" ... />
+  ```
+- Related: Testimonial, Media, Avatar, AudioEmbed
