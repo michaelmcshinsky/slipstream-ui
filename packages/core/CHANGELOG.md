@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.15.0
+
+### Minor Changes
+
+- [#246](https://github.com/michaelmcshinsky/slipstream-ui/pull/246) [`dd2c5ae`](https://github.com/michaelmcshinsky/slipstream-ui/commit/dd2c5ae50699f0d0ac6e68bb2171a3e4f944f96e) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add SEO helpers and a `JsonLd` component (SLIP-078). `utils/seo` exports pure, router-agnostic builders: `buildSeoMetadata` (title, description, canonical, robots, Open Graph, Twitter), JSON-LD builders for Organization, WebSite, SoftwareApplication, Article, FAQPage and BreadcrumbList, plus `sitemapXml` and `robotsTxt` serializers. `JsonLd` renders schema.org objects as an escape-safe `application/ld+json` script.
+
 ## 0.14.0
 
 ### Minor Changes

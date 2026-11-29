@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.14.0',
+    version: '0.15.0',
     date: 'November 28, 2026',
     tag: 'current',
+    highlights: [
+      'SEO helpers (SLIP-078): router-agnostic utils/seo exports — buildSeoMetadata (title, description, canonical, robots, Open Graph, Twitter), JSON-LD builders for Organization, WebSite, SoftwareApplication, Article, FAQPage and BreadcrumbList, sitemapXml and robotsTxt serializers — plus a JsonLd component that renders schema.org objects as an escape-safe application/ld+json script; new /docs/guides/seo covers Next.js, Inertia and React Router wiring; component count is now 125',
+      'Versioned packages: core/ai 0.15.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
+    version: '0.14.0',
+    date: 'November 28, 2026',
+    tag: 'previous',
     highlights: [
       'TimePicker rich mode: format="12h" renders a button trigger ("9:30 PM") opening a Popover of native Hour/Minute/AM-PM selects — input[type=time] cannot show AM/PM portably; new minuteStep, min and max props apply to both formats while value/onValueChange stay "HH:MM"',
       'Versioned packages: core/ai 0.14.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
