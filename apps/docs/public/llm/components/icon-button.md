@@ -6,7 +6,7 @@ Square icon-only button built on Button with a required accessible label
 > Import: `import { IconButton } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/icon-button
 > Registry: https://slipstreamui.com/registry/icon-button.json
-> Tier: atom · Package: @slipstream-ui/core@0.14.0
+> Tier: atom · Package: @slipstream-ui/core@0.15.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
