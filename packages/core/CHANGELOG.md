@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.16.0
+
+### Minor Changes
+
+- [#249](https://github.com/michaelmcshinsky/slipstream-ui/pull/249) [`b4881fe`](https://github.com/michaelmcshinsky/slipstream-ui/commit/b4881feb9854264645d153a3b652b9b4e63f12e6) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Marketing blocks III (SLIP-071): four new components — `VideoTestimonial` (aspect-video frame with native controls or custom embed, attribution and transcript slot), `AudioEmbed` (native audio controls, title and transcript slot), `TeamGrid` (responsive person cards with Avatar fallback chain, role, bio and SocialLinks) and `PricingTable` (tier cards with automatic monthly/annual toggle, highlight badge and routed CTAs). Component count is now 129.
+
 ## 0.15.0
 
 ### Minor Changes
