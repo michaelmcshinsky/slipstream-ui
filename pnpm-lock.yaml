@@ -275,8 +275,8 @@ importers:
         specifier: ^13.6.0
         version: 13.6.0
       playwright-core:
-        specifier: ^1.65.0
-        version: 1.65.0
+        specifier: ^1.65.2
+        version: 1.65.2
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -8893,12 +8893,6 @@ packages:
       confbox: 0.1.8
       mlly: 1.8.2
       pathe: 2.0.3
-    dev: true
-
-  /playwright-core@1.65.0:
-    resolution: {integrity: sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==}
-    engines: {node: '>=20'}
-    hasBin: true
     dev: true
 
   /playwright-core@1.65.2:
