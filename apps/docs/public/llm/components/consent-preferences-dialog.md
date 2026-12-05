@@ -6,7 +6,7 @@ Granular cookie-preferences dialog: one labelled Switch per category, saved thro
 > Import: `import { ConsentPreferencesDialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-preferences-dialog
 > Registry: https://slipstreamui.com/registry/consent-preferences-dialog.json
-> Tier: organism · Package: @slipstream-ui/core@0.16.0
+> Tier: organism · Package: @slipstream-ui/core@0.17.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.17.0
+
+### Minor Changes
+
+- [#275](https://github.com/michaelmcshinsky/slipstream-ui/pull/275) [`0ce16b9`](https://github.com/michaelmcshinsky/slipstream-ui/commit/0ce16b9fa09f24b1516a7f13f2223e134d8f41a1) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Consent package completion (SLIP-079): `ConsentProvider` shares one `useConsent` decision via context (`useConsentContext`), `ConsentPreferencesDialog` edits per-category toggles through `consent.set`, and `ConsentScript` injects scripts only while a category is granted. `useConsent` gains `version` (re-prompt on policy change) and a pluggable `storage` adapter. Component count is now 132.
+
 ## 0.16.0
 
 ### Minor Changes

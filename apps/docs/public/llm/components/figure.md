@@ -6,7 +6,7 @@ Semantic figure wrapper with caption and credit line
 > Import: `import { Figure } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/figure
 > Registry: https://slipstreamui.com/registry/figure.json
-> Tier: atom · Package: @slipstream-ui/core@0.16.0
+> Tier: atom · Package: @slipstream-ui/core@0.17.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

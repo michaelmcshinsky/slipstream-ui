@@ -6,7 +6,7 @@ Tinted square surface for icons with an optional corner badge
 > Import: `import { IconTile } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/icon-tile
 > Registry: https://slipstreamui.com/registry/icon-tile.json
-> Tier: atom · Package: @slipstream-ui/core@0.16.0
+> Tier: atom · Package: @slipstream-ui/core@0.17.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -2,8 +2,8 @@
   "name": "slipstream-ui",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "version": "0.16.0",
-  "releaseDate": "2026-11-28",
+  "version": "0.17.0",
+  "releaseDate": "2026-12-05",
   "count": 132,
   "counts": {
     "core": 115,
