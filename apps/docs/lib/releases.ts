@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
+    version: '0.17.0',
+    date: 'December 5, 2026',
+    tag: 'current',
+    highlights: [
+      'Consent package completion (SLIP-079): ConsentProvider shares one useConsent decision via context (useConsentContext), ConsentPreferencesDialog edits per-category toggles through consent.set with required categories locked, and ConsentScript injects scripts only while a category is granted and removes them on withdrawal; useConsent gains version (re-prompt on policy change) and a pluggable ConsentStorage adapter; component count is now 132',
+      'Versioned packages: core/ai 0.17.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
     version: '0.16.0',
     date: 'November 28, 2026',
-    tag: 'current',
+    tag: 'previous',
     highlights: [
       'Marketing blocks III (SLIP-071): four new components — VideoTestimonial (aspect-video frame with native video controls or custom embed, Avatar attribution, quote and transcript slot), AudioEmbed (native audio controls card with title, artwork slot and transcript link), TeamGrid (responsive person cards with Avatar fallback chain, role, bio and SocialLinks; member href links the identity block for router-safe navigation) and PricingTable (tier cards with monthly/annual SegmentedControl toggle, highlight ring, feature markers and linkComponent-aware CTAs); component count is now 129',
       'Versioned packages: core/ai 0.16.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
