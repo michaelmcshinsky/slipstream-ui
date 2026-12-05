@@ -39,7 +39,7 @@
     "@slipstream-ui/typescript-config": "workspace:*",
     "@slipstream-ui/vitest-config": "workspace:*",
     "@types/node": "^20.10.0",
-    "eslint": "^10.16.0",
+    "eslint": "^8.57.1",
     "jsdom": "^31.0.1",
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",

@@ -17,6 +17,10 @@ updates:
         versions: [">=7.0.0"]
       - dependency-name: "@prisma/client"
         versions: [">=7.0.0"]
+      # ESLint 10 removed eslintrc support; every package still uses
+      # .eslintrc.*. Needs a flat-config migration first.
+      - dependency-name: "eslint"
+        versions: [">=10.0.0"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
