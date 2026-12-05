@@ -13,6 +13,11 @@ depends_on: []
 consent-gated script loading. Getting the order wrong leaks analytics before
 consent.
 
+**Status: Done (2026-12-05).** ConsentBanner + useConsent shipped earlier
+(PR #230); this completes the package via PR #275 — ConsentProvider +
+useConsentContext, ConsentPreferencesDialog, ConsentScript, and
+useConsent version/storage options. Component count 129 -> 132.
+
 **Scope.**
 - `ConsentProvider` (categories, version, expiry, storage adapter).
 - `CookieBanner` (accept/reject/manage, accessible dialog semantics).
@@ -21,10 +26,10 @@ consent.
 
 **Acceptance criteria**
 
-- [ ] No script loads before consent.
-- [ ] Consent is versioned and re-prompted when the version changes.
-- [ ] Banner and preferences are keyboard operable and screen-reader labelled.
-- [ ] Storage is pluggable (cookie/localStorage) and documented.
-- [ ] Manifests, tests, axe, docs, registry/LLM output.
+- [x] No script loads before consent.
+- [x] Consent is versioned and re-prompted when the version changes.
+- [x] Banner and preferences are keyboard operable and screen-reader labelled.
+- [x] Storage is pluggable (cookie/localStorage) and documented.
+- [x] Manifests, tests, axe, docs, registry/LLM output.
 
 **Out of scope.** A specific analytics vendor.
