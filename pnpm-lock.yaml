@@ -68,9 +68,11 @@ overrides:
   '@modelcontextprotocol/sdk@>=1.6.0 <1.32.0': '>=1.32.0'
   '@vitest/mocker@>=2.1.0-beta.7 <4.1.12': '>=4.1.12'
   '@types/react': ^19.0.0
-  minimatch@<11.0.1: '>=11.0.1'
+  minimatch@<11.0.1: ^11.0.8
   minimatch@>=11.0.0 <11.0.8: ^11.0.8
   cross-spawn@>=7.0.0 <7.1.1: ^7.1.2
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  terser@>=5.0.0 <5.51.3: ^5.51.3
   next@>=10.0.0 <=15.5.27: '>=15.5.28'
   next@>=13.0.0 <=15.5.27: '>=15.5.28'
   ip-address@<=10.7.3: '>=10.7.4'
@@ -85,7 +87,8 @@ overrides:
   next@>=16.3.0 <16.4.6: '>=16.4.6'
   hono@<4.13.16: '>=4.13.16'
   '@hono/node-server@>=2.0.0 <2.1.6': '>=2.1.6'
-  glob@>=9.0.0 <14.0.2: '>=14.0.3'
+  glob@>=9.0.0 <14.0.2: ^14.0.6
+  glob@>=14.0.0 <15.0.0: ^14.0.6
   '@types/node': ^22.0.0
 
 patchedDependencies:
@@ -2954,7 +2957,7 @@ packages:
   /@next/eslint-plugin-next@14.2.35:
     resolution: {integrity: sha512-Jw9A3ICz2183qSsqwi7fgq4SBPiNfmOLmTPXKvlnzstUwyvBrtySiY+8RXJweNAs9KThb1+bYhZh9XWcNOr2zQ==}
     dependencies:
-      glob: 14.0.3
+      glob: 14.0.7
     dev: true
 
   /@next/swc-darwin-arm64@16.4.6:
@@ -3026,7 +3029,7 @@ packages:
     engines: {node: '>=18.0.0'}
     dependencies:
       '@node-minify/utils': 9.0.1
-      glob: 14.0.3
+      glob: 14.0.7
       mkdirp: 3.0.1
     dev: true
 
@@ -3035,7 +3038,7 @@ packages:
     engines: {node: '>=18.0.0'}
     dependencies:
       '@node-minify/utils': 9.0.1
-      terser: 5.36.0
+      terser: 5.51.4
     dev: true
 
   /@node-minify/utils@9.0.1:
@@ -3119,7 +3122,7 @@ packages:
       cloudflare: 4.5.0
       comment-json: 4.6.2
       enquirer: 2.4.1
-      glob: 14.0.3
+      glob: 14.0.7
       next: 16.4.6(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.5)(react-dom@19.3.1)(react@19.3.1)
       ts-tqdm: 0.8.6
       wrangler: 4.170.0(@types/node@22.20.5)(vitest@5.0.5)
@@ -4050,7 +4053,7 @@ packages:
     dependencies:
       '@sentry/core': 11.10.0
       dotenv: 17.4.2
-      glob: 14.0.3
+      glob: 14.0.7
       magic-string: 1.4.5
       oxc-parser: 0.152.0
       sentry: 0.45.0
@@ -6547,7 +6550,7 @@ packages:
       estraverse: 5.3.0
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
-      minimatch: 11.0.3
+      minimatch: 11.0.10
       object.entries: 1.1.9
       object.fromentries: 2.0.8
       object.values: 1.2.1
@@ -6986,8 +6989,8 @@ packages:
     dependencies:
       is-glob: 4.0.3
 
-  /glob@14.0.3:
-    resolution: {integrity: sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==}
+  /glob@14.0.7:
+    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
     engines: {node: 18 || 20 || >=22}
     dependencies:
       minimatch: 11.0.10
@@ -8411,7 +8414,7 @@ packages:
       sharp: 0.35.5(@types/node@22.20.5)
       undici: 7.30.2
       workerd: 1.20261129.1
-      ws: 8.21.0
+      ws: 8.23.1
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
       - '@types/node'
@@ -8422,13 +8425,6 @@ packages:
   /minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.2
-
-  /minimatch@11.0.3:
-    resolution: {integrity: sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==}
-    engines: {node: 18 || 20 || >=22}
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2
@@ -9048,7 +9044,7 @@ packages:
       devtools-protocol: 0.0.1704951
       typed-query-selector: 2.12.3
       webdriver-bidi-protocol: 1.0.1
-      ws: 8.22.1
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -9962,8 +9958,8 @@ packages:
       - tsx
       - yaml
 
-  /terser@5.36.0:
-    resolution: {integrity: sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==}
+  /terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
     dependencies:
@@ -10426,7 +10422,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: ^5.51.3
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -10480,7 +10476,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: ^5.51.3
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -10887,21 +10883,8 @@ packages:
       signal-exit: 4.1.0
     dev: true
 
-  /ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-    dev: true
-
-  /ws@8.22.1:
-    resolution: {integrity: sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==}
+  /ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
