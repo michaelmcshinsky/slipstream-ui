@@ -2,6 +2,37 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
 
+# Public media and images. Unlike `/_next/static` these names are not
+# content-hashed, so the TTL stays short: a replaced asset propagates within
+# the hour and stale-while-revalidate covers repeat views in between.
+# Cloudflare _headers has no extension wildcards, so each file is listed.
+/avatar.jpg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/ballroom.jpg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/cover.jpg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/demo-beep.wav
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/example.svg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/images/*
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/logo.svg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/northwind.svg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/og.png
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/placeholder.svg
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/slipstream-banner-2.png
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/slipstream-lockup-dark.png
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/slipstream-lockup.png
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+
 # Agent-facing corpus. Plain text and markdown, cached for an hour so a
 # regeneration is visible without a hard refresh.
 /llms.txt

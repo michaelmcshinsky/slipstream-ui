@@ -173,6 +173,11 @@ describe('edgeCacheFetch', () => {
     const first = await edgeCacheFetch(request('/docs'), ctx, render, OPTIONS);
     expect(await first.text()).toBe('<html>docs</html>');
     expect(first.headers.get(CACHE_STATUS_HEADER)).toBeNull();
+    // The live response drops Next's `private, no-store` for a bounded public
+    // window so repeat anonymous views do not refetch the document.
+    expect(first.headers.get('cache-control')).toBe(
+      'public, max-age=60, stale-while-revalidate=300',
+    );
 
     await settle();
     expect(cache.put).toHaveBeenCalledTimes(1);
@@ -204,6 +209,21 @@ describe('edgeCacheFetch', () => {
     expect(localised.headers.get(CACHE_STATUS_HEADER)).toBeNull();
     expect(render).toHaveBeenCalledTimes(2);
     expect(cache.match).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the framework cache-control alone for bypassed requests', async () => {
+    installCache();
+    const { ctx } = context();
+    const render = vi.fn(async () => new Response('<html>docs</html>', { headers: PRIVATE_HTML }));
+
+    const response = await edgeCacheFetch(
+      request('/docs', { headers: { cookie: 'slipstream-locale=de' } }),
+      ctx,
+      render,
+      OPTIONS,
+    );
+
+    expect(response.headers.get('cache-control')).toContain('no-store');
   });
 
   it('does not store when allowPrivateResponses is off', async () => {

@@ -36,6 +36,22 @@ export const CACHE_VERSION = "1";
 /** Marks a response served from the cache. Absent means a pass-through render. */
 export const CACHE_STATUS_HEADER = "x-edge-cache";
 
+/**
+ * Browser freshness window applied to the live response on a cache miss.
+ *
+ * Next marks every docs page `private, no-cache, no-store` because SSR reads
+ * the locale cookie. Requests that reach the store path have already been
+ * proven anonymous (no locale/session cookie, no RSC headers), so a short
+ * public window is safe: any later personalised request bypasses before this
+ * code runs. The edge cache itself already serves HTML up to `ttlSeconds`
+ * plus `stale-while-revalidate` old, so 60s of browser freshness is strictly
+ * fresher than what anonymous visitors already receive. It still cuts repeat
+ * document fetches within a session, which the traffic export shows as
+ * multi-request bursts per visitor.
+ */
+const LIVE_MAX_AGE_SECONDS = 60;
+const LIVE_STALE_WHILE_REVALIDATE_SECONDS = 300;
+
 /** Query parameters that never change the rendered page. */
 const TRACKING_PARAMS = new Set([
   "fbclid",
@@ -264,5 +280,20 @@ export async function edgeCacheFetch(
 
   const stored = sanitizeForCache(response.clone(), options.ttlSeconds);
   ctx.waitUntil(cache.put(key, stored).catch(() => undefined));
-  return response;
+
+  // The live response keeps Next's `private, no-store` header, which tells
+  // every downstream cache (browser, corporate proxy, CDN) to refetch on
+  // every navigation even though the render is anonymous and already shared
+  // through the edge cache. Replace it with a bounded public window; requests
+  // that could produce personalised HTML never reach this point.
+  const liveHeaders = new Headers(response.headers);
+  liveHeaders.set(
+    "cache-control",
+    `public, max-age=${LIVE_MAX_AGE_SECONDS}, stale-while-revalidate=${LIVE_STALE_WHILE_REVALIDATE_SECONDS}`,
+  );
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: liveHeaders,
+  });
 }
