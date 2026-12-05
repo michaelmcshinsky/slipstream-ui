@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.16.0",
   "releaseDate": "2026-11-28",
-  "count": 129,
+  "count": 132,
   "counts": {
-    "core": 112,
+    "core": 115,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -264,6 +264,33 @@
       "description": "Styled cookie/consent banner: fixed bottom bar with accept, decline and an optional manage-preferences action. Pair it with the headless useConsent hook so the decision persists per-purpose in localStorage.",
       "docs": "https://slipstreamui.com/docs/components/consent-banner",
       "registry": "/registry/consent-banner.json"
+    },
+    {
+      "id": "consent-preferences-dialog",
+      "name": "ConsentPreferencesDialog",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Granular cookie-preferences dialog: one labelled Switch per category, saved through the nearest ConsentProvider via consent.set. Required categories render checked and disabled. Open it from a footer 'Cookie settings' link or the banner's manage action.",
+      "docs": "https://slipstreamui.com/docs/components/consent-preferences-dialog",
+      "registry": "/registry/consent-preferences-dialog.json"
+    },
+    {
+      "id": "consent-provider",
+      "name": "ConsentProvider",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "React context provider that shares a single useConsent decision across the tree so ConsentBanner, ConsentPreferencesDialog, ConsentScript and consumer code all read the same stored choice. Accepts every useConsent option including version (re-prompt on policy change) and a pluggable storage adapter.",
+      "docs": "https://slipstreamui.com/docs/components/consent-provider",
+      "registry": "/registry/consent-provider.json"
+    },
+    {
+      "id": "consent-script",
+      "name": "ConsentScript",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Consent-gated script loader: injects an external <script src> or inline code into document.head only while the given category is granted via ConsentProvider, and removes it again if consent is withdrawn. Renders nothing.",
+      "docs": "https://slipstreamui.com/docs/components/consent-script",
+      "registry": "/registry/consent-script.json"
     },
     {
       "id": "contact-strip",

@@ -4,8 +4,8 @@
   "releaseDate": "2026-11-28",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 129,
-  "edgeCount": 507,
+  "nodeCount": 132,
+  "edgeCount": 525,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -203,6 +203,27 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/consent-banner"
+    },
+    {
+      "id": "consent-preferences-dialog",
+      "name": "ConsentPreferencesDialog",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/consent-preferences-dialog"
+    },
+    {
+      "id": "consent-provider",
+      "name": "ConsentProvider",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/consent-provider"
+    },
+    {
+      "id": "consent-script",
+      "name": "ConsentScript",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/consent-script"
     },
     {
       "id": "contact-strip",
@@ -1352,6 +1373,96 @@
       "from": "consent-banner",
       "to": "site-footer",
       "type": "composition"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "consent-banner",
+      "type": "composition"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "consent-banner",
+      "type": "related"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "consent-provider",
+      "type": "composition"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "consent-provider",
+      "type": "related"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "dialog",
+      "type": "related"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "switch",
+      "type": "composition"
+    },
+    {
+      "from": "consent-preferences-dialog",
+      "to": "switch",
+      "type": "related"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-banner",
+      "type": "composition"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-banner",
+      "type": "related"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-preferences-dialog",
+      "type": "composition"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-preferences-dialog",
+      "type": "related"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-script",
+      "type": "composition"
+    },
+    {
+      "from": "consent-provider",
+      "to": "consent-script",
+      "type": "related"
+    },
+    {
+      "from": "consent-script",
+      "to": "consent-banner",
+      "type": "composition"
+    },
+    {
+      "from": "consent-script",
+      "to": "consent-banner",
+      "type": "related"
+    },
+    {
+      "from": "consent-script",
+      "to": "consent-preferences-dialog",
+      "type": "related"
+    },
+    {
+      "from": "consent-script",
+      "to": "consent-provider",
+      "type": "composition"
+    },
+    {
+      "from": "consent-script",
+      "to": "consent-provider",
+      "type": "related"
     },
     {
       "from": "contact-strip",

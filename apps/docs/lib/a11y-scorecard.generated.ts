@@ -315,6 +315,39 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/consent-banner.md"
     },
     {
+      "id": "consent-preferences-dialog",
+      "name": "ConsentPreferencesDialog",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "consent-preferences-dialog",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/consent-preferences-dialog",
+      "manifest": "/llm/components/consent-preferences-dialog.md"
+    },
+    {
+      "id": "consent-provider",
+      "name": "ConsentProvider",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "consent-provider",
+      "axe": true,
+      "interaction": false,
+      "notes": 1,
+      "docs": "/docs/components/consent-provider",
+      "manifest": "/llm/components/consent-provider.md"
+    },
+    {
+      "id": "consent-script",
+      "name": "ConsentScript",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "consent-script",
+      "axe": true,
+      "interaction": false,
+      "notes": 1,
+      "docs": "/docs/components/consent-script",
+      "manifest": "/llm/components/consent-script.md"
+    },
+    {
       "id": "contact-strip",
       "name": "ContactStrip",
       "package": "@slipstream-ui/core",
@@ -1427,10 +1460,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 129,
-    "withAxe": 129,
-    "withInteraction": 48,
-    "withNotes": 129,
-    "totalNotes": 285
+    "total": 132,
+    "withAxe": 132,
+    "withInteraction": 49,
+    "withNotes": 132,
+    "totalNotes": 290
   }
 };

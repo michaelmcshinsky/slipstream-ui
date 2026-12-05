@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.16.0 (2026-11-28) · manifest schema v1 · manifest v1
-> 129 components: 112 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 132 components: 115 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 129 components, each shipping a
+The AI-first React component library. 132 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 112
+## Core components (@slipstream-ui/core) — 115
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -40,6 +40,9 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [ComparisonTable](https://slipstreamui.com/llm/components/comparison-table.md) — Marketing comparison table with check/dash boolean cells, a highlighted column and responsive overflow.
 - [ConfirmDialog](https://slipstreamui.com/llm/components/confirm-dialog.md) — Accessible confirmation dialog with async pending state, destructive variant and cancellable actions, built on Dialog.
 - [ConsentBanner](https://slipstreamui.com/llm/components/consent-banner.md) — Styled cookie/consent banner: fixed bottom bar with accept, decline and an optional manage-preferences action. Pair it with the headless useConsent hook so the decision persists per-purpose in localStorage.
+- [ConsentPreferencesDialog](https://slipstreamui.com/llm/components/consent-preferences-dialog.md) — Granular cookie-preferences dialog: one labelled Switch per category, saved through the nearest ConsentProvider via consent.set. Required categories render checked and disabled. Open it from a footer 'Cookie settings' link or the banner's manage action.
+- [ConsentProvider](https://slipstreamui.com/llm/components/consent-provider.md) — React context provider that shares a single useConsent decision across the tree so ConsentBanner, ConsentPreferencesDialog, ConsentScript and consumer code all read the same stored choice. Accepts every useConsent option including version (re-prompt on policy change) and a pluggable storage adapter.
+- [ConsentScript](https://slipstreamui.com/llm/components/consent-script.md) — Consent-gated script loader: injects an external <script src> or inline code into document.head only while the given category is granted via ConsentProvider, and removes it again if consent is withdrawn. Renders nothing.
 - [ContactStrip](https://slipstreamui.com/llm/components/contact-strip.md) — Compact labelled contact rows with optional icons and links.
 - [Container](https://slipstreamui.com/llm/components/container.md) — Centered, width-constrained page container with shared gutters and four width presets.
 - [CoverImage](https://slipstreamui.com/llm/components/cover-image.md) — Fixed-aspect media cover that shows the image when present and a deterministic seed-derived token gradient when the entity has no art.
@@ -2250,6 +2253,254 @@ useEffect(() => {
   <SiteFooter contact={<button onClick={consent.clear}>Cookie settings</button>} />
   ```
 - Related: Alert, Dialog, Button
+
+---
+
+# ConsentPreferencesDialog
+
+Granular cookie-preferences dialog: one labelled Switch per category, saved through the nearest ConsentProvider via consent.set. Required categories render checked and disabled. Open it from a footer 'Cookie settings' link or the banner's manage action.
+
+> Component ID: `consent-preferences-dialog`
+> Import: `import { ConsentPreferencesDialog } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/consent-preferences-dialog
+> Registry: https://slipstreamui.com/registry/consent-preferences-dialog.json
+> Tier: organism · Package: @slipstream-ui/core@0.16.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+GDPR-style consent requires letting visitors adjust each category after an initial choice. The dialog owns the per-category editing UX (draft state re-seeded on open, required categories locked) while ConsentProvider owns persistence, so reopening always reflects the stored decision.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| open | `boolean` | — | yes | Whether the dialog is visible. |
+| onOpenChange | `(open: boolean) => void` | — | yes | Called when the dialog requests open/close (Escape, backdrop, Cancel, Save). |
+| categories | `readonly ConsentCategory[]` | — | yes | Consent categories shown as toggles; each id must match a purposes entry on ConsentProvider. |
+| title | `string` | `'Cookie preferences'` | no | Dialog heading. |
+| description | `string` | `Explains the choices and that necessary cookies are always on.` | no | Dialog description under the title. |
+| saveLabel | `ReactNode` | `'Save preferences'` | no | Save button label. |
+
+## Examples
+
+### Categories matching the provider purposes
+
+Category ids must match the provider's purposes or the toggle writes a purpose the store ignores.
+
+```tsx
+const categories = [
+  { id: 'necessary', label: 'Necessary', required: true },
+  { id: 'analytics', label: 'Analytics', description: 'Usage statistics.' },
+  { id: 'marketing', label: 'Marketing', description: 'Personalised ads.' },
+];
+
+<ConsentProvider purposes={['necessary', 'analytics', 'marketing']}>
+  <ConsentPreferencesDialog open={open} onOpenChange={setOpen} categories={categories} />
+</ConsentProvider>
+```
+
+### Re-open from a footer link
+
+Standard pattern: a persistent footer link re-opens preferences after the initial decision.
+
+```tsx
+<button type="button" onClick={() => setPrefsOpen(true)}>
+  Cookie settings
+</button>
+```
+
+## Anti-patterns
+
+- **Don't use category ids the provider doesn't know** — consent.set only persists purposes declared on ConsentProvider; unknown ids are dropped silently. Keep categories and purposes in sync.
+- **Don't make every category required** — Required categories render checked and disabled — marking optional tracking as required is a dark pattern and likely unlawful under GDPR/ePrivacy.
+
+## Accessibility
+
+- **Dialog semantics**: Built on Dialog: role=dialog, labelled by title/description, focus trapped, Escape and backdrop close
+- **Switch labelling**: Each Switch is aria-labelledby its category label; required switches are disabled
+- **Draft isolation**: Changes stay local until Save; Cancel discards them, so visitors can explore without committing
+
+## Composition
+
+- Compose with **ConsentProvider** — Must be inside the provider; reads and writes the shared decision via useConsentContext
+  
+  ```tsx
+  <ConsentProvider purposes={PURPOSE_IDS}>...<ConsentPreferencesDialog .../></ConsentProvider>
+  ```
+- Compose with **ConsentBanner** — The banner's manage action typically opens this dialog
+  
+  ```tsx
+  <ConsentBanner onManage={() => setPrefsOpen(true)} ... />
+  ```
+- Compose with **Switch** — Renders each category toggle with role=switch and aria-checked
+  
+  ```tsx
+  <Switch checked={draft[id]} onCheckedChange={...} aria-labelledby={...} />
+  ```
+- Related: ConsentProvider, ConsentBanner, Dialog, Switch
+
+---
+
+# ConsentProvider
+
+React context provider that shares a single useConsent decision across the tree so ConsentBanner, ConsentPreferencesDialog, ConsentScript and consumer code all read the same stored choice. Accepts every useConsent option including version (re-prompt on policy change) and a pluggable storage adapter.
+
+> Component ID: `consent-provider`
+> Import: `import { ConsentProvider } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/consent-provider
+> Registry: https://slipstreamui.com/registry/consent-provider.json
+> Tier: molecule · Package: @slipstream-ui/core@0.16.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Cookie consent needs one source of truth: the banner writes a decision, gated scripts read it, and a preferences dialog edits it. ConsentProvider holds that decision in context so components never duplicate storage keys or drift apart; standalone useConsent remains available for provider-free setups.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| children | `ReactNode` | — | no | Application tree that consumes the consent context. |
+| storageKey | `string` | `'slipstream-consent'` | no | Storage key for the persisted decision. |
+| purposes | `readonly string[]` | `['analytics']` | no | Consent purposes persisted as booleans, e.g. ['necessary', 'analytics', 'marketing']. |
+| maxAgeMs | `number` | `180 days in ms` | no | How long a stored decision stays valid before the visitor is re-prompted. |
+| version | `string` | — | no | Consent-policy version; a stored decision written under a different version is treated as undecided. |
+| storage | `ConsentStorage` | — | no | Pluggable persistence adapter (getItem/setItem/removeItem); defaults to window.localStorage. |
+
+## Examples
+
+### Wrap the app once
+
+One provider near the root; every consent-aware component reads the same decision.
+
+```tsx
+<ConsentProvider
+  purposes={['necessary', 'analytics', 'marketing']}
+  version="2026-12"
+>
+  <App />
+</ConsentProvider>
+```
+
+### Read the decision anywhere
+
+useConsentContext returns the same Consent object the provider created.
+
+```tsx
+const consent = useConsentContext();
+
+{consent.preferences?.analytics && <AnalyticsTracker />}
+{!consent.decided && <ConsentBanner onAccept={...} onDecline={...} />}
+<ConsentScript category="analytics" src="/analytics.js" />
+```
+
+## Anti-patterns
+
+- **Don't nest providers with different keys** — Components read the nearest provider. Two providers with different storageKeys or purposes produce inconsistent consent state; use one provider per storage key.
+- **Don't call useConsentContext outside the provider** — The hook throws a descriptive error outside ConsentProvider. For provider-free usage, call the standalone useConsent hook instead.
+
+## Accessibility
+
+- **No UI of its own**: Renders children only; all accessibility lives in the consuming components
+
+## Composition
+
+- Compose with **ConsentBanner** — Presentational banner wired to the provider's decision via useConsentContext or manual useConsent
+  
+  ```tsx
+  const consent = useConsentContext(); <ConsentBanner onAccept={() => consent.setAll(true)} ... />
+  ```
+- Compose with **ConsentPreferencesDialog** — Edits per-category preferences through consent.set
+  
+  ```tsx
+  <ConsentPreferencesDialog open={open} onOpenChange={setOpen} categories={categories} />
+  ```
+- Compose with **ConsentScript** — Injects scripts only while the matching category is granted
+  
+  ```tsx
+  <ConsentScript category="analytics" src="https://example.com/a.js" />
+  ```
+- Related: ConsentBanner, ConsentPreferencesDialog, ConsentScript
+
+---
+
+# ConsentScript
+
+Consent-gated script loader: injects an external <script src> or inline code into document.head only while the given category is granted via ConsentProvider, and removes it again if consent is withdrawn. Renders nothing.
+
+> Component ID: `consent-script`
+> Import: `import { ConsentScript } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/consent-script
+> Registry: https://slipstreamui.com/registry/consent-script.json
+> Tier: atom · Package: @slipstream-ui/core@0.16.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Analytics and marketing tags must never load before consent — and should unload when it is withdrawn. ConsentScript owns that lifecycle (inject on grant, remove on revoke, dedupe by id) so consumers don't hand-roll effect timing against the consent state.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| category | `string` | — | yes | Purpose/category id that must be granted; must match a purposes entry on ConsentProvider. |
+| src | `string` | — | no | External script URL. Mutually exclusive with code. |
+| code | `string` | — | no | Inline script source. Mutually exclusive with src. |
+| id | `string` | — | no | id attribute on the injected element; also dedupes — an existing element with this id is left alone. |
+| async | `boolean` | `true` | no | async attribute for external scripts. |
+| onError | `() => void` | — | no | Called when an external script fails to load. |
+
+## Examples
+
+### Gate an analytics tag
+
+Nothing loads until the visitor grants analytics; revoking consent removes the element.
+
+```tsx
+<ConsentProvider purposes={['analytics', 'marketing']}>
+  <ConsentScript
+    category="analytics"
+    src="https://example.com/analytics.js"
+    id="analytics"
+  />
+</ConsentProvider>
+```
+
+### Inline bootstrap snippet
+
+code is injected as the script's textContent for small inline snippets.
+
+```tsx
+<ConsentScript
+  category="marketing"
+  id="marketing-boot"
+  code="window.dataLayer = window.dataLayer || [];"
+/>
+```
+
+## Anti-patterns
+
+- **Don't render the script tag yourself** — A plain <script> in JSX fires regardless of consent state (and SSR markup can't be gated client-side). ConsentScript is the only safe path inside the provider.
+- **Don't pass both src and code** — src wins when both are set — the loader ignores code. Pick one contract per script.
+
+## Accessibility
+
+- **No UI**: Renders null; the injected script is not perceivable content
+
+## Composition
+
+- Compose with **ConsentProvider** — Must be inside the provider; reads the shared decision via useConsentContext
+  
+  ```tsx
+  <ConsentProvider purposes={['analytics']}>...<ConsentScript .../></ConsentProvider>
+  ```
+- Compose with **ConsentBanner** — The banner's accept/decline decisions gate whether scripts inject
+  
+  ```tsx
+  <ConsentBanner onAccept={() => consent.setAll(true)} onDecline={() => consent.setAll(false)} />
+  ```
+- Related: ConsentProvider, ConsentBanner, ConsentPreferencesDialog
 
 ---
 

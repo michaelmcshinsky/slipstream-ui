@@ -220,6 +220,9 @@ export const NAV_SECTIONS: NavSection[] = [
           { href: '/docs/components/skeleton', label: 'Skeleton' },
           { href: '/docs/components/tooltip', label: 'Tooltip' },
           { href: '/docs/components/consent-banner', label: 'ConsentBanner' },
+          { href: '/docs/components/consent-provider', label: 'ConsentProvider' },
+          { href: '/docs/components/consent-preferences-dialog', label: 'ConsentPreferencesDialog' },
+          { href: '/docs/components/consent-script', label: 'ConsentScript' },
         ],
       },
       {
