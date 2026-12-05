@@ -1,0 +1,117 @@
+{
+  "id": "consent-preferences-dialog",
+  "name": "ConsentPreferencesDialog",
+  "tier": "organism",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.16.0",
+  "sourceDir": "consent-preferences-dialog",
+  "exportName": "ConsentPreferencesDialog",
+  "description": "Granular cookie-preferences dialog: one labelled Switch per category, saved through the nearest ConsentProvider via consent.set. Required categories render checked and disabled. Open it from a footer 'Cookie settings' link or the banner's manage action.",
+  "designIntent": "GDPR-style consent requires letting visitors adjust each category after an initial choice. The dialog owns the per-category editing UX (draft state re-seeded on open, required categories locked) while ConsentProvider owns persistence, so reopening always reflects the stored decision.",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the dialog is visible."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": "Called when the dialog requests open/close (Escape, backdrop, Cancel, Save)."
+    },
+    {
+      "name": "categories",
+      "type": "readonly ConsentCategory[]",
+      "required": true,
+      "description": "Consent categories shown as toggles; each id must match a purposes entry on ConsentProvider."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Cookie preferences'",
+      "description": "Dialog heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Explains the choices and that necessary cookies are always on.",
+      "description": "Dialog description under the title."
+    },
+    {
+      "name": "saveLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Save preferences'",
+      "description": "Save button label."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Categories matching the provider purposes",
+      "code": "const categories = [\n  { id: 'necessary', label: 'Necessary', required: true },\n  { id: 'analytics', label: 'Analytics', description: 'Usage statistics.' },\n  { id: 'marketing', label: 'Marketing', description: 'Personalised ads.' },\n];\n\n<ConsentProvider purposes={['necessary', 'analytics', 'marketing']}>\n  <ConsentPreferencesDialog open={open} onOpenChange={setOpen} categories={categories} />\n</ConsentProvider>",
+      "description": "Category ids must match the provider's purposes or the toggle writes a purpose the store ignores."
+    },
+    {
+      "title": "Re-open from a footer link",
+      "code": "<button type=\"button\" onClick={() => setPrefsOpen(true)}>\n  Cookie settings\n</button>",
+      "description": "Standard pattern: a persistent footer link re-opens preferences after the initial decision."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use category ids the provider doesn't know",
+      "explanation": "consent.set only persists purposes declared on ConsentProvider; unknown ids are dropped silently. Keep categories and purposes in sync.",
+      "example": "// Avoid\npurposes={['analytics']} + categories={[{ id: 'marketing', ... }]}\n// Prefer\nShare one constant: const PURPOSES = ['analytics', 'marketing'] as const;"
+    },
+    {
+      "title": "Don't make every category required",
+      "explanation": "Required categories render checked and disabled — marking optional tracking as required is a dark pattern and likely unlawful under GDPR/ePrivacy.",
+      "example": "// Avoid\n{ id: 'analytics', label: 'Analytics', required: true }\n// Prefer\nReserve required for strictly necessary storage."
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Dialog semantics",
+      "implementation": "Built on Dialog: role=dialog, labelled by title/description, focus trapped, Escape and backdrop close",
+      "userRequirements": "Localize title, description, category labels and saveLabel"
+    },
+    {
+      "feature": "Switch labelling",
+      "implementation": "Each Switch is aria-labelledby its category label; required switches are disabled",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Draft isolation",
+      "implementation": "Changes stay local until Save; Cancel discards them, so visitors can explore without committing",
+      "userRequirements": "None"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "ConsentProvider",
+      "relationship": "Must be inside the provider; reads and writes the shared decision via useConsentContext",
+      "example": "<ConsentProvider purposes={PURPOSE_IDS}>...<ConsentPreferencesDialog .../></ConsentProvider>"
+    },
+    {
+      "component": "ConsentBanner",
+      "relationship": "The banner's manage action typically opens this dialog",
+      "example": "<ConsentBanner onManage={() => setPrefsOpen(true)} ... />"
+    },
+    {
+      "component": "Switch",
+      "relationship": "Renders each category toggle with role=switch and aria-checked",
+      "example": "<Switch checked={draft[id]} onCheckedChange={...} aria-labelledby={...} />"
+    }
+  ],
+  "relatedComponents": [
+    "ConsentProvider",
+    "ConsentBanner",
+    "Dialog",
+    "Switch"
+  ]
+}

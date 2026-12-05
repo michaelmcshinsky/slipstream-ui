@@ -6,8 +6,19 @@ import * as React from 'react';
  */
 export type ConsentPreferences = Record<string, boolean>;
 
+/**
+ * Minimal storage contract for consent decisions. Defaults to
+ * `window.localStorage`; pass a cookie-backed or memory adapter to
+ * `useConsent`/`ConsentProvider` for other persistence strategies.
+ */
+export type ConsentStorage = {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+};
+
 export type UseConsentOptions = {
-  /** localStorage key for the stored decision. Default 'slipstream-consent'. */
+  /** Storage key for the stored decision. Default 'slipstream-consent'. */
   storageKey?: string;
   /** Consent purposes persisted as booleans. Default ['analytics']. */
   purposes?: readonly string[];
@@ -16,6 +27,13 @@ export type UseConsentOptions = {
    * again. Default 180 days (common EU consent-refresh guidance).
    */
   maxAgeMs?: number;
+  /**
+   * Consent-policy version. When set, a stored decision written under a
+   * different version is treated as undecided, re-prompting the visitor.
+   */
+  version?: string;
+  /** Pluggable persistence. Defaults to `window.localStorage`. */
+  storage?: ConsentStorage;
 };
 
 export type Consent = {
@@ -40,7 +58,13 @@ export const CONSENT_CHANGE_EVENT = 'slipstream:consent-change';
 
 type ConsentChangeDetail = { storageKey: string; preferences: ConsentPreferences | null };
 
-type StoredConsent = { p?: unknown; at?: unknown };
+type StoredConsent = { p?: unknown; at?: unknown; v?: unknown };
+
+const defaultStorage: ConsentStorage = {
+  getItem: (key) => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: (key) => window.localStorage.removeItem(key),
+};
 
 function isPurposeMap(value: unknown, purposes: readonly string[]): value is ConsentPreferences {
   if (typeof value !== 'object' || value === null) return false;
@@ -49,18 +73,21 @@ function isPurposeMap(value: unknown, purposes: readonly string[]): value is Con
 }
 
 function readStored(
+  storage: ConsentStorage,
   storageKey: string,
   purposes: readonly string[],
-  maxAgeMs: number
+  maxAgeMs: number,
+  version: string | undefined
 ): ConsentPreferences | null {
   try {
-    const raw = window.localStorage.getItem(storageKey);
+    const raw = storage.getItem(storageKey);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null) return null;
-    const { p, at } = parsed as StoredConsent;
+    const { p, at, v } = parsed as StoredConsent;
     if (typeof at !== 'number' || !Number.isFinite(at)) return null;
     if (Date.now() - at >= maxAgeMs) return null;
+    if (version !== undefined && v !== version) return null;
     if (!isPurposeMap(p, purposes)) return null;
     const preferences: ConsentPreferences = {};
     for (const purpose of purposes) preferences[purpose] = p[purpose];
@@ -70,9 +97,17 @@ function readStored(
   }
 }
 
-function writeStored(storageKey: string, preferences: ConsentPreferences): void {
+function writeStored(
+  storage: ConsentStorage,
+  storageKey: string,
+  preferences: ConsentPreferences,
+  version: string | undefined
+): void {
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify({ p: preferences, at: Date.now() }));
+    storage.setItem(
+      storageKey,
+      JSON.stringify(version === undefined ? { p: preferences, at: Date.now() } : { p: preferences, at: Date.now(), v: version })
+    );
   } catch {
     /* storage blocked — consent simply isn't persisted */
   }
@@ -83,9 +118,9 @@ function writeStored(storageKey: string, preferences: ConsentPreferences): void 
   );
 }
 
-function clearStored(storageKey: string): void {
+function clearStored(storage: ConsentStorage, storageKey: string): void {
   try {
-    window.localStorage.removeItem(storageKey);
+    storage.removeItem(storageKey);
   } catch {
     /* storage blocked — nothing to clear */
   }
@@ -111,17 +146,22 @@ export function useConsent({
   storageKey = DEFAULT_STORAGE_KEY,
   purposes = DEFAULT_PURPOSES,
   maxAgeMs = DEFAULT_MAX_AGE_MS,
+  version,
+  storage,
 }: UseConsentOptions = {}): Consent {
   const [preferences, setPreferences] = React.useState<ConsentPreferences | null>(null);
   // Callbacks stay referentially stable while always seeing the latest
-  // purposes array, which consumers often pass inline.
-  const purposesRef = React.useRef(purposes);
-  purposesRef.current = purposes;
+  // options, which consumers often pass inline.
+  const optionsRef = React.useRef({ purposes, maxAgeMs, version, storage });
+  optionsRef.current = { purposes, maxAgeMs, version, storage };
   const purposesKey = purposes.join('');
 
   React.useEffect(() => {
-    const active = purposesRef.current;
-    const sync = () => setPreferences(readStored(storageKey, active, maxAgeMs));
+    const { purposes: active, maxAgeMs: maxAge, version: consentVersion, storage: store } =
+      optionsRef.current;
+    const activeStorage = store ?? defaultStorage;
+    const sync = () =>
+      setPreferences(readStored(activeStorage, storageKey, active, maxAge, consentVersion));
     sync();
     const onChange = (event: Event) => {
       const detail = (event as CustomEvent<ConsentChangeDetail>).detail;
@@ -138,13 +178,14 @@ export function useConsent({
       window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onStorage);
     };
-  }, [storageKey, maxAgeMs, purposesKey]);
+  }, [storageKey, maxAgeMs, version, purposesKey]);
 
   const setAll = React.useCallback(
     (allowed: boolean) => {
+      const { purposes: active, version: consentVersion, storage: store } = optionsRef.current;
       const next: ConsentPreferences = {};
-      for (const purpose of purposesRef.current) next[purpose] = allowed;
-      writeStored(storageKey, next);
+      for (const purpose of active) next[purpose] = allowed;
+      writeStored(store ?? defaultStorage, storageKey, next, consentVersion);
       setPreferences(next);
     },
     [storageKey]
@@ -152,16 +193,18 @@ export function useConsent({
 
   const set = React.useCallback(
     (next: ConsentPreferences) => {
+      const { purposes: active, version: consentVersion, storage: store } = optionsRef.current;
       const merged: ConsentPreferences = {};
-      for (const purpose of purposesRef.current) merged[purpose] = next[purpose] === true;
-      writeStored(storageKey, merged);
+      for (const purpose of active) merged[purpose] = next[purpose] === true;
+      writeStored(store ?? defaultStorage, storageKey, merged, consentVersion);
       setPreferences(merged);
     },
     [storageKey]
   );
 
   const clear = React.useCallback(() => {
-    clearStored(storageKey);
+    const { storage: store } = optionsRef.current;
+    clearStored(store ?? defaultStorage, storageKey);
     setPreferences(null);
   }, [storageKey]);
 

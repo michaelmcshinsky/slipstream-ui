@@ -1,0 +1,106 @@
+{
+  "id": "consent-provider",
+  "name": "ConsentProvider",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.16.0",
+  "sourceDir": "consent-provider",
+  "exportName": "ConsentProvider",
+  "description": "React context provider that shares a single useConsent decision across the tree so ConsentBanner, ConsentPreferencesDialog, ConsentScript and consumer code all read the same stored choice. Accepts every useConsent option including version (re-prompt on policy change) and a pluggable storage adapter.",
+  "designIntent": "Cookie consent needs one source of truth: the banner writes a decision, gated scripts read it, and a preferences dialog edits it. ConsentProvider holds that decision in context so components never duplicate storage keys or drift apart; standalone useConsent remains available for provider-free setups.",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Application tree that consumes the consent context."
+    },
+    {
+      "name": "storageKey",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'slipstream-consent'",
+      "description": "Storage key for the persisted decision."
+    },
+    {
+      "name": "purposes",
+      "type": "readonly string[]",
+      "required": false,
+      "defaultValue": "['analytics']",
+      "description": "Consent purposes persisted as booleans, e.g. ['necessary', 'analytics', 'marketing']."
+    },
+    {
+      "name": "maxAgeMs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "180 days in ms",
+      "description": "How long a stored decision stays valid before the visitor is re-prompted."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "required": false,
+      "description": "Consent-policy version; a stored decision written under a different version is treated as undecided."
+    },
+    {
+      "name": "storage",
+      "type": "ConsentStorage",
+      "required": false,
+      "description": "Pluggable persistence adapter (getItem/setItem/removeItem); defaults to window.localStorage."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Wrap the app once",
+      "code": "<ConsentProvider\n  purposes={['necessary', 'analytics', 'marketing']}\n  version=\"2026-12\"\n>\n  <App />\n</ConsentProvider>",
+      "description": "One provider near the root; every consent-aware component reads the same decision."
+    },
+    {
+      "title": "Read the decision anywhere",
+      "code": "const consent = useConsentContext();\n\n{consent.preferences?.analytics && <AnalyticsTracker />}\n{!consent.decided && <ConsentBanner onAccept={...} onDecline={...} />}\n<ConsentScript category=\"analytics\" src=\"/analytics.js\" />",
+      "description": "useConsentContext returns the same Consent object the provider created."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't nest providers with different keys",
+      "explanation": "Components read the nearest provider. Two providers with different storageKeys or purposes produce inconsistent consent state; use one provider per storage key.",
+      "example": "// Avoid\n<ConsentProvider storageKey=\"a\"><ConsentProvider storageKey=\"b\">..."
+    },
+    {
+      "title": "Don't call useConsentContext outside the provider",
+      "explanation": "The hook throws a descriptive error outside ConsentProvider. For provider-free usage, call the standalone useConsent hook instead.",
+      "example": "// Avoid\nconst consent = useConsentContext(); // no provider\n// Prefer\nconst consent = useConsent({ storageKey: 'app-consent' });"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "No UI of its own",
+      "implementation": "Renders children only; all accessibility lives in the consuming components",
+      "userRequirements": "Pair with ConsentBanner and ConsentPreferencesDialog for labelled, keyboard-operable consent UI"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "ConsentBanner",
+      "relationship": "Presentational banner wired to the provider's decision via useConsentContext or manual useConsent",
+      "example": "const consent = useConsentContext(); <ConsentBanner onAccept={() => consent.setAll(true)} ... />"
+    },
+    {
+      "component": "ConsentPreferencesDialog",
+      "relationship": "Edits per-category preferences through consent.set",
+      "example": "<ConsentPreferencesDialog open={open} onOpenChange={setOpen} categories={categories} />"
+    },
+    {
+      "component": "ConsentScript",
+      "relationship": "Injects scripts only while the matching category is granted",
+      "example": "<ConsentScript category=\"analytics\" src=\"https://example.com/a.js\" />"
+    }
+  ],
+  "relatedComponents": [
+    "ConsentBanner",
+    "ConsentPreferencesDialog",
+    "ConsentScript"
+  ]
+}
