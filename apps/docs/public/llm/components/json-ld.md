@@ -6,7 +6,7 @@ Escape-safe JSON-LD script renderer for schema.org structured data
 > Import: `import { JsonLd } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/json-ld
 > Registry: https://slipstreamui.com/registry/json-ld.json
-> Tier: atom · Package: @slipstream-ui/core@0.16.0
+> Tier: atom · Package: @slipstream-ui/core@0.17.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

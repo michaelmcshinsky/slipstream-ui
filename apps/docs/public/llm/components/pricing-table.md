@@ -6,7 +6,7 @@ Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 > Import: `import { PricingTable } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/pricing-table
 > Registry: https://slipstreamui.com/registry/pricing-table.json
-> Tier: organism · Package: @slipstream-ui/core@0.16.0
+> Tier: organism · Package: @slipstream-ui/core@0.17.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
