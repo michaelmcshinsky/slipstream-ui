@@ -4,16 +4,36 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "sourceDir": "result-panel",
   "exportName": "ResultPanel",
   "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",
   "designIntent": "Wizards, payments and applications all end in an outcome that must be announced and offer a next step. ResultPanel fixes the announce semantics (alert vs status) and tone pairs so consumers don't hand-roll ARIA live regions per flow.",
   "props": [
-    { "name": "status", "type": "ResultPanelStatus", "required": true, "description": "'success' | 'error' | 'pending' | 'info' — drives role and tone." },
-    { "name": "title", "type": "ReactNode", "required": true, "description": "Headline, e.g. 'Application submitted'." },
-    { "name": "children", "type": "ReactNode", "required": false, "description": "Supporting detail under the title." },
-    { "name": "actions", "type": "ReactNode", "required": false, "description": "Next actions — buttons or links." }
+    {
+      "name": "status",
+      "type": "ResultPanelStatus",
+      "required": true,
+      "description": "'success' | 'error' | 'pending' | 'info' — drives role and tone."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Headline, e.g. 'Application submitted'."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Supporting detail under the title."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Next actions — buttons or links."
+    }
   ],
   "examples": [
     {
@@ -63,5 +83,10 @@
       "example": "{submitted && <ResultPanel status=\"success\" ... />}"
     }
   ],
-  "relatedComponents": ["Alert", "Button", "EmptyState", "FormWizard"]
+  "relatedComponents": [
+    "Alert",
+    "Button",
+    "EmptyState",
+    "FormWizard"
+  ]
 }
