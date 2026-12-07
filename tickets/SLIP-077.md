@@ -19,7 +19,7 @@ shared primitives beyond the current `Form`/`FormField` set.
 - `FormErrorSummary` (focusable summary linked to fields).
 - `ResultPanel` (success/error/pending with next actions).
 
-**Status: Done (2026-12-12).** All five components shipped via PR #278 —
+**Status: Done (2026-12-07).** All five components shipped via PR #278 —
 FormWizard (mounted steps preserve values, validateStep gate), PhoneInput
 (E.164-ish contract), CurrencyInput (minor-unit contract, Intl formatting),
 FormErrorSummary (focusable role=alert linked to fields), ResultPanel
