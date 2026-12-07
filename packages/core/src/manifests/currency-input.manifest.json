@@ -4,19 +4,55 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "sourceDir": "currency-input",
   "exportName": "CurrencyInput",
   "description": "Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.",
   "designIntent": "Money inputs keep re-inventing float parsing and locale formatting. CurrencyInput fixes the contract — minor units out, formatted display in — using Intl so no formatting tables or dependencies are needed.",
   "props": [
-    { "name": "value", "type": "number | null", "required": false, "description": "Amount in minor units; null when empty." },
-    { "name": "defaultValue", "type": "number | null", "required": false, "description": "Initial minor-unit amount when uncontrolled." },
-    { "name": "onValueChange", "type": "(minorUnits: number | null) => void", "required": false, "description": "Called with minor units or null on every valid edit." },
-    { "name": "currency", "type": "string", "required": false, "defaultValue": "'USD'", "description": "ISO 4217 currency code for display formatting." },
-    { "name": "locale", "type": "string", "required": false, "description": "BCP 47 locale for display formatting." },
-    { "name": "decimals", "type": "number", "required": false, "description": "Fraction-digit override; defaults to the currency's ISO minor unit." },
-    { "name": "name", "type": "string", "required": false, "description": "Renders a hidden input posting the minor-unit integer for native form submits." }
+    {
+      "name": "value",
+      "type": "number | null",
+      "required": false,
+      "description": "Amount in minor units; null when empty."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "required": false,
+      "description": "Initial minor-unit amount when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(minorUnits: number | null) => void",
+      "required": false,
+      "description": "Called with minor units or null on every valid edit."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'USD'",
+      "description": "ISO 4217 currency code for display formatting."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "BCP 47 locale for display formatting."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "description": "Fraction-digit override; defaults to the currency's ISO minor unit."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Renders a hidden input posting the minor-unit integer for native form submits."
+    }
   ],
   "examples": [
     {
@@ -71,5 +107,9 @@
       "example": "<Input inputMode=\"decimal\" />"
     }
   ],
-  "relatedComponents": ["Input", "FormField", "PhoneInput"]
+  "relatedComponents": [
+    "Input",
+    "FormField",
+    "PhoneInput"
+  ]
 }

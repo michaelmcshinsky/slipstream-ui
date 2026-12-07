@@ -4,14 +4,25 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "sourceDir": "form-error-summary",
   "exportName": "FormErrorSummary",
   "description": "Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.",
   "designIntent": "Long forms fail users who submit and can't find the error. The summary announces all problems at once, links each to its field, and takes focus — the GOV.UK / WCAG error-summary pattern.",
   "props": [
-    { "name": "errors", "type": "readonly FormErrorItem[]", "required": true, "description": "Errors with fieldId, label and message; renders nothing when empty." },
-    { "name": "title", "type": "ReactNode", "required": false, "defaultValue": "'There is a problem'", "description": "Heading text." }
+    {
+      "name": "errors",
+      "type": "readonly FormErrorItem[]",
+      "required": true,
+      "description": "Errors with fieldId, label and message; renders nothing when empty."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'There is a problem'",
+      "description": "Heading text."
+    }
   ],
   "examples": [
     {
@@ -56,5 +67,9 @@
       "example": "<Form><FormErrorSummary errors={errors} />...</Form>"
     }
   ],
-  "relatedComponents": ["FormField", "Form", "Alert"]
+  "relatedComponents": [
+    "FormField",
+    "Form",
+    "Alert"
+  ]
 }
