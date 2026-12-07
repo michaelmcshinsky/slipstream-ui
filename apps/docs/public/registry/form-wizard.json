@@ -1,0 +1,187 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "form-wizard",
+  "name": "form-wizard",
+  "tier": "organism",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "form-wizard",
+  "exportName": "FormWizard",
+  "description": "Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.",
+  "designIntent": "Quote, application and checkout flows repeat the same wizard mechanics — progress, step gating, preserved state. FormWizard owns the navigation contract (visited-step jumps, async validation gate, busy lock) while each step's content stays consumer-owned, so any FormField composition works inside.",
+  "props": [
+    {
+      "name": "steps",
+      "type": "readonly FormWizardStep[]",
+      "required": true,
+      "description": "Steps with id, label, optional description and content."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "description": "Zero-based active step (controlled)."
+    },
+    {
+      "name": "defaultCurrent",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Initial step when uncontrolled."
+    },
+    {
+      "name": "onStepChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Called whenever the active step changes."
+    },
+    {
+      "name": "validateStep",
+      "type": "(index: number) => boolean | Promise<boolean>",
+      "required": false,
+      "description": "Gate run before Next; false or a throw blocks advancement. Not run on Back."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Finish is pressed on the last step."
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Render the Stepper progress above the step content."
+    },
+    {
+      "name": "allowStepJump",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Allow jumping to already-visited steps via the progress indicator."
+    },
+    {
+      "name": "nextLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Next'",
+      "description": "Next button label."
+    },
+    {
+      "name": "backLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Back'",
+      "description": "Back button label."
+    },
+    {
+      "name": "finishLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Finish'",
+      "description": "Finish button label on the last step."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Disables all navigation, e.g. while submitting."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Basic three-step flow",
+      "code": "const steps = [\n  { id: 'account', label: 'Account', content: <AccountStep /> },\n  { id: 'profile', label: 'Profile', content: <ProfileStep /> },\n  { id: 'review', label: 'Review', content: <ReviewStep /> },\n];\n\n<FormWizard\n  steps={steps}\n  validateStep={(i) => i !== 0 || emailIsValid}\n  onComplete={submit}\n/>",
+      "description": "Steps stay mounted — uncontrolled inputs keep values when navigating back."
+    },
+    {
+      "title": "Controlled step",
+      "code": "const [step, setStep] = useState(0);\n<FormWizard steps={steps} current={step} onStepChange={setStep} />",
+      "description": "Drive the active step from outside state when needed."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't gate Back navigation",
+      "explanation": "validateStep runs only before Next — visitors must always be able to return and fix earlier answers.",
+      "example": "// Avoid\nonStepChange gating that blocks Back\n// Prefer\nvalidateStep={(i) => valid(i)}"
+    },
+    {
+      "title": "Don't unmount step content yourself",
+      "explanation": "FormWizard keeps every step mounted (hidden) specifically so uncontrolled field values survive; conditionally rendering steps inside content defeats that.",
+      "example": "// Avoid\ncontent: open ? <Fields /> : null\n// Prefer\ncontent: <Fields />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Step semantics",
+      "implementation": "Section labelled 'Step N of M: label'; progress is an ordered Stepper list with aria-current=step",
+      "userRequirements": "Localize step labels, nextLabel, backLabel and finishLabel"
+    },
+    {
+      "feature": "Keyboard",
+      "implementation": "Back/Next/Finish are native Buttons; visited steps are clickable in the Stepper",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "State preservation",
+      "implementation": "Inactive steps render hidden, not unmounted — focus and values survive navigation",
+      "userRequirements": "None"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Stepper",
+      "relationship": "Renders the progress indicator; onStepClick is wired to visited steps only",
+      "example": "<Stepper steps={...} current={active} onStepClick={goTo} />"
+    },
+    {
+      "component": "FormField",
+      "relationship": "Compose step content with FormField/Input/Select — values persist across steps",
+      "example": "content: <FormField id=\"email\" label=\"Email\"><Input /></FormField>"
+    },
+    {
+      "component": "ResultPanel",
+      "relationship": "Show the outcome after onComplete fires",
+      "example": "{done && <ResultPanel status=\"success\" title=\"Submitted\" />}"
+    }
+  ],
+  "relatedComponents": [
+    "Stepper",
+    "FormField",
+    "ResultPanel",
+    "Button"
+  ],
+  "componentId": "form-wizard",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.17.0",
+  "docs": "https://slipstreamui.com/docs/components/form-wizard",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/form-wizard/FormWizard.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { Button } from '../button/Button';\nimport { Stepper } from '../stepper/Stepper';\n\nexport type FormWizardStep = {\n  /** Stable id, used for keys and data attributes. */\n  id: string;\n  /** Step label shown in the progress indicator. */\n  label: string;\n  /** Optional helper text under the progress label. */\n  description?: string;\n  /** Step body — typically FormFields. Kept mounted while inactive so input values survive. */\n  content: React.ReactNode;\n};\n\nexport type FormWizardProps = React.HTMLAttributes<HTMLElement> & {\n  steps: readonly FormWizardStep[];\n  /** Zero-based active step (controlled). */\n  current?: number;\n  /** Initial step when uncontrolled. Default 0. */\n  defaultCurrent?: number;\n  onStepChange?: (index: number) => void;\n  /**\n   * Validation gate run before leaving a step via Next (not Back). Return\n   * false — or a promise resolving to false — to stay on the step. Throwing\n   * also blocks. Omit for ungated navigation.\n   */\n  validateStep?: (index: number) => boolean | Promise<boolean>;\n  /** Called when Finish is pressed on the last step. */\n  onComplete?: () => void;\n  /** Render the Stepper progress above the step content. Default true. */\n  showProgress?: boolean;\n  /** Allow jumping to any already-visited step via the progress indicator. Default true. */\n  allowStepJump?: boolean;\n  nextLabel?: React.ReactNode;\n  backLabel?: React.ReactNode;\n  finishLabel?: React.ReactNode;\n  /** Disables all navigation (e.g. while submitting). */\n  busy?: boolean;\n};\n\n/**\n * Multi-step form container: Stepper progress, per-step content panels that\n * stay mounted (so uncontrolled inputs keep their values), Back/Next\n * navigation and an optional `validateStep` gate. The last step's primary\n * action becomes Finish and fires `onComplete`.\n */\nexport const FormWizard = React.forwardRef<HTMLElement, FormWizardProps>(\n  function FormWizard(\n    {\n      steps,\n      current,\n      defaultCurrent = 0,\n      onStepChange,\n      validateStep,\n      onComplete,\n      showProgress = true,\n      allowStepJump = true,\n      nextLabel = 'Next',\n      backLabel = 'Back',\n      finishLabel = 'Finish',\n      busy = false,\n      className,\n      ...props\n    },\n    ref\n  ) {\n    const [internal, setInternal] = React.useState(defaultCurrent);\n    const [furthest, setFurthest] = React.useState(defaultCurrent);\n    const [pending, setPending] = React.useState(false);\n    const active = current ?? internal;\n    const last = steps.length - 1;\n\n    const goTo = React.useCallback(\n      (index: number) => {\n        const clamped = Math.max(0, Math.min(last, index));\n        if (current === undefined) setInternal(clamped);\n        setFurthest((prev) => Math.max(prev, clamped));\n        onStepChange?.(clamped);\n      },\n      [current, last, onStepChange]\n    );\n\n    const next = React.useCallback(async () => {\n      if (busy || pending) return;\n      if (active === last) {\n        onComplete?.();\n        return;\n      }\n      setPending(true);\n      try {\n        const ok = validateStep ? await validateStep(active) : true;\n        if (ok !== false) goTo(active + 1);\n      } catch {\n        /* a throwing validator blocks advancement */\n      } finally {\n        setPending(false);\n      }\n    }, [active, last, busy, pending, validateStep, goTo, onComplete]);\n\n    const back = React.useCallback(() => {\n      if (busy || pending || active === 0) return;\n      goTo(active - 1);\n    }, [active, busy, pending, goTo]);\n\n    if (steps.length === 0) return null;\n\n    const step = steps[active];\n\n    return (\n      <section\n        ref={ref}\n        aria-label={step ? `Step ${active + 1} of ${steps.length}: ${step.label}` : undefined}\n        className={cn('flex flex-col gap-6', className)}\n        {...props}\n      >\n        {showProgress && (\n          <Stepper\n            steps={steps.map((s) => ({ label: s.label, description: s.description }))}\n            current={active}\n            onStepClick={\n              allowStepJump\n                ? (index) => {\n                    if (index <= furthest && index !== active && !busy) goTo(index);\n                  }\n                : undefined\n            }\n          />\n        )}\n        <div className=\"min-w-0\">\n          {steps.map((s, index) => (\n            <div key={s.id} hidden={index !== active} data-step-id={s.id}>\n              {s.content}\n            </div>\n          ))}\n        </div>\n        <div className=\"flex items-center justify-between gap-3 border-t border-border pt-4\">\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            onClick={back}\n            disabled={busy || pending || active === 0}\n          >\n            {backLabel}\n          </Button>\n          <Button type=\"button\" onClick={next} disabled={busy || pending}>\n            {active === last ? finishLabel : nextLabel}\n          </Button>\n        </div>\n      </section>\n    );\n  }\n);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/form-wizard/index.ts",
+      "content": "export * from './FormWizard';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/form-wizard.manifest.json",
+      "content": "{\n  \"id\": \"form-wizard\",\n  \"name\": \"FormWizard\",\n  \"tier\": \"organism\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.17.0\",\n  \"sourceDir\": \"form-wizard\",\n  \"exportName\": \"FormWizard\",\n  \"description\": \"Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.\",\n  \"designIntent\": \"Quote, application and checkout flows repeat the same wizard mechanics — progress, step gating, preserved state. FormWizard owns the navigation contract (visited-step jumps, async validation gate, busy lock) while each step's content stays consumer-owned, so any FormField composition works inside.\",\n  \"props\": [\n    {\n      \"name\": \"steps\",\n      \"type\": \"readonly FormWizardStep[]\",\n      \"required\": true,\n      \"description\": \"Steps with id, label, optional description and content.\"\n    },\n    {\n      \"name\": \"current\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"description\": \"Zero-based active step (controlled).\"\n    },\n    {\n      \"name\": \"defaultCurrent\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"defaultValue\": \"0\",\n      \"description\": \"Initial step when uncontrolled.\"\n    },\n    {\n      \"name\": \"onStepChange\",\n      \"type\": \"(index: number) => void\",\n      \"required\": false,\n      \"description\": \"Called whenever the active step changes.\"\n    },\n    {\n      \"name\": \"validateStep\",\n      \"type\": \"(index: number) => boolean | Promise<boolean>\",\n      \"required\": false,\n      \"description\": \"Gate run before Next; false or a throw blocks advancement. Not run on Back.\"\n    },\n    {\n      \"name\": \"onComplete\",\n      \"type\": \"() => void\",\n      \"required\": false,\n      \"description\": \"Called when Finish is pressed on the last step.\"\n    },\n    {\n      \"name\": \"showProgress\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"true\",\n      \"description\": \"Render the Stepper progress above the step content.\"\n    },\n    {\n      \"name\": \"allowStepJump\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"true\",\n      \"description\": \"Allow jumping to already-visited steps via the progress indicator.\"\n    },\n    {\n      \"name\": \"nextLabel\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"defaultValue\": \"'Next'\",\n      \"description\": \"Next button label.\"\n    },\n    {\n      \"name\": \"backLabel\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"defaultValue\": \"'Back'\",\n      \"description\": \"Back button label.\"\n    },\n    {\n      \"name\": \"finishLabel\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"defaultValue\": \"'Finish'\",\n      \"description\": \"Finish button label on the last step.\"\n    },\n    {\n      \"name\": \"busy\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"false\",\n      \"description\": \"Disables all navigation, e.g. while submitting.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Basic three-step flow\",\n      \"code\": \"const steps = [\\n  { id: 'account', label: 'Account', content: <AccountStep /> },\\n  { id: 'profile', label: 'Profile', content: <ProfileStep /> },\\n  { id: 'review', label: 'Review', content: <ReviewStep /> },\\n];\\n\\n<FormWizard\\n  steps={steps}\\n  validateStep={(i) => i !== 0 || emailIsValid}\\n  onComplete={submit}\\n/>\",\n      \"description\": \"Steps stay mounted — uncontrolled inputs keep values when navigating back.\"\n    },\n    {\n      \"title\": \"Controlled step\",\n      \"code\": \"const [step, setStep] = useState(0);\\n<FormWizard steps={steps} current={step} onStepChange={setStep} />\",\n      \"description\": \"Drive the active step from outside state when needed.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't gate Back navigation\",\n      \"explanation\": \"validateStep runs only before Next — visitors must always be able to return and fix earlier answers.\",\n      \"example\": \"// Avoid\\nonStepChange gating that blocks Back\\n// Prefer\\nvalidateStep={(i) => valid(i)}\"\n    },\n    {\n      \"title\": \"Don't unmount step content yourself\",\n      \"explanation\": \"FormWizard keeps every step mounted (hidden) specifically so uncontrolled field values survive; conditionally rendering steps inside content defeats that.\",\n      \"example\": \"// Avoid\\ncontent: open ? <Fields /> : null\\n// Prefer\\ncontent: <Fields />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Step semantics\",\n      \"implementation\": \"Section labelled 'Step N of M: label'; progress is an ordered Stepper list with aria-current=step\",\n      \"userRequirements\": \"Localize step labels, nextLabel, backLabel and finishLabel\"\n    },\n    {\n      \"feature\": \"Keyboard\",\n      \"implementation\": \"Back/Next/Finish are native Buttons; visited steps are clickable in the Stepper\",\n      \"userRequirements\": \"None\"\n    },\n    {\n      \"feature\": \"State preservation\",\n      \"implementation\": \"Inactive steps render hidden, not unmounted — focus and values survive navigation\",\n      \"userRequirements\": \"None\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Stepper\",\n      \"relationship\": \"Renders the progress indicator; onStepClick is wired to visited steps only\",\n      \"example\": \"<Stepper steps={...} current={active} onStepClick={goTo} />\"\n    },\n    {\n      \"component\": \"FormField\",\n      \"relationship\": \"Compose step content with FormField/Input/Select — values persist across steps\",\n      \"example\": \"content: <FormField id=\\\"email\\\" label=\\\"Email\\\"><Input /></FormField>\"\n    },\n    {\n      \"component\": \"ResultPanel\",\n      \"relationship\": \"Show the outcome after onComplete fires\",\n      \"example\": \"{done && <ResultPanel status=\\\"success\\\" title=\\\"Submitted\\\" />}\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Stepper\",\n    \"FormField\",\n    \"ResultPanel\",\n    \"Button\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.17.0 (2026-12-05) · manifest schema v1 · manifest v1
-> 132 components: 115 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 137 components: 120 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 132 components, each shipping a
+The AI-first React component library. 137 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 115
+## Core components (@slipstream-ui/core) — 120
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -47,6 +47,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Container](https://slipstreamui.com/llm/components/container.md) — Centered, width-constrained page container with shared gutters and four width presets.
 - [CoverImage](https://slipstreamui.com/llm/components/cover-image.md) — Fixed-aspect media cover that shows the image when present and a deterministic seed-derived token gradient when the entity has no art.
 - [CTASection](https://slipstreamui.com/llm/components/cta-section.md) — Full-width conversion band with eyebrow, headline, supporting copy and actions.
+- [CurrencyInput](https://slipstreamui.com/llm/components/currency-input.md) — Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.
 - [DataTable](https://slipstreamui.com/llm/components/data-table.md) — Config-driven table: one component plus a columns config that owns shape, sorting, pagination, and row interaction.
 - [DatePicker](https://slipstreamui.com/llm/components/date-picker.md) — Native date field with an ISO-string contract, min/max passthrough and an optional clear button.
 - [DatePickerPopover](https://slipstreamui.com/llm/components/date-picker-popover.md) — Date field with a Calendar panel, ISO strings, min/max and keyboard selection.
@@ -67,8 +68,10 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [FilterPanel](https://slipstreamui.com/llm/components/filter-panel.md) — Structured filter panel with collapsible sections and reset/apply actions.
 - [Flex / FlexItem](https://slipstreamui.com/llm/components/flex.md) — Typed flexbox container (direction/align/justify/wrap/gap) with FlexItem for per-child grow/shrink/basis controls.
 - [Form](https://slipstreamui.com/llm/components/form.md) — Semantic form element with even-spacing layouts: stacked (default), bordered card, or inline row — native submit and validation untouched.
+- [FormErrorSummary](https://slipstreamui.com/llm/components/form-error-summary.md) — Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.
 - [FormField](https://slipstreamui.com/llm/components/form-field.md) — Label + control + hint/error in one unit with htmlFor, aria-describedby, and aria-invalid wiring applied automatically.
 - [FormLayout](https://slipstreamui.com/llm/components/form-layout.md) — Groups form fields with even, tokenized spacing: vertical stack, horizontal row, or 1-4 column grid, optionally as a semantic fieldset.
+- [FormWizard](https://slipstreamui.com/llm/components/form-wizard.md) — Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.
 - [Grid / GridItem](https://slipstreamui.com/llm/components/grid.md) — Typed CSS grid with column counts per breakpoint (literal utilities that survive purging), auto-fit min-column mode, and GridItem spans.
 - [Heading](https://slipstreamui.com/llm/components/heading.md) — Semantic heading (h1-h6) with a safe default scale and an optional visual-size override.
 - [Hero](https://slipstreamui.com/llm/components/hero.md) — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
@@ -96,6 +99,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [PageHeader](https://slipstreamui.com/llm/components/page-header.md) — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
 - [Pagination](https://slipstreamui.com/llm/components/pagination.md) — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - [PasswordInput](https://slipstreamui.com/llm/components/password-input.md) — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
+- [PhoneInput](https://slipstreamui.com/llm/components/phone-input.md) — Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.
 - [Popover](https://slipstreamui.com/llm/components/popover.md) — Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip and collision control, closing on outside click and Escape
 - [PricingTable](https://slipstreamui.com/llm/components/pricing-table.md) — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - [ProcessSteps](https://slipstreamui.com/llm/components/process-steps.md) — Ordered process cards with derived step numbers or custom icons.
@@ -103,6 +107,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Prose](https://slipstreamui.com/llm/components/prose.md) — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
 - [Radio](https://slipstreamui.com/llm/components/radio.md) — Native radio buttons grouped for mutually exclusive choices, with an accessible fieldset/legend wrapper
 - [RangeSlider](https://slipstreamui.com/llm/components/range-slider.md) — Dual-thumb numeric range slider with labeled native inputs and formatted values.
+- [ResultPanel](https://slipstreamui.com/llm/components/result-panel.md) — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
 - [Search](https://slipstreamui.com/llm/components/search.md) — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - [Section](https://slipstreamui.com/llm/components/section.md) — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
 - [SectionHeading](https://slipstreamui.com/llm/components/section-heading.md) — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
@@ -2899,6 +2904,80 @@ A lighter band aligned to the page grid.
 
 ---
 
+# CurrencyInput
+
+Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.
+
+> Component ID: `currency-input`
+> Import: `import { CurrencyInput } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/currency-input
+> Registry: https://slipstreamui.com/registry/currency-input.json
+> Tier: molecule · Package: @slipstream-ui/core@0.17.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Money inputs keep re-inventing float parsing and locale formatting. CurrencyInput fixes the contract — minor units out, formatted display in — using Intl so no formatting tables or dependencies are needed.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| value | `number | null` | — | no | Amount in minor units; null when empty. |
+| defaultValue | `number | null` | — | no | Initial minor-unit amount when uncontrolled. |
+| onValueChange | `(minorUnits: number | null) => void` | — | no | Called with minor units or null on every valid edit. |
+| currency | `string` | `'USD'` | no | ISO 4217 currency code for display formatting. |
+| locale | `string` | — | no | BCP 47 locale for display formatting. |
+| decimals | `number` | — | no | Fraction-digit override; defaults to the currency's ISO minor unit. |
+| name | `string` | — | no | Renders a hidden input posting the minor-unit integer for native form submits. |
+
+## Examples
+
+### Minor-unit contract
+
+Store minor units — never floats — and format only for display.
+
+```tsx
+const [price, setPrice] = useState<number | null>(null);
+<CurrencyInput value={price} onValueChange={setPrice} currency="EUR" locale="de-DE" />
+// price === 1299 means €12.99
+```
+
+### Zero-decimal currency
+
+JPY has no minor unit; decimals=0 keeps the contract honest.
+
+```tsx
+<CurrencyInput currency="JPY" decimals={0} />
+```
+
+## Anti-patterns
+
+- **Don't store the formatted string** — value is minor units, not display text — '$12.99' never reaches onValueChange.
+- **Don't pass floats as value** — The contract is integer minor units; 12.99 is not a valid value — pass 1299.
+
+## Accessibility
+
+- **Label**: Standard text input — label via aria-label or FormField
+- **Input mode**: inputMode=decimal hints numeric keyboards
+- **Formatting**: Display formats on blur via Intl.NumberFormat; raw digits while focused
+
+## Composition
+
+- Compose with **FormField** — Wrap for label/hint/error wiring
+  
+  ```tsx
+  <FormField id="price" label="Price"><CurrencyInput /></FormField>
+  ```
+- Compose with **Input** — Renders a styled Input internally
+  
+  ```tsx
+  <Input inputMode="decimal" />
+  ```
+- Related: Input, FormField, PhoneInput
+
+---
+
 # DataTable
 
 Config-driven table: one component plus a columns config that owns shape, sorting, pagination, and row interaction.
@@ -4405,6 +4484,71 @@ Fields space evenly on the md token; errors come from FormField.
 
 ---
 
+# FormErrorSummary
+
+Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.
+
+> Component ID: `form-error-summary`
+> Import: `import { FormErrorSummary } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/form-error-summary
+> Registry: https://slipstreamui.com/registry/form-error-summary.json
+> Tier: molecule · Package: @slipstream-ui/core@0.17.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Long forms fail users who submit and can't find the error. The summary announces all problems at once, links each to its field, and takes focus — the GOV.UK / WCAG error-summary pattern.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| errors | `readonly FormErrorItem[]` | — | yes | Errors with fieldId, label and message; renders nothing when empty. |
+| title | `ReactNode` | `'There is a problem'` | no | Heading text. |
+
+## Examples
+
+### Summarize validation failures
+
+The same messages appear in the summary and beside each field.
+
+```tsx
+const [errors, setErrors] = useState<FormErrorItem[]>([]);
+
+<FormErrorSummary errors={errors} />
+<Form>
+  <FormField id="email" label="Email" error={errors.find(e => e.fieldId === 'email')?.message}>
+    <Input />
+  </FormField>
+</Form>
+```
+
+## Anti-patterns
+
+- **Don't show field-only errors** — The summary exists for forms long enough that users miss inline errors — pair it with FormField error props, don't replace them.
+- **Don't render with zero errors** — The component returns null for an empty list; an empty alert region is noise.
+
+## Accessibility
+
+- **Announcement**: role=alert announces the summary; focus moves to the panel on mount
+- **Field links**: Each error links to #fieldId — the target input must carry that id
+
+## Composition
+
+- Compose with **FormField** — error prop shows the same message beside the field; id matches fieldId
+  
+  ```tsx
+  <FormField id="email" error={msg}><Input /></FormField>
+  ```
+- Compose with **Form** — Place the summary above the form fields
+  
+  ```tsx
+  <Form><FormErrorSummary errors={errors} />...</Form>
+  ```
+- Related: FormField, Form, Alert
+
+---
+
 # FormField
 
 Label + control + hint/error in one unit with htmlFor, aria-describedby, and aria-invalid wiring applied automatically.
@@ -4560,6 +4704,99 @@ Exact 16px gaps; fields wrap into rows of two.
 - Compose with **Form** — Layouts live inside a Form (or standalone for filter bars)
 - Compose with **Fieldset** — Fieldset when the legend/grouping IS the point; FormLayout when spacing/arrangement is
 - Related: FormField, Form, Fieldset, Grid
+
+---
+
+# FormWizard
+
+Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.
+
+> Component ID: `form-wizard`
+> Import: `import { FormWizard } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/form-wizard
+> Registry: https://slipstreamui.com/registry/form-wizard.json
+> Tier: organism · Package: @slipstream-ui/core@0.17.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Quote, application and checkout flows repeat the same wizard mechanics — progress, step gating, preserved state. FormWizard owns the navigation contract (visited-step jumps, async validation gate, busy lock) while each step's content stays consumer-owned, so any FormField composition works inside.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| steps | `readonly FormWizardStep[]` | — | yes | Steps with id, label, optional description and content. |
+| current | `number` | — | no | Zero-based active step (controlled). |
+| defaultCurrent | `number` | `0` | no | Initial step when uncontrolled. |
+| onStepChange | `(index: number) => void` | — | no | Called whenever the active step changes. |
+| validateStep | `(index: number) => boolean | Promise<boolean>` | — | no | Gate run before Next; false or a throw blocks advancement. Not run on Back. |
+| onComplete | `() => void` | — | no | Called when Finish is pressed on the last step. |
+| showProgress | `boolean` | `true` | no | Render the Stepper progress above the step content. |
+| allowStepJump | `boolean` | `true` | no | Allow jumping to already-visited steps via the progress indicator. |
+| nextLabel | `ReactNode` | `'Next'` | no | Next button label. |
+| backLabel | `ReactNode` | `'Back'` | no | Back button label. |
+| finishLabel | `ReactNode` | `'Finish'` | no | Finish button label on the last step. |
+| busy | `boolean` | `false` | no | Disables all navigation, e.g. while submitting. |
+
+## Examples
+
+### Basic three-step flow
+
+Steps stay mounted — uncontrolled inputs keep values when navigating back.
+
+```tsx
+const steps = [
+  { id: 'account', label: 'Account', content: <AccountStep /> },
+  { id: 'profile', label: 'Profile', content: <ProfileStep /> },
+  { id: 'review', label: 'Review', content: <ReviewStep /> },
+];
+
+<FormWizard
+  steps={steps}
+  validateStep={(i) => i !== 0 || emailIsValid}
+  onComplete={submit}
+/>
+```
+
+### Controlled step
+
+Drive the active step from outside state when needed.
+
+```tsx
+const [step, setStep] = useState(0);
+<FormWizard steps={steps} current={step} onStepChange={setStep} />
+```
+
+## Anti-patterns
+
+- **Don't gate Back navigation** — validateStep runs only before Next — visitors must always be able to return and fix earlier answers.
+- **Don't unmount step content yourself** — FormWizard keeps every step mounted (hidden) specifically so uncontrolled field values survive; conditionally rendering steps inside content defeats that.
+
+## Accessibility
+
+- **Step semantics**: Section labelled 'Step N of M: label'; progress is an ordered Stepper list with aria-current=step
+- **Keyboard**: Back/Next/Finish are native Buttons; visited steps are clickable in the Stepper
+- **State preservation**: Inactive steps render hidden, not unmounted — focus and values survive navigation
+
+## Composition
+
+- Compose with **Stepper** — Renders the progress indicator; onStepClick is wired to visited steps only
+  
+  ```tsx
+  <Stepper steps={...} current={active} onStepClick={goTo} />
+  ```
+- Compose with **FormField** — Compose step content with FormField/Input/Select — values persist across steps
+  
+  ```tsx
+  content: <FormField id="email" label="Email"><Input /></FormField>
+  ```
+- Compose with **ResultPanel** — Show the outcome after onComplete fires
+  
+  ```tsx
+  {done && <ResultPanel status="success" title="Submitted" />}
+  ```
+- Related: Stepper, FormField, ResultPanel, Button
 
 ---
 
@@ -6902,6 +7139,80 @@ Input props pass through.
 
 ---
 
+# PhoneInput
+
+Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.
+
+> Component ID: `phone-input`
+> Import: `import { PhoneInput } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/phone-input
+> Registry: https://slipstreamui.com/registry/phone-input.json
+> Tier: molecule · Package: @slipstream-ui/core@0.17.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Phone fields repeat dial-code pickers and ad-hoc formatting. PhoneInput fixes the value contract (E.164 out, digits in) without dragging in a phone-number library — national formatting rules vary too much for a dependency-free component.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| value | `string` | — | no | E.164 value ('+14155552671'); '' when empty. |
+| defaultValue | `string` | — | no | Initial E.164 value when uncontrolled. |
+| onValueChange | `(value: string) => void` | — | no | Called with the E.164 string or '' on every edit. |
+| countries | `readonly PhoneCountry[]` | `DEFAULT_PHONE_COUNTRIES` | no | Countries offered in the dial-code picker. |
+| defaultCountry | `string` | — | no | ISO code preselected when the value has no recognizable dial code. |
+| countryLabel | `string` | `'Country code'` | no | Accessible label for the dial-code picker. |
+| name | `string` | — | no | Renders a hidden input posting the E.164 value for native form submits. |
+
+## Examples
+
+### Controlled E.164
+
+The contract is always E.164 — store and submit it directly.
+
+```tsx
+const [phone, setPhone] = useState('');
+<PhoneInput value={phone} onValueChange={setPhone} />
+// phone === '+14155552671'
+```
+
+### Native form submit
+
+The hidden input posts the E.164 string with the form.
+
+```tsx
+<PhoneInput name="phone" defaultValue="+442071234567" />
+```
+
+## Anti-patterns
+
+- **Don't expect national formatting** — The national part stores raw digits — display formatting is the consumer's choice at render time.
+- **Don't rely on shared dial codes** — Countries sharing a dial code (+1 US/CA) resolve to the first match; pass defaultCountry or curate the countries list.
+
+## Accessibility
+
+- **Labels**: Dial picker is a labelled native Select; the number field takes aria-label or FormField wiring
+- **Keyboard**: Native select + input — full keyboard support with no custom listbox
+- **Autocomplete**: autoComplete=tel-national on the national part
+
+## Composition
+
+- Compose with **FormField** — Wrap for label/hint/error wiring; the field id lands on the national input
+  
+  ```tsx
+  <FormField id="phone" label="Phone"><PhoneInput /></FormField>
+  ```
+- Compose with **Select** — Dial-code picker is a styled native Select
+  
+  ```tsx
+  <Select options={countries.map(...)} />
+  ```
+- Related: Input, Select, FormField, InputGroup
+
+---
+
 # Popover
 
 Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip and collision control, closing on outside click and Escape
@@ -7736,6 +8047,80 @@ Render AI output as rich content without flicker or broken partial syntax while 
 
 - **Semantic HTML**: Headings, lists and tables are real elements announced correctly.
 - **Code blocks**: Routed through CodeBlock with accessible copy button.
+
+---
+
+# ResultPanel
+
+End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
+
+> Component ID: `result-panel`
+> Import: `import { ResultPanel } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/result-panel
+> Registry: https://slipstreamui.com/registry/result-panel.json
+> Tier: molecule · Package: @slipstream-ui/core@0.17.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Wizards, payments and applications all end in an outcome that must be announced and offer a next step. ResultPanel fixes the announce semantics (alert vs status) and tone pairs so consumers don't hand-roll ARIA live regions per flow.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| status | `ResultPanelStatus` | — | yes | 'success' | 'error' | 'pending' | 'info' — drives role and tone. |
+| title | `ReactNode` | — | yes | Headline, e.g. 'Application submitted'. |
+| children | `ReactNode` | — | no | Supporting detail under the title. |
+| actions | `ReactNode` | — | no | Next actions — buttons or links. |
+
+## Examples
+
+### Success with next action
+
+role=status announces politely; actions give the clear next step.
+
+```tsx
+<ResultPanel
+  status="success"
+  title="Application submitted"
+  actions={<><Button>View status</Button><Button variant="outline">Done</Button></>}
+>
+  We'll email you when it's reviewed.
+</ResultPanel>
+```
+
+### Error with retry
+
+role=alert interrupts — reserved for genuine failures.
+
+```tsx
+<ResultPanel status="error" title="Payment failed" actions={<Button onClick={retry}>Retry</Button>} />
+```
+
+## Anti-patterns
+
+- **Don't use error for neutral info** — role=alert interrupts screen readers — reserve status='error' for real failures; info/pending announce politely.
+- **Don't leave actions empty on dead ends** — Every result should offer a next action — retry, continue, or contact support.
+
+## Accessibility
+
+- **Live announcement**: role=alert for error, role=status + aria-live=polite for the rest
+- **Tone**: Semantic token pairs (success/error/info) audited for contrast in both themes
+
+## Composition
+
+- Compose with **Button** — Compose actions with Button variants
+  
+  ```tsx
+  actions={<Button>Continue</Button>}
+  ```
+- Compose with **FormWizard** — Show after onComplete fires
+  
+  ```tsx
+  {submitted && <ResultPanel status="success" ... />}
+  ```
+- Related: Alert, Button, EmptyState, FormWizard
 
 ---
 

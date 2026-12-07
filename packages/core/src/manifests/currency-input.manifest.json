@@ -1,0 +1,75 @@
+{
+  "id": "currency-input",
+  "name": "CurrencyInput",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "currency-input",
+  "exportName": "CurrencyInput",
+  "description": "Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.",
+  "designIntent": "Money inputs keep re-inventing float parsing and locale formatting. CurrencyInput fixes the contract — minor units out, formatted display in — using Intl so no formatting tables or dependencies are needed.",
+  "props": [
+    { "name": "value", "type": "number | null", "required": false, "description": "Amount in minor units; null when empty." },
+    { "name": "defaultValue", "type": "number | null", "required": false, "description": "Initial minor-unit amount when uncontrolled." },
+    { "name": "onValueChange", "type": "(minorUnits: number | null) => void", "required": false, "description": "Called with minor units or null on every valid edit." },
+    { "name": "currency", "type": "string", "required": false, "defaultValue": "'USD'", "description": "ISO 4217 currency code for display formatting." },
+    { "name": "locale", "type": "string", "required": false, "description": "BCP 47 locale for display formatting." },
+    { "name": "decimals", "type": "number", "required": false, "description": "Fraction-digit override; defaults to the currency's ISO minor unit." },
+    { "name": "name", "type": "string", "required": false, "description": "Renders a hidden input posting the minor-unit integer for native form submits." }
+  ],
+  "examples": [
+    {
+      "title": "Minor-unit contract",
+      "code": "const [price, setPrice] = useState<number | null>(null);\n<CurrencyInput value={price} onValueChange={setPrice} currency=\"EUR\" locale=\"de-DE\" />\n// price === 1299 means €12.99",
+      "description": "Store minor units — never floats — and format only for display."
+    },
+    {
+      "title": "Zero-decimal currency",
+      "code": "<CurrencyInput currency=\"JPY\" decimals={0} />",
+      "description": "JPY has no minor unit; decimals=0 keeps the contract honest."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't store the formatted string",
+      "explanation": "value is minor units, not display text — '$12.99' never reaches onValueChange.",
+      "example": "// Avoid\nsave(displayText)\n// Prefer\nsave(minorUnits) // 1299"
+    },
+    {
+      "title": "Don't pass floats as value",
+      "explanation": "The contract is integer minor units; 12.99 is not a valid value — pass 1299.",
+      "example": "// Avoid\nvalue={12.99}\n// Prefer\nvalue={1299}"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Label",
+      "implementation": "Standard text input — label via aria-label or FormField",
+      "userRequirements": "Provide an accessible label"
+    },
+    {
+      "feature": "Input mode",
+      "implementation": "inputMode=decimal hints numeric keyboards",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Formatting",
+      "implementation": "Display formats on blur via Intl.NumberFormat; raw digits while focused",
+      "userRequirements": "None"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "FormField",
+      "relationship": "Wrap for label/hint/error wiring",
+      "example": "<FormField id=\"price\" label=\"Price\"><CurrencyInput /></FormField>"
+    },
+    {
+      "component": "Input",
+      "relationship": "Renders a styled Input internally",
+      "example": "<Input inputMode=\"decimal\" />"
+    }
+  ],
+  "relatedComponents": ["Input", "FormField", "PhoneInput"]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "result-panel",
+  "name": "ResultPanel",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "result-panel",
+  "exportName": "ResultPanel",
+  "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",
+  "designIntent": "Wizards, payments and applications all end in an outcome that must be announced and offer a next step. ResultPanel fixes the announce semantics (alert vs status) and tone pairs so consumers don't hand-roll ARIA live regions per flow.",
+  "props": [
+    { "name": "status", "type": "ResultPanelStatus", "required": true, "description": "'success' | 'error' | 'pending' | 'info' — drives role and tone." },
+    { "name": "title", "type": "ReactNode", "required": true, "description": "Headline, e.g. 'Application submitted'." },
+    { "name": "children", "type": "ReactNode", "required": false, "description": "Supporting detail under the title." },
+    { "name": "actions", "type": "ReactNode", "required": false, "description": "Next actions — buttons or links." }
+  ],
+  "examples": [
+    {
+      "title": "Success with next action",
+      "code": "<ResultPanel\n  status=\"success\"\n  title=\"Application submitted\"\n  actions={<><Button>View status</Button><Button variant=\"outline\">Done</Button></>}\n>\n  We'll email you when it's reviewed.\n</ResultPanel>",
+      "description": "role=status announces politely; actions give the clear next step."
+    },
+    {
+      "title": "Error with retry",
+      "code": "<ResultPanel status=\"error\" title=\"Payment failed\" actions={<Button onClick={retry}>Retry</Button>} />",
+      "description": "role=alert interrupts — reserved for genuine failures."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use error for neutral info",
+      "explanation": "role=alert interrupts screen readers — reserve status='error' for real failures; info/pending announce politely.",
+      "example": "// Avoid\nstatus='error' for a warning\n// Prefer\nstatus='pending' or 'info'"
+    },
+    {
+      "title": "Don't leave actions empty on dead ends",
+      "explanation": "Every result should offer a next action — retry, continue, or contact support.",
+      "example": "// Avoid\n<ResultPanel status=\"error\" title=\"Failed\" />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Live announcement",
+      "implementation": "role=alert for error, role=status + aria-live=polite for the rest",
+      "userRequirements": "Mount the panel when the outcome is known so it announces"
+    },
+    {
+      "feature": "Tone",
+      "implementation": "Semantic token pairs (success/error/info) audited for contrast in both themes",
+      "userRequirements": "Localize title and detail copy"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Button",
+      "relationship": "Compose actions with Button variants",
+      "example": "actions={<Button>Continue</Button>}"
+    },
+    {
+      "component": "FormWizard",
+      "relationship": "Show after onComplete fires",
+      "example": "{submitted && <ResultPanel status=\"success\" ... />}"
+    }
+  ],
+  "relatedComponents": ["Alert", "Button", "EmptyState", "FormWizard"]
+}

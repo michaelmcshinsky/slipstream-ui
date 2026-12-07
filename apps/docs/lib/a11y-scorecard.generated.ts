@@ -403,6 +403,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/cta-section.md"
     },
     {
+      "id": "currency-input",
+      "name": "CurrencyInput",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "currency-input",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/currency-input",
+      "manifest": "/llm/components/currency-input.md"
+    },
+    {
       "id": "data-table",
       "name": "DataTable",
       "package": "@slipstream-ui/core",
@@ -623,6 +634,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/form.md"
     },
     {
+      "id": "form-error-summary",
+      "name": "FormErrorSummary",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "form-error-summary",
+      "axe": true,
+      "interaction": true,
+      "notes": 2,
+      "docs": "/docs/components/form-error-summary",
+      "manifest": "/llm/components/form-error-summary.md"
+    },
+    {
       "id": "form-field",
       "name": "FormField",
       "package": "@slipstream-ui/core",
@@ -643,6 +665,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/form-layout",
       "manifest": "/llm/components/form-layout.md"
+    },
+    {
+      "id": "form-wizard",
+      "name": "FormWizard",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "form-wizard",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/form-wizard",
+      "manifest": "/llm/components/form-wizard.md"
     },
     {
       "id": "grid",
@@ -975,6 +1008,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/password-input.md"
     },
     {
+      "id": "phone-input",
+      "name": "PhoneInput",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "phone-input",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/phone-input",
+      "manifest": "/llm/components/phone-input.md"
+    },
+    {
       "id": "popover",
       "name": "Popover",
       "package": "@slipstream-ui/core",
@@ -1083,6 +1127,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/response",
       "manifest": "/llm/components/response.md"
+    },
+    {
+      "id": "result-panel",
+      "name": "ResultPanel",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "result-panel",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/result-panel",
+      "manifest": "/llm/components/result-panel.md"
     },
     {
       "id": "search",
@@ -1460,10 +1515,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 132,
-    "withAxe": 132,
-    "withInteraction": 49,
-    "withNotes": 132,
-    "totalNotes": 290
+    "total": 137,
+    "withAxe": 137,
+    "withInteraction": 51,
+    "withNotes": 137,
+    "totalNotes": 303
   }
 };
