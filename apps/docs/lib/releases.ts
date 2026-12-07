@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
+    version: '0.18.0',
+    date: 'December 7, 2026',
+    tag: 'current',
+    highlights: [
+      'Forms conversion kit (SLIP-077): five new components — FormWizard (multi-step form with mounted step panels preserving values, validateStep gate and visited-step navigation), PhoneInput (country dial-code picker with E.164-ish value contract), CurrencyInput (minor-unit contract with Intl display formatting), FormErrorSummary (focusable role=alert summary linking each error to its field) and ResultPanel (status-toned outcome panel with role=alert/status semantics); component count is now 137',
+      'Versioned packages: core/ai 0.18.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
     version: '0.17.0',
     date: 'December 5, 2026',
-    tag: 'current',
+    tag: 'previous',
     highlights: [
       'Consent package completion (SLIP-079): ConsentProvider shares one useConsent decision via context (useConsentContext), ConsentPreferencesDialog edits per-category toggles through consent.set with required categories locked, and ConsentScript injects scripts only while a category is granted and removes them on withdrawal; useConsent gains version (re-prompt on policy change) and a pluggable ConsentStorage adapter; component count is now 132',
       'Versioned packages: core/ai 0.17.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
