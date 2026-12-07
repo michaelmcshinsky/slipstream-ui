@@ -4,19 +4,56 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "sourceDir": "phone-input",
   "exportName": "PhoneInput",
   "description": "Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.",
   "designIntent": "Phone fields repeat dial-code pickers and ad-hoc formatting. PhoneInput fixes the value contract (E.164 out, digits in) without dragging in a phone-number library — national formatting rules vary too much for a dependency-free component.",
   "props": [
-    { "name": "value", "type": "string", "required": false, "description": "E.164 value ('+14155552671'); '' when empty." },
-    { "name": "defaultValue", "type": "string", "required": false, "description": "Initial E.164 value when uncontrolled." },
-    { "name": "onValueChange", "type": "(value: string) => void", "required": false, "description": "Called with the E.164 string or '' on every edit." },
-    { "name": "countries", "type": "readonly PhoneCountry[]", "required": false, "defaultValue": "DEFAULT_PHONE_COUNTRIES", "description": "Countries offered in the dial-code picker." },
-    { "name": "defaultCountry", "type": "string", "required": false, "description": "ISO code preselected when the value has no recognizable dial code." },
-    { "name": "countryLabel", "type": "string", "required": false, "defaultValue": "'Country code'", "description": "Accessible label for the dial-code picker." },
-    { "name": "name", "type": "string", "required": false, "description": "Renders a hidden input posting the E.164 value for native form submits." }
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "E.164 value ('+14155552671'); '' when empty."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial E.164 value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the E.164 string or '' on every edit."
+    },
+    {
+      "name": "countries",
+      "type": "readonly PhoneCountry[]",
+      "required": false,
+      "defaultValue": "DEFAULT_PHONE_COUNTRIES",
+      "description": "Countries offered in the dial-code picker."
+    },
+    {
+      "name": "defaultCountry",
+      "type": "string",
+      "required": false,
+      "description": "ISO code preselected when the value has no recognizable dial code."
+    },
+    {
+      "name": "countryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Country code'",
+      "description": "Accessible label for the dial-code picker."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Renders a hidden input posting the E.164 value for native form submits."
+    }
   ],
   "examples": [
     {
@@ -71,5 +108,10 @@
       "example": "<Select options={countries.map(...)} />"
     }
   ],
-  "relatedComponents": ["Input", "Select", "FormField", "InputGroup"]
+  "relatedComponents": [
+    "Input",
+    "Select",
+    "FormField",
+    "InputGroup"
+  ]
 }

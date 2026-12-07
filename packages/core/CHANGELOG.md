@@ -1,5 +1,13 @@
 # @slipstream-ui/core
 
+## 0.18.0
+
+### Minor Changes
+
+- [#278](https://github.com/michaelmcshinsky/slipstream-ui/pull/278) [`567404c`](https://github.com/michaelmcshinsky/slipstream-ui/commit/567404cf51ea313fcacac0ec5bbf9139f2061d7c) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Forms conversion kit (SLIP-077): five new components — FormWizard (mounted step panels preserving values, validateStep gate, visited-step jumps), PhoneInput (dial-code picker with E.164 value contract), CurrencyInput (minor-unit contract with Intl display formatting), FormErrorSummary (focusable role=alert summary linking each error to its field) and ResultPanel (status-toned outcome panel with role=alert/status semantics). Component count is now 137.
+
+- [#281](https://github.com/michaelmcshinsky/slipstream-ui/pull/281) [`de39c63`](https://github.com/michaelmcshinsky/slipstream-ui/commit/de39c639e1b520271fae4fa92b0a0e99909ef71b) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - SiteFooter v2 and SiteHeader v2 props: SiteFooter gains `socialLinks` (rendered via SocialLinks under the contact block), a `newsletter` capture band above the legal bar, and a column-aware grid that keeps the 4-track layout through 3 link columns and widens to 5/6 tracks for wider footers. SiteHeader gains `brandHref` for the brand link destination and `announcementOffset` to pin the sticky header below a stacked sticky AnnouncementBar.
+
 ## 0.17.0
 
 ### Minor Changes

@@ -6,7 +6,7 @@ Consent-gated script loader: injects an external <script src> or inline code int
 > Import: `import { ConsentScript } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-script
 > Registry: https://slipstreamui.com/registry/consent-script.json
-> Tier: atom · Package: @slipstream-ui/core@0.17.0
+> Tier: atom · Package: @slipstream-ui/core@0.18.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

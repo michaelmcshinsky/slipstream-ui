@@ -4,24 +4,91 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "sourceDir": "form-wizard",
   "exportName": "FormWizard",
   "description": "Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.",
   "designIntent": "Quote, application and checkout flows repeat the same wizard mechanics — progress, step gating, preserved state. FormWizard owns the navigation contract (visited-step jumps, async validation gate, busy lock) while each step's content stays consumer-owned, so any FormField composition works inside.",
   "props": [
-    { "name": "steps", "type": "readonly FormWizardStep[]", "required": true, "description": "Steps with id, label, optional description and content." },
-    { "name": "current", "type": "number", "required": false, "description": "Zero-based active step (controlled)." },
-    { "name": "defaultCurrent", "type": "number", "required": false, "defaultValue": "0", "description": "Initial step when uncontrolled." },
-    { "name": "onStepChange", "type": "(index: number) => void", "required": false, "description": "Called whenever the active step changes." },
-    { "name": "validateStep", "type": "(index: number) => boolean | Promise<boolean>", "required": false, "description": "Gate run before Next; false or a throw blocks advancement. Not run on Back." },
-    { "name": "onComplete", "type": "() => void", "required": false, "description": "Called when Finish is pressed on the last step." },
-    { "name": "showProgress", "type": "boolean", "required": false, "defaultValue": "true", "description": "Render the Stepper progress above the step content." },
-    { "name": "allowStepJump", "type": "boolean", "required": false, "defaultValue": "true", "description": "Allow jumping to already-visited steps via the progress indicator." },
-    { "name": "nextLabel", "type": "ReactNode", "required": false, "defaultValue": "'Next'", "description": "Next button label." },
-    { "name": "backLabel", "type": "ReactNode", "required": false, "defaultValue": "'Back'", "description": "Back button label." },
-    { "name": "finishLabel", "type": "ReactNode", "required": false, "defaultValue": "'Finish'", "description": "Finish button label on the last step." },
-    { "name": "busy", "type": "boolean", "required": false, "defaultValue": "false", "description": "Disables all navigation, e.g. while submitting." }
+    {
+      "name": "steps",
+      "type": "readonly FormWizardStep[]",
+      "required": true,
+      "description": "Steps with id, label, optional description and content."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "description": "Zero-based active step (controlled)."
+    },
+    {
+      "name": "defaultCurrent",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Initial step when uncontrolled."
+    },
+    {
+      "name": "onStepChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Called whenever the active step changes."
+    },
+    {
+      "name": "validateStep",
+      "type": "(index: number) => boolean | Promise<boolean>",
+      "required": false,
+      "description": "Gate run before Next; false or a throw blocks advancement. Not run on Back."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Finish is pressed on the last step."
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Render the Stepper progress above the step content."
+    },
+    {
+      "name": "allowStepJump",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Allow jumping to already-visited steps via the progress indicator."
+    },
+    {
+      "name": "nextLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Next'",
+      "description": "Next button label."
+    },
+    {
+      "name": "backLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Back'",
+      "description": "Back button label."
+    },
+    {
+      "name": "finishLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "'Finish'",
+      "description": "Finish button label on the last step."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Disables all navigation, e.g. while submitting."
+    }
   ],
   "examples": [
     {
@@ -81,5 +148,10 @@
       "example": "{done && <ResultPanel status=\"success\" title=\"Submitted\" />}"
     }
   ],
-  "relatedComponents": ["Stepper", "FormField", "ResultPanel", "Button"]
+  "relatedComponents": [
+    "Stepper",
+    "FormField",
+    "ResultPanel",
+    "Button"
+  ]
 }
