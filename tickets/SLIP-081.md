@@ -13,6 +13,12 @@ depends_on: ["SLIP-070"]
 announcement or search. `SiteFooter` is fixed to four columns and has no contact,
 social or newsletter slots. Axial needs all of these.
 
+**Status: Done (2026-12-07).** Grouped nav, topBar utility strip, mobile drawer
+and footer contact/legal shipped earlier; this completes the ticket via PR #281 —
+`brandHref` + `announcementOffset` on SiteHeader, and `socialLinks` + `newsletter`
+slot + column-aware grid on SiteFooter, plus a marketing header/footer recipe on
+`/docs/recipes`.
+
 **Scope.**
 - `SiteHeader` v2: utility bar, nested nav groups with descriptions/icons,
   announcement slot, search/actions, mobile grouped drawer and optional user menu.
@@ -21,14 +27,14 @@ social or newsletter slots. Axial needs all of these.
 - Backward-compatible props; existing flat `items` keep working.
 
 **Acceptance criteria**
-- [ ] A flat items array still renders exactly as before.
-- [ ] Grouped nav opens by keyboard, closes on Escape and outside click, and
+- [x] A flat items array still renders exactly as before.
+- [x] Grouped nav opens by keyboard, closes on Escape and outside click, and
       exposes `aria-expanded` / `aria-controls`.
-- [ ] The utility bar is hidden from the mobile drawer and remains readable.
-- [ ] Footer supports five or more columns without wrapping incorrectly.
-- [ ] Announcement bar offset does not overlap sticky headers.
-- [ ] Tests cover flat, grouped, mobile and footer variants.
-- [ ] Docs include a full marketing header/footer recipe.
+- [x] The utility bar is hidden from the mobile drawer and remains readable.
+- [x] Footer supports five or more columns without wrapping incorrectly.
+- [x] Announcement bar offset does not overlap sticky headers.
+- [x] Tests cover flat, grouped, mobile and footer variants.
+- [x] Docs include a full marketing header/footer recipe.
 
 **Technical notes**
 - Reuse `Menu`, `Drawer`, `Container`, `Button`, `Input`, `SocialLinks`.
