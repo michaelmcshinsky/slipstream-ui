@@ -1,0 +1,147 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "phone-input",
+  "name": "phone-input",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "phone-input",
+  "exportName": "PhoneInput",
+  "description": "Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.",
+  "designIntent": "Phone fields repeat dial-code pickers and ad-hoc formatting. PhoneInput fixes the value contract (E.164 out, digits in) without dragging in a phone-number library — national formatting rules vary too much for a dependency-free component.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "E.164 value ('+14155552671'); '' when empty."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial E.164 value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the E.164 string or '' on every edit."
+    },
+    {
+      "name": "countries",
+      "type": "readonly PhoneCountry[]",
+      "required": false,
+      "defaultValue": "DEFAULT_PHONE_COUNTRIES",
+      "description": "Countries offered in the dial-code picker."
+    },
+    {
+      "name": "defaultCountry",
+      "type": "string",
+      "required": false,
+      "description": "ISO code preselected when the value has no recognizable dial code."
+    },
+    {
+      "name": "countryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Country code'",
+      "description": "Accessible label for the dial-code picker."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Renders a hidden input posting the E.164 value for native form submits."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Controlled E.164",
+      "code": "const [phone, setPhone] = useState('');\n<PhoneInput value={phone} onValueChange={setPhone} />\n// phone === '+14155552671'",
+      "description": "The contract is always E.164 — store and submit it directly."
+    },
+    {
+      "title": "Native form submit",
+      "code": "<PhoneInput name=\"phone\" defaultValue=\"+442071234567\" />",
+      "description": "The hidden input posts the E.164 string with the form."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't expect national formatting",
+      "explanation": "The national part stores raw digits — display formatting is the consumer's choice at render time.",
+      "example": "// Avoid\nexpect(value).toContain('(415)')\n// Prefer\nconst e164 = value; // already canonical"
+    },
+    {
+      "title": "Don't rely on shared dial codes",
+      "explanation": "Countries sharing a dial code (+1 US/CA) resolve to the first match; pass defaultCountry or curate the countries list.",
+      "example": "// Avoid\nassuming '+1' means US specifically"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Labels",
+      "implementation": "Dial picker is a labelled native Select; the number field takes aria-label or FormField wiring",
+      "userRequirements": "Provide an accessible label for the national input"
+    },
+    {
+      "feature": "Keyboard",
+      "implementation": "Native select + input — full keyboard support with no custom listbox",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Autocomplete",
+      "implementation": "autoComplete=tel-national on the national part",
+      "userRequirements": "None"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "FormField",
+      "relationship": "Wrap for label/hint/error wiring; the field id lands on the national input",
+      "example": "<FormField id=\"phone\" label=\"Phone\"><PhoneInput /></FormField>"
+    },
+    {
+      "component": "Select",
+      "relationship": "Dial-code picker is a styled native Select",
+      "example": "<Select options={countries.map(...)} />"
+    }
+  ],
+  "relatedComponents": [
+    "Input",
+    "Select",
+    "FormField",
+    "InputGroup"
+  ],
+  "componentId": "phone-input",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.17.0",
+  "docs": "https://slipstreamui.com/docs/components/phone-input",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/phone-input/PhoneInput.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { Input } from '../input/Input';\nimport { Select } from '../select/Select';\n\nexport type PhoneCountry = {\n  /** ISO 3166-1 alpha-2 country code, e.g. 'US'. */\n  code: string;\n  /** ITU dial code including '+', e.g. '+1'. */\n  dial: string;\n  /** Country name shown in the picker. */\n  label: string;\n};\n\n/**\n * Small default set covering common regions — pass `countries` for the\n * full list your audience needs. Order is preserved in the picker.\n */\nexport const DEFAULT_PHONE_COUNTRIES: readonly PhoneCountry[] = [\n  { code: 'US', dial: '+1', label: 'United States' },\n  { code: 'CA', dial: '+1', label: 'Canada' },\n  { code: 'GB', dial: '+44', label: 'United Kingdom' },\n  { code: 'IE', dial: '+353', label: 'Ireland' },\n  { code: 'DE', dial: '+49', label: 'Germany' },\n  { code: 'FR', dial: '+33', label: 'France' },\n  { code: 'ES', dial: '+34', label: 'Spain' },\n  { code: 'IT', dial: '+39', label: 'Italy' },\n  { code: 'NL', dial: '+31', label: 'Netherlands' },\n  { code: 'SE', dial: '+46', label: 'Sweden' },\n  { code: 'NO', dial: '+47', label: 'Norway' },\n  { code: 'DK', dial: '+45', label: 'Denmark' },\n  { code: 'PL', dial: '+48', label: 'Poland' },\n  { code: 'PT', dial: '+351', label: 'Portugal' },\n  { code: 'CH', dial: '+41', label: 'Switzerland' },\n  { code: 'AT', dial: '+43', label: 'Austria' },\n  { code: 'BE', dial: '+32', label: 'Belgium' },\n  { code: 'AU', dial: '+61', label: 'Australia' },\n  { code: 'NZ', dial: '+64', label: 'New Zealand' },\n  { code: 'JP', dial: '+81', label: 'Japan' },\n  { code: 'KR', dial: '+82', label: 'South Korea' },\n  { code: 'CN', dial: '+86', label: 'China' },\n  { code: 'IN', dial: '+91', label: 'India' },\n  { code: 'BR', dial: '+55', label: 'Brazil' },\n  { code: 'MX', dial: '+52', label: 'Mexico' },\n  { code: 'AR', dial: '+54', label: 'Argentina' },\n  { code: 'ZA', dial: '+27', label: 'South Africa' },\n  { code: 'AE', dial: '+971', label: 'United Arab Emirates' },\n  { code: 'SG', dial: '+65', label: 'Singapore' },\n];\n\nexport type PhoneInputProps = Omit<\n  React.InputHTMLAttributes<HTMLInputElement>,\n  'value' | 'defaultValue' | 'onChange' | 'type'\n> & {\n  /**\n   * E.164 value, e.g. `'+14155552671'`. `''` when empty.\n   * National-format input is normalized on every change.\n   */\n  value?: string;\n  /** Initial E.164 value when uncontrolled. */\n  defaultValue?: string;\n  /** Called with the E.164 string (or `''`) on every edit. */\n  onValueChange?: (value: string) => void;\n  /** Countries offered in the dial-code picker. */\n  countries?: readonly PhoneCountry[];\n  /** ISO code preselected when `value`/`defaultValue` has no recognizable dial code. */\n  defaultCountry?: string;\n  /** Accessible label for the dial-code picker. */\n  countryLabel?: string;\n  /**\n   * Form field name — renders a hidden input posting the E.164 value so\n   * native form submits carry the phone number.\n   */\n  name?: string;\n};\n\nfunction digitsOf(value: string): string {\n  return value.replace(/\\D/g, '');\n}\n\nfunction splitE164(\n  value: string | undefined,\n  countries: readonly PhoneCountry[],\n  fallbackCode: string | undefined\n): { dial: string; national: string; countryCode: string } {\n  const digits = digitsOf(value ?? '');\n  if (!digits) {\n    const fallback = countries.find((c) => c.code === fallbackCode) ?? countries[0];\n    return { dial: fallback.dial, national: '', countryCode: fallback.code };\n  }\n  // Longest dial-code match wins ('+1242' before '+1').\n  const sorted = [...countries].sort((a, b) => b.dial.length - a.dial.length);\n  const match = sorted.find((c) => digits.startsWith(c.dial.slice(1)));\n  if (match) {\n    return { dial: match.dial, national: digits.slice(match.dial.length - 1), countryCode: match.code };\n  }\n  const fallback = countries.find((c) => c.code === fallbackCode) ?? countries[0];\n  return { dial: fallback.dial, national: digits, countryCode: fallback.code };\n}\n\n/**\n * Phone number input with a dial-code picker and E.164 value contract.\n * Renders a styled native `Select` for the country code next to an `Input`\n * for the national number; `value`/`onValueChange` are always E.164\n * (`'+14155552671'`), `''` when empty. National digits are stored raw —\n * per-country formatting is intentionally left to the consumer because\n * national rules vary too much for a dependency-free component.\n */\nexport const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(\n  function PhoneInput(\n    {\n      value,\n      defaultValue,\n      onValueChange,\n      countries = DEFAULT_PHONE_COUNTRIES,\n      defaultCountry,\n      countryLabel = 'Country code',\n      name,\n      className,\n      id,\n      ...props\n    },\n    ref\n  ) {\n    const controlled = value !== undefined;\n    const initial = splitE164(controlled ? value : defaultValue, countries, defaultCountry);\n    const [countryCode, setCountryCode] = React.useState(initial.countryCode);\n    const [national, setNational] = React.useState(initial.national);\n\n    // Keep internal state in sync when a controlled value changes externally.\n    React.useEffect(() => {\n      if (!controlled) return;\n      const next = splitE164(value, countries, defaultCountry);\n      setCountryCode(next.countryCode);\n      setNational(next.national);\n    }, [controlled, value, countries, defaultCountry]);\n\n    const country = countries.find((c) => c.code === countryCode) ?? countries[0];\n    const e164 = national ? `${country.dial}${national}` : '';\n\n    const emit = (nextCountryCode: string, nextNational: string) => {\n      const nextCountry = countries.find((c) => c.code === nextCountryCode) ?? countries[0];\n      onValueChange?.(nextNational ? `${nextCountry.dial}${nextNational}` : '');\n    };\n\n    return (\n      <span className={cn('flex items-stretch gap-2', className)}>\n        <Select\n          aria-label={countryLabel}\n          value={countryCode}\n          onValueChange={(next) => {\n            const code = String(next);\n            setCountryCode(code);\n            emit(code, national);\n          }}\n          options={countries.map((c) => ({\n            value: c.code,\n            label: `${c.label} (${c.dial})`,\n          }))}\n          className=\"w-auto shrink-0\"\n        />\n        <Input\n          ref={ref}\n          id={id}\n          type=\"tel\"\n          inputMode=\"tel\"\n          autoComplete=\"tel-national\"\n          value={national}\n          onChange={(event) => {\n            const digits = digitsOf(event.target.value).slice(0, 15);\n            setNational(digits);\n            emit(countryCode, digits);\n          }}\n          {...props}\n        />\n        {name && <input type=\"hidden\" name={name} value={e164} />}\n      </span>\n    );\n  }\n);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/phone-input/index.ts",
+      "content": "export * from './PhoneInput';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/phone-input.manifest.json",
+      "content": "{\n  \"id\": \"phone-input\",\n  \"name\": \"PhoneInput\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.17.0\",\n  \"sourceDir\": \"phone-input\",\n  \"exportName\": \"PhoneInput\",\n  \"description\": \"Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.\",\n  \"designIntent\": \"Phone fields repeat dial-code pickers and ad-hoc formatting. PhoneInput fixes the value contract (E.164 out, digits in) without dragging in a phone-number library — national formatting rules vary too much for a dependency-free component.\",\n  \"props\": [\n    {\n      \"name\": \"value\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"E.164 value ('+14155552671'); '' when empty.\"\n    },\n    {\n      \"name\": \"defaultValue\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Initial E.164 value when uncontrolled.\"\n    },\n    {\n      \"name\": \"onValueChange\",\n      \"type\": \"(value: string) => void\",\n      \"required\": false,\n      \"description\": \"Called with the E.164 string or '' on every edit.\"\n    },\n    {\n      \"name\": \"countries\",\n      \"type\": \"readonly PhoneCountry[]\",\n      \"required\": false,\n      \"defaultValue\": \"DEFAULT_PHONE_COUNTRIES\",\n      \"description\": \"Countries offered in the dial-code picker.\"\n    },\n    {\n      \"name\": \"defaultCountry\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"ISO code preselected when the value has no recognizable dial code.\"\n    },\n    {\n      \"name\": \"countryLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"'Country code'\",\n      \"description\": \"Accessible label for the dial-code picker.\"\n    },\n    {\n      \"name\": \"name\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Renders a hidden input posting the E.164 value for native form submits.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Controlled E.164\",\n      \"code\": \"const [phone, setPhone] = useState('');\\n<PhoneInput value={phone} onValueChange={setPhone} />\\n// phone === '+14155552671'\",\n      \"description\": \"The contract is always E.164 — store and submit it directly.\"\n    },\n    {\n      \"title\": \"Native form submit\",\n      \"code\": \"<PhoneInput name=\\\"phone\\\" defaultValue=\\\"+442071234567\\\" />\",\n      \"description\": \"The hidden input posts the E.164 string with the form.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't expect national formatting\",\n      \"explanation\": \"The national part stores raw digits — display formatting is the consumer's choice at render time.\",\n      \"example\": \"// Avoid\\nexpect(value).toContain('(415)')\\n// Prefer\\nconst e164 = value; // already canonical\"\n    },\n    {\n      \"title\": \"Don't rely on shared dial codes\",\n      \"explanation\": \"Countries sharing a dial code (+1 US/CA) resolve to the first match; pass defaultCountry or curate the countries list.\",\n      \"example\": \"// Avoid\\nassuming '+1' means US specifically\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Labels\",\n      \"implementation\": \"Dial picker is a labelled native Select; the number field takes aria-label or FormField wiring\",\n      \"userRequirements\": \"Provide an accessible label for the national input\"\n    },\n    {\n      \"feature\": \"Keyboard\",\n      \"implementation\": \"Native select + input — full keyboard support with no custom listbox\",\n      \"userRequirements\": \"None\"\n    },\n    {\n      \"feature\": \"Autocomplete\",\n      \"implementation\": \"autoComplete=tel-national on the national part\",\n      \"userRequirements\": \"None\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"FormField\",\n      \"relationship\": \"Wrap for label/hint/error wiring; the field id lands on the national input\",\n      \"example\": \"<FormField id=\\\"phone\\\" label=\\\"Phone\\\"><PhoneInput /></FormField>\"\n    },\n    {\n      \"component\": \"Select\",\n      \"relationship\": \"Dial-code picker is a styled native Select\",\n      \"example\": \"<Select options={countries.map(...)} />\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Input\",\n    \"Select\",\n    \"FormField\",\n    \"InputGroup\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "form-error-summary",
+  "name": "FormErrorSummary",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "form-error-summary",
+  "exportName": "FormErrorSummary",
+  "description": "Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.",
+  "designIntent": "Long forms fail users who submit and can't find the error. The summary announces all problems at once, links each to its field, and takes focus — the GOV.UK / WCAG error-summary pattern.",
+  "props": [
+    { "name": "errors", "type": "readonly FormErrorItem[]", "required": true, "description": "Errors with fieldId, label and message; renders nothing when empty." },
+    { "name": "title", "type": "ReactNode", "required": false, "defaultValue": "'There is a problem'", "description": "Heading text." }
+  ],
+  "examples": [
+    {
+      "title": "Summarize validation failures",
+      "code": "const [errors, setErrors] = useState<FormErrorItem[]>([]);\n\n<FormErrorSummary errors={errors} />\n<Form>\n  <FormField id=\"email\" label=\"Email\" error={errors.find(e => e.fieldId === 'email')?.message}>\n    <Input />\n  </FormField>\n</Form>",
+      "description": "The same messages appear in the summary and beside each field."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't show field-only errors",
+      "explanation": "The summary exists for forms long enough that users miss inline errors — pair it with FormField error props, don't replace them.",
+      "example": "// Avoid\nsummary without per-field error\n// Prefer\none errors array drives both"
+    },
+    {
+      "title": "Don't render with zero errors",
+      "explanation": "The component returns null for an empty list; an empty alert region is noise.",
+      "example": "// Avoid\nerrors=[] mounted permanently"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Announcement",
+      "implementation": "role=alert announces the summary; focus moves to the panel on mount",
+      "userRequirements": "Localize title and messages"
+    },
+    {
+      "feature": "Field links",
+      "implementation": "Each error links to #fieldId — the target input must carry that id",
+      "userRequirements": "Field ids must exist and be focusable"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "FormField",
+      "relationship": "error prop shows the same message beside the field; id matches fieldId",
+      "example": "<FormField id=\"email\" error={msg}><Input /></FormField>"
+    },
+    {
+      "component": "Form",
+      "relationship": "Place the summary above the form fields",
+      "example": "<Form><FormErrorSummary errors={errors} />...</Form>"
+    }
+  ],
+  "relatedComponents": ["FormField", "Form", "Alert"]
+}

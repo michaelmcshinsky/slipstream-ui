@@ -4,8 +4,8 @@
   "releaseDate": "2026-12-05",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 132,
-  "edgeCount": 525,
+  "nodeCount": 137,
+  "edgeCount": 554,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -261,6 +261,13 @@
       "docs": "https://slipstreamui.com/docs/components/cta-section"
     },
     {
+      "id": "currency-input",
+      "name": "CurrencyInput",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/currency-input"
+    },
+    {
       "id": "data-table",
       "name": "DataTable",
       "package": "@slipstream-ui/core",
@@ -401,6 +408,13 @@
       "docs": "https://slipstreamui.com/docs/components/form"
     },
     {
+      "id": "form-error-summary",
+      "name": "FormErrorSummary",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/form-error-summary"
+    },
+    {
       "id": "form-field",
       "name": "FormField",
       "package": "@slipstream-ui/core",
@@ -413,6 +427,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/form-layout"
+    },
+    {
+      "id": "form-wizard",
+      "name": "FormWizard",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/form-wizard"
     },
     {
       "id": "grid",
@@ -625,6 +646,13 @@
       "docs": "https://slipstreamui.com/docs/components/password-input"
     },
     {
+      "id": "phone-input",
+      "name": "PhoneInput",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/phone-input"
+    },
+    {
       "id": "popover",
       "name": "Popover",
       "package": "@slipstream-ui/core",
@@ -693,6 +721,13 @@
       "package": "@slipstream-ui/ai",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/response"
+    },
+    {
+      "id": "result-panel",
+      "name": "ResultPanel",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/result-panel"
     },
     {
       "id": "search",
@@ -1570,6 +1605,31 @@
       "type": "related"
     },
     {
+      "from": "currency-input",
+      "to": "form-field",
+      "type": "composition"
+    },
+    {
+      "from": "currency-input",
+      "to": "form-field",
+      "type": "related"
+    },
+    {
+      "from": "currency-input",
+      "to": "input",
+      "type": "composition"
+    },
+    {
+      "from": "currency-input",
+      "to": "input",
+      "type": "related"
+    },
+    {
+      "from": "currency-input",
+      "to": "phone-input",
+      "type": "related"
+    },
+    {
       "from": "data-table",
       "to": "badge",
       "type": "related"
@@ -2015,6 +2075,31 @@
       "type": "related"
     },
     {
+      "from": "form-error-summary",
+      "to": "alert",
+      "type": "related"
+    },
+    {
+      "from": "form-error-summary",
+      "to": "form-field",
+      "type": "composition"
+    },
+    {
+      "from": "form-error-summary",
+      "to": "form-field",
+      "type": "related"
+    },
+    {
+      "from": "form-error-summary",
+      "to": "form",
+      "type": "composition"
+    },
+    {
+      "from": "form-error-summary",
+      "to": "form",
+      "type": "related"
+    },
+    {
       "from": "form-field",
       "to": "autocomplete",
       "type": "related"
@@ -2072,6 +2157,41 @@
     {
       "from": "form-layout",
       "to": "form",
+      "type": "related"
+    },
+    {
+      "from": "form-wizard",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "form-wizard",
+      "to": "form-field",
+      "type": "composition"
+    },
+    {
+      "from": "form-wizard",
+      "to": "form-field",
+      "type": "related"
+    },
+    {
+      "from": "form-wizard",
+      "to": "result-panel",
+      "type": "composition"
+    },
+    {
+      "from": "form-wizard",
+      "to": "result-panel",
+      "type": "related"
+    },
+    {
+      "from": "form-wizard",
+      "to": "stepper",
+      "type": "composition"
+    },
+    {
+      "from": "form-wizard",
+      "to": "stepper",
       "type": "related"
     },
     {
@@ -2780,6 +2900,36 @@
       "type": "related"
     },
     {
+      "from": "phone-input",
+      "to": "form-field",
+      "type": "composition"
+    },
+    {
+      "from": "phone-input",
+      "to": "form-field",
+      "type": "related"
+    },
+    {
+      "from": "phone-input",
+      "to": "input-group",
+      "type": "related"
+    },
+    {
+      "from": "phone-input",
+      "to": "input",
+      "type": "related"
+    },
+    {
+      "from": "phone-input",
+      "to": "select",
+      "type": "composition"
+    },
+    {
+      "from": "phone-input",
+      "to": "select",
+      "type": "related"
+    },
+    {
       "from": "popover",
       "to": "dialog",
       "type": "related"
@@ -2962,6 +3112,36 @@
     {
       "from": "reasoning",
       "to": "tool-call",
+      "type": "related"
+    },
+    {
+      "from": "result-panel",
+      "to": "alert",
+      "type": "related"
+    },
+    {
+      "from": "result-panel",
+      "to": "button",
+      "type": "composition"
+    },
+    {
+      "from": "result-panel",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "result-panel",
+      "to": "empty-state",
+      "type": "related"
+    },
+    {
+      "from": "result-panel",
+      "to": "form-wizard",
+      "type": "composition"
+    },
+    {
+      "from": "result-panel",
+      "to": "form-wizard",
       "type": "related"
     },
     {

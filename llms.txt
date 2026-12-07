@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.17.0 (2026-12-05) · manifest schema v1 · manifest v1
-> 132 components: 115 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 137 components: 120 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,7 +55,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 115
+## Core components (@slipstream-ui/core) — 120
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -86,6 +86,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Container — Centered, width-constrained page container with shared gutters and four width presets.
 - CoverImage — Fixed-aspect media cover that shows the image when present and a deterministic seed-derived token gradient when the entity has no art.
 - CTASection — Full-width conversion band with eyebrow, headline, supporting copy and actions.
+- CurrencyInput — Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.
 - DataTable — Config-driven table: one component plus a columns config that owns shape, sorting, pagination, and row interaction.
 - DatePicker — Native date field with an ISO-string contract, min/max passthrough and an optional clear button.
 - DatePickerPopover — Date field with a Calendar panel, ISO strings, min/max and keyboard selection.
@@ -106,8 +107,10 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - FilterPanel — Structured filter panel with collapsible sections and reset/apply actions.
 - Flex / FlexItem — Typed flexbox container (direction/align/justify/wrap/gap) with FlexItem for per-child grow/shrink/basis controls.
 - Form — Semantic form element with even-spacing layouts: stacked (default), bordered card, or inline row — native submit and validation untouched.
+- FormErrorSummary — Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.
 - FormField — Label + control + hint/error in one unit with htmlFor, aria-describedby, and aria-invalid wiring applied automatically.
 - FormLayout — Groups form fields with even, tokenized spacing: vertical stack, horizontal row, or 1-4 column grid, optionally as a semantic fieldset.
+- FormWizard — Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.
 - Grid / GridItem — Typed CSS grid with column counts per breakpoint (literal utilities that survive purging), auto-fit min-column mode, and GridItem spans.
 - Heading — Semantic heading (h1-h6) with a safe default scale and an optional visual-size override.
 - Hero — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
@@ -135,6 +138,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - PageHeader — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
 - Pagination — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - PasswordInput — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
+- PhoneInput — Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.
 - Popover — Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip and collision control, closing on outside click and Escape
 - PricingTable — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - ProcessSteps — Ordered process cards with derived step numbers or custom icons.
@@ -142,6 +146,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Prose — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
 - Radio — Native radio buttons grouped for mutually exclusive choices, with an accessible fieldset/legend wrapper
 - RangeSlider — Dual-thumb numeric range slider with labeled native inputs and formatted values.
+- ResultPanel — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
 - Search — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - Section — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
 - SectionHeading — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.

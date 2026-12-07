@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.17.0",
   "releaseDate": "2026-12-05",
-  "count": 132,
+  "count": 137,
   "counts": {
-    "core": 115,
+    "core": 120,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -338,6 +338,15 @@
       "registry": "/registry/cta-section.json"
     },
     {
+      "id": "currency-input",
+      "name": "CurrencyInput",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Currency amount input with a minor-unit value contract: value/onValueChange are always integer minor units (1299 = $12.99). Display formats through Intl.NumberFormat on blur; name posts the minor-unit integer for native forms.",
+      "docs": "https://slipstreamui.com/docs/components/currency-input",
+      "registry": "/registry/currency-input.json"
+    },
+    {
       "id": "data-table",
       "name": "DataTable",
       "package": "@slipstream-ui/core",
@@ -518,6 +527,15 @@
       "registry": "/registry/form.json"
     },
     {
+      "id": "form-error-summary",
+      "name": "FormErrorSummary",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.",
+      "docs": "https://slipstreamui.com/docs/components/form-error-summary",
+      "registry": "/registry/form-error-summary.json"
+    },
+    {
       "id": "form-field",
       "name": "FormField",
       "package": "@slipstream-ui/core",
@@ -534,6 +552,15 @@
       "description": "Groups form fields with even, tokenized spacing: vertical stack, horizontal row, or 1-4 column grid, optionally as a semantic fieldset.",
       "docs": "https://slipstreamui.com/docs/components/form-layout",
       "registry": "/registry/form-layout.json"
+    },
+    {
+      "id": "form-wizard",
+      "name": "FormWizard",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Multi-step form container: Stepper progress, per-step content panels that stay mounted so uncontrolled inputs keep their values, Back/Next navigation and an optional validateStep gate. The last step's primary action becomes Finish and fires onComplete.",
+      "docs": "https://slipstreamui.com/docs/components/form-wizard",
+      "registry": "/registry/form-wizard.json"
     },
     {
       "id": "grid",
@@ -806,6 +833,15 @@
       "registry": "/registry/password-input.json"
     },
     {
+      "id": "phone-input",
+      "name": "PhoneInput",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Phone number input with a dial-code picker and an E.164 value contract: value/onValueChange are always '+14155552671'-style strings ('' when empty). National digits are stored raw; per-country formatting stays with the consumer.",
+      "docs": "https://slipstreamui.com/docs/components/phone-input",
+      "registry": "/registry/phone-input.json"
+    },
+    {
       "id": "popover",
       "name": "Popover",
       "package": "@slipstream-ui/core",
@@ -894,6 +930,15 @@
       "description": "Streaming-optimized markdown renderer for AI responses with GFM support, streaming-safe repair of incomplete syntax, and highlighted code blocks with copy.",
       "docs": "https://slipstreamui.com/docs/components/response",
       "registry": "/registry/response.json"
+    },
+    {
+      "id": "result-panel",
+      "name": "ResultPanel",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",
+      "docs": "https://slipstreamui.com/docs/components/result-panel",
+      "registry": "/registry/result-panel.json"
     },
     {
       "id": "search",

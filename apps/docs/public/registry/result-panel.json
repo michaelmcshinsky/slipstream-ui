@@ -1,0 +1,122 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "result-panel",
+  "name": "result-panel",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.17.0",
+  "sourceDir": "result-panel",
+  "exportName": "ResultPanel",
+  "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",
+  "designIntent": "Wizards, payments and applications all end in an outcome that must be announced and offer a next step. ResultPanel fixes the announce semantics (alert vs status) and tone pairs so consumers don't hand-roll ARIA live regions per flow.",
+  "props": [
+    {
+      "name": "status",
+      "type": "ResultPanelStatus",
+      "required": true,
+      "description": "'success' | 'error' | 'pending' | 'info' — drives role and tone."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Headline, e.g. 'Application submitted'."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Supporting detail under the title."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Next actions — buttons or links."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Success with next action",
+      "code": "<ResultPanel\n  status=\"success\"\n  title=\"Application submitted\"\n  actions={<><Button>View status</Button><Button variant=\"outline\">Done</Button></>}\n>\n  We'll email you when it's reviewed.\n</ResultPanel>",
+      "description": "role=status announces politely; actions give the clear next step."
+    },
+    {
+      "title": "Error with retry",
+      "code": "<ResultPanel status=\"error\" title=\"Payment failed\" actions={<Button onClick={retry}>Retry</Button>} />",
+      "description": "role=alert interrupts — reserved for genuine failures."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use error for neutral info",
+      "explanation": "role=alert interrupts screen readers — reserve status='error' for real failures; info/pending announce politely.",
+      "example": "// Avoid\nstatus='error' for a warning\n// Prefer\nstatus='pending' or 'info'"
+    },
+    {
+      "title": "Don't leave actions empty on dead ends",
+      "explanation": "Every result should offer a next action — retry, continue, or contact support.",
+      "example": "// Avoid\n<ResultPanel status=\"error\" title=\"Failed\" />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Live announcement",
+      "implementation": "role=alert for error, role=status + aria-live=polite for the rest",
+      "userRequirements": "Mount the panel when the outcome is known so it announces"
+    },
+    {
+      "feature": "Tone",
+      "implementation": "Semantic token pairs (success/error/info) audited for contrast in both themes",
+      "userRequirements": "Localize title and detail copy"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Button",
+      "relationship": "Compose actions with Button variants",
+      "example": "actions={<Button>Continue</Button>}"
+    },
+    {
+      "component": "FormWizard",
+      "relationship": "Show after onComplete fires",
+      "example": "{submitted && <ResultPanel status=\"success\" ... />}"
+    }
+  ],
+  "relatedComponents": [
+    "Alert",
+    "Button",
+    "EmptyState",
+    "FormWizard"
+  ],
+  "componentId": "result-panel",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.17.0",
+  "docs": "https://slipstreamui.com/docs/components/result-panel",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/result-panel/ResultPanel.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport type ResultPanelStatus = 'success' | 'error' | 'pending' | 'info';\n\nexport type ResultPanelProps = React.HTMLAttributes<HTMLDivElement> & {\n  /** Outcome being announced; drives role (alert vs status) and tone. */\n  status: ResultPanelStatus;\n  /** Headline, e.g. \"Application submitted\". */\n  title: React.ReactNode;\n  /** Supporting detail under the title. */\n  children?: React.ReactNode;\n  /** Next actions — buttons or links. */\n  actions?: React.ReactNode;\n};\n\nconst statusStyles: Record<ResultPanelStatus, string> = {\n  success: 'border-success/50 bg-success/10 text-success-ink',\n  error: 'border-destructive/50 bg-destructive/10 text-destructive',\n  pending: 'border-info/50 bg-info/10 text-info-ink',\n  info: 'border-info/50 bg-info/10 text-info-ink',\n};\n\nconst statusRoles: Record<ResultPanelStatus, 'alert' | 'status'> = {\n  success: 'status',\n  error: 'alert',\n  pending: 'status',\n  info: 'status',\n};\n\n/**\n * End-of-flow result panel for wizards, payments and applications: a\n * status-toned card announcing success/error/pending/info through\n * `role=\"alert\"` (error) or `role=\"status\"` (everything else), with slots\n * for detail copy and next actions. Compose with Button for the actions.\n */\nexport const ResultPanel = React.forwardRef<HTMLDivElement, ResultPanelProps>(\n  function ResultPanel({ status, title, children, actions, className, ...props }, ref) {\n    return (\n      <div\n        ref={ref}\n        role={statusRoles[status]}\n        aria-live={statusRoles[status] === 'status' ? 'polite' : undefined}\n        className={cn(\n          'flex flex-col gap-3 rounded-lg border px-5 py-4 text-sm',\n          statusStyles[status],\n          className\n        )}\n        {...props}\n      >\n        <p className=\"font-medium\">{title}</p>\n        {children && <div className=\"text-sm opacity-90\">{children}</div>}\n        {actions && <div className=\"flex flex-wrap gap-2 pt-1\">{actions}</div>}\n      </div>\n    );\n  }\n);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/result-panel/index.ts",
+      "content": "export * from './ResultPanel';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/result-panel.manifest.json",
+      "content": "{\n  \"id\": \"result-panel\",\n  \"name\": \"ResultPanel\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.17.0\",\n  \"sourceDir\": \"result-panel\",\n  \"exportName\": \"ResultPanel\",\n  \"description\": \"End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.\",\n  \"designIntent\": \"Wizards, payments and applications all end in an outcome that must be announced and offer a next step. ResultPanel fixes the announce semantics (alert vs status) and tone pairs so consumers don't hand-roll ARIA live regions per flow.\",\n  \"props\": [\n    {\n      \"name\": \"status\",\n      \"type\": \"ResultPanelStatus\",\n      \"required\": true,\n      \"description\": \"'success' | 'error' | 'pending' | 'info' — drives role and tone.\"\n    },\n    {\n      \"name\": \"title\",\n      \"type\": \"ReactNode\",\n      \"required\": true,\n      \"description\": \"Headline, e.g. 'Application submitted'.\"\n    },\n    {\n      \"name\": \"children\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"description\": \"Supporting detail under the title.\"\n    },\n    {\n      \"name\": \"actions\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"description\": \"Next actions — buttons or links.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Success with next action\",\n      \"code\": \"<ResultPanel\\n  status=\\\"success\\\"\\n  title=\\\"Application submitted\\\"\\n  actions={<><Button>View status</Button><Button variant=\\\"outline\\\">Done</Button></>}\\n>\\n  We'll email you when it's reviewed.\\n</ResultPanel>\",\n      \"description\": \"role=status announces politely; actions give the clear next step.\"\n    },\n    {\n      \"title\": \"Error with retry\",\n      \"code\": \"<ResultPanel status=\\\"error\\\" title=\\\"Payment failed\\\" actions={<Button onClick={retry}>Retry</Button>} />\",\n      \"description\": \"role=alert interrupts — reserved for genuine failures.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't use error for neutral info\",\n      \"explanation\": \"role=alert interrupts screen readers — reserve status='error' for real failures; info/pending announce politely.\",\n      \"example\": \"// Avoid\\nstatus='error' for a warning\\n// Prefer\\nstatus='pending' or 'info'\"\n    },\n    {\n      \"title\": \"Don't leave actions empty on dead ends\",\n      \"explanation\": \"Every result should offer a next action — retry, continue, or contact support.\",\n      \"example\": \"// Avoid\\n<ResultPanel status=\\\"error\\\" title=\\\"Failed\\\" />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Live announcement\",\n      \"implementation\": \"role=alert for error, role=status + aria-live=polite for the rest\",\n      \"userRequirements\": \"Mount the panel when the outcome is known so it announces\"\n    },\n    {\n      \"feature\": \"Tone\",\n      \"implementation\": \"Semantic token pairs (success/error/info) audited for contrast in both themes\",\n      \"userRequirements\": \"Localize title and detail copy\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Button\",\n      \"relationship\": \"Compose actions with Button variants\",\n      \"example\": \"actions={<Button>Continue</Button>}\"\n    },\n    {\n      \"component\": \"FormWizard\",\n      \"relationship\": \"Show after onComplete fires\",\n      \"example\": \"{submitted && <ResultPanel status=\\\"success\\\" ... />}\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Alert\",\n    \"Button\",\n    \"EmptyState\",\n    \"FormWizard\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}
