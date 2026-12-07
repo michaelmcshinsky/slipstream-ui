@@ -53,7 +53,7 @@ Generated from the backlog. Status is mechanical: dependency and external blocke
 | 42 | SLIP-078 | P0 | 14h | Ready | Independent package |
 | 43 | SLIP-079 | P0 | 14h | Ready | Independent package |
 | 44 | SLIP-080 | P0 | 14h | Ready | Independent package |
-| 45 | SLIP-081 | P0 | 14h | Ready | Depends on SLIP-070 (done) |
+| 45 | SLIP-081 | P0 | 14h | Done | Header/footer v2 props shipped (PR #281) |
 | 46 | SLIP-082 | P0 | 24h | Blocked | Depends on SLIP-081 |
 | 47 | SLIP-083 | P1 | 24h | Blocked | Depends on 073, 075, 081 |
 | 48 | SLIP-084 | P1 | 18h | Ready | Depends on SLIP-070 (done) |
