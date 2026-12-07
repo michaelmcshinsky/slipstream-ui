@@ -18,7 +18,8 @@ export default function Page() {
       description="Sticky marketing/site header: brand, horizontal navigation with prefix-aware active states, optional mega-menu panels, right-aligned actions and a mobile drawer."
       npmPackages="@slipstream-ui/core"
       propsRows={[
-        { name: 'brand', type: 'ReactNode', defaultValue: 'required', description: 'Brand slot, wrapped in a link to /.' },
+        { name: 'brand', type: 'ReactNode', defaultValue: 'required', description: 'Brand slot, wrapped in a link to brandHref.' },
+        { name: 'brandHref', type: 'string', defaultValue: "'/'", description: 'Destination for the brand link.' },
         { name: 'topBar', type: 'ReactNode', description: 'Slim utility strip above the brand row (locale switch, feed link, submit link), in a container matching the nav metrics.' },
         { name: 'items', type: 'SiteNavItem[]', defaultValue: 'required', description: 'Primary nav. Flat links are { href, label, external?, description? }; adding columns: SiteNavColumn[] turns the item into a disclosure trigger with a desktop mega panel and a mobile <details> group.' },
         { name: 'activeHref', type: 'string', description: 'Current route for active styling (aria-current="page").' },
@@ -31,6 +32,7 @@ export default function Page() {
         { name: 'navLabel', type: 'string', defaultValue: "'Main'", description: 'Accessible name for the desktop navigation landmark.' },
         { name: 'mobileNavLabel', type: 'string', defaultValue: "'Mobile'", description: 'Accessible name for the mobile navigation landmark.' },
         { name: 'sticky', type: 'boolean', defaultValue: 'true', description: 'Pin the bar to the top.' },
+        { name: 'announcementOffset', type: 'boolean', defaultValue: 'false', description: 'Offset the sticky header by the AnnouncementBar height (top-9) so a sticky AnnouncementBar stacked above stays visible.' },
         { name: 'mobileLabel', type: 'string', defaultValue: "'Menu'", description: 'Title of the mobile navigation drawer.' },
         { name: 'mobileMenuOpenLabel', type: 'string', defaultValue: "'Open menu'", description: 'Accessible name for the mobile menu trigger when closed.' },
         { name: 'mobileMenuCloseLabel', type: 'string', defaultValue: "'Close menu'", description: 'Accessible name for the mobile menu trigger when open.' },

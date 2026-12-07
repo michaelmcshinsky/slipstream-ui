@@ -22,6 +22,22 @@ describe('SiteHeader', () => {
     expect(external).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('links the brand to brandHref, defaulting to /', () => {
+    const { rerender } = render(<SiteHeader brand={<span>Acme</span>} items={items} />);
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    rerender(<SiteHeader brand={<span>Acme</span>} items={items} brandHref="/home" />);
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/home');
+  });
+
+  it('offsets the sticky header for a stacked AnnouncementBar', () => {
+    const { rerender } = render(<SiteHeader brand={<span>Acme</span>} items={items} />);
+    const header = () => screen.getByRole('banner');
+    expect(header()).toHaveClass('top-0');
+    rerender(<SiteHeader brand={<span>Acme</span>} items={items} announcementOffset />);
+    expect(header()).toHaveClass('top-9');
+    expect(header()).not.toHaveClass('top-0');
+  });
+
   it('renders the topBar utility strip above the nav', () => {
     render(
       <SiteHeader

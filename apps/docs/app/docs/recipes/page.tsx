@@ -199,6 +199,103 @@ const view = searchParams.view === 'grid' ? 'grid' : 'list';
 
 // The server reads searchParams.city / .from — no client state needed.`,
   },
+  {
+    id: 'marketing-chrome',
+    title: 'Marketing header + footer for a docs or product site',
+    description:
+      'The full marketing chrome in one place: AnnouncementBar stacked above a sticky SiteHeader whose brandHref points at home, optional utility links and a grouped mega-menu nav that stays keyboard-operable, then a SiteFooter with brand contact, link columns, SocialLinks, a Newsletter band and the legal row. Everything is presentational — pass your router link component and real hrefs.',
+    components: ['AnnouncementBar', 'SiteHeader', 'SiteFooter', 'SocialLinks', 'Newsletter'],
+    code: `const navItems = [
+  { label: 'Docs', href: '/docs' },
+  {
+    label: 'Components',
+    columns: [
+      {
+        heading: 'Layout',
+        items: [
+          { label: 'SiteHeader', href: '/docs/components/site-header' },
+          { label: 'SiteFooter', href: '/docs/components/site-footer' },
+        ],
+      },
+    ],
+  },
+  { label: 'Pricing', href: '/pricing' },
+];
+
+<>
+  <AnnouncementBar
+    message="v0.17 is out — see what's new"
+    href="/changelog"
+    actionLabel="Changelog"
+  />
+  <SiteHeader
+    brand="Slipstream"
+    brandHref="/"
+    brandLabel="Slipstream home"
+    items={navItems}
+    announcementOffset
+    actions={
+      <>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/signin">Sign in</Link>
+        </Button>
+        <Button asChild size="sm">
+          <Link href="/signup">Get started</Link>
+        </Button>
+      </>
+    }
+    linkComponent={Link}
+  />
+  {/* page content */}
+  <SiteFooter
+    brand="Slipstream"
+    tagline="AI-first React components."
+    contact={<a href="mailto:hello@example.com">hello@example.com</a>}
+    columns={[
+      {
+        title: 'Product',
+        links: [
+          { label: 'Pricing', href: '/pricing' },
+          { label: 'Changelog', href: '/changelog' },
+        ],
+      },
+      {
+        title: 'Resources',
+        links: [
+          { label: 'Docs', href: '/docs' },
+          { label: 'Components', href: '/docs/components' },
+        ],
+      },
+    ]}
+    socialLinks={[
+      { label: 'GitHub', href: 'https://github.com/example' },
+      { label: 'X', href: 'https://x.com/example' },
+    ]}
+    newsletter={
+      <Newsletter
+        title="Release notes"
+        description="One email per release."
+        placeholder="you@example.com"
+        buttonLabel="Subscribe"
+        successMessage="You're subscribed."
+        onSubmit={(email) => subscribe(email)}
+      />
+    }
+    legal={
+      <>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <span>© 2026 Example Inc.</span>
+      </>
+    }
+    linkComponent={Link}
+  />
+</>
+
+// announcementOffset pins the sticky header below the AnnouncementBar
+// (top-9) so the bar stays visible while scrolling. Flat items still work —
+// pass { label, href } entries when you don't need grouped mega-menus.`,
+  },
 ];
 
 const COMPONENT_LINKS: Record<string, string> = {
