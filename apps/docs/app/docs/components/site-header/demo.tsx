@@ -41,7 +41,9 @@ export default function Demo() {
   actions={<ThemeToggle />}
 />`}
         usage={`// activeHref="/docs/components" marks "Docs" active with prefix matching.
-// Below md the same items move into a Drawer with a burger button.`}
+// Below md the same items move into a Drawer with a burger button.
+// Stacked under a sticky AnnouncementBar? Pass announcementOffset so the
+// header pins below the bar (top-9) instead of covering it.`}
         types={`type SiteNavLink = {
   href: string;
   label: string;
@@ -66,6 +68,7 @@ type SiteNavItem =
 
 type SiteHeaderProps = {
   brand: React.ReactNode;
+  brandHref?: string;
   topBar?: React.ReactNode;
   items: SiteNavItem[];
   activeHref?: string;
@@ -78,6 +81,7 @@ type SiteHeaderProps = {
   navLabel?: string;
   mobileNavLabel?: string;
   sticky?: boolean;
+  announcementOffset?: boolean; // pin below a sticky AnnouncementBar
   mobileLabel?: string;
   mobileMenuOpenLabel?: string;
   mobileMenuCloseLabel?: string;

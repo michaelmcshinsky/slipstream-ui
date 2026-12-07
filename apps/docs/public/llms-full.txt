@@ -8736,8 +8736,10 @@ Footers are copied between projects with inconsistent link handling. SiteFooter 
 | brand | `ReactNode` | — | no | Brand slot. |
 | tagline | `string` | — | no | Short line under the brand. |
 | contact | `ReactNode` | — | no | Contact block under the tagline (address, email, phone, links). |
-| columns | `SiteFooterColumn[]` | — | yes | Link columns: { title, links: { label, href, external? }[] }. |
-| legal | `ReactNode` | — | no | Bottom bar (copyright, legal links). |
+| socialLinks | `SocialLink[]` | — | no | Social/profile links rendered under the contact block via SocialLinks: { href, label, icon? }[]. |
+| columns | `SiteFooterColumn[]` | — | yes | Link columns: { title, links: { label, href, external? }[] }. Up to 3 columns use a 4-track grid; 4 or more widen to 5/6 tracks. |
+| newsletter | `ReactNode` | — | no | Capture slot (typically <Newsletter />) rendered as a full-width band between the link grid and the legal bar. |
+| legal | `ReactNode` | — | no | Bottom bar (copyright, legal, status links). |
 | linkComponent | `React.ElementType` | — | no | Router link element. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop used to pass the destination to linkComponent: href for anchors/Next Link, to for react-router. |
 | activeHref | `string` | — | no | Current route, used to mark the matching link with aria-current=page. |
@@ -8796,7 +8798,8 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
-| brand | `ReactNode` | — | yes | Brand slot (logo/lockup), wrapped in a link to /. |
+| brand | `ReactNode` | — | yes | Brand slot (logo/lockup), wrapped in a link to brandHref. |
+| brandHref | `string` | `/` | no | Destination for the brand link. |
 | topBar | `ReactNode` | — | no | Slim utility strip rendered above the brand row (locale switch, feed link, submit link). Content sits in a container matching the nav metrics; lay out multiple items with justify-between or a flex row. |
 | items | `SiteNavItem[]` | — | yes | Primary nav. A plain item is { href, label, external? }; an item with `columns` renders as a mega-panel disclosure (desktop) and a <details> group (mobile). |
 | activeHref | `string` | — | no | Current route for active styling (aria-current=page). |
@@ -8809,6 +8812,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | navLabel | `string` | `Main` | no | Accessible name for the desktop navigation landmark. |
 | mobileNavLabel | `string` | `Mobile` | no | Accessible name for the mobile navigation landmark. |
 | sticky | `boolean` | `true` | no | Pin the bar to the top. |
+| announcementOffset | `boolean` | `false` | no | Offset the sticky header by the AnnouncementBar height (top-9) so a sticky AnnouncementBar stacked above it stays visible instead of sliding underneath. |
 | mobileLabel | `string` | `Menu` | no | Title of the mobile navigation drawer. |
 | mobileMenuOpenLabel | `string` | `Open menu` | no | Accessible name for the mobile menu trigger when closed. |
 | mobileMenuCloseLabel | `string` | `Close menu` | no | Accessible name for the mobile menu trigger when open. |

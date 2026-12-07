@@ -17,7 +17,8 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
-| brand | `ReactNode` | — | yes | Brand slot (logo/lockup), wrapped in a link to /. |
+| brand | `ReactNode` | — | yes | Brand slot (logo/lockup), wrapped in a link to brandHref. |
+| brandHref | `string` | `/` | no | Destination for the brand link. |
 | topBar | `ReactNode` | — | no | Slim utility strip rendered above the brand row (locale switch, feed link, submit link). Content sits in a container matching the nav metrics; lay out multiple items with justify-between or a flex row. |
 | items | `SiteNavItem[]` | — | yes | Primary nav. A plain item is { href, label, external? }; an item with `columns` renders as a mega-panel disclosure (desktop) and a <details> group (mobile). |
 | activeHref | `string` | — | no | Current route for active styling (aria-current=page). |
@@ -30,6 +31,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | navLabel | `string` | `Main` | no | Accessible name for the desktop navigation landmark. |
 | mobileNavLabel | `string` | `Mobile` | no | Accessible name for the mobile navigation landmark. |
 | sticky | `boolean` | `true` | no | Pin the bar to the top. |
+| announcementOffset | `boolean` | `false` | no | Offset the sticky header by the AnnouncementBar height (top-9) so a sticky AnnouncementBar stacked above it stays visible instead of sliding underneath. |
 | mobileLabel | `string` | `Menu` | no | Title of the mobile navigation drawer. |
 | mobileMenuOpenLabel | `string` | `Open menu` | no | Accessible name for the mobile menu trigger when closed. |
 | mobileMenuCloseLabel | `string` | `Close menu` | no | Accessible name for the mobile menu trigger when open. |

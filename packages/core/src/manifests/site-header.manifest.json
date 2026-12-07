@@ -14,7 +14,14 @@
       "name": "brand",
       "type": "ReactNode",
       "required": true,
-      "description": "Brand slot (logo/lockup), wrapped in a link to /."
+      "description": "Brand slot (logo/lockup), wrapped in a link to brandHref."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "required": false,
+      "defaultValue": "/",
+      "description": "Destination for the brand link."
     },
     {
       "name": "topBar",
@@ -101,6 +108,13 @@
       "required": false,
       "defaultValue": "true",
       "description": "Pin the bar to the top."
+    },
+    {
+      "name": "announcementOffset",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Offset the sticky header by the AnnouncementBar height (top-9) so a sticky AnnouncementBar stacked above it stays visible instead of sliding underneath."
     },
     {
       "name": "mobileLabel",

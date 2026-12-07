@@ -36,8 +36,10 @@ export type SiteNavItem =
     };
 
 export type SiteHeaderProps = React.HTMLAttributes<HTMLElement> & LinkLikeProps & {
-  /** Brand slot - logo/lockup or wordmark. Wrapped in a link to "/". */
+  /** Brand slot - logo/lockup or wordmark. Wrapped in a link to `brandHref`. */
   brand: React.ReactNode;
+  /** Destination for the brand link (default '/'). */
+  brandHref?: string;
   /**
    * Slim utility strip rendered above the brand row (locale switch, feed
    * link, submit link). Content is placed in a container matching the nav
@@ -65,6 +67,12 @@ export type SiteHeaderProps = React.HTMLAttributes<HTMLElement> & LinkLikeProps 
   mobileNavLabel?: string;
   /** Pin to the top (default true). */
   sticky?: boolean;
+  /**
+   * Offset the sticky header by the AnnouncementBar height (~2.25rem) so a
+   * sticky AnnouncementBar stacked above it stays visible instead of
+   * sliding underneath. Only applies when `sticky` is true.
+   */
+  announcementOffset?: boolean;
   /** Title of the mobile navigation drawer. Default 'Menu'. */
   mobileLabel?: string;
   /** Accessible name for the mobile menu trigger when closed (default "Open menu"). */
@@ -121,6 +129,7 @@ function Caret() {
  */
 export function SiteHeader({
   brand,
+  brandHref = '/',
   topBar,
   items,
   activeHref,
@@ -133,6 +142,7 @@ export function SiteHeader({
   navLabel = 'Main',
   mobileNavLabel = 'Mobile',
   sticky = true,
+  announcementOffset = false,
   mobileLabel = 'Menu',
   mobileMenuOpenLabel = 'Open menu',
   mobileMenuCloseLabel = 'Close menu',
@@ -251,7 +261,7 @@ export function SiteHeader({
       <header
         className={cn(
           'w-full border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60',
-          sticky && 'sticky top-0 z-40',
+          sticky && (announcementOffset ? 'sticky top-9 z-40' : 'sticky top-0 z-40'),
           className
         )}
         {...props}
@@ -272,7 +282,7 @@ export function SiteHeader({
         >
           <div className="flex min-w-0 items-center gap-6">
             <Link
-              {...destination('/')}
+              {...destination(brandHref)}
               aria-label={brandLabel}
               className="flex shrink-0 items-center"
             >

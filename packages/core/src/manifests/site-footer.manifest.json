@@ -29,16 +29,28 @@
       "description": "Contact block under the tagline (address, email, phone, links)."
     },
     {
+      "name": "socialLinks",
+      "type": "SocialLink[]",
+      "required": false,
+      "description": "Social/profile links rendered under the contact block via SocialLinks: { href, label, icon? }[]."
+    },
+    {
       "name": "columns",
       "type": "SiteFooterColumn[]",
       "required": true,
-      "description": "Link columns: { title, links: { label, href, external? }[] }."
+      "description": "Link columns: { title, links: { label, href, external? }[] }. Up to 3 columns use a 4-track grid; 4 or more widen to 5/6 tracks."
+    },
+    {
+      "name": "newsletter",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Capture slot (typically <Newsletter />) rendered as a full-width band between the link grid and the legal bar."
     },
     {
       "name": "legal",
       "type": "ReactNode",
       "required": false,
-      "description": "Bottom bar (copyright, legal links)."
+      "description": "Bottom bar (copyright, legal, status links)."
     },
     {
       "name": "linkComponent",

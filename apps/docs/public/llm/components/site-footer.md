@@ -20,8 +20,10 @@ Footers are copied between projects with inconsistent link handling. SiteFooter 
 | brand | `ReactNode` | — | no | Brand slot. |
 | tagline | `string` | — | no | Short line under the brand. |
 | contact | `ReactNode` | — | no | Contact block under the tagline (address, email, phone, links). |
-| columns | `SiteFooterColumn[]` | — | yes | Link columns: { title, links: { label, href, external? }[] }. |
-| legal | `ReactNode` | — | no | Bottom bar (copyright, legal links). |
+| socialLinks | `SocialLink[]` | — | no | Social/profile links rendered under the contact block via SocialLinks: { href, label, icon? }[]. |
+| columns | `SiteFooterColumn[]` | — | yes | Link columns: { title, links: { label, href, external? }[] }. Up to 3 columns use a 4-track grid; 4 or more widen to 5/6 tracks. |
+| newsletter | `ReactNode` | — | no | Capture slot (typically <Newsletter />) rendered as a full-width band between the link grid and the legal bar. |
+| legal | `ReactNode` | — | no | Bottom bar (copyright, legal, status links). |
 | linkComponent | `React.ElementType` | — | no | Router link element. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop used to pass the destination to linkComponent: href for anchors/Next Link, to for react-router. |
 | activeHref | `string` | — | no | Current route, used to mark the matching link with aria-current=page. |
