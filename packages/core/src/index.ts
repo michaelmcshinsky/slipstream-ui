@@ -124,4 +124,8 @@ export * from './components/video-testimonial';
 export * from './components/team-grid';
 export * from './components/pricing-table';
 export * from './components/audio-embed';
+export * from './components/bar-chart';
+export * from './components/line-chart';
+export * from './components/area-chart';
+export * from './components/sparkline';
 export * from './utils/seo';

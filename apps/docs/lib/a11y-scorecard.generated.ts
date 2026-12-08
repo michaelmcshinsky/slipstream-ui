@@ -62,6 +62,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/app-shell.md"
     },
     {
+      "id": "area-chart",
+      "name": "AreaChart",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "area-chart",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/area-chart",
+      "manifest": "/llm/components/area-chart.md"
+    },
+    {
       "id": "article-card",
       "name": "ArticleCard",
       "package": "@slipstream-ui/core",
@@ -137,6 +148,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 3,
       "docs": "/docs/components/badge",
       "manifest": "/llm/components/badge.md"
+    },
+    {
+      "id": "bar-chart",
+      "name": "BarChart",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "bar-chart",
+      "axe": true,
+      "interaction": true,
+      "notes": 4,
+      "docs": "/docs/components/bar-chart",
+      "manifest": "/llm/components/bar-chart.md"
     },
     {
       "id": "block",
@@ -810,6 +832,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/label.md"
     },
     {
+      "id": "line-chart",
+      "name": "LineChart",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "line-chart",
+      "axe": true,
+      "interaction": true,
+      "notes": 4,
+      "docs": "/docs/components/line-chart",
+      "manifest": "/llm/components/line-chart.md"
+    },
+    {
       "id": "link",
       "name": "Link",
       "package": "@slipstream-ui/core",
@@ -1272,6 +1305,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/source.md"
     },
     {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "sparkline",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/sparkline",
+      "manifest": "/llm/components/sparkline.md"
+    },
+    {
       "id": "spinner",
       "name": "Spinner",
       "package": "@slipstream-ui/core",
@@ -1515,10 +1559,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 137,
-    "withAxe": 137,
-    "withInteraction": 51,
-    "withNotes": 137,
-    "totalNotes": 303
+    "total": 141,
+    "withAxe": 141,
+    "withInteraction": 55,
+    "withNotes": 141,
+    "totalNotes": 317
   }
 };

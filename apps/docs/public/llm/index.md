@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.18.0 (2026-12-07) · manifest schema v1 · manifest v1
-> 137 components: 120 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 141 components: 124 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 137 components, each shipping a
+The AI-first React component library. 141 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,19 +16,21 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 120
+## Core components (@slipstream-ui/core) — 124
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
 - [AnnouncementBar](https://slipstreamui.com/llm/components/announcement-bar.md) — Dismissible announcement bar with optional action, tone and sticky positioning.
 - [AppShell](https://slipstreamui.com/llm/components/app-shell.md) — Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.
 - [AppliedFilters](https://slipstreamui.com/llm/components/applied-filters.md) — Applied-filter summary with a live count, removable chips and an edit action.
+- [AreaChart](https://slipstreamui.com/llm/components/area-chart.md) — Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.
 - [ArticleCard](https://slipstreamui.com/llm/components/article-card.md) — Linked article or resource card with media, eyebrow, title, summary and metadata.
 - [AudioEmbed](https://slipstreamui.com/llm/components/audio-embed.md) — Audio player card with native controls, title and transcript slot
 - [AuthLayout](https://slipstreamui.com/llm/components/auth-layout.md) — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
 - [Autocomplete](https://slipstreamui.com/llm/components/autocomplete.md) — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - [Avatar](https://slipstreamui.com/llm/components/avatar.md) — A user profile image component with fallback support and accessible image loading
 - [Badge](https://slipstreamui.com/llm/components/badge.md) — A small status indicator component for displaying tags, counts, or status information
+- [BarChart](https://slipstreamui.com/llm/components/bar-chart.md) — Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.
 - [Block](https://slipstreamui.com/llm/components/block.md) — Semantic container (div by default, swappable element) — the structural counterpart to Text (p).
 - [BottomNav](https://slipstreamui.com/llm/components/bottom-nav.md) — Mobile bottom tab bar for the 3-5 primary destinations of an app shell, with an active tab, count badges and safe-area padding.
 - [Breadcrumb](https://slipstreamui.com/llm/components/breadcrumb.md) — Navigation breadcrumb trail with links and current-page indicator
@@ -83,6 +85,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [InputGroup](https://slipstreamui.com/llm/components/input-group.md) — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
 - [JsonLd](https://slipstreamui.com/llm/components/json-ld.md) — Escape-safe JSON-LD script renderer for schema.org structured data
 - [Label](https://slipstreamui.com/llm/components/label.md) — An accessible form label that associates with its control
+- [LineChart](https://slipstreamui.com/llm/components/line-chart.md) — Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.
 - [Link](https://slipstreamui.com/llm/components/link.md) — Inline link primitive with default/muted/underline/arrow/external variants, asChild router support and safe external handling.
 - [LinkTabs](https://slipstreamui.com/llm/components/link-tabs.md) — Route-driven navigation tabs that render real links and mark the current path with aria-current="page".
 - [List / ListItem](https://slipstreamui.com/llm/components/list.md) — Semantic list (ul/li) for rows of related items: settings, results, nav — with leading/trailing slots, selection, and pressable rows.
@@ -119,6 +122,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [SiteHeader](https://slipstreamui.com/llm/components/site-header.md) — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - [Skeleton](https://slipstreamui.com/llm/components/skeleton.md) — A loading placeholder that mirrors the shape of upcoming content
 - [SocialLinks](https://slipstreamui.com/llm/components/social-links.md) — Accessible row of outbound social and profile links
+- [Sparkline](https://slipstreamui.com/llm/components/sparkline.md) — Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with optional fill, tone colors, and a data-table fallback.
 - [Spinner](https://slipstreamui.com/llm/components/spinner.md) — Indeterminate loading indicator with accessible status semantics.
 - [StatBand](https://slipstreamui.com/llm/components/stat-band.md) — Semantic description list of headline stats with labels, optional hints and column presets.
 - [Stepper](https://slipstreamui.com/llm/components/stepper.md) — Multi-step flow indicator: ordered list, aria-current step, text state for complete/current/upcoming, horizontal or vertical, numbered or dots.

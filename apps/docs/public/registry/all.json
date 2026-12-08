@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.18.0",
   "releaseDate": "2026-12-07",
-  "count": 137,
+  "count": 141,
   "counts": {
-    "core": 120,
+    "core": 124,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -57,6 +57,15 @@
       "description": "Applied-filter summary with a live count, removable chips and an edit action.",
       "docs": "https://slipstreamui.com/docs/components/applied-filters",
       "registry": "/registry/applied-filters.json"
+    },
+    {
+      "id": "area-chart",
+      "name": "AreaChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+      "docs": "https://slipstreamui.com/docs/components/area-chart",
+      "registry": "/registry/area-chart.json"
     },
     {
       "id": "article-card",
@@ -120,6 +129,15 @@
       "description": "A small status indicator component for displaying tags, counts, or status information",
       "docs": "https://slipstreamui.com/docs/components/badge",
       "registry": "/registry/badge.json"
+    },
+    {
+      "id": "bar-chart",
+      "name": "BarChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.",
+      "docs": "https://slipstreamui.com/docs/components/bar-chart",
+      "registry": "/registry/bar-chart.json"
     },
     {
       "id": "block",
@@ -671,6 +689,15 @@
       "registry": "/registry/label.json"
     },
     {
+      "id": "line-chart",
+      "name": "LineChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+      "docs": "https://slipstreamui.com/docs/components/line-chart",
+      "registry": "/registry/line-chart.json"
+    },
+    {
       "id": "link",
       "name": "Link",
       "package": "@slipstream-ui/core",
@@ -1047,6 +1074,15 @@
       "description": "Displays citations and references for an AI response. `Source` renders a single citation; `Sources` renders a numbered list with an overflow count.",
       "docs": "https://slipstreamui.com/docs/components/sources",
       "registry": "/registry/source.json"
+    },
+    {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "description": "Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with optional fill, tone colors, and a data-table fallback.",
+      "docs": "https://slipstreamui.com/docs/components/sparkline",
+      "registry": "/registry/sparkline.json"
     },
     {
       "id": "spinner",
