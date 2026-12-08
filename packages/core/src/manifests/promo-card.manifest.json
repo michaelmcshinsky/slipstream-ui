@@ -1,0 +1,94 @@
+{
+  "id": "promo-card",
+  "name": "PromoCard",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "promo-card",
+  "exportName": "PromoCard",
+  "description": "Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.",
+  "designIntent": "Hubs need a lighter-weight promo than a full banner. PromoCard owns the tinted surface, eyebrow and action row so newsletter, product and event promos stay visually consistent.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Promo headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Supporting copy."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "Small label above the title (e.g. 'Newsletter')."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Buttons or links for the promo call to action."
+    },
+    {
+      "name": "tone",
+      "type": "'default' | 'muted' | 'brand' | 'inverse'",
+      "required": false,
+      "defaultValue": "default",
+      "enum": ["default", "muted", "brand", "inverse"],
+      "description": "Surface treatment. 'brand' uses the primary tint; 'inverse' is for dark sections."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Newsletter signup",
+      "code": "<PromoCard\n  eyebrow=\"Newsletter\"\n  title=\"The weekly dispatch\"\n  description=\"Design engineering notes every Friday.\"\n  actions={<Button size=\"sm\">Subscribe</Button>}\n  tone=\"brand\"\n/>",
+      "description": "A sidebar promo with a single action."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't put long-form content in it",
+      "explanation": "PromoCard is a compact panel. Long copy belongs in ArticleCard, Callout or a full section.",
+      "example": "// Avoid\n<PromoCard title=\"...\" description={paragraphsOfCopy} />"
+    },
+    {
+      "title": "Don't nest links inside the card surface",
+      "explanation": "The card itself is not a link. Actions carry their own links.",
+      "example": "// Avoid\n<a href=\"/x\"><PromoCard ... /></a>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Semantic heading",
+      "implementation": "Title renders as a heading element sized by context",
+      "userRequirements": "Ensure heading order stays sequential"
+    },
+    {
+      "feature": "Action slot",
+      "implementation": "Actions are consumer-provided controls",
+      "userRequirements": "Give every action an accessible name"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Button",
+      "relationship": "Primary promo action",
+      "example": "actions={<Button size=\"sm\">Subscribe</Button>}"
+    },
+    {
+      "component": "Grid",
+      "relationship": "Place promos in sidebars or multi-column layouts",
+      "example": "<Grid mdCols={2} gap=\"lg\"><PromoCard ... /><PromoCard ... /></Grid>"
+    }
+  ],
+  "relatedComponents": [
+    "Callout",
+    "Card",
+    "Button"
+  ]
+}

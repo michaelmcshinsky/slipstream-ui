@@ -25,11 +25,11 @@ const entry = path.join(root, '.size-audit-entry.mjs');
 const outfile = path.join(root, '.size-audit-out.mjs');
 
 const budgets = {
-  'packages/core/dist/index.mjs': { rawKb: 425, gzipKb: 88 },
+  'packages/core/dist/index.mjs': { rawKb: 440, gzipKb: 92 },
   'packages/core/dist/styles.css': { rawKb: 55, gzipKb: 12 },
   'packages/core/dist/styles-full.css': { rawKb: 60, gzipKb: 14 },
   'packages/themes/dist/styles.css': { rawKb: 6, gzipKb: 2 },
-  'minimal import': { rawKb: 200, gzipKb: 56 },
+  'minimal import': { rawKb: 212, gzipKb: 59 },
 };
 
 function kb(bytes) {

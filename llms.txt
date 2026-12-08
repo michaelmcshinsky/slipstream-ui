@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.19.0 (2026-12-08) · manifest schema v1 · manifest v1
-> 141 components: 124 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 147 components: 130 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,7 +55,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 124
+## Core components (@slipstream-ui/core) — 130
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -66,6 +66,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - ArticleCard — Linked article or resource card with media, eyebrow, title, summary and metadata.
 - AudioEmbed — Audio player card with native controls, title and transcript slot
 - AuthLayout — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+- AuthorCard — Author byline card with avatar, role, bio and social links for article pages.
 - Autocomplete — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - Avatar — A user profile image component with fallback support and accessible image loading
 - Badge — A small status indicator component for displaying tags, counts, or status information
@@ -101,6 +102,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - EntityCard — Firm or member profile card with logo, type, location, stats, tags and actions.
 - FeatureGrid — Grid of feature or benefit cards with an icon, title, copy and optional link.
 - FeatureRow — Alternating media and copy row for mid-page feature sections.
+- FeaturedPost — Large hero tile for the top article or resource on a hub page.
 - Fieldset — Groups related form controls in a native fieldset with a legend, optional description, and an error slot.
 - Figure — Semantic figure wrapper with caption and credit line
 - FileUpload — Drag-and-drop file picker with a removable file list and per-file progress bars.
@@ -146,9 +148,11 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - PricingTable — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - ProcessSteps — Ordered process cards with derived step numbers or custom icons.
 - Progress — A determinate progress bar with role=progressbar and exact value semantics
+- PromoCard — Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.
 - Prose — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
 - Radio — Native radio buttons grouped for mutually exclusive choices, with an accessible fieldset/legend wrapper
 - RangeSlider — Dual-thumb numeric range slider with labeled native inputs and formatted values.
+- RelatedPosts — Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.
 - ResultPanel — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
 - Search — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - Section — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
@@ -157,6 +161,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Select — Accessible select built on the native <select> with flat options, optgroups, a placeholder row and native multi-select.
 - SelectMenu — Custom listbox select for rich options: descriptions, icons, groups, multi-select, custom rows and hidden inputs for forms.
 - Separator — A visual divider between content blocks, decorative or semantic
+- ShareBar — Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.
 - SiteFooter — Marketing footer: brand + tagline column, link columns and a legal bar; router-agnostic via linkComponent.
 - SiteHeader — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - Skeleton — A loading placeholder that mirrors the shape of upcoming content
@@ -170,6 +175,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - TableCard — Table shell with title/description, header actions, optional toolbar, edge-to-edge body and a footer row.
 - TableOfContents — Sticky 'On this page' navigation with real anchor links, nested levels and aria-current, plus a useScrollSpy hook for the active heading.
 - Tabs — Tabbed content container with ARIA tablist semantics and keyboard navigation
+- TagFilter — Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.
 - TeamGrid — Responsive grid of person cards with avatar, role, bio and social links
 - Testimonial — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
 - Text — Semantic paragraph text with a controlled type scale; renders a real p (or span with inline).

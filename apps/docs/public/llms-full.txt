@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.19.0 (2026-12-08) · manifest schema v1 · manifest v1
-> 141 components: 124 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 147 components: 130 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 141 components, each shipping a
+The AI-first React component library. 147 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 124
+## Core components (@slipstream-ui/core) — 130
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -27,6 +27,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [ArticleCard](https://slipstreamui.com/llm/components/article-card.md) — Linked article or resource card with media, eyebrow, title, summary and metadata.
 - [AudioEmbed](https://slipstreamui.com/llm/components/audio-embed.md) — Audio player card with native controls, title and transcript slot
 - [AuthLayout](https://slipstreamui.com/llm/components/auth-layout.md) — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+- [AuthorCard](https://slipstreamui.com/llm/components/author-card.md) — Author byline card with avatar, role, bio and social links for article pages.
 - [Autocomplete](https://slipstreamui.com/llm/components/autocomplete.md) — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - [Avatar](https://slipstreamui.com/llm/components/avatar.md) — A user profile image component with fallback support and accessible image loading
 - [Badge](https://slipstreamui.com/llm/components/badge.md) — A small status indicator component for displaying tags, counts, or status information
@@ -62,6 +63,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [EntityCard](https://slipstreamui.com/llm/components/entity-card.md) — Firm or member profile card with logo, type, location, stats, tags and actions.
 - [FeatureGrid](https://slipstreamui.com/llm/components/feature-grid.md) — Grid of feature or benefit cards with an icon, title, copy and optional link.
 - [FeatureRow](https://slipstreamui.com/llm/components/feature-row.md) — Alternating media and copy row for mid-page feature sections.
+- [FeaturedPost](https://slipstreamui.com/llm/components/featured-post.md) — Large hero tile for the top article or resource on a hub page.
 - [Fieldset](https://slipstreamui.com/llm/components/fieldset.md) — Groups related form controls in a native fieldset with a legend, optional description, and an error slot.
 - [Figure](https://slipstreamui.com/llm/components/figure.md) — Semantic figure wrapper with caption and credit line
 - [FileUpload](https://slipstreamui.com/llm/components/file-upload.md) — Drag-and-drop file picker with a removable file list and per-file progress bars.
@@ -107,9 +109,11 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [PricingTable](https://slipstreamui.com/llm/components/pricing-table.md) — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 - [ProcessSteps](https://slipstreamui.com/llm/components/process-steps.md) — Ordered process cards with derived step numbers or custom icons.
 - [Progress](https://slipstreamui.com/llm/components/progress.md) — A determinate progress bar with role=progressbar and exact value semantics
+- [PromoCard](https://slipstreamui.com/llm/components/promo-card.md) — Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.
 - [Prose](https://slipstreamui.com/llm/components/prose.md) — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
 - [Radio](https://slipstreamui.com/llm/components/radio.md) — Native radio buttons grouped for mutually exclusive choices, with an accessible fieldset/legend wrapper
 - [RangeSlider](https://slipstreamui.com/llm/components/range-slider.md) — Dual-thumb numeric range slider with labeled native inputs and formatted values.
+- [RelatedPosts](https://slipstreamui.com/llm/components/related-posts.md) — Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.
 - [ResultPanel](https://slipstreamui.com/llm/components/result-panel.md) — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
 - [Search](https://slipstreamui.com/llm/components/search.md) — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - [Section](https://slipstreamui.com/llm/components/section.md) — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
@@ -118,6 +122,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Select](https://slipstreamui.com/llm/components/select.md) — Accessible select built on the native <select> with flat options, optgroups, a placeholder row and native multi-select.
 - [SelectMenu](https://slipstreamui.com/llm/components/select-menu.md) — Custom listbox select for rich options: descriptions, icons, groups, multi-select, custom rows and hidden inputs for forms.
 - [Separator](https://slipstreamui.com/llm/components/separator.md) — A visual divider between content blocks, decorative or semantic
+- [ShareBar](https://slipstreamui.com/llm/components/share-bar.md) — Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.
 - [SiteFooter](https://slipstreamui.com/llm/components/site-footer.md) — Marketing footer: brand + tagline column, link columns and a legal bar; router-agnostic via linkComponent.
 - [SiteHeader](https://slipstreamui.com/llm/components/site-header.md) — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - [Skeleton](https://slipstreamui.com/llm/components/skeleton.md) — A loading placeholder that mirrors the shape of upcoming content
@@ -131,6 +136,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [TableCard](https://slipstreamui.com/llm/components/table-card.md) — Table shell with title/description, header actions, optional toolbar, edge-to-edge body and a footer row.
 - [TableOfContents](https://slipstreamui.com/llm/components/table-of-contents.md) — Sticky 'On this page' navigation with real anchor links, nested levels and aria-current, plus a useScrollSpy hook for the active heading.
 - [Tabs](https://slipstreamui.com/llm/components/tabs.md) — Tabbed content container with ARIA tablist semantics and keyboard navigation
+- [TagFilter](https://slipstreamui.com/llm/components/tag-filter.md) — Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.
 - [TeamGrid](https://slipstreamui.com/llm/components/team-grid.md) — Responsive grid of person cards with avatar, role, bio and social links
 - [Testimonial](https://slipstreamui.com/llm/components/testimonial.md) — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
 - [Text](https://slipstreamui.com/llm/components/text.md) — Semantic paragraph text with a controlled type scale; renders a real p (or span with inline).
@@ -918,6 +924,79 @@ Form lives inside the card.
   <AuthLayout title="Sign in"><Form onSubmit={…}>…</Form></AuthLayout>
   ```
 - Related: Form, PasswordInput, Button
+
+---
+
+# AuthorCard
+
+Author byline card with avatar, role, bio and social links for article pages.
+
+> Component ID: `author-card`
+> Import: `import { AuthorCard } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/author-card
+> Registry: https://slipstreamui.com/registry/author-card.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Every article ends with an author block. AuthorCard composes Avatar, Card and SocialLinks so the byline, bio clamp and social row stay consistent across blogs and resource hubs.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| name | `string` | — | yes | Author name. |
+| role | `string` | — | no | Role or title (e.g. 'Senior editor'). |
+| bio | `string` | — | no | Short bio or affiliation line, clamped to three lines. |
+| avatarSrc | `string` | — | no | Avatar image URL. Falls back to initials when omitted or it fails to load. |
+| avatarAlt | `string` | `` | no | Avatar alt text; defaults to empty since the name is adjacent. |
+| href | `string` | — | no | Author profile or website destination; only the name links out. |
+| links | `SocialLink[]` | — | no | Social/profile links rendered under the bio via SocialLinks. |
+| linkComponent | `React.ElementType` | — | no | Custom link element for routers. |
+| linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+| variant | `'card' | 'plain'` | `card` | no | Card surface or plain row for inline bylines. |
+
+## Examples
+
+### Article byline
+
+Standard author card at the foot of an article.
+
+```tsx
+<AuthorCard
+  name="Ada Lovelace"
+  role="Senior editor"
+  bio="Covers design systems and front-end architecture."
+  avatarSrc="/ada.jpg"
+  href="/authors/ada"
+  links={[{ label: 'Mastodon', href: 'https://mstdn.social/@ada' }]}
+/>
+```
+
+## Anti-patterns
+
+- **Don't link the whole card** — Only the name links to the profile so social links remain separate targets and screen readers get distinct link names.
+- **Don't put long bios** — The bio clamps to three lines. Longer copy belongs on the author profile page.
+
+## Accessibility
+
+- **Avatar fallback**: Initials render when avatarSrc is missing or fails to load
+- **Named social links**: SocialLinks gives every link an accessible name and safe rel attributes
+
+## Composition
+
+- Compose with **Avatar** — Avatar with initials fallback is built in
+  
+  ```tsx
+  <AuthorCard name="Grace Hopper" avatarSrc="/grace.jpg" />
+  ```
+- Compose with **SocialLinks** — Optional social row rendered via SocialLinks
+  
+  ```tsx
+  links={[{ label: 'GitHub', href: 'https://github.com/ada' }]}
+  ```
+- Related: Avatar, SocialLinks, Card, EntityCard, ShareBar
 
 ---
 
@@ -4132,6 +4211,73 @@ A standard feature row with media on the right.
   <Section><FeatureRow title="." media={<Media />} /></Section>
   ```
 - Related: Hero, FeatureGrid, Section
+
+---
+
+# FeaturedPost
+
+Large hero tile for the top article or resource on a hub page.
+
+> Component ID: `featured-post`
+> Import: `import { FeaturedPost } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/featured-post
+> Registry: https://slipstreamui.com/registry/featured-post.json
+> Tier: organism · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Content hubs need one visually dominant post above the grid. FeaturedPost owns the oversized media, heading scale and metadata row so the lead story reads as a hero rather than an oversized ArticleCard.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| title | `string` | — | yes | Featured post title. |
+| href | `string` | — | yes | Destination URL. |
+| eyebrow | `string` | — | no | Category or content type label. |
+| description | `string` | — | no | Supporting summary copy. |
+| media | `ReactNode` | — | no | Cover image, illustration or video poster. |
+| meta | `ReactNode` | — | no | Date, read time, author or other metadata. |
+| level | `2 | 3` | `2` | no | Heading level for the title. Use 3 when the hero sits under a page-level h1/h2. |
+| linkComponent | `React.ElementType` | — | no | Custom link element for routers. |
+| linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent ('href' for anchors and most routers, 'to' for react-router). |
+
+## Examples
+
+### Lead story
+
+The dominant tile at the top of a hub page.
+
+```tsx
+<FeaturedPost
+  href="/articles/state-of-design-2026"
+  eyebrow="Featured"
+  title="The state of design systems"
+  description="What 40 teams told us about tokens, governance and AI."
+  meta="12 min read"
+  media={<img src="/cover.jpg" alt="" />}
+/>
+```
+
+## Anti-patterns
+
+- **Don't stack interactive controls inside** — The whole hero is one link. Put share, save or menu actions outside it.
+- **Don't use it for every card** — One featured post per hub. Repeat items belong in ArticleCard grids.
+
+## Accessibility
+
+- **Single link**: The hero is one link containing the title, summary and metadata
+- **Heading level**: Title renders as h2 by default; level=3 when nested under another heading
+
+## Composition
+
+- Compose with **ArticleCard** — Pairs with an ArticleCard grid for the remaining posts
+  
+  ```tsx
+  <><FeaturedPost ... /><Grid mdCols={3}>{rest.map(p => <ArticleCard ... />)}</Grid></>
+  ```
+- Related: ArticleCard, RelatedPosts, TagFilter
 
 ---
 
@@ -7837,6 +7983,73 @@ Progress through a finite set of steps
 
 ---
 
+# PromoCard
+
+Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.
+
+> Component ID: `promo-card`
+> Import: `import { PromoCard } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/promo-card
+> Registry: https://slipstreamui.com/registry/promo-card.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Hubs need a lighter-weight promo than a full banner. PromoCard owns the tinted surface, eyebrow and action row so newsletter, product and event promos stay visually consistent.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| title | `string` | — | yes | Promo headline. |
+| description | `string` | — | no | Supporting copy. |
+| eyebrow | `string` | — | no | Small label above the title (e.g. 'Newsletter'). |
+| actions | `ReactNode` | — | no | Buttons or links for the promo call to action. |
+| tone | `'default' | 'muted' | 'brand' | 'inverse'` | `default` | no | Surface treatment. 'brand' uses the primary tint; 'inverse' is for dark sections. |
+
+## Examples
+
+### Newsletter signup
+
+A sidebar promo with a single action.
+
+```tsx
+<PromoCard
+  eyebrow="Newsletter"
+  title="The weekly dispatch"
+  description="Design engineering notes every Friday."
+  actions={<Button size="sm">Subscribe</Button>}
+  tone="brand"
+/>
+```
+
+## Anti-patterns
+
+- **Don't put long-form content in it** — PromoCard is a compact panel. Long copy belongs in ArticleCard, Callout or a full section.
+- **Don't nest links inside the card surface** — The card itself is not a link. Actions carry their own links.
+
+## Accessibility
+
+- **Semantic heading**: Title renders as a heading element sized by context
+- **Action slot**: Actions are consumer-provided controls
+
+## Composition
+
+- Compose with **Button** — Primary promo action
+  
+  ```tsx
+  actions={<Button size="sm">Subscribe</Button>}
+  ```
+- Compose with **Grid** — Place promos in sidebars or multi-column layouts
+  
+  ```tsx
+  <Grid mdCols={2} gap="lg"><PromoCard ... /><PromoCard ... /></Grid>
+  ```
+- Related: Callout, Card, Button
+
+---
+
 # PromptInput
 
 A textarea input for entering chat prompts with auto-resize, keyboard shortcuts, and send button
@@ -8295,6 +8508,79 @@ Reasoning steps with timing information
   Reasoning explains the decision to use a tool, ToolCall shows the actual tool invocation
   ```
 - Related: Message, ToolCall, Conversation
+
+---
+
+# RelatedPosts
+
+Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.
+
+> Component ID: `related-posts`
+> Import: `import { RelatedPosts } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/related-posts
+> Registry: https://slipstreamui.com/registry/related-posts.json
+> Tier: organism · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Article pages end with recommendations, and every site reinvents the grid. RelatedPosts owns the section heading, the count-aware responsive columns and the empty contract so related content looks consistent and never renders a hollow grid.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| posts | `RelatedPost[]` | — | yes | Related articles or resources ({ title, href, description?, media?, meta?, eyebrow?, id? }). Renders nothing when empty unless emptyLabel is set. |
+| heading | `string` | `Related posts` | no | Section heading. |
+| level | `2 | 3` | `2` | no | Heading level for the section title. |
+| description | `string` | — | no | Optional supporting copy under the heading. |
+| emptyLabel | `string` | — | no | Copy shown when posts is empty. When both posts and emptyLabel are absent the section renders nothing. |
+
+## Examples
+
+### Article footer rail
+
+Four-up grid at the foot of an article.
+
+```tsx
+<RelatedPosts
+  heading="Keep reading"
+  posts={related.map(p => ({ title: p.title, href: p.slug, description: p.excerpt, meta: p.readTime }))}
+/>
+```
+
+### Sparse recommendations
+
+Shows a message instead of disappearing when nothing is related yet.
+
+```tsx
+<RelatedPosts posts={related} emptyLabel="More guides are on the way." />
+```
+
+## Anti-patterns
+
+- **Don't pass more than four posts** — The grid caps at four columns; extras wrap awkwardly. Curate to the best three or four.
+- **Don't duplicate the page H1 as heading** — The section heading is a sibling of the article outline — keep it at h2 or demote to h3 under a parent section.
+
+## Accessibility
+
+- **Section semantics**: Renders a section element with a real heading (h2 by default)
+- **Empty contract**: Returns null when posts is empty and no emptyLabel is provided
+- **Card accessibility**: Delegated to ArticleCard — each post is one named link
+
+## Composition
+
+- Compose with **ArticleCard** — Each post renders as an ArticleCard
+  
+  ```tsx
+  posts={[{ title, href, description, media, meta }]}
+  ```
+- Compose with **AuthorCard** — Often paired with AuthorCard and ShareBar at the article foot
+  
+  ```tsx
+  <><AuthorCard ... /><ShareBar ... /><RelatedPosts ... /></>
+  ```
+- Related: ArticleCard, FeaturedPost, Grid, Section, EmptyState
 
 ---
 
@@ -9006,6 +9292,82 @@ Vertical line between actions
   <h2>Settings</h2><Separator className="my-4" />
   ```
 - Related: Skeleton
+
+---
+
+# ShareBar
+
+Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.
+
+> Component ID: `share-bar`
+> Import: `import { ShareBar } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/share-bar
+> Registry: https://slipstreamui.com/registry/share-bar.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Every article needs a share affordance, and every site reinvents it badly (trackers, inconsistent labels, icon-only mysteries). ShareBar owns the copy-confirmation state, the safe intent URLs and the named controls so sharing stays private and accessible.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| url | `string` | — | no | URL to share. Defaults to the current page URL at click/link time. |
+| title | `string` | — | no | Title passed to the share sheet and encoded into intent URLs. |
+| text | `string` | — | no | Extra text passed to the share sheet and encoded into intent URLs. |
+| networks | `ShareNetwork[]` | `['x', 'linkedin', 'email']` | no | Social networks to offer as intent links ('x' | 'linkedin' | 'facebook' | 'email'). |
+| copyLink | `boolean` | `true` | no | Renders the copy-link button. |
+| copyLabel | `string` | `Copy link` | no | Label on the copy button before copying. |
+| copiedLabel | `string` | `Copied` | no | Label shown on the copy button after a successful copy. |
+| copiedResetMs | `number` | `2000` | no | Milliseconds the copied confirmation stays visible. |
+| nativeShare | `boolean` | `true` | no | Also offers the platform share sheet when navigator.share exists. |
+| label | `string` | `Share this page` | no | Accessible name for the group. |
+
+## Examples
+
+### Article footer
+
+Default share row: copy link, native share where supported, X/LinkedIn/email intents.
+
+```tsx
+<ShareBar url={post.url} title={post.title} text={post.excerpt} />
+```
+
+### Minimal copy only
+
+Copy-only variant for layouts that cannot fit network links.
+
+```tsx
+<ShareBar url={url} networks={[]} copyLabel="Copy article link" />
+```
+
+## Anti-patterns
+
+- **Don't add tracking pixels** — ShareBar builds plain intent URLs only. Share counts and click tracking belong in analytics, not in the share links.
+- **Don't hide the copy confirmation** — The copiedLabel swap is the only success signal — keep copyLink enabled and let the state show.
+
+## Accessibility
+
+- **Named controls**: Every network link has an aria-label ("Share on X") and the group has role="group" with a label
+- **Copy confirmation**: The copy button text swaps to copiedLabel for copiedResetMs
+- **Safe external links**: Network intents open in a new tab with rel="noopener noreferrer"; email uses mailto without target
+- **Progressive enhancement**: Native share renders only when navigator.share exists; clipboard failures leave state unchanged
+
+## Composition
+
+- Compose with **AuthorCard** — Share actions sit beside the author byline
+  
+  ```tsx
+  <div className="flex items-center justify-between"><AuthorCard ... /><ShareBar ... /></div>
+  ```
+- Compose with **SocialLinks** — For profile links rather than share intents, use SocialLinks instead
+  
+  ```tsx
+  <SocialLinks links={author.links} />
+  ```
+- Related: SocialLinks, AuthorCard, Button, ArticleCard
 
 ---
 
@@ -10147,6 +10509,80 @@ Tabs driven by parent state
   <TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList>
   ```
 - Related: Separator, Button
+
+---
+
+# TagFilter
+
+Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.
+
+> Component ID: `tag-filter`
+> Import: `import { TagFilter } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/tag-filter
+> Registry: https://slipstreamui.com/registry/tag-filter.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Blog and resource hubs filter by topic. TagFilter owns the chip toggle semantics, pressed state, live-region count announcement and clear-all reset so consumers don't rebuild a button group each time.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| options | `TagFilterOption[]` | — | yes | Tags to offer. Each has key, label and optional count. |
+| value | `string[]` | — | no | Controlled selection of option keys. Omit for uncontrolled usage. |
+| defaultValue | `string[]` | `[]` | no | Initial selection for uncontrolled usage. |
+| onChange | `(selected: string[]) => void` | — | no | Fired with the next selection whenever it changes. |
+| onClearAll | `() => void` | — | no | Fired when the clear-all action is used. |
+| mode | `'single' | 'multi'` | `multi` | no | 'single' keeps at most one tag selected; 'multi' toggles freely. |
+| label | `string` | `Filter by tag` | no | Accessible name for the filter group. |
+| showClear | `boolean` | `true` | no | Shows a clear-all action while anything is selected. |
+| clearLabel | `string` | `Clear all` | no | Label for the clear-all action. |
+| size | `'sm' | 'md'` | `md` | no | Chip scale. |
+
+## Examples
+
+### Topic filter
+
+Controlled multi-select tag chips above a post grid.
+
+```tsx
+<TagFilter
+  options={[
+    { key: 'design', label: 'Design', count: 12 },
+    { key: 'engineering', label: 'Engineering', count: 8 },
+  ]}
+  value={selected}
+  onChange={setSelected}
+/>
+```
+
+## Anti-patterns
+
+- **Don't use for navigation** — TagFilter filters a list in place. Category navigation belongs in Breadcrumb or nav links.
+- **Don't hide the pressed state** — aria-pressed communicates selection; removing visual pressed styling confuses sighted users.
+
+## Accessibility
+
+- **Toggle buttons**: Each chip is a button with aria-pressed reflecting selection
+- **Live region**: A polite aria-live span announces the selection count
+- **Group label**: role=group with an accessible name via label
+
+## Composition
+
+- Compose with **ArticleCard** — Filters the grid of article cards below it
+  
+  ```tsx
+  <TagFilter options={tags} value={selected} onChange={setSelected} /><Grid>{filtered.map(p => <ArticleCard ... />)}</Grid>
+  ```
+- Compose with **AppliedFilters** — Shows the active tag selection as removable chips elsewhere on the page
+  
+  ```tsx
+  <AppliedFilters filters={selectedTags} onRemove={remove} />
+  ```
+- Related: FilterChips, AppliedFilters, ArticleCard
 
 ---
 

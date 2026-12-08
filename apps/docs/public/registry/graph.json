@@ -4,8 +4,8 @@
   "releaseDate": "2026-12-08",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 141,
-  "edgeCount": 582,
+  "nodeCount": 147,
+  "edgeCount": 614,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -77,6 +77,13 @@
       "package": "@slipstream-ui/core",
       "tier": "organism",
       "docs": "https://slipstreamui.com/docs/components/auth-layout"
+    },
+    {
+      "id": "author-card",
+      "name": "AuthorCard",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/author-card"
     },
     {
       "id": "autocomplete",
@@ -364,6 +371,13 @@
       "package": "@slipstream-ui/core",
       "tier": "organism",
       "docs": "https://slipstreamui.com/docs/components/feature-row"
+    },
+    {
+      "id": "featured-post",
+      "name": "FeaturedPost",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/featured-post"
     },
     {
       "id": "fieldset",
@@ -702,6 +716,13 @@
       "docs": "https://slipstreamui.com/docs/components/progress"
     },
     {
+      "id": "promo-card",
+      "name": "PromoCard",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/promo-card"
+    },
+    {
       "id": "prompt-input",
       "name": "PromptInput",
       "package": "@slipstream-ui/ai",
@@ -735,6 +756,13 @@
       "package": "@slipstream-ui/ai",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/reasoning"
+    },
+    {
+      "id": "related-posts",
+      "name": "RelatedPosts",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/related-posts"
     },
     {
       "id": "response",
@@ -798,6 +826,13 @@
       "package": "@slipstream-ui/core",
       "tier": "atom",
       "docs": "https://slipstreamui.com/docs/components/separator"
+    },
+    {
+      "id": "share-bar",
+      "name": "ShareBar",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/share-bar"
     },
     {
       "id": "site-footer",
@@ -910,6 +945,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/tabs"
+    },
+    {
+      "id": "tag-filter",
+      "name": "TagFilter",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/tag-filter"
     },
     {
       "id": "team-grid",
@@ -1123,6 +1165,11 @@
       "type": "related"
     },
     {
+      "from": "article-card",
+      "to": "featured-post",
+      "type": "related"
+    },
+    {
       "from": "audio-embed",
       "to": "cover-image",
       "type": "composition"
@@ -1165,6 +1212,41 @@
     {
       "from": "auth-layout",
       "to": "password-input",
+      "type": "related"
+    },
+    {
+      "from": "author-card",
+      "to": "avatar",
+      "type": "composition"
+    },
+    {
+      "from": "author-card",
+      "to": "avatar",
+      "type": "related"
+    },
+    {
+      "from": "author-card",
+      "to": "card",
+      "type": "related"
+    },
+    {
+      "from": "author-card",
+      "to": "entity-card",
+      "type": "related"
+    },
+    {
+      "from": "author-card",
+      "to": "share-bar",
+      "type": "related"
+    },
+    {
+      "from": "author-card",
+      "to": "social-links",
+      "type": "composition"
+    },
+    {
+      "from": "author-card",
+      "to": "social-links",
       "type": "related"
     },
     {
@@ -2015,6 +2097,26 @@
     {
       "from": "feature-row",
       "to": "section",
+      "type": "related"
+    },
+    {
+      "from": "featured-post",
+      "to": "article-card",
+      "type": "composition"
+    },
+    {
+      "from": "featured-post",
+      "to": "article-card",
+      "type": "related"
+    },
+    {
+      "from": "featured-post",
+      "to": "related-posts",
+      "type": "related"
+    },
+    {
+      "from": "featured-post",
+      "to": "tag-filter",
       "type": "related"
     },
     {
@@ -3148,6 +3250,21 @@
       "type": "related"
     },
     {
+      "from": "promo-card",
+      "to": "button",
+      "type": "composition"
+    },
+    {
+      "from": "promo-card",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "promo-card",
+      "to": "card",
+      "type": "related"
+    },
+    {
       "from": "prompt-input",
       "to": "button",
       "type": "related"
@@ -3245,6 +3362,36 @@
     {
       "from": "reasoning",
       "to": "tool-call",
+      "type": "related"
+    },
+    {
+      "from": "related-posts",
+      "to": "article-card",
+      "type": "composition"
+    },
+    {
+      "from": "related-posts",
+      "to": "article-card",
+      "type": "related"
+    },
+    {
+      "from": "related-posts",
+      "to": "author-card",
+      "type": "composition"
+    },
+    {
+      "from": "related-posts",
+      "to": "empty-state",
+      "type": "related"
+    },
+    {
+      "from": "related-posts",
+      "to": "featured-post",
+      "type": "related"
+    },
+    {
+      "from": "related-posts",
+      "to": "section",
       "type": "related"
     },
     {
@@ -3430,6 +3577,36 @@
     {
       "from": "separator",
       "to": "skeleton",
+      "type": "related"
+    },
+    {
+      "from": "share-bar",
+      "to": "article-card",
+      "type": "related"
+    },
+    {
+      "from": "share-bar",
+      "to": "author-card",
+      "type": "composition"
+    },
+    {
+      "from": "share-bar",
+      "to": "author-card",
+      "type": "related"
+    },
+    {
+      "from": "share-bar",
+      "to": "button",
+      "type": "related"
+    },
+    {
+      "from": "share-bar",
+      "to": "social-links",
+      "type": "composition"
+    },
+    {
+      "from": "share-bar",
+      "to": "social-links",
       "type": "related"
     },
     {
@@ -3680,6 +3857,31 @@
     {
       "from": "tabs",
       "to": "separator",
+      "type": "related"
+    },
+    {
+      "from": "tag-filter",
+      "to": "applied-filters",
+      "type": "composition"
+    },
+    {
+      "from": "tag-filter",
+      "to": "applied-filters",
+      "type": "related"
+    },
+    {
+      "from": "tag-filter",
+      "to": "article-card",
+      "type": "composition"
+    },
+    {
+      "from": "tag-filter",
+      "to": "article-card",
+      "type": "related"
+    },
+    {
+      "from": "tag-filter",
+      "to": "filter-chips",
       "type": "related"
     },
     {
