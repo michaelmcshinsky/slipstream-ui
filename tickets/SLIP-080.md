@@ -13,6 +13,12 @@ depends_on: []
 wrappers. Axial pages need one consistent icon sizing/tiling contract and
 accessible media primitives.
 
+**Status: Done.** All six components shipped in PR #238 — Icon (size/tone
+variants on the spacing scale), IconButton (required `label` → `aria-label`),
+IconTile, SocialLinks (safe `rel`, labelled destinations), Media (aspect-ratio
+box reserving space) and Figure (caption/credit). Manifests, tests, docs pages
+and registry/LLM output are all in place.
+
 **Scope.**
 - `Icon` (size/stroke/tone wrapper; accepts any SVG component).
 - `IconButton` (accessible label required, sizes, variants).
@@ -22,10 +28,10 @@ accessible media primitives.
 
 **Acceptance criteria**
 
-- [ ] Icon sizes align to the spacing scale; no arbitrary pixel values.
-- [ ] IconButton refuses to render without an accessible label.
-- [ ] SocialLinks uses safe `rel` and names each destination.
-- [ ] Media reserves aspect ratio to prevent layout shift.
-- [ ] Manifests, tests, axe, docs, registry/LLM output.
+- [x] Icon sizes align to the spacing scale; no arbitrary pixel values.
+- [x] IconButton refuses to render without an accessible label.
+- [x] SocialLinks uses safe `rel` and names each destination.
+- [x] Media reserves aspect ratio to prevent layout shift.
+- [x] Manifests, tests, axe, docs, registry/LLM output.
 
 **Out of scope.** Shipping a full icon set.
