@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.19.0",
   "releaseDate": "2026-12-08",
-  "count": 141,
+  "count": 147,
   "counts": {
-    "core": 124,
+    "core": 130,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -102,6 +102,15 @@
       "description": "Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.",
       "docs": "https://slipstreamui.com/docs/components/auth-layout",
       "registry": "/registry/auth-layout.json"
+    },
+    {
+      "id": "author-card",
+      "name": "AuthorCard",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Author byline card with avatar, role, bio and social links for article pages.",
+      "docs": "https://slipstreamui.com/docs/components/author-card",
+      "registry": "/registry/author-card.json"
     },
     {
       "id": "autocomplete",
@@ -471,6 +480,15 @@
       "description": "Alternating media and copy row for mid-page feature sections.",
       "docs": "https://slipstreamui.com/docs/components/feature-row",
       "registry": "/registry/feature-row.json"
+    },
+    {
+      "id": "featured-post",
+      "name": "FeaturedPost",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Large hero tile for the top article or resource on a hub page.",
+      "docs": "https://slipstreamui.com/docs/components/featured-post",
+      "registry": "/registry/featured-post.json"
     },
     {
       "id": "fieldset",
@@ -905,6 +923,15 @@
       "registry": "/registry/progress.json"
     },
     {
+      "id": "promo-card",
+      "name": "PromoCard",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.",
+      "docs": "https://slipstreamui.com/docs/components/promo-card",
+      "registry": "/registry/promo-card.json"
+    },
+    {
       "id": "prompt-input",
       "name": "PromptInput",
       "package": "@slipstream-ui/ai",
@@ -948,6 +975,15 @@
       "description": "A collapsible component for displaying AI reasoning steps and chain-of-thought processes",
       "docs": "https://slipstreamui.com/docs/components/reasoning",
       "registry": "/registry/reasoning.json"
+    },
+    {
+      "id": "related-posts",
+      "name": "RelatedPosts",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.",
+      "docs": "https://slipstreamui.com/docs/components/related-posts",
+      "registry": "/registry/related-posts.json"
     },
     {
       "id": "response",
@@ -1029,6 +1065,15 @@
       "description": "A visual divider between content blocks, decorative or semantic",
       "docs": "https://slipstreamui.com/docs/components/separator",
       "registry": "/registry/separator.json"
+    },
+    {
+      "id": "share-bar",
+      "name": "ShareBar",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.",
+      "docs": "https://slipstreamui.com/docs/components/share-bar",
+      "registry": "/registry/share-bar.json"
     },
     {
       "id": "site-footer",
@@ -1173,6 +1218,15 @@
       "description": "Tabbed content container with ARIA tablist semantics and keyboard navigation",
       "docs": "https://slipstreamui.com/docs/components/tabs",
       "registry": "/registry/tabs.json"
+    },
+    {
+      "id": "tag-filter",
+      "name": "TagFilter",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.",
+      "docs": "https://slipstreamui.com/docs/components/tag-filter",
+      "registry": "/registry/tag-filter.json"
     },
     {
       "id": "team-grid",

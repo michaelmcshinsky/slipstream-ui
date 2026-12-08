@@ -30,6 +30,8 @@ const ROUTES = [
   '/docs/components/hero',
   '/docs/components/stepper',
   '/docs/components/range-slider',
+  '/docs/components/tag-filter',
+  '/docs/components/share-bar',
   '/docs/components/table-of-contents',
   '/docs/components/tool-call',
   '/docs/components/confirmation',

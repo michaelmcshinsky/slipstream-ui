@@ -117,6 +117,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/auth-layout.md"
     },
     {
+      "id": "author-card",
+      "name": "AuthorCard",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "author-card",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/author-card",
+      "manifest": "/llm/components/author-card.md"
+    },
+    {
       "id": "autocomplete",
       "name": "Autocomplete",
       "package": "@slipstream-ui/core",
@@ -544,6 +555,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/entity-card",
       "manifest": "/llm/components/entity-card.md"
+    },
+    {
+      "id": "featured-post",
+      "name": "FeaturedPost",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "featured-post",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/featured-post",
+      "manifest": "/llm/components/featured-post.md"
     },
     {
       "id": "feature-grid",
@@ -1096,6 +1118,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/progress.md"
     },
     {
+      "id": "promo-card",
+      "name": "PromoCard",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "promo-card",
+      "axe": true,
+      "interaction": false,
+      "notes": 2,
+      "docs": "/docs/components/promo-card",
+      "manifest": "/llm/components/promo-card.md"
+    },
+    {
       "id": "prompt-input",
       "name": "PromptInput",
       "package": "@slipstream-ui/ai",
@@ -1149,6 +1182,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 3,
       "docs": "/docs/components/reasoning",
       "manifest": "/llm/components/reasoning.md"
+    },
+    {
+      "id": "related-posts",
+      "name": "RelatedPosts",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "related-posts",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/related-posts",
+      "manifest": "/llm/components/related-posts.md"
     },
     {
       "id": "response",
@@ -1248,6 +1292,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/separator",
       "manifest": "/llm/components/separator.md"
+    },
+    {
+      "id": "share-bar",
+      "name": "ShareBar",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "share-bar",
+      "axe": true,
+      "interaction": false,
+      "notes": 4,
+      "docs": "/docs/components/share-bar",
+      "manifest": "/llm/components/share-bar.md"
     },
     {
       "id": "site-footer",
@@ -1426,6 +1481,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/tabs.md"
     },
     {
+      "id": "tag-filter",
+      "name": "TagFilter",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "tag-filter",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/tag-filter",
+      "manifest": "/llm/components/tag-filter.md"
+    },
+    {
       "id": "team-grid",
       "name": "TeamGrid",
       "package": "@slipstream-ui/core",
@@ -1559,10 +1625,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 141,
-    "withAxe": 141,
+    "total": 147,
+    "withAxe": 147,
     "withInteraction": 55,
-    "withNotes": 141,
-    "totalNotes": 317
+    "withNotes": 147,
+    "totalNotes": 333
   }
 };

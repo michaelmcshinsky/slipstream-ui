@@ -1,0 +1,165 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "author-card",
+  "name": "author-card",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "author-card",
+  "exportName": "AuthorCard",
+  "description": "Author byline card with avatar, role, bio and social links for article pages.",
+  "designIntent": "Every article ends with an author block. AuthorCard composes Avatar, Card and SocialLinks so the byline, bio clamp and social row stay consistent across blogs and resource hubs.",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Author name."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "description": "Role or title (e.g. 'Senior editor')."
+    },
+    {
+      "name": "bio",
+      "type": "string",
+      "required": false,
+      "description": "Short bio or affiliation line, clamped to three lines."
+    },
+    {
+      "name": "avatarSrc",
+      "type": "string",
+      "required": false,
+      "description": "Avatar image URL. Falls back to initials when omitted or it fails to load."
+    },
+    {
+      "name": "avatarAlt",
+      "type": "string",
+      "required": false,
+      "defaultValue": "",
+      "description": "Avatar alt text; defaults to empty since the name is adjacent."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Author profile or website destination; only the name links out."
+    },
+    {
+      "name": "links",
+      "type": "SocialLink[]",
+      "required": false,
+      "description": "Social/profile links rendered under the bio via SocialLinks."
+    },
+    {
+      "name": "linkComponent",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "Custom link element for routers."
+    },
+    {
+      "name": "linkHrefProp",
+      "type": "'href' | 'to'",
+      "required": false,
+      "defaultValue": "href",
+      "description": "Prop name used to pass the destination to linkComponent.",
+      "enum": [
+        "href",
+        "to"
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "'card' | 'plain'",
+      "required": false,
+      "defaultValue": "card",
+      "enum": [
+        "card",
+        "plain"
+      ],
+      "description": "Card surface or plain row for inline bylines."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Article byline",
+      "code": "<AuthorCard\n  name=\"Ada Lovelace\"\n  role=\"Senior editor\"\n  bio=\"Covers design systems and front-end architecture.\"\n  avatarSrc=\"/ada.jpg\"\n  href=\"/authors/ada\"\n  links={[{ label: 'Mastodon', href: 'https://mstdn.social/@ada' }]}\n/>",
+      "description": "Standard author card at the foot of an article."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't link the whole card",
+      "explanation": "Only the name links to the profile so social links remain separate targets and screen readers get distinct link names.",
+      "example": "// Avoid\n<a href=\"/authors/ada\"><AuthorCard ... /></a>"
+    },
+    {
+      "title": "Don't put long bios",
+      "explanation": "The bio clamps to three lines. Longer copy belongs on the author profile page.",
+      "example": "// Avoid\n<AuthorCard bio={fullBiographyParagraphs} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Avatar fallback",
+      "implementation": "Initials render when avatarSrc is missing or fails to load",
+      "userRequirements": "Name remains adjacent so empty avatarAlt is safe"
+    },
+    {
+      "feature": "Named social links",
+      "implementation": "SocialLinks gives every link an accessible name and safe rel attributes",
+      "userRequirements": "Label each link (e.g. 'Mastodon') rather than relying on icons"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Avatar",
+      "relationship": "Avatar with initials fallback is built in",
+      "example": "<AuthorCard name=\"Grace Hopper\" avatarSrc=\"/grace.jpg\" />"
+    },
+    {
+      "component": "SocialLinks",
+      "relationship": "Optional social row rendered via SocialLinks",
+      "example": "links={[{ label: 'GitHub', href: 'https://github.com/ada' }]}"
+    }
+  ],
+  "relatedComponents": [
+    "Avatar",
+    "SocialLinks",
+    "Card",
+    "EntityCard",
+    "ShareBar"
+  ],
+  "componentId": "author-card",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/author-card",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/author-card/AuthorCard.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { linkDestination, type LinkLikeProps } from '../../utils/link';\nimport { Avatar, AvatarFallback, AvatarImage } from '../avatar/Avatar';\nimport { Card, CardContent } from '../card/Card';\nimport { SocialLinks, type SocialLink } from '../social-links/SocialLinks';\n\nexport type AuthorCardProps = React.HTMLAttributes<HTMLElement> & LinkLikeProps & {\n  /** Author name. */\n  name: string;\n  /** Role or title (e.g. \"Senior editor\"). */\n  role?: string;\n  /** Short bio or affiliation line. */\n  bio?: string;\n  /** Avatar image URL. Falls back to initials when omitted or it fails to load. */\n  avatarSrc?: string;\n  /** Avatar alt text; defaults to an empty alt since the name is adjacent. */\n  avatarAlt?: string;\n  /** Author profile or website destination. */\n  href?: string;\n  /** Social/profile links rendered under the bio. */\n  links?: SocialLink[];\n  /** Card surface or plain row. Default 'card'. */\n  variant?: 'card' | 'plain';\n};\n\nfunction initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((part) => part[0]?.toUpperCase() ?? '')\n    .join('');\n}\n\n/**\n * Author byline card for article and resource pages. The avatar falls back to\n * initials when the image is missing or fails, the bio clamps to three lines,\n * and optional social links reuse SocialLinks so every destination stays\n * named and safe. When `href` is set only the name links out — social links\n * remain separate targets.\n */\nexport const AuthorCard = React.forwardRef<HTMLElement, AuthorCardProps>(function AuthorCard(\n  {\n    name,\n    role,\n    bio,\n    avatarSrc,\n    avatarAlt = '',\n    href,\n    links,\n    linkComponent,\n    linkHrefProp = 'href',\n    variant = 'card',\n    className,\n    ...props\n  },\n  ref\n) {\n  const Link = linkComponent ?? 'a';\n  const plain = variant === 'plain';\n\n  const body = (\n    <>\n      <Avatar className={cn(plain ? 'h-12 w-12' : 'h-14 w-14')}>\n        {avatarSrc && <AvatarImage src={avatarSrc} alt={avatarAlt} />}\n        <AvatarFallback className=\"text-sm font-semibold\">{initials(name)}</AvatarFallback>\n      </Avatar>\n      <div className=\"min-w-0 flex-1\">\n        {href ? (\n          <Link\n            {...linkDestination(href, linkHrefProp)}\n            className=\"truncate rounded-sm text-base font-semibold tracking-tight hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {name}\n          </Link>\n        ) : (\n          <h3 className=\"truncate text-base font-semibold tracking-tight\">{name}</h3>\n        )}\n        {role && <p className=\"mt-0.5 truncate text-sm text-muted-foreground\">{role}</p>}\n        {bio && <p className=\"mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground\">{bio}</p>}\n        {links && links.length > 0 && (\n          <SocialLinks links={links} className=\"mt-3\" iconSize=\"sm\" />\n        )}\n      </div>\n    </>\n  );\n\n  if (plain) {\n    return (\n      <div ref={ref as never} className={cn('flex items-start gap-4', className)} {...props}>\n        {body}\n      </div>\n    );\n  }\n\n  return (\n    <Card ref={ref as never} className={cn(className)} {...props}>\n      <CardContent className=\"flex items-start gap-4 p-5\">{body}</CardContent>\n    </Card>\n  );\n});\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/author-card/index.ts",
+      "content": "export * from './AuthorCard';\nexport type { AuthorCardProps } from './AuthorCard';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/author-card.manifest.json",
+      "content": "{\n  \"id\": \"author-card\",\n  \"name\": \"AuthorCard\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"author-card\",\n  \"exportName\": \"AuthorCard\",\n  \"description\": \"Author byline card with avatar, role, bio and social links for article pages.\",\n  \"designIntent\": \"Every article ends with an author block. AuthorCard composes Avatar, Card and SocialLinks so the byline, bio clamp and social row stay consistent across blogs and resource hubs.\",\n  \"props\": [\n    {\n      \"name\": \"name\",\n      \"type\": \"string\",\n      \"required\": true,\n      \"description\": \"Author name.\"\n    },\n    {\n      \"name\": \"role\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Role or title (e.g. 'Senior editor').\"\n    },\n    {\n      \"name\": \"bio\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Short bio or affiliation line, clamped to three lines.\"\n    },\n    {\n      \"name\": \"avatarSrc\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Avatar image URL. Falls back to initials when omitted or it fails to load.\"\n    },\n    {\n      \"name\": \"avatarAlt\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"\",\n      \"description\": \"Avatar alt text; defaults to empty since the name is adjacent.\"\n    },\n    {\n      \"name\": \"href\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Author profile or website destination; only the name links out.\"\n    },\n    {\n      \"name\": \"links\",\n      \"type\": \"SocialLink[]\",\n      \"required\": false,\n      \"description\": \"Social/profile links rendered under the bio via SocialLinks.\"\n    },\n    {\n      \"name\": \"linkComponent\",\n      \"type\": \"React.ElementType\",\n      \"required\": false,\n      \"description\": \"Custom link element for routers.\"\n    },\n    {\n      \"name\": \"linkHrefProp\",\n      \"type\": \"'href' | 'to'\",\n      \"required\": false,\n      \"defaultValue\": \"href\",\n      \"description\": \"Prop name used to pass the destination to linkComponent.\",\n      \"enum\": [\n        \"href\",\n        \"to\"\n      ]\n    },\n    {\n      \"name\": \"variant\",\n      \"type\": \"'card' | 'plain'\",\n      \"required\": false,\n      \"defaultValue\": \"card\",\n      \"enum\": [\n        \"card\",\n        \"plain\"\n      ],\n      \"description\": \"Card surface or plain row for inline bylines.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Article byline\",\n      \"code\": \"<AuthorCard\\n  name=\\\"Ada Lovelace\\\"\\n  role=\\\"Senior editor\\\"\\n  bio=\\\"Covers design systems and front-end architecture.\\\"\\n  avatarSrc=\\\"/ada.jpg\\\"\\n  href=\\\"/authors/ada\\\"\\n  links={[{ label: 'Mastodon', href: 'https://mstdn.social/@ada' }]}\\n/>\",\n      \"description\": \"Standard author card at the foot of an article.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't link the whole card\",\n      \"explanation\": \"Only the name links to the profile so social links remain separate targets and screen readers get distinct link names.\",\n      \"example\": \"// Avoid\\n<a href=\\\"/authors/ada\\\"><AuthorCard ... /></a>\"\n    },\n    {\n      \"title\": \"Don't put long bios\",\n      \"explanation\": \"The bio clamps to three lines. Longer copy belongs on the author profile page.\",\n      \"example\": \"// Avoid\\n<AuthorCard bio={fullBiographyParagraphs} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Avatar fallback\",\n      \"implementation\": \"Initials render when avatarSrc is missing or fails to load\",\n      \"userRequirements\": \"Name remains adjacent so empty avatarAlt is safe\"\n    },\n    {\n      \"feature\": \"Named social links\",\n      \"implementation\": \"SocialLinks gives every link an accessible name and safe rel attributes\",\n      \"userRequirements\": \"Label each link (e.g. 'Mastodon') rather than relying on icons\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Avatar\",\n      \"relationship\": \"Avatar with initials fallback is built in\",\n      \"example\": \"<AuthorCard name=\\\"Grace Hopper\\\" avatarSrc=\\\"/grace.jpg\\\" />\"\n    },\n    {\n      \"component\": \"SocialLinks\",\n      \"relationship\": \"Optional social row rendered via SocialLinks\",\n      \"example\": \"links={[{ label: 'GitHub', href: 'https://github.com/ada' }]}\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Avatar\",\n    \"SocialLinks\",\n    \"Card\",\n    \"EntityCard\",\n    \"ShareBar\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

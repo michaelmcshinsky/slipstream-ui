@@ -1,0 +1,135 @@
+{
+  "id": "tag-filter",
+  "name": "TagFilter",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "tag-filter",
+  "exportName": "TagFilter",
+  "description": "Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.",
+  "designIntent": "Blog and resource hubs filter by topic. TagFilter owns the chip toggle semantics, pressed state, live-region count announcement and clear-all reset so consumers don't rebuild a button group each time.",
+  "props": [
+    {
+      "name": "options",
+      "type": "TagFilterOption[]",
+      "required": true,
+      "description": "Tags to offer. Each has key, label and optional count."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled selection of option keys. Omit for uncontrolled usage."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Initial selection for uncontrolled usage."
+    },
+    {
+      "name": "onChange",
+      "type": "(selected: string[]) => void",
+      "required": false,
+      "description": "Fired with the next selection whenever it changes."
+    },
+    {
+      "name": "onClearAll",
+      "type": "() => void",
+      "required": false,
+      "description": "Fired when the clear-all action is used."
+    },
+    {
+      "name": "mode",
+      "type": "'single' | 'multi'",
+      "required": false,
+      "defaultValue": "multi",
+      "enum": ["single", "multi"],
+      "description": "'single' keeps at most one tag selected; 'multi' toggles freely."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Filter by tag",
+      "description": "Accessible name for the filter group."
+    },
+    {
+      "name": "showClear",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows a clear-all action while anything is selected."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Clear all",
+      "description": "Label for the clear-all action."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "defaultValue": "md",
+      "enum": ["sm", "md"],
+      "description": "Chip scale."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Topic filter",
+      "code": "<TagFilter\n  options={[\n    { key: 'design', label: 'Design', count: 12 },\n    { key: 'engineering', label: 'Engineering', count: 8 },\n  ]}\n  value={selected}\n  onChange={setSelected}\n/>",
+      "description": "Controlled multi-select tag chips above a post grid."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use for navigation",
+      "explanation": "TagFilter filters a list in place. Category navigation belongs in Breadcrumb or nav links.",
+      "example": "// Avoid\n<TagFilter options={categories} onChange={routeToCategory} />"
+    },
+    {
+      "title": "Don't hide the pressed state",
+      "explanation": "aria-pressed communicates selection; removing visual pressed styling confuses sighted users.",
+      "example": "// Avoid overriding pressed styles to look identical to unpressed"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Toggle buttons",
+      "implementation": "Each chip is a button with aria-pressed reflecting selection",
+      "userRequirements": "Keyboard users can tab and press each chip"
+    },
+    {
+      "feature": "Live region",
+      "implementation": "A polite aria-live span announces the selection count",
+      "userRequirements": "Screen reader users hear selection changes"
+    },
+    {
+      "feature": "Group label",
+      "implementation": "role=group with an accessible name via label",
+      "userRequirements": "Provide a descriptive label when 'Filter by tag' is ambiguous"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "ArticleCard",
+      "relationship": "Filters the grid of article cards below it",
+      "example": "<TagFilter options={tags} value={selected} onChange={setSelected} /><Grid>{filtered.map(p => <ArticleCard ... />)}</Grid>"
+    },
+    {
+      "component": "AppliedFilters",
+      "relationship": "Shows the active tag selection as removable chips elsewhere on the page",
+      "example": "<AppliedFilters filters={selectedTags} onRemove={remove} />"
+    }
+  ],
+  "relatedComponents": [
+    "FilterChips",
+    "AppliedFilters",
+    "ArticleCard"
+  ]
+}

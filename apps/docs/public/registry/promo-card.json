@@ -1,0 +1,129 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "promo-card",
+  "name": "promo-card",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "promo-card",
+  "exportName": "PromoCard",
+  "description": "Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.",
+  "designIntent": "Hubs need a lighter-weight promo than a full banner. PromoCard owns the tinted surface, eyebrow and action row so newsletter, product and event promos stay visually consistent.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Promo headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Supporting copy."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "Small label above the title (e.g. 'Newsletter')."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Buttons or links for the promo call to action."
+    },
+    {
+      "name": "tone",
+      "type": "'default' | 'muted' | 'brand' | 'inverse'",
+      "required": false,
+      "defaultValue": "default",
+      "enum": [
+        "default",
+        "muted",
+        "brand",
+        "inverse"
+      ],
+      "description": "Surface treatment. 'brand' uses the primary tint; 'inverse' is for dark sections."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Newsletter signup",
+      "code": "<PromoCard\n  eyebrow=\"Newsletter\"\n  title=\"The weekly dispatch\"\n  description=\"Design engineering notes every Friday.\"\n  actions={<Button size=\"sm\">Subscribe</Button>}\n  tone=\"brand\"\n/>",
+      "description": "A sidebar promo with a single action."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't put long-form content in it",
+      "explanation": "PromoCard is a compact panel. Long copy belongs in ArticleCard, Callout or a full section.",
+      "example": "// Avoid\n<PromoCard title=\"...\" description={paragraphsOfCopy} />"
+    },
+    {
+      "title": "Don't nest links inside the card surface",
+      "explanation": "The card itself is not a link. Actions carry their own links.",
+      "example": "// Avoid\n<a href=\"/x\"><PromoCard ... /></a>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Semantic heading",
+      "implementation": "Title renders as a heading element sized by context",
+      "userRequirements": "Ensure heading order stays sequential"
+    },
+    {
+      "feature": "Action slot",
+      "implementation": "Actions are consumer-provided controls",
+      "userRequirements": "Give every action an accessible name"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Button",
+      "relationship": "Primary promo action",
+      "example": "actions={<Button size=\"sm\">Subscribe</Button>}"
+    },
+    {
+      "component": "Grid",
+      "relationship": "Place promos in sidebars or multi-column layouts",
+      "example": "<Grid mdCols={2} gap=\"lg\"><PromoCard ... /><PromoCard ... /></Grid>"
+    }
+  ],
+  "relatedComponents": [
+    "Callout",
+    "Card",
+    "Button"
+  ],
+  "componentId": "promo-card",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/promo-card",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/promo-card/PromoCard.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport type PromoCardProps = React.HTMLAttributes<HTMLElement> & {\n  /** Promo headline. */\n  title: string;\n  /** Supporting copy under the headline. */\n  description?: string;\n  /** Small label above the title (e.g. \"Webinar\", \"Guide\"). */\n  eyebrow?: string;\n  /** CTA buttons or links — typically Button asChild. */\n  actions?: React.ReactNode;\n  /** Surface tone. Default 'default'. */\n  tone?: 'default' | 'muted' | 'brand' | 'inverse';\n};\n\nconst toneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {\n  default: 'border-border bg-card',\n  muted: 'border-border bg-muted/50',\n  brand: 'border-transparent bg-primary text-primary-foreground',\n  inverse: 'border-transparent bg-foreground text-background',\n};\n\nconst contentToneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {\n  default: 'text-muted-foreground',\n  muted: 'text-muted-foreground',\n  brand: 'text-primary-foreground/80',\n  inverse: 'text-background/70',\n};\n\nconst eyebrowToneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {\n  default: 'text-primary-ink',\n  muted: 'text-primary-ink',\n  brand: 'text-primary-foreground/80',\n  inverse: 'text-background/70',\n};\n\n/**\n * Compact promotional card for a single call to action — a guide, webinar,\n * report or signup band inside a content hub. Unlike ArticleCard the card is\n * not a link itself; put the destination in `actions`.\n */\nexport const PromoCard = React.forwardRef<HTMLElement, PromoCardProps>(function PromoCard(\n  { title, description, eyebrow, actions, tone = 'default', className, ...props },\n  ref\n) {\n  return (\n    <aside\n      ref={ref}\n      className={cn('rounded-xl border p-6 shadow-sm', toneClasses[tone], className)}\n      {...props}\n    >\n      {eyebrow && (\n        <p className={cn('text-xs font-semibold uppercase tracking-widest', eyebrowToneClasses[tone])}>\n          {eyebrow}\n        </p>\n      )}\n      <h3 className=\"mt-1 text-lg font-semibold tracking-tight\">{title}</h3>\n      {description && (\n        <p className={cn('mt-2 text-sm leading-relaxed', contentToneClasses[tone])}>{description}</p>\n      )}\n      {actions && <div className=\"mt-4 flex flex-wrap items-center gap-2\">{actions}</div>}\n    </aside>\n  );\n});\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/promo-card/index.ts",
+      "content": "export * from './PromoCard';\nexport type { PromoCardProps } from './PromoCard';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/promo-card.manifest.json",
+      "content": "{\n  \"id\": \"promo-card\",\n  \"name\": \"PromoCard\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"promo-card\",\n  \"exportName\": \"PromoCard\",\n  \"description\": \"Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.\",\n  \"designIntent\": \"Hubs need a lighter-weight promo than a full banner. PromoCard owns the tinted surface, eyebrow and action row so newsletter, product and event promos stay visually consistent.\",\n  \"props\": [\n    {\n      \"name\": \"title\",\n      \"type\": \"string\",\n      \"required\": true,\n      \"description\": \"Promo headline.\"\n    },\n    {\n      \"name\": \"description\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Supporting copy.\"\n    },\n    {\n      \"name\": \"eyebrow\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Small label above the title (e.g. 'Newsletter').\"\n    },\n    {\n      \"name\": \"actions\",\n      \"type\": \"ReactNode\",\n      \"required\": false,\n      \"description\": \"Buttons or links for the promo call to action.\"\n    },\n    {\n      \"name\": \"tone\",\n      \"type\": \"'default' | 'muted' | 'brand' | 'inverse'\",\n      \"required\": false,\n      \"defaultValue\": \"default\",\n      \"enum\": [\n        \"default\",\n        \"muted\",\n        \"brand\",\n        \"inverse\"\n      ],\n      \"description\": \"Surface treatment. 'brand' uses the primary tint; 'inverse' is for dark sections.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Newsletter signup\",\n      \"code\": \"<PromoCard\\n  eyebrow=\\\"Newsletter\\\"\\n  title=\\\"The weekly dispatch\\\"\\n  description=\\\"Design engineering notes every Friday.\\\"\\n  actions={<Button size=\\\"sm\\\">Subscribe</Button>}\\n  tone=\\\"brand\\\"\\n/>\",\n      \"description\": \"A sidebar promo with a single action.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't put long-form content in it\",\n      \"explanation\": \"PromoCard is a compact panel. Long copy belongs in ArticleCard, Callout or a full section.\",\n      \"example\": \"// Avoid\\n<PromoCard title=\\\"...\\\" description={paragraphsOfCopy} />\"\n    },\n    {\n      \"title\": \"Don't nest links inside the card surface\",\n      \"explanation\": \"The card itself is not a link. Actions carry their own links.\",\n      \"example\": \"// Avoid\\n<a href=\\\"/x\\\"><PromoCard ... /></a>\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Semantic heading\",\n      \"implementation\": \"Title renders as a heading element sized by context\",\n      \"userRequirements\": \"Ensure heading order stays sequential\"\n    },\n    {\n      \"feature\": \"Action slot\",\n      \"implementation\": \"Actions are consumer-provided controls\",\n      \"userRequirements\": \"Give every action an accessible name\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Button\",\n      \"relationship\": \"Primary promo action\",\n      \"example\": \"actions={<Button size=\\\"sm\\\">Subscribe</Button>}\"\n    },\n    {\n      \"component\": \"Grid\",\n      \"relationship\": \"Place promos in sidebars or multi-column layouts\",\n      \"example\": \"<Grid mdCols={2} gap=\\\"lg\\\"><PromoCard ... /><PromoCard ... /></Grid>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Callout\",\n    \"Card\",\n    \"Button\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}
