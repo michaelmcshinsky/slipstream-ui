@@ -21,12 +21,21 @@ accessible without a canvas-only implementation.
 
 **Acceptance criteria**
 
-- [ ] Charts render with SVG (no canvas-only output).
-- [ ] Every chart has an accessible name, summary, and table fallback.
-- [ ] Keyboard focus reaches data points or a data table.
-- [ ] Responsive at 320/768/1280; no horizontal overflow.
-- [ ] Light/dark tokens and reduced motion.
-- [ ] Manifests, tests, axe, docs, registry/LLM output.
-- [ ] Bundle budget recorded; no chart library dependency unless justified.
+- [x] Charts render with SVG (no canvas-only output).
+- [x] Every chart has an accessible name, summary, and table fallback.
+- [x] Keyboard focus reaches data points or a data table.
+- [x] Responsive at 320/768/1280; no horizontal overflow.
+- [x] Light/dark tokens and reduced motion.
+- [x] Manifests, tests, axe, docs, registry/LLM output.
+- [x] Bundle budget recorded; no chart library dependency unless justified.
 
 **Out of scope.** Real-time streaming charts.
+
+**Status: Done (2026-12-08).** Shipped as core subpath exports (no separate
+package): BarChart, LineChart, AreaChart, Sparkline over shared
+`utils/charts` geometry — token categorical palette, nice-number ticks,
+null-gap path splitting, ResizeObserver width, figure/figcaption chrome,
+role=img summaries, and a native `<details>` data-table fallback per chart.
+31 tests incl. jest-axe; manifests, docs pages/demos, nav/search, changeset.
+Component count 137 -> 141. PR #298; bundle audit-sizes budget bumped
+(index.mjs 419.4 KB raw / 86.4 KB gzip).
