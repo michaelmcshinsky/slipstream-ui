@@ -6,7 +6,7 @@ Aspect-ratio media frame with image fallback chain and caption/credit
 > Import: `import { Media } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/media
 > Registry: https://slipstreamui.com/registry/media.json
-> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

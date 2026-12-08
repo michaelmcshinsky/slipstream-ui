@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.20.0
+
+### Minor Changes
+
+- [#304](https://github.com/michaelmcshinsky/slipstream-ui/pull/304) [`ab7ebc5`](https://github.com/michaelmcshinsky/slipstream-ui/commit/ab7ebc59c736c8ef3a545e56d887b2ca667e64a6) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add the content hub component set: `FeaturedPost`, `PromoCard`, `TagFilter`, `AuthorCard`, `ShareBar`, and `RelatedPosts` — hero tiles, tag filters with counts and clear-all, author bylines, tracker-free share rows, and a keep-reading section. Component count 141 → 147.
+
 ## 0.19.0
 
 ### Minor Changes
