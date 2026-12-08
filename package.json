@@ -52,7 +52,7 @@
     "generate:registry-manifests": "tsx scripts/generate-registry-manifests.ts"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
     "@playwright/test": "1.65.2",
     "@types/node": "^22.0.0",
