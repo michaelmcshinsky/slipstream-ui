@@ -143,7 +143,7 @@ Tickets: SLIP-070 through SLIP-087.
 | SLIP-079 | Ready | Independent consent package |
 | SLIP-080 | **Done** | Icons/media package shipped in PR #238 |
 | SLIP-081 | **Done** | SiteHeader brandHref/announcementOffset + SiteFooter social/newsletter/columns (PR #281) |
-| SLIP-082 | Blocked | Depends on 070 and 081 |
+| SLIP-082 | **Done** | Block manifests, page recipes, validate_page (PR #297) |
 | SLIP-083 | Blocked | Depends on 070, 073, 075 and 081 |
 | SLIP-084 | Ready | Depends on 070; Storybook/visual regression |
 | SLIP-085 | Ready | Depends on 070; Tailwind v4 app certification |
