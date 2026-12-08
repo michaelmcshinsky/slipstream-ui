@@ -30,6 +30,7 @@ const SITE_ROUTES = [
   '/docs/getting-started',
   '/docs/components',
   '/docs/templates',
+  '/docs/templates/landing',
   '/docs/patterns',
   '/docs/mcp',
   '/docs/cli',

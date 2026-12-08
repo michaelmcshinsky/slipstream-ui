@@ -53,6 +53,9 @@ export const MCP_TOOLS = [
   'get_component_manifest',
   'get_usage_examples',
   'validate_usage',
+  'list_blocks',
+  'get_page_template',
+  'validate_page',
 ] as const;
 
 export const MCP_TOOL_COUNT = MCP_TOOLS.length;

@@ -41,6 +41,7 @@ const ROUTES = [
   '/articles/seven-ways-ai-generated-ui-breaks',
   '/docs/mcp',
   '/docs/templates',
+  '/docs/templates/landing',
   '/changelog',
   '/docs/roadmap',
   '/about',

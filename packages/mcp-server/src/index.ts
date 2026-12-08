@@ -10,6 +10,9 @@ import { getUsageExamplesTool } from './tools/get-usage-examples';
 import { validateUsageTool } from './tools/validate-usage';
 import { searchComponentsTool } from './tools/search-components';
 import { recommendComponentsTool } from './tools/recommend-components';
+import { listBlocksTool } from './tools/list-blocks';
+import { getPageTemplateTool } from './tools/get-page-template';
+import { validatePageTool } from './tools/validate-page';
 import packageJson from '../package.json';
 
 const server = new Server(
@@ -36,6 +39,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       validateUsageTool.definition,
       searchComponentsTool.definition,
       recommendComponentsTool.definition,
+      listBlocksTool.definition,
+      getPageTemplateTool.definition,
+      validatePageTool.definition,
     ],
   };
 });
@@ -57,6 +63,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         return await searchComponentsTool.handler(args);
       case 'recommend_components':
         return await recommendComponentsTool.handler(args);
+      case 'list_blocks':
+        return await listBlocksTool.handler(args);
+      case 'get_page_template':
+        return await getPageTemplateTool.handler(args);
+      case 'validate_page':
+        return await validatePageTool.handler(args);
       default:
         throw new Error(`Unknown tool: ${name}`);
     }

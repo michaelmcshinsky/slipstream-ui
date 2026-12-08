@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { RECIPES } from '../packages/mcp-server/src/tools/recipes';
+import { BLOCKS } from '../packages/registry/src/blocks';
+import { PAGE_RECIPES } from '../packages/registry/src/page-recipes';
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'apps', 'docs', 'public', 'registry');
@@ -354,8 +356,53 @@ function main() {
   };
   fs.writeFileSync(path.join(OUT_DIR, 'recommendations.json'), JSON.stringify(recommendations, null, 2) + '\n');
 
+  // Page-composition layer: block manifests and page recipes, published as
+  // static artifacts so non-MCP agents get the same data validate_page uses.
+  const blockDocs = (id: string) => `https://slipstreamui.com/llm/blocks/${id}.md`;
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'blocks.json'),
+    JSON.stringify(
+      {
+        name: 'slipstream-ui',
+        version: CORE_VERSION,
+        releaseDate: RELEASE.releaseDate,
+        schemaVersion: RELEASE.schemaVersion,
+        generatedFrom: 'packages/registry/src/blocks.ts',
+        count: BLOCKS.length,
+        blocks: BLOCKS.map((block) => ({
+          ...block,
+          componentDocs: `https://slipstreamui.com/docs/components/${DOCS_ROUTE_ID[block.component] ?? block.component}`,
+          docs: blockDocs(block.id),
+        })),
+      },
+      null,
+      2
+    ) + '\n'
+  );
+
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'page-recipes.json'),
+    JSON.stringify(
+      {
+        name: 'slipstream-ui',
+        version: CORE_VERSION,
+        releaseDate: RELEASE.releaseDate,
+        schemaVersion: RELEASE.schemaVersion,
+        generatedFrom: 'packages/registry/src/page-recipes.ts',
+        count: PAGE_RECIPES.length,
+        recipes: PAGE_RECIPES.map((recipe) => ({
+          ...recipe,
+          docs: `https://slipstreamui.com/llm/recipes/${recipe.id}.md`,
+        })),
+      },
+      null,
+      2
+    ) + '\n'
+  );
+
   console.log(
-    `Registry generated: ${entries.length} installable components, ${edges.length} graph edges and ${RECIPES.length} recommendation recipes -> ${path.relative(ROOT, OUT_DIR)}`
+    `Registry generated: ${entries.length} installable components, ${edges.length} graph edges, ` +
+      `${RECIPES.length} recommendation recipes, ${BLOCKS.length} blocks and ${PAGE_RECIPES.length} page recipes -> ${path.relative(ROOT, OUT_DIR)}`
   );
 }
 

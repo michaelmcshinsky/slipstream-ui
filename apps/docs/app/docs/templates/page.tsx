@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { CodeBlock } from '@slipstream-ui/ai';
 import { StreamingChatDemo } from '@/components/streaming-chat-demo';
@@ -390,7 +391,15 @@ export default function TemplatesPage() {
       <h1 className="text-4xl font-bold mb-4">Templates</h1>
       <p className="text-lg text-muted-foreground mb-8">
         Complete, copy-paste patterns built entirely from Slipstream UI components. Each one is
-        stateless: you own the data flow and transport.
+        stateless: you own the data flow and transport. For full-page compositions see the{' '}
+        <Link href="/docs/page-recipes" className="font-medium text-primary underline underline-offset-2">
+          page recipes
+        </Link>{' '}
+        — including a live{' '}
+        <Link href="/docs/templates/landing" className="font-medium text-primary underline underline-offset-2">
+          landing page
+        </Link>{' '}
+        generated from the landing recipe.
       </p>
 
       <div className="space-y-12">

@@ -30,6 +30,7 @@ const EXTRA_ROUTES = [
   '/docs/ai-manifests',
   '/docs/mcp',
   '/docs/templates',
+  '/docs/templates/landing',
   '/docs/cli',
   '/docs/roadmap',
   '/playground',

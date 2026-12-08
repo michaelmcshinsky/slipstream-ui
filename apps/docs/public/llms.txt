@@ -204,16 +204,55 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - Suggestions — Displays clickable follow-up prompts for AI interactions.
 - ToolCall — A component for displaying AI tool/function calls with status, arguments, and results
 <!-- generated:ai:end -->
+<!-- generated:blocks:start -->
+## Blocks — page sections
+
+- Site header — Sticky marketing header with brand, primary nav (flat or grouped mega-menu), utility strip and actions; collapses to a grouped drawer on small screens.
+- Site footer — Marketing footer with brand/contact column, link columns, optional social links and newsletter band, and a legal bar.
+- App shell — Application frame with sectioned sidebar, sticky header and scrolling main; the sidebar becomes a drawer on small screens. Wraps entire authenticated/app pages.
+- Page header — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
+- Section heading — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
+- Hero — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+- Logo cloud — Trust strip for member, customer or partner logos with captions, columns and optional links.
+- Feature grid — Grid of feature or benefit cards with an icon, title, copy and optional link.
+- Feature row — Alternating media and copy row for mid-page feature sections.
+- Stat band — Semantic description list of headline stats with labels, optional hints and column presets.
+- Testimonial — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
+- Process steps — Ordered process cards with derived step numbers or custom icons.
+- Pricing table — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists.
+- Comparison table — Marketing comparison table with check/dash boolean cells, a highlighted column and responsive overflow.
+- CTA section — Full-width conversion band with eyebrow, headline, supporting copy and actions.
+- Newsletter — Email capture block with inline or stacked layout, pending state, success and failure feedback.
+- Prose — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
+- Article card — Linked article or resource card with media, eyebrow, title, summary and metadata.
+- Auth layout — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+<!-- generated:blocks:end -->
+<!-- generated:recipes:start -->
+## Page recipes
+
+- Landing page — Marketing landing page: hero with a single h1, trust signals, feature proof, social proof, pricing teaser, one CTA band and a capture footer.
+- Dashboard — Authenticated app home inside an app shell: page header with actions, KPI row, primary data table and supporting panels.
+- Directory / listing — Searchable index of items (companies, events, resources): header, filterable results grid or table, pagination and footer.
+- Content hub — Index of articles/resources: header, featured or recent content grid, topic navigation and newsletter capture.
+- Lead form / contact — Single-goal conversion page: headline, one focused form with inline validation, trust copy and a quiet footer.
+- Article / long-form — Readable long-form page: title block, prose body, related content and newsletter capture.
+- Pricing — Plan comparison page: hero, tier table, feature-by-plan matrix, FAQ and a closing CTA.
+- Auth (sign in / sign up) — Single-purpose authentication page: brand, one form card, helper links and legal footer.
+<!-- generated:recipes:end -->
 
 ## Registry
 Static manifest registry served from the docs site:
 - GET /registry/all.json - index of every component with id, name, tier, description
 - GET /registry/<id>.json - full COMPONENT_MANIFEST plus a shadcn-compatible installer payload with embedded file contents
+- GET /registry/blocks.json - all BLOCK_MANIFESTs (page sections: slots, heading level, content rules, accessibility)
+- GET /registry/page-recipes.json - all PAGE_RECIPEs (ordered page templates with SEO guidance)
 - Install source copies: npx shadcn@latest add https://slipstreamui.com/registry/<id>.json
 
 ## Canonical markdown docs for agents
-- GET /llm/index.md - library overview and component index (complete, generated from manifests)
+- GET /llm/index.md - library overview, component index, blocks and page recipes
 - GET /llm/components/<id>.md - full per-component reference generated from its manifest
+- GET /llm/blocks/<id>.md - page block reference (slots, content rules, accessibility)
+- GET /llm/recipes/<id>.md - page recipe section plan and SEO guidance
 Prefer these over HTML pages when generating code.
 
 ## Changelog
@@ -228,6 +267,9 @@ The MCP server provides tools for AI agents:
 - get_component_manifest - Get full COMPONENT_MANIFEST for a specific component
 - get_usage_examples - Get usage examples, composition rules, and anti-patterns
 - validate_usage - Validate generated JSX against a component manifest before emitting; reports unknown props, invalid enum values, missing required props, missing compound roots, and icon-only controls without an accessible name
+- list_blocks - List page blocks (composable page sections) with slot and accessibility metadata
+- get_page_template - Get a page recipe (landing, dashboard, directory, content-hub, lead-form, article, pricing, auth) as an ordered section plan plus a JSX skeleton
+- validate_page - Validate a composed page spec against block manifests, recipes and component manifests; catches unknown blocks, invalid slots, missing alt text, multiple h1s, skipped heading levels and missing SEO fields
 
 Add it to an MCP client:
 ```json

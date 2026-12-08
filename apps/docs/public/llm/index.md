@@ -163,6 +163,45 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Suggestions](https://slipstreamui.com/llm/components/suggestions.md) — Displays clickable follow-up prompts for AI interactions.
 - [ToolCall](https://slipstreamui.com/llm/components/tool-call.md) — A component for displaying AI tool/function calls with status, arguments, and results
 
+## Blocks — 19
+
+Page-level sections that compose components. Each block declares its content
+slots, heading level, content rules and accessibility requirements — the units
+page recipes are built from and `validate_page` checks against.
+
+- [Site header](https://slipstreamui.com/llm/blocks/site-header.md) — Sticky marketing header with brand, primary nav (flat or grouped mega-menu), utility strip and actions; collapses to a grouped drawer on small screens.
+- [Site footer](https://slipstreamui.com/llm/blocks/site-footer.md) — Marketing footer with brand/contact column, link columns, optional social links and newsletter band, and a legal bar.
+- [App shell](https://slipstreamui.com/llm/blocks/app-shell.md) — Application frame with sectioned sidebar, sticky header and scrolling main; the sidebar becomes a drawer on small screens. Wraps entire authenticated/app pages.
+- [Page header](https://slipstreamui.com/llm/blocks/page-header.md) — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
+- [Section heading](https://slipstreamui.com/llm/blocks/section-heading.md) — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
+- [Hero](https://slipstreamui.com/llm/blocks/hero.md) — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+- [Logo cloud](https://slipstreamui.com/llm/blocks/logo-cloud.md) — Trust strip for member, customer or partner logos with captions, columns and optional links.
+- [Feature grid](https://slipstreamui.com/llm/blocks/feature-grid.md) — Grid of feature or benefit cards with an icon, title, copy and optional link.
+- [Feature row](https://slipstreamui.com/llm/blocks/feature-row.md) — Alternating media and copy row for mid-page feature sections.
+- [Stat band](https://slipstreamui.com/llm/blocks/stat-band.md) — Semantic description list of headline stats with labels, optional hints and column presets.
+- [Testimonial](https://slipstreamui.com/llm/blocks/testimonial.md) — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
+- [Process steps](https://slipstreamui.com/llm/blocks/process-steps.md) — Ordered process cards with derived step numbers or custom icons.
+- [Pricing table](https://slipstreamui.com/llm/blocks/pricing-table.md) — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists.
+- [Comparison table](https://slipstreamui.com/llm/blocks/comparison-table.md) — Marketing comparison table with check/dash boolean cells, a highlighted column and responsive overflow.
+- [CTA section](https://slipstreamui.com/llm/blocks/cta-section.md) — Full-width conversion band with eyebrow, headline, supporting copy and actions.
+- [Newsletter](https://slipstreamui.com/llm/blocks/newsletter.md) — Email capture block with inline or stacked layout, pending state, success and failure feedback.
+- [Prose](https://slipstreamui.com/llm/blocks/prose.md) — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
+- [Article card](https://slipstreamui.com/llm/blocks/article-card.md) — Linked article or resource card with media, eyebrow, title, summary and metadata.
+- [Auth layout](https://slipstreamui.com/llm/blocks/auth-layout.md) — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+
+## Page recipes — 8
+
+Ordered page templates composing blocks and components into complete pages.
+
+- [Landing page](https://slipstreamui.com/llm/recipes/landing.md) — Marketing landing page: hero with a single h1, trust signals, feature proof, social proof, pricing teaser, one CTA band and a capture footer.
+- [Dashboard](https://slipstreamui.com/llm/recipes/dashboard.md) — Authenticated app home inside an app shell: page header with actions, KPI row, primary data table and supporting panels.
+- [Directory / listing](https://slipstreamui.com/llm/recipes/directory.md) — Searchable index of items (companies, events, resources): header, filterable results grid or table, pagination and footer.
+- [Content hub](https://slipstreamui.com/llm/recipes/content-hub.md) — Index of articles/resources: header, featured or recent content grid, topic navigation and newsletter capture.
+- [Lead form / contact](https://slipstreamui.com/llm/recipes/lead-form.md) — Single-goal conversion page: headline, one focused form with inline validation, trust copy and a quiet footer.
+- [Article / long-form](https://slipstreamui.com/llm/recipes/article.md) — Readable long-form page: title block, prose body, related content and newsletter capture.
+- [Pricing](https://slipstreamui.com/llm/recipes/pricing.md) — Plan comparison page: hero, tier table, feature-by-plan matrix, FAQ and a closing CTA.
+- [Auth (sign in / sign up)](https://slipstreamui.com/llm/recipes/auth.md) — Single-purpose authentication page: brand, one form card, helper links and legal footer.
+
 ## Usage guidance
 
 1. Read the component .md page before generating code — it lists exact prop names,
