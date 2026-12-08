@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "sourceDir": "form-error-summary",
   "exportName": "FormErrorSummary",
   "description": "Focusable error summary for long forms: role=alert panel listing each error as an in-page link to its field, and moves focus to itself on mount so users land on the summary first.",

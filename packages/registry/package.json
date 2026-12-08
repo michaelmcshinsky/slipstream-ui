@@ -1,7 +1,7 @@
 {
   "name": "@slipstream-ui/registry",
   "license": "MIT",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",

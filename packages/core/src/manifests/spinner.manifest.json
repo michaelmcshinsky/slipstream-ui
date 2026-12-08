@@ -52,7 +52,7 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "sourceDir": "spinner",
   "exportName": "Spinner"
 }

@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.19.0
+
+### Minor Changes
+
+- [#298](https://github.com/michaelmcshinsky/slipstream-ui/pull/298) [`ac66701`](https://github.com/michaelmcshinsky/slipstream-ui/commit/ac66701a79c1011b429a15acfab0962d897c2293) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add the charts package: `BarChart`, `LineChart`, `AreaChart`, and `Sparkline` — dependency-free SVG charts with token-driven series colors, loading/empty states, an accessible summary, and a keyboard-reachable data-table fallback. Component count 137 → 141.
+
 ## 0.18.0
 
 ### Minor Changes
