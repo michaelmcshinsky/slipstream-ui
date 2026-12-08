@@ -1,0 +1,150 @@
+{
+  "id": "sparkline",
+  "name": "Sparkline",
+  "tier": "atom",
+  "description": "Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with optional fill, tone colors, and a data-table fallback.",
+  "designIntent": "Sparkline is the zero-chrome trend indicator for table cells, metric cards and dashboards where axes and legends would be noise. It renders a single series (or whatever values you pass) at small heights with no axes, ticks or labels — the shape is the message. An accessible summary and optional data table keep it honest for assistive tech. `null` values break the line rather than interpolating.",
+  "props": [
+    {
+      "name": "values",
+      "type": "Array<number | null>",
+      "required": true,
+      "description": "Ordered values; `null` breaks the line into segments. Typically one metric over time."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the sparkline, e.g. 'Revenue, last 12 weeks'. Rendered in the summary and table."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Line/area color: any valid CSS color. Overrides `tone`."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'info' | 'success' | 'warning' | 'destructive'",
+      "required": false,
+      "description": "Use one of the categorical palette tones instead of primary. Default 'primary'."
+    },
+    {
+      "name": "filled",
+      "type": "boolean",
+      "required": false,
+      "description": "Render the filled area under the line. Default true."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height in px. Default 40. Width is measured responsively."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Fixed width in px; skips responsive measuring."
+    },
+    {
+      "name": "valueFormatter",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Value formatting for the data table. Default: locale-aware number."
+    },
+    {
+      "name": "showTable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show the data-table fallback disclosure. Default true."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes on the figure wrapper."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Trend in a metric card",
+      "code": "<Sparkline\n  label=\"Revenue, last 12 weeks\"\n  values={[12, 18, 15, 22, 19, 28, 24, 30]}\n  tone=\"success\"\n/>",
+      "description": "Inline trend with a semantic tone color"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use for precise reading",
+      "explanation": "Sparklines have no axes — readers can't extract exact values. Pair with a number or use LineChart/BarChart when precision matters.",
+      "example": "// Avoid\n<Sparkline ... /> as the only display of a KPI\n// Prefer\n<MetricCard value=\"$48.2k\" sparkline={<Sparkline ... />} />"
+    },
+    {
+      "title": "Don't pass unordered categories",
+      "explanation": "Values are plotted by index — the x-axis is position, not labels. Order matters; shuffle the array and the shape lies.",
+      "example": "// Ensure\nvalues sorted by time/category before passing"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Accessible summary",
+      "implementation": "role=img region with a generated aria-label: point count, min, max, latest",
+      "userRequirements": "Write a `label` that names the metric and period"
+    },
+    {
+      "feature": "Data table fallback",
+      "implementation": "Native <details> disclosure with the full point list as a <table>; disable with showTable={false} for purely decorative repeats",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Decorative SVG",
+      "implementation": "The svg itself is aria-hidden; all meaning lives in the summary",
+      "userRequirements": "None"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Labels",
+      "guidelines": [
+        "Label names the metric and period ('Signups, last 30 days'), not the component",
+        "Sparklines amplify whatever trend exists — don't use them to decorate flat or noisy data"
+      ],
+      "goodExamples": [
+        "Revenue, last 12 weeks",
+        "Churn rate, trailing 90 days"
+      ],
+      "badExamples": [
+        "Chart",
+        "Data"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "MetricCard",
+      "relationship": "Sparkline is the natural trend companion inside a MetricCard value block",
+      "example": "<MetricCard value=\"$48.2k\" sparkline={<Sparkline ... />} />"
+    },
+    {
+      "component": "LineChart",
+      "relationship": "LineChart is the full analytical version; Sparkline is the at-a-glance inline version",
+      "example": "Sparkline in dashboards, LineChart on detail pages"
+    },
+    {
+      "component": "StatBand",
+      "relationship": "StatBand cells can each carry a Sparkline for compact KPI strips",
+      "example": "One Sparkline per StatBand item"
+    }
+  ],
+  "relatedComponents": [
+    "LineChart",
+    "AreaChart",
+    "MetricCard",
+    "StatBand"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.18.0",
+  "sourceDir": "sparkline",
+  "exportName": "Sparkline"
+}

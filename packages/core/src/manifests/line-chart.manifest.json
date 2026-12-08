@@ -1,0 +1,180 @@
+{
+  "id": "line-chart",
+  "name": "LineChart",
+  "tier": "molecule",
+  "description": "Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+  "designIntent": "LineChart renders trends over an ordered x-axis (typically time) without a charting dependency. Lines are painted with theme tokens so light/dark themes work automatically. Missing values break the path into separate subpaths rather than interpolating across gaps, so absent data is never visually fabricated. The SVG is decorative (role=img with a generated summary); the accessible path is a native <details> data table.",
+  "props": [
+    {
+      "name": "data",
+      "type": "ChartDatum[]",
+      "required": true,
+      "description": "Ordered rows; each datum carries a string label (see xKey) and one numeric field per series key. Null values break the line at that point."
+    },
+    {
+      "name": "series",
+      "type": "ChartSeries[]",
+      "required": true,
+      "description": "Series to render; `key` matches a numeric datum field, `label` is used in legend/summary/table. Optional `color` overrides the palette."
+    },
+    {
+      "name": "xKey",
+      "type": "string",
+      "required": false,
+      "description": "Field used for the category axis. Default 'label'."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Plot height in px. Default 224. Width is measured responsively."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Fixed width in px; skips responsive measuring."
+    },
+    {
+      "name": "yDomain",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Explicit y domain; defaults to the data range with padding."
+    },
+    {
+      "name": "showPoints",
+      "type": "boolean",
+      "required": false,
+      "description": "Render a dot at each data point. Default true."
+    },
+    {
+      "name": "valueFormatter",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Value formatting for the data table. Default: locale-aware number."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Visible caption and accessible-name prefix."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Secondary caption line under the title."
+    },
+    {
+      "name": "xLabel",
+      "type": "string",
+      "required": false,
+      "description": "Category column label in the data table. Default 'Category'."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "Renders a skeleton instead of the chart."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom empty state; defaults to a 'No data to display' panel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes on the figure wrapper."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Weekly active users",
+      "code": "<LineChart\n  title=\"Weekly active users\"\n  data={weeks}\n  series={[{ key: 'users', label: 'WAU' }]}\n  xKey=\"week\"\n/>",
+      "description": "Single-series trend over ordered weeks"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use for unordered categories",
+      "explanation": "Lines imply order and continuity. Nominal categories (product names, regions) read better as BarChart.",
+      "example": "// Avoid\n<LineChart data={productsByName} ... />\n// Prefer\n<BarChart data={productsByName} ... />"
+    },
+    {
+      "title": "Don't hide missing data",
+      "explanation": "Passing null is correct — the line breaks at the gap. Filling gaps with interpolated or zero values fabricates data.",
+      "example": "// Avoid\nvalue: previousValue // fabricated\n// Prefer\nvalue: null // renders as a break"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Accessible summary",
+      "implementation": "role=img region with a generated aria-label covering categories, series and min/max/latest values",
+      "userRequirements": "Provide a specific `title`"
+    },
+    {
+      "feature": "Data table fallback",
+      "implementation": "Native <details> disclosure renders the full dataset as a <table>",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Point values",
+      "implementation": "Each point carries an SVG <title> with series, label and formatted value",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Legend",
+      "implementation": "Multi-series charts render a real <ul> list",
+      "userRequirements": "Keep series labels distinct"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Titles and labels",
+      "guidelines": [
+        "Title the trend, not the chart ('Signups per week', not 'Line chart')",
+        "x-axis labels should be ordered and evenly spaced when possible",
+        "Series labels stay parallel across charts on the same dashboard"
+      ],
+      "goodExamples": [
+        "Signups per week",
+        "MRR, last 12 months"
+      ],
+      "badExamples": [
+        "Chart",
+        "Data over time (updated sometimes)"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "AreaChart",
+      "relationship": "Sibling chart — AreaChart when cumulative volume matters, LineChart for pure trend comparison",
+      "example": "<AreaChart ... /> for share-of-total, <LineChart ... /> for rate trends"
+    },
+    {
+      "component": "BarChart",
+      "relationship": "Sibling chart — BarChart for discrete category comparison",
+      "example": "Line for time, Bar for categories"
+    },
+    {
+      "component": "Sparkline",
+      "relationship": "Sparkline is the inline, axis-free mini version of this chart for dense UIs",
+      "example": "LineChart for the analytics page, Sparkline inside table rows"
+    }
+  ],
+  "relatedComponents": [
+    "AreaChart",
+    "BarChart",
+    "Sparkline",
+    "MetricCard"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.18.0",
+  "sourceDir": "line-chart",
+  "exportName": "LineChart"
+}

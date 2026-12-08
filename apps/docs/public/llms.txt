@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.18.0 (2026-12-07) · manifest schema v1 · manifest v1
-> 137 components: 120 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 141 components: 124 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -55,19 +55,21 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 120
+## Core components (@slipstream-ui/core) — 124
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
 - AnnouncementBar — Dismissible announcement bar with optional action, tone and sticky positioning.
 - AppShell — Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.
 - AppliedFilters — Applied-filter summary with a live count, removable chips and an edit action.
+- AreaChart — Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.
 - ArticleCard — Linked article or resource card with media, eyebrow, title, summary and metadata.
 - AudioEmbed — Audio player card with native controls, title and transcript slot
 - AuthLayout — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
 - Autocomplete — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - Avatar — A user profile image component with fallback support and accessible image loading
 - Badge — A small status indicator component for displaying tags, counts, or status information
+- BarChart — Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.
 - Block — Semantic container (div by default, swappable element) — the structural counterpart to Text (p).
 - BottomNav — Mobile bottom tab bar for the 3-5 primary destinations of an app shell, with an active tab, count badges and safe-area padding.
 - Breadcrumb — Navigation breadcrumb trail with links and current-page indicator
@@ -122,6 +124,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - InputGroup — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
 - JsonLd — Escape-safe JSON-LD script renderer for schema.org structured data
 - Label — An accessible form label that associates with its control
+- LineChart — Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.
 - Link — Inline link primitive with default/muted/underline/arrow/external variants, asChild router support and safe external handling.
 - LinkTabs — Route-driven navigation tabs that render real links and mark the current path with aria-current="page".
 - List / ListItem — Semantic list (ul/li) for rows of related items: settings, results, nav — with leading/trailing slots, selection, and pressable rows.
@@ -158,6 +161,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - SiteHeader — Marketing/site header: sticky bar with brand, horizontal navigation with prefix-aware active states, right-aligned actions and a mobile drawer.
 - Skeleton — A loading placeholder that mirrors the shape of upcoming content
 - SocialLinks — Accessible row of outbound social and profile links
+- Sparkline — Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with optional fill, tone colors, and a data-table fallback.
 - Spinner — Indeterminate loading indicator with accessible status semantics.
 - StatBand — Semantic description list of headline stats with labels, optional hints and column presets.
 - Stepper — Multi-step flow indicator: ordered list, aria-current step, text state for complete/current/upcoming, horizontal or vertical, numbered or dots.

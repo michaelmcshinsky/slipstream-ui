@@ -1,0 +1,210 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "line-chart",
+  "name": "line-chart",
+  "tier": "molecule",
+  "description": "Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+  "designIntent": "LineChart renders trends over an ordered x-axis (typically time) without a charting dependency. Lines are painted with theme tokens so light/dark themes work automatically. Missing values break the path into separate subpaths rather than interpolating across gaps, so absent data is never visually fabricated. The SVG is decorative (role=img with a generated summary); the accessible path is a native <details> data table.",
+  "props": [
+    {
+      "name": "data",
+      "type": "ChartDatum[]",
+      "required": true,
+      "description": "Ordered rows; each datum carries a string label (see xKey) and one numeric field per series key. Null values break the line at that point."
+    },
+    {
+      "name": "series",
+      "type": "ChartSeries[]",
+      "required": true,
+      "description": "Series to render; `key` matches a numeric datum field, `label` is used in legend/summary/table. Optional `color` overrides the palette."
+    },
+    {
+      "name": "xKey",
+      "type": "string",
+      "required": false,
+      "description": "Field used for the category axis. Default 'label'."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Plot height in px. Default 224. Width is measured responsively."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Fixed width in px; skips responsive measuring."
+    },
+    {
+      "name": "yDomain",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Explicit y domain; defaults to the data range with padding."
+    },
+    {
+      "name": "showPoints",
+      "type": "boolean",
+      "required": false,
+      "description": "Render a dot at each data point. Default true."
+    },
+    {
+      "name": "valueFormatter",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Value formatting for the data table. Default: locale-aware number."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Visible caption and accessible-name prefix."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Secondary caption line under the title."
+    },
+    {
+      "name": "xLabel",
+      "type": "string",
+      "required": false,
+      "description": "Category column label in the data table. Default 'Category'."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "Renders a skeleton instead of the chart."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom empty state; defaults to a 'No data to display' panel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes on the figure wrapper."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Weekly active users",
+      "code": "<LineChart\n  title=\"Weekly active users\"\n  data={weeks}\n  series={[{ key: 'users', label: 'WAU' }]}\n  xKey=\"week\"\n/>",
+      "description": "Single-series trend over ordered weeks"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use for unordered categories",
+      "explanation": "Lines imply order and continuity. Nominal categories (product names, regions) read better as BarChart.",
+      "example": "// Avoid\n<LineChart data={productsByName} ... />\n// Prefer\n<BarChart data={productsByName} ... />"
+    },
+    {
+      "title": "Don't hide missing data",
+      "explanation": "Passing null is correct — the line breaks at the gap. Filling gaps with interpolated or zero values fabricates data.",
+      "example": "// Avoid\nvalue: previousValue // fabricated\n// Prefer\nvalue: null // renders as a break"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Accessible summary",
+      "implementation": "role=img region with a generated aria-label covering categories, series and min/max/latest values",
+      "userRequirements": "Provide a specific `title`"
+    },
+    {
+      "feature": "Data table fallback",
+      "implementation": "Native <details> disclosure renders the full dataset as a <table>",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Point values",
+      "implementation": "Each point carries an SVG <title> with series, label and formatted value",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Legend",
+      "implementation": "Multi-series charts render a real <ul> list",
+      "userRequirements": "Keep series labels distinct"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Titles and labels",
+      "guidelines": [
+        "Title the trend, not the chart ('Signups per week', not 'Line chart')",
+        "x-axis labels should be ordered and evenly spaced when possible",
+        "Series labels stay parallel across charts on the same dashboard"
+      ],
+      "goodExamples": [
+        "Signups per week",
+        "MRR, last 12 months"
+      ],
+      "badExamples": [
+        "Chart",
+        "Data over time (updated sometimes)"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "AreaChart",
+      "relationship": "Sibling chart — AreaChart when cumulative volume matters, LineChart for pure trend comparison",
+      "example": "<AreaChart ... /> for share-of-total, <LineChart ... /> for rate trends"
+    },
+    {
+      "component": "BarChart",
+      "relationship": "Sibling chart — BarChart for discrete category comparison",
+      "example": "Line for time, Bar for categories"
+    },
+    {
+      "component": "Sparkline",
+      "relationship": "Sparkline is the inline, axis-free mini version of this chart for dense UIs",
+      "example": "LineChart for the analytics page, Sparkline inside table rows"
+    }
+  ],
+  "relatedComponents": [
+    "AreaChart",
+    "BarChart",
+    "Sparkline",
+    "MetricCard"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.18.0",
+  "sourceDir": "line-chart",
+  "exportName": "LineChart",
+  "componentId": "line-chart",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.18.0",
+  "docs": "https://slipstreamui.com/docs/components/line-chart",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/line-chart/LineChart.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport {\n  ChartDataTable,\n  ChartFrame,\n  ChartLegend,\n  formatCompact,\n  formatFull,\n  gappedLinePath,\n  labelIndexes,\n  linearTicks,\n  scaleBand,\n  scaleLinear,\n  seriesStyle,\n  useElementWidth,\n  valueDomain,\n  type ChartDatum,\n  type ChartSeries,\n  type ChartValueFormatter,\n} from '../../utils/charts';\n\nexport type LineChartProps = {\n  /** Category rows; each datum carries a string label (see `xKey`) and one number per series key. */\n  data: ChartDatum[];\n  /** Series to render; `key` must match a numeric field on each datum. */\n  series: ChartSeries[];\n  /** Field used for the category axis. Default 'label'. */\n  xKey?: string;\n  /** Plot height in px. Default 224. Width is measured responsively. */\n  height?: number;\n  /** Fixed width in px; skips responsive measuring. */\n  width?: number;\n  /** Explicit y domain; defaults to the data range with padding. */\n  yDomain?: [number, number];\n  /** Render a dot at each data point. Default true. */\n  showPoints?: boolean;\n  /** Value formatting for the data table. Default: locale number. */\n  valueFormatter?: ChartValueFormatter;\n  title?: string;\n  description?: string;\n  /** Label for the category column in the data table. Default 'Category'. */\n  xLabel?: string;\n  loading?: boolean;\n  empty?: React.ReactNode;\n  className?: string;\n};\n\nconst MARGIN = { top: 12, right: 12, bottom: 30, left: 48 } as const;\nconst POINT_RADIUS = 3;\n\nfunction LineChart({\n  data,\n  series,\n  xKey = 'label',\n  height = 224,\n  width: fixedWidth,\n  yDomain,\n  showPoints = true,\n  valueFormatter = formatFull,\n  title,\n  description,\n  xLabel = 'Category',\n  loading,\n  empty,\n  className,\n}: LineChartProps) {\n  const containerRef = React.useRef<HTMLDivElement>(null);\n  const measured = useElementWidth(containerRef);\n  const width = fixedWidth ?? measured;\n\n  const rows = React.useMemo(\n    () =>\n      data.map((datum) => ({\n        label: String(datum[xKey] ?? ''),\n        values: series.map((s) => {\n          const v = datum[s.key];\n          return typeof v === 'number' && Number.isFinite(v) ? v : null;\n        }),\n      })),\n    [data, series, xKey]\n  );\n\n  const isEmpty = !loading && rows.length === 0;\n  const allValues = rows.flatMap((r) => r.values.filter((v): v is number => v != null));\n  const domain = yDomain ?? valueDomain(allValues, false);\n  const [d0, d1] = domain;\n\n  const innerW = Math.max(width - MARGIN.left - MARGIN.right, 0);\n  const innerH = Math.max(height - MARGIN.top - MARGIN.bottom, 0);\n  const y = scaleLinear(domain, [innerH, 0]);\n  const ticks = linearTicks(d0, d1, 4);\n  const xAt = scaleBand(rows.length, innerW);\n\n  const seriesPaths = React.useMemo(\n    () =>\n      series.map((s, si) => {\n        const points: Array<{ x: number; y: number; index: number; label: string; value: number }> = [];\n        rows.forEach((row, ri) => {\n          const v = row.values[si];\n          if (v != null) points.push({ x: xAt(ri), y: y(v), index: ri, label: row.label, value: v });\n        });\n        return { series: s, si, points, d: gappedLinePath(points) };\n      }),\n    // xAt/y are stable per render inputs; recompute when geometry or data changes\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [rows, series, innerW, innerH, d0, d1]\n  );\n\n  const summary = React.useMemo(() => {\n    const parts = series.map((s, si) => {\n      const vals = rows.map((r) => r.values[si]).filter((v): v is number => v != null);\n      if (!vals.length) return `${s.label}: no data`;\n      const min = Math.min(...vals);\n      const max = Math.max(...vals);\n      return `${s.label}: ${valueFormatter(min)}–${valueFormatter(max)}, latest ${valueFormatter(vals[vals.length - 1])}`;\n    });\n    return `${title ? `${title} — ` : ''}Line chart, ${rows.length} categories, ${series.length} series. ${parts.join('; ')}.`;\n  }, [title, rows, series, valueFormatter]);\n\n  const table = (\n    <ChartDataTable\n      xLabel={xLabel}\n      series={series}\n      rows={rows}\n      formatValue={valueFormatter}\n      caption={title ? `${title} data` : undefined}\n    />\n  );\n\n  return (\n    <ChartFrame\n      title={title}\n      description={description}\n      loading={loading}\n      empty={empty}\n      isEmpty={isEmpty}\n      summary={summary}\n      table={table}\n      className={className}\n    >\n      <ChartLegend series={series} />\n      <div ref={containerRef} style={fixedWidth ? { width: fixedWidth } : undefined}>\n        {width > 0 ? (\n          <svg\n            width={width}\n            height={height}\n            viewBox={`0 0 ${width} ${height}`}\n            className=\"block max-w-full\"\n            role=\"presentation\"\n          >\n            <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>\n              {ticks.map((t) => (\n                <g key={t}>\n                  <line x1={0} x2={innerW} y1={y(t)} y2={y(t)} className=\"stroke-border\" strokeWidth={1} />\n                  <text x={-6} y={y(t) + 3} textAnchor=\"end\" className=\"fill-muted-foreground text-[10px]\">\n                    {formatCompact(t)}\n                  </text>\n                </g>\n              ))}\n              {seriesPaths.map(({ series: s, si, points, d }) => {\n                if (!d) return null;\n                const style = seriesStyle(si);\n                const strokeClass = s.color ? undefined : style.stroke;\n                const strokeStyle = s.color ? { stroke: s.color } : undefined;\n                return (\n                  <g key={s.key}>\n                    <path\n                      d={d}\n                      fill=\"none\"\n                      strokeWidth={2}\n                      strokeLinejoin=\"round\"\n                      strokeLinecap=\"round\"\n                      className={strokeClass}\n                      style={strokeStyle}\n                    />\n                    {showPoints\n                      ? points.map(({ x: px, y: py, label: pointLabel, value }, pi) => (\n                          <circle\n                            key={pi}\n                            cx={px}\n                            cy={py}\n                            r={POINT_RADIUS}\n                            className={s.color ? undefined : style.fill}\n                            style={s.color ? { fill: s.color } : undefined}\n                          >\n                            <title>{`${s.label} — ${pointLabel}: ${valueFormatter(value)}`}</title>\n                          </circle>\n                        ))\n                      : null}\n                  </g>\n                );\n              })}\n              {labelIndexes(rows.length).map((ri) => (\n                <text\n                  key={ri}\n                  x={xAt(ri)}\n                  y={innerH + 16}\n                  textAnchor=\"middle\"\n                  className=\"fill-muted-foreground text-[10px]\"\n                >\n                  {String(rows[ri].label)}\n                </text>\n              ))}\n            </g>\n          </svg>\n        ) : null}\n      </div>\n    </ChartFrame>\n  );\n}\n\nexport { LineChart };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/line-chart/index.ts",
+      "content": "export * from './LineChart';\nexport type { LineChartProps } from './LineChart';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/line-chart.manifest.json",
+      "content": "{\n  \"id\": \"line-chart\",\n  \"name\": \"LineChart\",\n  \"tier\": \"molecule\",\n  \"description\": \"Accessible SVG line chart for ordered series with multi-series support, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.\",\n  \"designIntent\": \"LineChart renders trends over an ordered x-axis (typically time) without a charting dependency. Lines are painted with theme tokens so light/dark themes work automatically. Missing values break the path into separate subpaths rather than interpolating across gaps, so absent data is never visually fabricated. The SVG is decorative (role=img with a generated summary); the accessible path is a native <details> data table.\",\n  \"props\": [\n    {\n      \"name\": \"data\",\n      \"type\": \"ChartDatum[]\",\n      \"required\": true,\n      \"description\": \"Ordered rows; each datum carries a string label (see xKey) and one numeric field per series key. Null values break the line at that point.\"\n    },\n    {\n      \"name\": \"series\",\n      \"type\": \"ChartSeries[]\",\n      \"required\": true,\n      \"description\": \"Series to render; `key` matches a numeric datum field, `label` is used in legend/summary/table. Optional `color` overrides the palette.\"\n    },\n    {\n      \"name\": \"xKey\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Field used for the category axis. Default 'label'.\"\n    },\n    {\n      \"name\": \"height\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"description\": \"Plot height in px. Default 224. Width is measured responsively.\"\n    },\n    {\n      \"name\": \"width\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"description\": \"Fixed width in px; skips responsive measuring.\"\n    },\n    {\n      \"name\": \"yDomain\",\n      \"type\": \"[number, number]\",\n      \"required\": false,\n      \"description\": \"Explicit y domain; defaults to the data range with padding.\"\n    },\n    {\n      \"name\": \"showPoints\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"description\": \"Render a dot at each data point. Default true.\"\n    },\n    {\n      \"name\": \"valueFormatter\",\n      \"type\": \"(value: number) => string\",\n      \"required\": false,\n      \"description\": \"Value formatting for the data table. Default: locale-aware number.\"\n    },\n    {\n      \"name\": \"title\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Visible caption and accessible-name prefix.\"\n    },\n    {\n      \"name\": \"description\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Secondary caption line under the title.\"\n    },\n    {\n      \"name\": \"xLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Category column label in the data table. Default 'Category'.\"\n    },\n    {\n      \"name\": \"loading\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"description\": \"Renders a skeleton instead of the chart.\"\n    },\n    {\n      \"name\": \"empty\",\n      \"type\": \"React.ReactNode\",\n      \"required\": false,\n      \"description\": \"Custom empty state; defaults to a 'No data to display' panel.\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Additional classes on the figure wrapper.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Weekly active users\",\n      \"code\": \"<LineChart\\n  title=\\\"Weekly active users\\\"\\n  data={weeks}\\n  series={[{ key: 'users', label: 'WAU' }]}\\n  xKey=\\\"week\\\"\\n/>\",\n      \"description\": \"Single-series trend over ordered weeks\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't use for unordered categories\",\n      \"explanation\": \"Lines imply order and continuity. Nominal categories (product names, regions) read better as BarChart.\",\n      \"example\": \"// Avoid\\n<LineChart data={productsByName} ... />\\n// Prefer\\n<BarChart data={productsByName} ... />\"\n    },\n    {\n      \"title\": \"Don't hide missing data\",\n      \"explanation\": \"Passing null is correct — the line breaks at the gap. Filling gaps with interpolated or zero values fabricates data.\",\n      \"example\": \"// Avoid\\nvalue: previousValue // fabricated\\n// Prefer\\nvalue: null // renders as a break\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Accessible summary\",\n      \"implementation\": \"role=img region with a generated aria-label covering categories, series and min/max/latest values\",\n      \"userRequirements\": \"Provide a specific `title`\"\n    },\n    {\n      \"feature\": \"Data table fallback\",\n      \"implementation\": \"Native <details> disclosure renders the full dataset as a <table>\",\n      \"userRequirements\": \"None\"\n    },\n    {\n      \"feature\": \"Point values\",\n      \"implementation\": \"Each point carries an SVG <title> with series, label and formatted value\",\n      \"userRequirements\": \"None\"\n    },\n    {\n      \"feature\": \"Legend\",\n      \"implementation\": \"Multi-series charts render a real <ul> list\",\n      \"userRequirements\": \"Keep series labels distinct\"\n    }\n  ],\n  \"contentGuidelines\": [\n    {\n      \"contentType\": \"Titles and labels\",\n      \"guidelines\": [\n        \"Title the trend, not the chart ('Signups per week', not 'Line chart')\",\n        \"x-axis labels should be ordered and evenly spaced when possible\",\n        \"Series labels stay parallel across charts on the same dashboard\"\n      ],\n      \"goodExamples\": [\n        \"Signups per week\",\n        \"MRR, last 12 months\"\n      ],\n      \"badExamples\": [\n        \"Chart\",\n        \"Data over time (updated sometimes)\"\n      ]\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"AreaChart\",\n      \"relationship\": \"Sibling chart — AreaChart when cumulative volume matters, LineChart for pure trend comparison\",\n      \"example\": \"<AreaChart ... /> for share-of-total, <LineChart ... /> for rate trends\"\n    },\n    {\n      \"component\": \"BarChart\",\n      \"relationship\": \"Sibling chart — BarChart for discrete category comparison\",\n      \"example\": \"Line for time, Bar for categories\"\n    },\n    {\n      \"component\": \"Sparkline\",\n      \"relationship\": \"Sparkline is the inline, axis-free mini version of this chart for dense UIs\",\n      \"example\": \"LineChart for the analytics page, Sparkline inside table rows\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"AreaChart\",\n    \"BarChart\",\n    \"Sparkline\",\n    \"MetricCard\"\n  ],\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.18.0\",\n  \"sourceDir\": \"line-chart\",\n  \"exportName\": \"LineChart\"\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

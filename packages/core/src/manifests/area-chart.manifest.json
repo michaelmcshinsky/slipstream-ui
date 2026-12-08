@@ -1,0 +1,168 @@
+{
+  "id": "area-chart",
+  "name": "AreaChart",
+  "tier": "molecule",
+  "description": "Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+  "designIntent": "AreaChart renders magnitude-over-time or share-over-categories where the filled volume carries meaning. It shares the LineChart geometry pipeline (including null-gap subpaths) but fills each series region down to the zero baseline with a 15%-opacity token color. The SVG is decorative (role=img with a generated summary); the accessible path is a native <details> data table.",
+  "props": [
+    {
+      "name": "data",
+      "type": "ChartDatum[]",
+      "required": true,
+      "description": "Ordered rows; each datum carries a string label (see xKey) and one numeric field per series key. Null values break the area at that point."
+    },
+    {
+      "name": "series",
+      "type": "ChartSeries[]",
+      "required": true,
+      "description": "Series to render; `key` matches a numeric datum field, `label` is used in legend/summary/table. Optional `color` overrides the palette."
+    },
+    {
+      "name": "xKey",
+      "type": "string",
+      "required": false,
+      "description": "Field used for the category axis. Default 'label'."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Plot height in px. Default 224. Width is measured responsively."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Fixed width in px; skips responsive measuring."
+    },
+    {
+      "name": "yDomain",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Explicit y domain; defaults to a zero-based domain covering the data."
+    },
+    {
+      "name": "valueFormatter",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Value formatting for the data table. Default: locale-aware number."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Visible caption and accessible-name prefix."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Secondary caption line under the title."
+    },
+    {
+      "name": "xLabel",
+      "type": "string",
+      "required": false,
+      "description": "Category column label in the data table. Default 'Category'."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "Renders a skeleton instead of the chart."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom empty state; defaults to a 'No data to display' panel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes on the figure wrapper."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Monthly recurring revenue",
+      "code": "<AreaChart\n  title=\"MRR\"\n  data={months}\n  series={[{ key: 'mrr', label: 'MRR' }]}\n  xKey=\"month\"\n  valueFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}\n/>",
+      "description": "Single filled series showing volume growth"
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't stack overlapping series",
+      "explanation": "Series are overlaid, not stacked — overlapping areas obscure each other. For composition, aggregate before charting or use one series per chart.",
+      "example": "// Avoid\nseries={[{key:'a'},{key:'b'}]} // overlapping fills\n// Prefer\nsingle composed series or small multiples"
+    },
+    {
+      "title": "Don't use for precise point comparison",
+      "explanation": "Filled regions emphasize volume, not exact values. When readers need to compare points, LineChart or BarChart is clearer.",
+      "example": "// Prefer\n<LineChart ... /> for rate trends\n<BarChart ... /> for category comparison"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Accessible summary",
+      "implementation": "role=img region with a generated aria-label covering categories, series and min/max/total",
+      "userRequirements": "Provide a specific `title`"
+    },
+    {
+      "feature": "Data table fallback",
+      "implementation": "Native <details> disclosure renders the full dataset as a <table>",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Legend",
+      "implementation": "Multi-series charts render a real <ul> list",
+      "userRequirements": "Keep series labels distinct"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Titles and labels",
+      "guidelines": [
+        "Title the volume, not the chart ('Revenue by month', not 'Area chart')",
+        "Use AreaChart when 'how much' matters more than 'when it peaked'"
+      ],
+      "goodExamples": [
+        "Revenue by month",
+        "Active users, last year"
+      ],
+      "badExamples": [
+        "Area Chart",
+        "Cool graph of stuff"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "LineChart",
+      "relationship": "Sibling chart — LineChart when comparing trends across series, AreaChart when volume matters",
+      "example": "Area for cumulative share, Line for rate comparison"
+    },
+    {
+      "component": "BarChart",
+      "relationship": "Sibling chart — BarChart for discrete category comparison",
+      "example": "Area for time volume, Bar for categories"
+    },
+    {
+      "component": "Sparkline",
+      "relationship": "Sparkline is the inline mini version; AreaChart is the full analytical view",
+      "example": "Sparkline in table rows, AreaChart on the detail page"
+    }
+  ],
+  "relatedComponents": [
+    "LineChart",
+    "BarChart",
+    "Sparkline",
+    "MetricCard"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.18.0",
+  "sourceDir": "area-chart",
+  "exportName": "AreaChart"
+}

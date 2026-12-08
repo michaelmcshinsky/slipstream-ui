@@ -4,8 +4,8 @@
   "releaseDate": "2026-12-07",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 137,
-  "edgeCount": 554,
+  "nodeCount": 141,
+  "edgeCount": 582,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -42,6 +42,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/applied-filters"
+    },
+    {
+      "id": "area-chart",
+      "name": "AreaChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/area-chart"
     },
     {
       "id": "article-card",
@@ -91,6 +98,13 @@
       "package": "@slipstream-ui/core",
       "tier": "atom",
       "docs": "https://slipstreamui.com/docs/components/badge"
+    },
+    {
+      "id": "bar-chart",
+      "name": "BarChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/bar-chart"
     },
     {
       "id": "block",
@@ -520,6 +534,13 @@
       "docs": "https://slipstreamui.com/docs/components/label"
     },
     {
+      "id": "line-chart",
+      "name": "LineChart",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/line-chart"
+    },
+    {
       "id": "link",
       "name": "Link",
       "package": "@slipstream-ui/core",
@@ -814,6 +835,13 @@
       "docs": "https://slipstreamui.com/docs/components/sources"
     },
     {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "package": "@slipstream-ui/core",
+      "tier": "atom",
+      "docs": "https://slipstreamui.com/docs/components/sparkline"
+    },
+    {
       "id": "spinner",
       "name": "Spinner",
       "package": "@slipstream-ui/core",
@@ -1055,6 +1083,41 @@
       "type": "related"
     },
     {
+      "from": "area-chart",
+      "to": "bar-chart",
+      "type": "composition"
+    },
+    {
+      "from": "area-chart",
+      "to": "bar-chart",
+      "type": "related"
+    },
+    {
+      "from": "area-chart",
+      "to": "line-chart",
+      "type": "composition"
+    },
+    {
+      "from": "area-chart",
+      "to": "line-chart",
+      "type": "related"
+    },
+    {
+      "from": "area-chart",
+      "to": "metric-card",
+      "type": "related"
+    },
+    {
+      "from": "area-chart",
+      "to": "sparkline",
+      "type": "composition"
+    },
+    {
+      "from": "area-chart",
+      "to": "sparkline",
+      "type": "related"
+    },
+    {
       "from": "article-card",
       "to": "card",
       "type": "related"
@@ -1172,6 +1235,41 @@
     {
       "from": "badge",
       "to": "tooltip",
+      "type": "related"
+    },
+    {
+      "from": "bar-chart",
+      "to": "area-chart",
+      "type": "composition"
+    },
+    {
+      "from": "bar-chart",
+      "to": "area-chart",
+      "type": "related"
+    },
+    {
+      "from": "bar-chart",
+      "to": "line-chart",
+      "type": "composition"
+    },
+    {
+      "from": "bar-chart",
+      "to": "line-chart",
+      "type": "related"
+    },
+    {
+      "from": "bar-chart",
+      "to": "metric-card",
+      "type": "composition"
+    },
+    {
+      "from": "bar-chart",
+      "to": "metric-card",
+      "type": "related"
+    },
+    {
+      "from": "bar-chart",
+      "to": "sparkline",
       "type": "related"
     },
     {
@@ -2500,6 +2598,41 @@
       "type": "related"
     },
     {
+      "from": "line-chart",
+      "to": "area-chart",
+      "type": "composition"
+    },
+    {
+      "from": "line-chart",
+      "to": "area-chart",
+      "type": "related"
+    },
+    {
+      "from": "line-chart",
+      "to": "bar-chart",
+      "type": "composition"
+    },
+    {
+      "from": "line-chart",
+      "to": "bar-chart",
+      "type": "related"
+    },
+    {
+      "from": "line-chart",
+      "to": "metric-card",
+      "type": "related"
+    },
+    {
+      "from": "line-chart",
+      "to": "sparkline",
+      "type": "composition"
+    },
+    {
+      "from": "line-chart",
+      "to": "sparkline",
+      "type": "related"
+    },
+    {
       "from": "link-tabs",
       "to": "breadcrumb",
       "type": "related"
@@ -3377,6 +3510,41 @@
     {
       "from": "social-links",
       "to": "site-footer",
+      "type": "related"
+    },
+    {
+      "from": "sparkline",
+      "to": "area-chart",
+      "type": "related"
+    },
+    {
+      "from": "sparkline",
+      "to": "line-chart",
+      "type": "composition"
+    },
+    {
+      "from": "sparkline",
+      "to": "line-chart",
+      "type": "related"
+    },
+    {
+      "from": "sparkline",
+      "to": "metric-card",
+      "type": "composition"
+    },
+    {
+      "from": "sparkline",
+      "to": "metric-card",
+      "type": "related"
+    },
+    {
+      "from": "sparkline",
+      "to": "stat-band",
+      "type": "composition"
+    },
+    {
+      "from": "sparkline",
+      "to": "stat-band",
       "type": "related"
     },
     {
