@@ -22,10 +22,16 @@ pieces. They need one accessible set that works with any router.
 
 **Acceptance criteria**
 
-- [ ] TagFilter is keyboard operable and announces selection state.
-- [ ] ShareBar copies the current URL and confirms success.
-- [ ] RelatedPosts handles 0, 1, and 4+ items.
-- [ ] Manifests, tests, axe, docs, registry/LLM output.
-- [ ] No external tracking scripts.
+- [x] TagFilter is keyboard operable and announces selection state.
+- [x] ShareBar copies the current URL and confirms success.
+- [x] RelatedPosts handles 0, 1, and 4+ items.
+- [x] Manifests, tests, axe, docs, registry/LLM output.
+- [x] No external tracking scripts.
 
 **Out of scope.** CMS integration.
+
+**Status: Done (2026-12-08).** Six components shipped in `@slipstream-ui/core`:
+FeaturedPost, PromoCard, TagFilter, AuthorCard, ShareBar and RelatedPosts —
+34 tests incl. jest-axe, manifests, docs pages/demos, nav/search, changeset.
+Component count 141 -> 147. PR #304; bundle budgets bumped
+(index.mjs 436.7 KB raw / 90.4 KB gzip).
