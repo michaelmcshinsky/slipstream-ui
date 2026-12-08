@@ -9,9 +9,18 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.19.0',
+    version: '0.20.0',
     date: 'December 8, 2026',
     tag: 'current',
+    highlights: [
+      'Content hub components (SLIP-072): six new core components — FeaturedPost (hero tile for the lead article), PromoCard (tinted promo panel with action slot), TagFilter (toggle chips with counts, single/multi modes, live-region selection announcements and clear-all), AuthorCard (Avatar + SocialLinks byline in card/plain variants), ShareBar (copy-link confirmation, optional native share, tracker-free X/LinkedIn/Facebook/email intent links) and RelatedPosts (count-sized ArticleCard grid with emptyLabel); component count is now 147',
+      'Versioned packages: core/ai 0.20.0 (minor); themes, cli, registry, mcp-server and i18n unchanged',
+    ],
+  },
+  {
+    version: '0.19.0',
+    date: 'December 8, 2026',
+    tag: 'previous',
     highlights: [
       'Charts package (SLIP-074): four new core components — BarChart, LineChart and AreaChart (dependency-free SVG with token-driven categorical series palette, nice-number axes, null-gap path splitting, loading/empty states and a keyboard-reachable data-table fallback) plus Sparkline (axis-free inline trend with tone colors); component count is now 141',
       'Page-composition layer (SLIP-082): BLOCK_MANIFESTs (19 page-section blocks) and PAGE_RECIPEs (landing, dashboard, directory, content-hub, lead-form, article, pricing, auth) in @slipstream-ui/registry, a structural validatePage for page specs, MCP tools list_blocks/get_page_template/validate_page, and CLI blocks/recipes/validate commands',
