@@ -6,7 +6,7 @@ Phone number input with a dial-code picker and an E.164 value contract: value/on
 > Import: `import { PhoneInput } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/phone-input
 > Registry: https://slipstreamui.com/registry/phone-input.json
-> Tier: molecule · Package: @slipstream-ui/core@0.18.0
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
