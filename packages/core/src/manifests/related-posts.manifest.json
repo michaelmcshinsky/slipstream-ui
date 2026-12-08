@@ -1,0 +1,101 @@
+{
+  "id": "related-posts",
+  "name": "RelatedPosts",
+  "tier": "organism",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "related-posts",
+  "exportName": "RelatedPosts",
+  "description": "Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.",
+  "designIntent": "Article pages end with recommendations, and every site reinvents the grid. RelatedPosts owns the section heading, the count-aware responsive columns and the empty contract so related content looks consistent and never renders a hollow grid.",
+  "props": [
+    {
+      "name": "posts",
+      "type": "RelatedPost[]",
+      "required": true,
+      "description": "Related articles or resources ({ title, href, description?, media?, meta?, eyebrow?, id? }). Renders nothing when empty unless emptyLabel is set."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Related posts",
+      "description": "Section heading."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3",
+      "required": false,
+      "defaultValue": "2",
+      "enum": ["2", "3"],
+      "description": "Heading level for the section title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Optional supporting copy under the heading."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "description": "Copy shown when posts is empty. When both posts and emptyLabel are absent the section renders nothing."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Article footer rail",
+      "code": "<RelatedPosts\n  heading=\"Keep reading\"\n  posts={related.map(p => ({ title: p.title, href: p.slug, description: p.excerpt, meta: p.readTime }))}\n/>",
+      "description": "Four-up grid at the foot of an article."
+    },
+    {
+      "title": "Sparse recommendations",
+      "code": "<RelatedPosts posts={related} emptyLabel=\"More guides are on the way.\" />",
+      "description": "Shows a message instead of disappearing when nothing is related yet."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't pass more than four posts",
+      "explanation": "The grid caps at four columns; extras wrap awkwardly. Curate to the best three or four.",
+      "example": "// Avoid\n<RelatedPosts posts={allPosts} />"
+    },
+    {
+      "title": "Don't duplicate the page H1 as heading",
+      "explanation": "The section heading is a sibling of the article outline — keep it at h2 or demote to h3 under a parent section.",
+      "example": "// Avoid\n<RelatedPosts heading={article.title} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Section semantics",
+      "implementation": "Renders a section element with a real heading (h2 by default)",
+      "userRequirements": "Keep heading levels consistent with the article outline"
+    },
+    {
+      "feature": "Empty contract",
+      "implementation": "Returns null when posts is empty and no emptyLabel is provided",
+      "userRequirements": "Provide emptyLabel only when an empty state is meaningful to readers"
+    },
+    {
+      "feature": "Card accessibility",
+      "implementation": "Delegated to ArticleCard — each post is one named link",
+      "userRequirements": "Ensure each post title is descriptive enough to stand alone as a link"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "ArticleCard",
+      "relationship": "Each post renders as an ArticleCard",
+      "example": "posts={[{ title, href, description, media, meta }]}"
+    },
+    {
+      "component": "AuthorCard",
+      "relationship": "Often paired with AuthorCard and ShareBar at the article foot",
+      "example": "<><AuthorCard ... /><ShareBar ... /><RelatedPosts ... /></>"
+    }
+  ],
+  "relatedComponents": ["ArticleCard", "FeaturedPost", "Grid", "Section", "EmptyState"]
+}

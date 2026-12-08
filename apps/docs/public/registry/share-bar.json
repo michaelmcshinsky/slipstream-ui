@@ -1,0 +1,175 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "share-bar",
+  "name": "share-bar",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "share-bar",
+  "exportName": "ShareBar",
+  "description": "Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.",
+  "designIntent": "Every article needs a share affordance, and every site reinvents it badly (trackers, inconsistent labels, icon-only mysteries). ShareBar owns the copy-confirmation state, the safe intent URLs and the named controls so sharing stays private and accessible.",
+  "props": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "description": "URL to share. Defaults to the current page URL at click/link time."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Title passed to the share sheet and encoded into intent URLs."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Extra text passed to the share sheet and encoded into intent URLs."
+    },
+    {
+      "name": "networks",
+      "type": "ShareNetwork[]",
+      "required": false,
+      "defaultValue": "['x', 'linkedin', 'email']",
+      "description": "Social networks to offer as intent links ('x' | 'linkedin' | 'facebook' | 'email')."
+    },
+    {
+      "name": "copyLink",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Renders the copy-link button."
+    },
+    {
+      "name": "copyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Copy link",
+      "description": "Label on the copy button before copying."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Copied",
+      "description": "Label shown on the copy button after a successful copy."
+    },
+    {
+      "name": "copiedResetMs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2000",
+      "description": "Milliseconds the copied confirmation stays visible."
+    },
+    {
+      "name": "nativeShare",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Also offers the platform share sheet when navigator.share exists."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Share this page",
+      "description": "Accessible name for the group."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Article footer",
+      "code": "<ShareBar url={post.url} title={post.title} text={post.excerpt} />",
+      "description": "Default share row: copy link, native share where supported, X/LinkedIn/email intents."
+    },
+    {
+      "title": "Minimal copy only",
+      "code": "<ShareBar url={url} networks={[]} copyLabel=\"Copy article link\" />",
+      "description": "Copy-only variant for layouts that cannot fit network links."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't add tracking pixels",
+      "explanation": "ShareBar builds plain intent URLs only. Share counts and click tracking belong in analytics, not in the share links.",
+      "example": "// Avoid\n<a href={\"https://sharer.example/track?u=\" + url}>Share</a>"
+    },
+    {
+      "title": "Don't hide the copy confirmation",
+      "explanation": "The copiedLabel swap is the only success signal — keep copyLink enabled and let the state show.",
+      "example": "// Avoid\n<ShareBar copyLink={false} networks={[]} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Named controls",
+      "implementation": "Every network link has an aria-label (\"Share on X\") and the group has role=\"group\" with a label",
+      "userRequirements": "Keep network labels descriptive; icon-only links rely on the aria-label"
+    },
+    {
+      "feature": "Copy confirmation",
+      "implementation": "The copy button text swaps to copiedLabel for copiedResetMs",
+      "userRequirements": "None — the visible label change announces success"
+    },
+    {
+      "feature": "Safe external links",
+      "implementation": "Network intents open in a new tab with rel=\"noopener noreferrer\"; email uses mailto without target",
+      "userRequirements": "None"
+    },
+    {
+      "feature": "Progressive enhancement",
+      "implementation": "Native share renders only when navigator.share exists; clipboard failures leave state unchanged",
+      "userRequirements": "None"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "AuthorCard",
+      "relationship": "Share actions sit beside the author byline",
+      "example": "<div className=\"flex items-center justify-between\"><AuthorCard ... /><ShareBar ... /></div>"
+    },
+    {
+      "component": "SocialLinks",
+      "relationship": "For profile links rather than share intents, use SocialLinks instead",
+      "example": "<SocialLinks links={author.links} />"
+    }
+  ],
+  "relatedComponents": [
+    "SocialLinks",
+    "AuthorCard",
+    "Button",
+    "ArticleCard"
+  ],
+  "componentId": "share-bar",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/share-bar",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/share-bar/ShareBar.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport type ShareNetwork = 'x' | 'linkedin' | 'facebook' | 'email';\n\nexport type ShareBarProps = React.HTMLAttributes<HTMLDivElement> & {\n  /** URL to share. Defaults to the current page URL at click/link time. */\n  url?: string;\n  /** Title passed to the share sheet and encoded into intent URLs. */\n  title?: string;\n  /** Extra text passed to the share sheet and encoded into intent URLs. */\n  text?: string;\n  /** Social networks to offer as intent links. Default ['x', 'linkedin', 'email']. */\n  networks?: ShareNetwork[];\n  /** Renders the copy-link button. Default true. */\n  copyLink?: boolean;\n  /** Label on the copy button before copying. Default \"Copy link\". */\n  copyLabel?: string;\n  /** Label shown on the copy button after a successful copy. Default \"Copied\". */\n  copiedLabel?: string;\n  /** Seconds the copied confirmation stays visible. Default 2. */\n  copiedResetMs?: number;\n  /** Also offers the platform share sheet when navigator.share exists. Default true. */\n  nativeShare?: boolean;\n  /** Accessible name for the group. Default \"Share this page\". */\n  label?: string;\n};\n\nconst DEFAULT_NETWORKS: ShareNetwork[] = ['x', 'linkedin', 'email'];\n\nfunction intentHref(network: ShareNetwork, url: string, title?: string, text?: string): string {\n  switch (network) {\n    case 'x':\n      return `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title ?? '')}`;\n    case 'linkedin':\n      return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;\n    case 'facebook':\n      return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;\n    case 'email':\n      return `mailto:?subject=${encodeURIComponent(title ?? '')}&body=${encodeURIComponent(`${text ?? ''}\\n${url}`.trim())}`;\n  }\n}\n\nconst NETWORK_LABELS: Record<ShareNetwork, string> = {\n  x: 'Share on X',\n  linkedin: 'Share on LinkedIn',\n  facebook: 'Share on Facebook',\n  email: 'Share by email',\n};\n\nfunction CopyIcon() {\n  return (\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\" className=\"h-4 w-4\">\n      <rect x=\"5.5\" y=\"5.5\" width=\"8\" height=\"8\" rx=\"1.5\" />\n      <path d=\"M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3.5v5A1.5 1.5 0 0 0 4 10h1.5\" />\n    </svg>\n  );\n}\n\nfunction LinkIcon() {\n  return (\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\" className=\"h-4 w-4\">\n      <path d=\"M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1\" />\n      <path d=\"M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1\" />\n    </svg>\n  );\n}\n\nfunction ShareIcon() {\n  return (\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\" className=\"h-4 w-4\">\n      <path d=\"M8 10.5V2.5M8 2.5 4.8 5.7M8 2.5l3.2 3.2\" />\n      <path d=\"M3 9.5v3A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5v-3\" />\n    </svg>\n  );\n}\n\nfunction NetworkIcon({ network }: { network: ShareNetwork }) {\n  if (network === 'x') {\n    return (\n      <svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\" className=\"h-4 w-4\">\n        <path d=\"M9.9 2h2.1l-4.6 5.3L12.5 14h-3.4l-2.7-3.5L3.6 14H1.5l4.9-5.7L2.5 2h3.5l2.4 3.2L9.9 2Zm-.7 10.8h1.2L5.6 3.1H4.3l4.9 9.7Z\" />\n      </svg>\n    );\n  }\n  if (network === 'linkedin') {\n    return (\n      <svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\" className=\"h-4 w-4\">\n        <path d=\"M4 2.5h2.7v9H4v-9ZM5.35 1a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM8.2 11.5h2.7v-4.7c0-2.4-1.3-3.5-3-3.5-1.2 0-1.7.7-2 1.4v-1.2H4.2c.04.9 0 9 0 9h2.7v-5c0-.3 0-.6.1-.8.2-.5.6-.9 1.2-.9.8 0 1.2.6 1.2 1.5v5.2Z\" />\n      </svg>\n    );\n  }\n  if (network === 'facebook') {\n    return (\n      <svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\" className=\"h-4 w-4\">\n        <path d=\"M13 8a5 5 0 1 0-5.8 4.9v-3.5H5.5V8h1.7V6.6c0-1.7 1-2.6 2.5-2.6.7 0 1.5.1 1.5.1v1.6h-.8c-.8 0-1 .5-1 1V8h1.8l-.3 1.4h-1.5v3.5A5 5 0 0 0 13 8Z\" />\n      </svg>\n    );\n  }\n  return (\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\" className=\"h-4 w-4\">\n      <rect x=\"2\" y=\"3.5\" width=\"12\" height=\"9\" rx=\"1.5\" />\n      <path d=\"m2.5 4.5 5.5 4 5.5-4\" />\n    </svg>\n  );\n}\n\nconst actionClass = cn(\n  'inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3',\n  'text-sm font-medium text-foreground transition-colors hover:bg-accent',\n  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'\n);\n\n/**\n * Share row for article and resource pages. Renders a copy-link button with a\n * visible \"Copied\" confirmation, the platform share sheet when supported, and\n * labelled intent links for the requested networks. No tracking is performed.\n */\nexport const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function ShareBar(\n  {\n    url,\n    title,\n    text,\n    networks = DEFAULT_NETWORKS,\n    copyLink = true,\n    copyLabel = 'Copy link',\n    copiedLabel = 'Copied',\n    copiedResetMs = 2000,\n    nativeShare = true,\n    label = 'Share this page',\n    className,\n    ...props\n  },\n  ref\n) {\n  const [copied, setCopied] = React.useState(false);\n  const resetTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);\n\n  const resolvedUrl = React.useCallback((): string => {\n    if (url) return url;\n    if (typeof window !== 'undefined') return window.location.href;\n    return '';\n  }, [url]);\n\n  React.useEffect(\n    () => () => {\n      if (resetTimer.current) clearTimeout(resetTimer.current);\n    },\n    []\n  );\n\n  const canNativeShare = nativeShare && typeof navigator !== 'undefined' && typeof navigator.share === 'function';\n\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(resolvedUrl());\n      setCopied(true);\n      if (resetTimer.current) clearTimeout(resetTimer.current);\n      resetTimer.current = setTimeout(() => setCopied(false), copiedResetMs);\n    } catch {\n      // Clipboard unavailable (permissions, insecure context): leave state unchanged.\n    }\n  };\n\n  const share = async () => {\n    try {\n      await navigator.share({ title, text, url: resolvedUrl() });\n    } catch {\n      // User dismissed the sheet or share failed — nothing to surface.\n    }\n  };\n\n  const hasControls = copyLink || canNativeShare || networks.length > 0;\n  if (!hasControls) return null;\n\n  return (\n    <div\n      ref={ref}\n      role=\"group\"\n      aria-label={label}\n      className={cn('flex flex-wrap items-center gap-2', className)}\n      {...props}\n    >\n      {copyLink && (\n        <button type=\"button\" onClick={copy} className={actionClass}>\n          {copied ? <LinkIcon /> : <CopyIcon />}\n          {copied ? copiedLabel : copyLabel}\n        </button>\n      )}\n      {canNativeShare && (\n        <button type=\"button\" onClick={share} className={actionClass}>\n          <ShareIcon />\n          Share\n        </button>\n      )}\n      {networks.map((network) => (\n        <a\n          key={network}\n          href={intentHref(network, resolvedUrl(), title, text)}\n          target={network === 'email' ? undefined : '_blank'}\n          rel={network === 'email' ? undefined : 'noopener noreferrer'}\n          aria-label={NETWORK_LABELS[network]}\n          className={cn(actionClass, 'w-9 justify-center px-0')}\n        >\n          <NetworkIcon network={network} />\n          <span className=\"sr-only\">{NETWORK_LABELS[network]}</span>\n        </a>\n      ))}\n    </div>\n  );\n});\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/share-bar/index.ts",
+      "content": "export * from './ShareBar';\nexport type { ShareBarProps } from './ShareBar';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/share-bar.manifest.json",
+      "content": "{\n  \"id\": \"share-bar\",\n  \"name\": \"ShareBar\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"share-bar\",\n  \"exportName\": \"ShareBar\",\n  \"description\": \"Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.\",\n  \"designIntent\": \"Every article needs a share affordance, and every site reinvents it badly (trackers, inconsistent labels, icon-only mysteries). ShareBar owns the copy-confirmation state, the safe intent URLs and the named controls so sharing stays private and accessible.\",\n  \"props\": [\n    {\n      \"name\": \"url\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"URL to share. Defaults to the current page URL at click/link time.\"\n    },\n    {\n      \"name\": \"title\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Title passed to the share sheet and encoded into intent URLs.\"\n    },\n    {\n      \"name\": \"text\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Extra text passed to the share sheet and encoded into intent URLs.\"\n    },\n    {\n      \"name\": \"networks\",\n      \"type\": \"ShareNetwork[]\",\n      \"required\": false,\n      \"defaultValue\": \"['x', 'linkedin', 'email']\",\n      \"description\": \"Social networks to offer as intent links ('x' | 'linkedin' | 'facebook' | 'email').\"\n    },\n    {\n      \"name\": \"copyLink\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"true\",\n      \"description\": \"Renders the copy-link button.\"\n    },\n    {\n      \"name\": \"copyLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Copy link\",\n      \"description\": \"Label on the copy button before copying.\"\n    },\n    {\n      \"name\": \"copiedLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Copied\",\n      \"description\": \"Label shown on the copy button after a successful copy.\"\n    },\n    {\n      \"name\": \"copiedResetMs\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"defaultValue\": \"2000\",\n      \"description\": \"Milliseconds the copied confirmation stays visible.\"\n    },\n    {\n      \"name\": \"nativeShare\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"true\",\n      \"description\": \"Also offers the platform share sheet when navigator.share exists.\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Share this page\",\n      \"description\": \"Accessible name for the group.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Article footer\",\n      \"code\": \"<ShareBar url={post.url} title={post.title} text={post.excerpt} />\",\n      \"description\": \"Default share row: copy link, native share where supported, X/LinkedIn/email intents.\"\n    },\n    {\n      \"title\": \"Minimal copy only\",\n      \"code\": \"<ShareBar url={url} networks={[]} copyLabel=\\\"Copy article link\\\" />\",\n      \"description\": \"Copy-only variant for layouts that cannot fit network links.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't add tracking pixels\",\n      \"explanation\": \"ShareBar builds plain intent URLs only. Share counts and click tracking belong in analytics, not in the share links.\",\n      \"example\": \"// Avoid\\n<a href={\\\"https://sharer.example/track?u=\\\" + url}>Share</a>\"\n    },\n    {\n      \"title\": \"Don't hide the copy confirmation\",\n      \"explanation\": \"The copiedLabel swap is the only success signal — keep copyLink enabled and let the state show.\",\n      \"example\": \"// Avoid\\n<ShareBar copyLink={false} networks={[]} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Named controls\",\n      \"implementation\": \"Every network link has an aria-label (\\\"Share on X\\\") and the group has role=\\\"group\\\" with a label\",\n      \"userRequirements\": \"Keep network labels descriptive; icon-only links rely on the aria-label\"\n    },\n    {\n      \"feature\": \"Copy confirmation\",\n      \"implementation\": \"The copy button text swaps to copiedLabel for copiedResetMs\",\n      \"userRequirements\": \"None — the visible label change announces success\"\n    },\n    {\n      \"feature\": \"Safe external links\",\n      \"implementation\": \"Network intents open in a new tab with rel=\\\"noopener noreferrer\\\"; email uses mailto without target\",\n      \"userRequirements\": \"None\"\n    },\n    {\n      \"feature\": \"Progressive enhancement\",\n      \"implementation\": \"Native share renders only when navigator.share exists; clipboard failures leave state unchanged\",\n      \"userRequirements\": \"None\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"AuthorCard\",\n      \"relationship\": \"Share actions sit beside the author byline\",\n      \"example\": \"<div className=\\\"flex items-center justify-between\\\"><AuthorCard ... /><ShareBar ... /></div>\"\n    },\n    {\n      \"component\": \"SocialLinks\",\n      \"relationship\": \"For profile links rather than share intents, use SocialLinks instead\",\n      \"example\": \"<SocialLinks links={author.links} />\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"SocialLinks\",\n    \"AuthorCard\",\n    \"Button\",\n    \"ArticleCard\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}
