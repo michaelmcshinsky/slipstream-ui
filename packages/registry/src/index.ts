@@ -165,3 +165,25 @@ export function loadRegistry(): RegistryManifest[] {
 export function getManifest(componentId: string) {
   return loadRegistry().find((manifest) => manifest.id === componentId);
 }
+
+export {
+  BLOCKS,
+  getBlock,
+  listBlocks,
+} from './blocks';
+export type {
+  BlockManifest,
+  BlockSlot,
+  BlockSlotKind,
+  BlockAccessibility,
+} from './blocks';
+
+export {
+  PAGE_RECIPES,
+  getPageRecipe,
+  listPageRecipes,
+} from './page-recipes';
+export type { PageRecipe, PageRecipeSection } from './page-recipes';
+
+export { validatePage } from './validate-page';
+export type { PageSpec, PageSpecSection, PageIssue, PageValidation } from './validate-page';

@@ -218,6 +218,9 @@ importers:
       '@slipstream-ui/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@slipstream-ui/registry':
+        specifier: workspace:*
+        version: link:../../packages/registry
       '@slipstream-ui/themes':
         specifier: workspace:*
         version: link:../../packages/themes
@@ -761,6 +764,9 @@ importers:
       '@slipstream-ui/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
+      '@slipstream-ui/vitest-config':
+        specifier: workspace:*
+        version: link:../../tooling/vitest-config
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
@@ -770,6 +776,9 @@ importers:
       typescript:
         specifier: ^5.3.3
         version: 5.9.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.0.1)(vite@8.4.1)
 
   packages/themes:
     dependencies:

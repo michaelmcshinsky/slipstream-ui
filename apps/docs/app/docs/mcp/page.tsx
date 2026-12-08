@@ -215,6 +215,62 @@ get_usage_examples(componentId="dialog")`} />
 //   ]
 // }`} />
 
+        <h2 id="page-tools" className="text-2xl font-semibold mt-8 mb-4">Page composition tools</h2>
+        <p className="text-muted-foreground mb-4">
+          Component manifests stop at the component boundary. These tools cover the layer above:
+          page blocks (composable sections with slots and accessibility requirements), page
+          recipes (ordered templates for landing, dashboard, pricing, auth and more), and
+          structural page validation — heading order, alt text, SEO fields and recipe coverage.
+        </p>
+
+        <h3 id="listblocks" className="text-xl font-semibold mt-6 mb-3">list_blocks</h3>
+        <p className="text-muted-foreground mb-4">
+          List page blocks — pre-described sections like <code className="rounded bg-muted px-1 py-0.5 text-sm">hero</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">pricing-table</code> and{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">testimonial</code> — optionally
+          filtered by category (<code className="rounded bg-muted px-1 py-0.5 text-sm">chrome</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">marketing</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">app</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">content</code>).
+        </p>
+        <CodeBlock language="text" code={`list_blocks(category="marketing")`} />
+
+        <h3 id="getpagetemplate" className="text-xl font-semibold mt-6 mb-3">get_page_template</h3>
+        <p className="text-muted-foreground mb-4">
+          Get a page recipe as an ordered section plan plus a JSX skeleton. Omit{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">recipe</code> to list all
+          available recipes.
+        </p>
+        <CodeBlock language="text" code={`// All recipes
+get_page_template()
+
+// Section plan + skeleton for the landing recipe
+get_page_template(recipe="landing")
+
+// Other recipes: dashboard, directory, content-hub, lead-form, article, pricing, auth`} />
+
+        <h3 id="validatepage" className="text-xl font-semibold mt-6 mb-3">validate_page</h3>
+        <p className="text-muted-foreground mb-4">
+          Validate a composed page spec — an ordered list of block/component sections with slot
+          props, SEO fields and an optional recipe id — before generating JSX. It catches unknown
+          blocks, components and recipes; invalid or missing block slots; image slots without alt
+          text; multiple h1s; skipped heading levels; missing SEO title/description; and recipe
+          sections that are absent. Every issue carries a{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">fix</code> with the concrete next
+          action. Structural only: it does not parse JSX or HTML and needs no LLM.
+        </p>
+        <CodeBlock language="text" code={`validate_page(spec={
+  recipe: "landing",
+  seo: { title: "Acme — Analytics for teams", description: "..." },
+  sections: [
+    { block: "site-header", props: { brand: "Acme", items: [...] } },
+    { block: "hero", props: { title: "Ship faster" } },
+    { block: "feature-grid" },
+    { block: "cta-section", props: { title: "Start free" } },
+    { block: "site-footer", props: { columns: [...] } }
+  ]
+})`} />
+
         <h2 id="trust-and-safety" className="text-2xl font-semibold mt-8 mb-4">Trust and safety</h2>
         <p className="text-muted-foreground mb-4">
           <code className="rounded bg-muted px-1 py-0.5 text-sm">validate_usage</code> is a

@@ -7,6 +7,8 @@
  *                                     copy written into apps/docs/public/)
  *   /llm/index.md                   - library overview + component index
  *   /llm/components/<id>.md         - full per-component reference from its manifest
+ *   /llm/blocks/<id>.md             - per-block reference (slots, a11y, content rules)
+ *   /llm/recipes/<id>.md            - per-page-recipe section plan + SEO guidance
  *
  * Component lists inside llms.txt live between `<!-- generated:*:start/end -->`
  * markers and are derived from the manifests, so llms.txt can never drift from
@@ -21,6 +23,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BLOCKS, type BlockManifest } from '../packages/registry/src/blocks';
+import { PAGE_RECIPES, type PageRecipe } from '../packages/registry/src/page-recipes';
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'apps', 'docs', 'public', 'llm');
@@ -154,6 +158,69 @@ function compositionSection(rules: ManifestCompositionRule[] = [], related: stri
 /** Manifest id -> docs route id, for the names that differ. */
 const DOCS_ROUTE_ID: Record<string, string> = { source: 'sources' };
 
+function blockToMarkdown(block: BlockManifest, manifests: Manifest[]) {
+  const componentManifest = manifests.find((manifest) => manifest.id === block.component);
+  const exportName = componentManifest?.exportName ?? componentManifest?.name.replace(/\s/g, '');
+  const slotRows = block.slots.map((slot) => {
+    const required = slot.required ? 'yes' : 'no';
+    const alt = slot.altRequired ? ' (alt required)' : '';
+    const components = slot.components?.length ? ` — allows: ${slot.components.join(', ')}` : '';
+    return `| ${slot.name} | ${slot.kind}${alt} | ${required} | ${slot.description ?? ''}${components} |`;
+  });
+  return [
+    `# ${block.name}`,
+    '',
+    block.description,
+    '',
+    `> Block ID: \`${block.id}\``,
+    `> Renders: \`${block.component}\`${exportName ? ` as \`<${exportName}>\`` : ''}`,
+    `> Category: ${block.category}`,
+    block.headingLevel ? `> Heading level: h${block.headingLevel}` : '> Heading level: none (no page-level heading)',
+    '',
+    '## Slots',
+    '',
+    slotRows.length
+      ? ['| Slot | Kind | Required | Description |', '|---|---|---|---|', ...slotRows].join('\n')
+      : '_No content slots._',
+    '',
+    block.contentRules?.length ? '## Content rules\n\n' + block.contentRules.map((rule) => `- ${rule}`).join('\n') + '\n' : '',
+    block.responsive ? `## Responsive\n\n${block.responsive}\n` : '',
+    block.accessibility.length
+      ? '## Accessibility\n\n' + block.accessibility.map((req) => `- **${req.feature}**: ${req.requirement}`).join('\n') + '\n'
+      : '',
+    block.example ? `## Example\n\n\`\`\`tsx\n${block.example}\n\`\`\`\n` : '',
+  ].join('\n');
+}
+
+function recipeToMarkdown(recipe: PageRecipe) {
+  const rows = recipe.sections.map((section, index) => {
+    const kind = section.kind ?? 'auto';
+    const required = section.required ? 'yes' : 'no';
+    return `| ${index + 1} | \`${section.id}\` | ${kind} | ${required} | ${section.notes ?? '—'} |`;
+  });
+  return [
+    `# ${recipe.name}`,
+    '',
+    recipe.description,
+    '',
+    `> Recipe ID: \`${recipe.id}\``,
+    `> Goal: ${recipe.goal}`,
+    '',
+    '## Sections',
+    '',
+    ['| # | Section | Kind | Required | Notes |', '|---|---|---|---|---|', ...rows].join('\n'),
+    '',
+    '## SEO',
+    '',
+    `- Title: ${recipe.seo.titleGuidance}`,
+    `- Description: ${recipe.seo.descriptionGuidance}`,
+    recipe.headingOutline?.length ? `- Heading outline: h${recipe.headingOutline.join(' → h')}` : '',
+    recipe.notes?.length ? '\n## Notes\n\n' + recipe.notes.map((note) => `- ${note}`).join('\n') + '\n' : '',
+    'Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.',
+    '',
+  ].join('\n');
+}
+
 function componentToMarkdown(manifest: Manifest) {
   return [
     `# ${manifest.name}`,
@@ -207,6 +274,8 @@ function main() {
   }
 
   fs.mkdirSync(path.join(OUT_DIR, 'components'), { recursive: true });
+  fs.mkdirSync(path.join(OUT_DIR, 'blocks'), { recursive: true });
+  fs.mkdirSync(path.join(OUT_DIR, 'recipes'), { recursive: true });
 
   for (const manifest of manifests) {
     fs.writeFileSync(
@@ -215,10 +284,30 @@ function main() {
     );
   }
 
+  for (const block of BLOCKS) {
+    fs.writeFileSync(
+      path.join(OUT_DIR, 'blocks', `${block.id}.md`),
+      blockToMarkdown(block, manifests)
+    );
+  }
+
+  for (const recipe of PAGE_RECIPES) {
+    fs.writeFileSync(
+      path.join(OUT_DIR, 'recipes', `${recipe.id}.md`),
+      recipeToMarkdown(recipe)
+    );
+  }
+
   const coreList = manifests.filter((m) => m.package === '@slipstream-ui/core');
   const aiList = manifests.filter((m) => m.package === '@slipstream-ui/ai');
   const listItems = (list: Manifest[]) =>
     list.map((m) => `- [${m.name}](https://slipstreamui.com/llm/components/${m.id}.md) — ${m.description}`).join('\n');
+  const blockItems = BLOCKS.map(
+    (block) => `- [${block.name}](https://slipstreamui.com/llm/blocks/${block.id}.md) — ${block.description}`
+  ).join('\n');
+  const recipeItems = PAGE_RECIPES.map(
+    (recipe) => `- [${recipe.name}](https://slipstreamui.com/llm/recipes/${recipe.id}.md) — ${recipe.description}`
+  ).join('\n');
 
   /**
    * One release header for every agent-facing artifact. The audit's P0 finding
@@ -256,6 +345,20 @@ ${listItems(coreList)}
 
 ${listItems(aiList)}
 
+## Blocks — ${BLOCKS.length}
+
+Page-level sections that compose components. Each block declares its content
+slots, heading level, content rules and accessibility requirements — the units
+page recipes are built from and \`validate_page\` checks against.
+
+${blockItems}
+
+## Page recipes — ${PAGE_RECIPES.length}
+
+Ordered page templates composing blocks and components into complete pages.
+
+${recipeItems}
+
 ## Usage guidance
 
 1. Read the component .md page before generating code — it lists exact prop names,
@@ -275,6 +378,18 @@ ${listItems(aiList)}
     '---',
     '',
     ...manifests.map((manifest) => componentToMarkdown(manifest).trim()),
+    '',
+    '---',
+    '',
+    '# Blocks',
+    '',
+    ...BLOCKS.map((block) => blockToMarkdown(block, manifests).trim()),
+    '',
+    '---',
+    '',
+    '# Page recipes',
+    '',
+    ...PAGE_RECIPES.map((recipe) => recipeToMarkdown(recipe).trim()),
   ].join('\n\n---\n\n');
   fs.writeFileSync(path.join(ROOT, 'apps', 'docs', 'public', 'llms-full.txt'), full + '\n');
 
@@ -318,6 +433,20 @@ export const AI_COMPONENT_COUNT = ${aiList.length};
     updated,
     'ai',
     `\n## AI components (@slipstream-ui/ai) — ${aiList.length}\n\n${bulletList(aiList)}\n`
+  );
+  updated = replaceMarkerBlock(
+    updated,
+    'blocks',
+    `\n## Blocks — page sections\n\n${BLOCKS.map(
+      (block) => `- ${block.name} — ${block.description}`
+    ).join('\n')}\n`
+  );
+  updated = replaceMarkerBlock(
+    updated,
+    'recipes',
+    `\n## Page recipes\n\n${PAGE_RECIPES.map(
+      (recipe) => `- ${recipe.name} — ${recipe.description}`
+    ).join('\n')}\n`
   );
 
   fs.writeFileSync(LLMS_ROOT_PATH, updated);

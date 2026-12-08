@@ -28,13 +28,16 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src --ext .ts"
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@slipstream-ui/eslint-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
+    "@slipstream-ui/vitest-config": "workspace:*",
     "@types/node": "^20.10.0",
     "tsup": "^9.0.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^5.1.2"
   }
 }

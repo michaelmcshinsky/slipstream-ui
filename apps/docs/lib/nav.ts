@@ -63,6 +63,8 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/docs/ai-first', label: 'Overview', labelKey: 'nav.items.overview' },
       { href: '/docs/ai-manifests', label: 'COMPONENT_MANIFEST' },
+      { href: '/docs/blocks', label: 'Blocks' },
+      { href: '/docs/page-recipes', label: 'Page recipes' },
       { href: '/docs/cli', label: 'CLI' },
       { href: '/playground', label: 'Playground' },
       { href: '/docs/patterns', label: 'Patterns', labelKey: 'nav.items.patterns' },

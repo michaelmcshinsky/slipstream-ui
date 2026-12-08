@@ -159,6 +159,45 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Suggestions](https://slipstreamui.com/llm/components/suggestions.md) — Displays clickable follow-up prompts for AI interactions.
 - [ToolCall](https://slipstreamui.com/llm/components/tool-call.md) — A component for displaying AI tool/function calls with status, arguments, and results
 
+## Blocks — 19
+
+Page-level sections that compose components. Each block declares its content
+slots, heading level, content rules and accessibility requirements — the units
+page recipes are built from and `validate_page` checks against.
+
+- [Site header](https://slipstreamui.com/llm/blocks/site-header.md) — Sticky marketing header with brand, primary nav (flat or grouped mega-menu), utility strip and actions; collapses to a grouped drawer on small screens.
+- [Site footer](https://slipstreamui.com/llm/blocks/site-footer.md) — Marketing footer with brand/contact column, link columns, optional social links and newsletter band, and a legal bar.
+- [App shell](https://slipstreamui.com/llm/blocks/app-shell.md) — Application frame with sectioned sidebar, sticky header and scrolling main; the sidebar becomes a drawer on small screens. Wraps entire authenticated/app pages.
+- [Page header](https://slipstreamui.com/llm/blocks/page-header.md) — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
+- [Section heading](https://slipstreamui.com/llm/blocks/section-heading.md) — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
+- [Hero](https://slipstreamui.com/llm/blocks/hero.md) — Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+- [Logo cloud](https://slipstreamui.com/llm/blocks/logo-cloud.md) — Trust strip for member, customer or partner logos with captions, columns and optional links.
+- [Feature grid](https://slipstreamui.com/llm/blocks/feature-grid.md) — Grid of feature or benefit cards with an icon, title, copy and optional link.
+- [Feature row](https://slipstreamui.com/llm/blocks/feature-row.md) — Alternating media and copy row for mid-page feature sections.
+- [Stat band](https://slipstreamui.com/llm/blocks/stat-band.md) — Semantic description list of headline stats with labels, optional hints and column presets.
+- [Testimonial](https://slipstreamui.com/llm/blocks/testimonial.md) — Semantic written testimonial with quote, person, role, company, avatar and logo slots.
+- [Process steps](https://slipstreamui.com/llm/blocks/process-steps.md) — Ordered process cards with derived step numbers or custom icons.
+- [Pricing table](https://slipstreamui.com/llm/blocks/pricing-table.md) — Pricing tier cards with monthly/annual toggle, highlight badge and feature lists.
+- [Comparison table](https://slipstreamui.com/llm/blocks/comparison-table.md) — Marketing comparison table with check/dash boolean cells, a highlighted column and responsive overflow.
+- [CTA section](https://slipstreamui.com/llm/blocks/cta-section.md) — Full-width conversion band with eyebrow, headline, supporting copy and actions.
+- [Newsletter](https://slipstreamui.com/llm/blocks/newsletter.md) — Email capture block with inline or stacked layout, pending state, success and failure feedback.
+- [Prose](https://slipstreamui.com/llm/blocks/prose.md) — Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
+- [Article card](https://slipstreamui.com/llm/blocks/article-card.md) — Linked article or resource card with media, eyebrow, title, summary and metadata.
+- [Auth layout](https://slipstreamui.com/llm/blocks/auth-layout.md) — Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+
+## Page recipes — 8
+
+Ordered page templates composing blocks and components into complete pages.
+
+- [Landing page](https://slipstreamui.com/llm/recipes/landing.md) — Marketing landing page: hero with a single h1, trust signals, feature proof, social proof, pricing teaser, one CTA band and a capture footer.
+- [Dashboard](https://slipstreamui.com/llm/recipes/dashboard.md) — Authenticated app home inside an app shell: page header with actions, KPI row, primary data table and supporting panels.
+- [Directory / listing](https://slipstreamui.com/llm/recipes/directory.md) — Searchable index of items (companies, events, resources): header, filterable results grid or table, pagination and footer.
+- [Content hub](https://slipstreamui.com/llm/recipes/content-hub.md) — Index of articles/resources: header, featured or recent content grid, topic navigation and newsletter capture.
+- [Lead form / contact](https://slipstreamui.com/llm/recipes/lead-form.md) — Single-goal conversion page: headline, one focused form with inline validation, trust copy and a quiet footer.
+- [Article / long-form](https://slipstreamui.com/llm/recipes/article.md) — Readable long-form page: title block, prose body, related content and newsletter capture.
+- [Pricing](https://slipstreamui.com/llm/recipes/pricing.md) — Plan comparison page: hero, tier table, feature-by-plan matrix, FAQ and a closing CTA.
+- [Auth (sign in / sign up)](https://slipstreamui.com/llm/recipes/auth.md) — Single-purpose authentication page: brand, one form card, helper links and legal footer.
+
 ## Usage guidance
 
 1. Read the component .md page before generating code — it lists exact prop names,
@@ -10646,3 +10685,1067 @@ Children replace the native video inside the same aspect frame
   <VideoTestimonial avatarSrc="/ada.jpg" name="Ada" ... />
   ```
 - Related: Testimonial, Media, Avatar, AudioEmbed
+
+---
+
+
+
+---
+
+---
+
+---
+
+
+
+---
+
+# Blocks
+
+---
+
+
+
+---
+
+# Site header
+
+Sticky marketing header with brand, primary nav (flat or grouped mega-menu), utility strip and actions; collapses to a grouped drawer on small screens.
+
+> Block ID: `site-header`
+> Renders: `site-header` as `<SiteHeader>`
+> Category: chrome
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| brand | text | yes | Brand slot (logo/lockup), wrapped in a link to brandHref. |
+| items | list | yes | Primary navigation items; {label, href} or grouped {label, columns}. |
+| actions | component | no | Right-aligned actions. — allows: button, icon-button, theme-toggle |
+| topBar | component | no | Slim utility strip above the brand row. |
+
+## Content rules
+
+- Every nav item needs a visible label; grouped items expose aria-expanded/aria-controls.
+- Keep top-level items to 3-7; move the rest into grouped columns.
+
+## Responsive
+
+Desktop nav hides below the md breakpoint into an accessible drawer.
+
+## Accessibility
+
+- **Landmark**: Renders a banner/header landmark with labelled navigation.
+- **Keyboard**: Mega menus open on focus/Enter, close on Escape and outside click.
+- **Active state**: Current route marked with aria-current="page" via activeHref.
+
+## Example
+
+```tsx
+<SiteHeader brand={<Logo />} items={navItems} actions={<Button>Sign in</Button>} linkComponent={Link} />
+```
+
+---
+
+# Site footer
+
+Marketing footer with brand/contact column, link columns, optional social links and newsletter band, and a legal bar.
+
+> Block ID: `site-footer`
+> Renders: `site-footer` as `<SiteFooter>`
+> Category: chrome
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| brand | text | no | Brand slot (logo/lockup). |
+| tagline | text | no | Short line under the brand. |
+| contact | component | no | Contact block under the tagline. |
+| columns | list | yes | Link columns: [{title, links: [{label, href}]}]. |
+| newsletter | component | no | Capture band between grid and legal bar. — allows: newsletter |
+| legal | component | no | Bottom bar: copyright, legal, status links. |
+
+## Content rules
+
+- Include a legal bar with copyright and privacy/terms links on public pages.
+- Keep column titles short (1-3 words) and links descriptive.
+
+## Responsive
+
+Grid stacks to 1-2 columns on small screens; newsletter and legal bars go full width.
+
+## Accessibility
+
+- **Landmark**: Renders a contentinfo landmark.
+- **Links**: External links get target=_blank + rel=noopener noreferrer.
+
+## Example
+
+```tsx
+<SiteFooter brand={<Logo />} columns={footerColumns} legal={<Copyright />} linkComponent={Link} />
+```
+
+---
+
+# App shell
+
+Application frame with sectioned sidebar, sticky header and scrolling main; the sidebar becomes a drawer on small screens. Wraps entire authenticated/app pages.
+
+> Block ID: `app-shell`
+> Renders: `app-shell` as `<AppShell>`
+> Category: app
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| sidebar | component | yes | Sidebar content (nav sections). |
+| header | component | yes | Header content. |
+| sections | list | yes | Sidebar nav sections. |
+| footer | component | no | Optional sidebar footer. |
+| children | richtext | yes | Page content rendered in the scrolling main region. |
+
+
+## Responsive
+
+Sidebar collapses to a left drawer below the mobile breakpoint.
+
+## Accessibility
+
+- **Landmarks**: Provides complementary navigation and main landmarks.
+- **Keyboard**: Drawer is keyboard operable with focus management.
+
+## Example
+
+```tsx
+<AppShell sidebar={<Sidebar />} header={<TopBar />} sections={sections}>...</AppShell>
+```
+
+---
+
+# Page header
+
+Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
+
+> Block ID: `page-header`
+> Renders: `page-header` as `<PageHeader>`
+> Category: app
+> Heading level: h1
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Page title — the page's single h1. |
+| description | text | no | Supporting line under the title. |
+| subtitle | text | no | Secondary line. |
+| breadcrumbs | component | no | Breadcrumb trail above the title. — allows: breadcrumb |
+| actions | component | no | Right-aligned actions. — allows: button, button-group |
+
+## Content rules
+
+- Exactly one page-header (or other h1 block) per page.
+
+## Responsive
+
+Actions wrap below the title on narrow screens.
+
+## Accessibility
+
+- **Heading**: Title renders as the page's h1 (as="h1" default for level 1).
+- **Breadcrumbs**: Breadcrumb trail exposes aria-label="Breadcrumb".
+
+## Example
+
+```tsx
+<PageHeader title="Invoices" description="All billing documents" actions={<Button>New invoice</Button>} />
+```
+
+---
+
+# Section heading
+
+Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
+
+> Block ID: `section-heading`
+> Renders: `section-heading` as `<SectionHeading>`
+> Category: content
+> Heading level: h2
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Section title. |
+| description | text | no | Supporting copy. |
+| eyebrow | text | no | Small label above the title. |
+| actions | component | no | Optional action beside the heading. — allows: link, button |
+
+## Content rules
+
+- Use level 2 for top-level page sections; descend only through real nesting.
+
+## Responsive
+
+Centers or left-aligns responsively; actions move under the title on small screens.
+
+## Accessibility
+
+- **Heading order**: level prop controls the rendered h2-h4; keep document order monotonic.
+
+## Example
+
+```tsx
+<SectionHeading eyebrow="Features" title="Everything you need" description="One line of context" />
+```
+
+---
+
+# Hero
+
+Responsive marketing hero with badge, eyebrow, headline, copy, actions and an optional media slot.
+
+> Block ID: `hero`
+> Renders: `hero` as `<Hero>`
+> Category: marketing
+> Heading level: h1
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Headline — typically the page's h1 on landing pages. |
+| description | text | no | Supporting copy under the headline. |
+| eyebrow | text | no | Small label above the title. |
+| badge | component | no | Badge beside the eyebrow/title. — allows: badge |
+| actions | component | no | Primary/secondary CTAs. — allows: button, button-group, link |
+| media | image (alt required) | no | Hero image/illustration; reserves its aspect ratio. |
+
+## Content rules
+
+- On landing pages the hero title is the single h1; set level={2} when a page-header already owns the h1.
+- One primary action max; secondary actions stay visually quieter.
+
+## Responsive
+
+Media stacks below copy on small screens; size="lg" is for top-of-page heroes only.
+
+## Accessibility
+
+- **Heading**: level prop picks h1 vs h2; never two h1s on a page.
+- **Alt text**: media requires meaningful alt or alt="" for decorative art.
+- **Contrast**: Text-over-media variants must keep 4.5:1 contrast.
+
+## Example
+
+```tsx
+<Hero title="Ship faster" description="..." actions={<Button>Start free</Button>} media={{ src: "/hero.png", alt: "Dashboard preview" }} />
+```
+
+---
+
+# Logo cloud
+
+Trust strip for member, customer or partner logos with captions, columns and optional links.
+
+> Block ID: `logo-cloud`
+> Renders: `logo-cloud` as `<LogoCloud>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| items | list | yes | Logos: [{src|logo, alt, href?, caption?}]. |
+| caption | text | no | Caption above the strip. |
+
+## Content rules
+
+- 4-8 logos read best; every logo needs alt text naming the organization.
+
+## Responsive
+
+Columns collapse to a wrapped row on small screens.
+
+## Accessibility
+
+- **Alt text**: Each logo image carries alt text; linked logos keep the link name.
+- **Decorative option**: Mark purely decorative repeats alt="" and aria-hidden.
+
+## Example
+
+```tsx
+<LogoCloud items={customers} caption="Trusted by" columns={6} />
+```
+
+---
+
+# Feature grid
+
+Grid of feature or benefit cards with an icon, title, copy and optional link.
+
+> Block ID: `feature-grid`
+> Renders: `feature-grid` as `<FeatureGrid>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| features | list | yes | Cards: [{icon, title, description, href?}]. |
+
+## Content rules
+
+- 3-6 cards per grid; each card title is a short noun phrase.
+- Pair with a section-heading block for the section title.
+
+## Responsive
+
+Columns collapse 3→2→1 across breakpoints.
+
+## Accessibility
+
+- **Headings**: Card titles are not page headings; do not fake outline levels.
+- **Links**: Card links have descriptive text, not "learn more" alone.
+
+## Example
+
+```tsx
+<SectionHeading title="Features" /><FeatureGrid features={features} columns={3} />
+```
+
+---
+
+# Feature row
+
+Alternating media and copy row for mid-page feature sections.
+
+> Block ID: `feature-row`
+> Renders: `feature-row` as `<FeatureRow>`
+> Category: marketing
+> Heading level: h2
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Feature title — renders at headingLevel (default h2). |
+| description | text | no | Feature copy. |
+| eyebrow | text | no | Small label above the title. |
+| actions | component | no | Optional CTA. — allows: button, link |
+| media | image (alt required) | no | Feature visual; alternates sides via mediaPosition. |
+
+## Content rules
+
+- Use 1-3 rows per page; each row should add a distinct benefit.
+
+## Responsive
+
+Media and copy stack on small screens; mediaPosition alternates for rhythm.
+
+## Accessibility
+
+- **Alt text**: media requires alt text describing the visual.
+- **Heading order**: Keep level monotonic with the page outline.
+
+## Example
+
+```tsx
+<FeatureRow title="Realtime sync" description="..." media={{ src: "/sync.png", alt: "Sync diagram" }} actions={<Link href="/docs">Docs</Link>} />
+```
+
+---
+
+# Stat band
+
+Semantic description list of headline stats with labels, optional hints and column presets.
+
+> Block ID: `stat-band`
+> Renders: `stat-band` as `<StatBand>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| items | list | yes | Stats: [{value, label, hint?}]. |
+
+## Content rules
+
+- Use real, current numbers only — never placeholder stats.
+- 3-4 stats read best; values should be short ("10k+", "99.9%").
+
+## Responsive
+
+Columns collapse to a stacked list on small screens.
+
+## Accessibility
+
+- **Semantics**: Renders a description list so value/label pairs stay associated.
+
+## Example
+
+```tsx
+<StatBand items={[{ value: "10k+", label: "Teams" }, { value: "99.9%", label: "Uptime" }]} columns={4} />
+```
+
+---
+
+# Testimonial
+
+Semantic written testimonial with quote, person, role, company, avatar and logo slots.
+
+> Block ID: `testimonial`
+> Renders: `testimonial` as `<Testimonial>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| quote | text | yes | The testimonial quote. |
+| name | text | yes | Person name. |
+| role | text | no | Role/title. |
+| company | text | no | Company or product. |
+| avatar | image | no | Headshot; alt should name the person. |
+| logo | image | no | Company logo; alt names the company. |
+
+## Content rules
+
+- Use real quotes with permission; never fabricate testimonials.
+- Attribute every quote to a real person and company.
+
+## Responsive
+
+Card variant stacks avatar above quote on small screens.
+
+## Accessibility
+
+- **Semantics**: Quote uses blockquote/figure semantics with visible attribution.
+- **Alt text**: avatar alt names the person; logo alt names the company.
+
+## Example
+
+```tsx
+<Testimonial quote="It cut our setup time in half." name="Ada Lovelace" role="CTO" company="Analytical Engines" />
+```
+
+---
+
+# Process steps
+
+Ordered process cards with derived step numbers or custom icons.
+
+> Block ID: `process-steps`
+> Renders: `process-steps` as `<ProcessSteps>`
+> Category: marketing
+> Heading level: h2
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| steps | list | yes | Steps: [{title, description, icon?}]. |
+
+## Content rules
+
+- 3-5 steps; each step is one action the user takes.
+
+## Responsive
+
+Columns collapse to a vertical timeline on small screens.
+
+## Accessibility
+
+- **Order**: Renders an ordered structure; step numbers are derived, not decorative.
+- **Headings**: headingLevel prop sets the section heading level.
+
+## Example
+
+```tsx
+<ProcessSteps steps={[{ title: "Connect", description: "Link your data" }, { title: "Configure", description: "Pick a template" }]} />
+```
+
+---
+
+# Pricing table
+
+Pricing tier cards with monthly/annual toggle, highlight badge and feature lists.
+
+> Block ID: `pricing-table`
+> Renders: `pricing-table` as `<PricingTable>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| tiers | list | yes | Tiers: [{name, price, period?, features[], cta, highlighted?}]. |
+| billingLabel | text | no | Label for the billing toggle. |
+
+## Content rules
+
+- 3-4 tiers max; mark at most one tier highlighted.
+- Every tier needs a CTA with a real destination.
+
+## Responsive
+
+Tiers stack vertically on small screens; toggle stays reachable.
+
+## Accessibility
+
+- **Toggle**: Billing toggle exposes pressed state and keyboard control.
+- **Prices**: Price changes announce via aria-live or visible period text.
+
+## Example
+
+```tsx
+<PricingTable tiers={tiers} billing="monthly" billingLabel="Monthly" linkComponent={Link} />
+```
+
+---
+
+# Comparison table
+
+Marketing comparison table with check/dash boolean cells, a highlighted column and responsive overflow.
+
+> Block ID: `comparison-table`
+> Renders: `comparison-table` as `<ComparisonTable>`
+> Category: marketing
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| columns | list | yes | Compared plans/options. |
+| rows | list | yes | Feature rows: [{label, values: boolean[]|string[] }]. |
+| caption | text | no | Accessible table caption. |
+| featureLabel | text | no | Label for the feature column. |
+
+## Content rules
+
+- Keep rows scannable (under ~12); group long comparisons.
+- Always provide a caption describing what is compared.
+
+## Responsive
+
+Scrolls horizontally on small screens with the feature column pinned.
+
+## Accessibility
+
+- **Table semantics**: Real table markup with caption and column headers.
+- **Boolean cells**: Check/dash cells carry sr-only yes/no text.
+
+## Example
+
+```tsx
+<ComparisonTable columns={["Free","Pro"]} rows={rows} caption="Plan comparison" />
+```
+
+---
+
+# CTA section
+
+Full-width conversion band with eyebrow, headline, supporting copy and actions.
+
+> Block ID: `cta-section`
+> Renders: `cta-section` as `<CTASection>`
+> Category: marketing
+> Heading level: h2
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Call-to-action headline — renders at h2. |
+| description | text | no | Supporting copy. |
+| eyebrow | text | no | Small label above the title. |
+| actions | component | no | CTA buttons. — allows: button, button-group |
+
+## Content rules
+
+- One CTA section per page; repeat the primary conversion goal.
+
+## Responsive
+
+Stacks copy above actions on small screens.
+
+## Accessibility
+
+- **Heading**: Title renders as h2 within the page outline.
+- **Contrast**: tone="inverse"/"brand" variants keep button contrast.
+
+## Example
+
+```tsx
+<CtaSection eyebrow="Get started" title="Start free today" actions={<Button size="lg">Sign up</Button>} />
+```
+
+---
+
+# Newsletter
+
+Email capture block with inline or stacked layout, pending state, success and failure feedback.
+
+> Block ID: `newsletter`
+> Renders: `newsletter` as `<Newsletter>`
+> Category: marketing
+> Heading level: h2
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Capture headline — renders at level (default h2). |
+| description | text | no | What subscribers get. |
+| placeholder | text | no | Input placeholder (default "you@example.com"). |
+| buttonLabel | text | no | Submit label (default "Subscribe"). |
+| consent | component | no | Consent checkbox/link slot. |
+
+## Content rules
+
+- Say what the subscriber receives and how often.
+- Provide a consent slot where privacy rules require it.
+
+## Responsive
+
+layout="stacked" on narrow contexts; inline keeps input+button on one row.
+
+## Accessibility
+
+- **Form**: Input has a visible or aria label; errors use role=alert.
+- **Feedback**: Success/failure messages are announced, not just visual.
+
+## Example
+
+```tsx
+<Newsletter title="Release notes" description="One email per release." onSubmit={subscribe} />
+```
+
+---
+
+# Prose
+
+Self-contained long-form typography for rendered markdown/MDX: headings, links, lists, code, tables, quotes and figures.
+
+> Block ID: `prose`
+> Renders: `prose` as `<Prose>`
+> Category: content
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| content | richtext | yes | Rendered markdown/MDX body. |
+
+## Content rules
+
+- Article bodies own their h2/h3 outline; the page supplies exactly one h1 above.
+- Images inside prose need alt text; decorative images use alt="".
+
+## Responsive
+
+Measure capped for readability; tables scroll on small screens.
+
+## Accessibility
+
+- **Headings**: Markdown heading levels must not skip (h2→h4 without h3).
+- **Alt text**: Every content image carries alt text.
+- **Links**: Link text is descriptive; no bare "click here".
+
+## Example
+
+```tsx
+<Prose>{markdownContent}</Prose>
+```
+
+---
+
+# Article card
+
+Linked article or resource card with media, eyebrow, title, summary and metadata.
+
+> Block ID: `article-card`
+> Renders: `article-card` as `<ArticleCard>`
+> Category: content
+> Heading level: h3
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Card title. |
+| description | text | no | Summary excerpt. |
+| href | text | yes | Destination. |
+| eyebrow | text | no | Category/kicker label. |
+| media | image (alt required) | no | Cover image; alt describes the article. |
+| meta | text | no | Date/reading-time metadata. |
+
+## Content rules
+
+- Card titles summarize the destination; avoid clickbait.
+
+## Responsive
+
+Cards stack in a responsive grid.
+
+## Accessibility
+
+- **Link name**: Whole card links; accessible name includes the title.
+- **Alt text**: media alt describes the article topic, not "image".
+
+## Example
+
+```tsx
+<ArticleCard title="Getting started" href="/docs/start" media={{ src: "/cover.png", alt: "Getting started guide" }} />
+```
+
+---
+
+# Auth layout
+
+Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.
+
+> Block ID: `auth-layout`
+> Renders: `auth-layout` as `<AuthLayout>`
+> Category: app
+> Heading level: none (no page-level heading)
+
+## Slots
+
+| Slot | Kind | Required | Description |
+|---|---|---|---|
+| title | text | yes | Screen title (sign in / sign up). |
+| description | text | no | Supporting line. |
+| brand | component | no | Logo/wordmark slot. |
+| logo | component | no | Logo variant. |
+| footer | component | no | Footer links under the card. |
+| aside | component | no | Split-layout aside content. |
+| children | richtext | yes | The auth form (FormLayout + fields). |
+
+## Content rules
+
+- One auth surface per page; do not stack multiple forms.
+- Forms inside need labelled fields and an error summary (form-error-summary).
+
+## Responsive
+
+variant="split" collapses to centered card on small screens.
+
+## Accessibility
+
+- **Landmark**: Main landmark wraps the form; heading order stays h1→h2.
+- **Labels**: Every field has a visible label; errors are announced.
+
+## Example
+
+```tsx
+<AuthLayout title="Sign in" brand={<Logo />} footer={<LegalLinks />}>...</AuthLayout>
+```
+
+---
+
+
+
+---
+
+---
+
+---
+
+
+
+---
+
+# Page recipes
+
+---
+
+
+
+---
+
+# Landing page
+
+Marketing landing page: hero with a single h1, trust signals, feature proof, social proof, pricing teaser, one CTA band and a capture footer.
+
+> Recipe ID: `landing`
+> Goal: Convert a first-time visitor into a signup or demo request.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `hero` | block | yes | The hero title is the page's only h1. |
+| 3 | `logo-cloud` | block | no | Optional on early products; skip rather than fabricate logos. |
+| 4 | `feature-grid` | block | yes | Pair with a section-heading block. |
+| 5 | `stat-band` | block | no | Only with real numbers. |
+| 6 | `section-heading` | block | no | Optional h2 introducing the feature grid. |
+| 7 | `testimonial` | block | no | Repeat 1-3x or use a carousel; real quotes only. |
+| 8 | `pricing-table` | block | no | Optional teaser; full pricing lives on /pricing. |
+| 9 | `cta-section` | block | yes | — |
+| 10 | `newsletter` | block | no | Optional capture alternative to the CTA. |
+| 11 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: Primary keyword + brand, under 60 chars.
+- Description: Value proposition + CTA, 120-160 chars.
+- Heading outline: h1 → h2 → h2 → h2 → h2 → h2
+
+## Notes
+
+- Exactly one h1 — the hero title.
+- Every section after the hero opens at h2.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Dashboard
+
+Authenticated app home inside an app shell: page header with actions, KPI row, primary data table and supporting panels.
+
+> Recipe ID: `dashboard`
+> Goal: Give a returning user an at-a-glance operational overview.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `app-shell` | block | yes | Wraps the whole page; sidebar + header live inside it. |
+| 2 | `page-header` | block | yes | Owns the single h1 and page-level actions. |
+| 3 | `metric-card` | component | yes | Repeat 3-4x in a grid row. |
+| 4 | `filter-bar` | component | no | When the table below is filterable. |
+| 5 | `data-table` | component | yes | — |
+
+## SEO
+
+- Title: App pages still need a title ("Dashboard — AppName"); description can be short.
+- Description: One line describing the workspace.
+- Heading outline: h1 → h2
+
+## Notes
+
+- No marketing chrome (site-header/site-footer/newsletter) inside app pages.
+- The app-shell provides landmarks; do not add a second nav landmark.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Directory / listing
+
+Searchable index of items (companies, events, resources): header, filterable results grid or table, pagination and footer.
+
+> Recipe ID: `directory`
+> Goal: Help visitors find and compare a specific item quickly.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `page-header` | block | yes | h1 names the directory; description sets expectations. |
+| 3 | `filter-bar` | component | no | Search + facet filters bound to URL params. |
+| 4 | `section-heading` | block | no | Optional h2 labeling the results region. |
+| 5 | `article-card` | block | no | Repeat per result in a grid, or use data-table for dense data. |
+| 6 | `pagination` | component | no | When results exceed one page. |
+| 7 | `empty-state` | component | no | Required zero-result state with a reset action. |
+| 8 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: Directory name + location/niche if relevant.
+- Description: What is listed and how to filter it.
+- Heading outline: h1 → h2 → h3
+
+## Notes
+
+- Result cards render at h3 under the page h1 — keep that level.
+- Filters must work without JavaScript (GET form) or degrade gracefully.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Content hub
+
+Index of articles/resources: header, featured or recent content grid, topic navigation and newsletter capture.
+
+> Recipe ID: `content-hub`
+> Goal: Surface the best content and convert readers into subscribers.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `page-header` | block | yes | — |
+| 3 | `section-heading` | block | no | Optional h2 above the latest grid. |
+| 4 | `article-card` | block | yes | Grid of latest/featured pieces; repeat per article. |
+| 5 | `link-tabs` | component | no | Optional topic filter as real links. |
+| 6 | `newsletter` | block | no | Capture band before the footer. |
+| 7 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: Hub name ("Blog", "Resources", "Guides").
+- Description: What the hub covers and update cadence.
+- Heading outline: h1 → h2 → h3
+
+## Notes
+
+- Card titles summarize destinations; metadata shows date/reading time.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Lead form / contact
+
+Single-goal conversion page: headline, one focused form with inline validation, trust copy and a quiet footer.
+
+> Recipe ID: `lead-form`
+> Goal: Collect one specific piece of information (demo request, contact, quote).
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `hero` | block | yes | The hero title is the page's h1. |
+| 3 | `form` | component | yes | Wrap fields in FormLayout/FormField; include form-error-summary. |
+| 4 | `input` | component | no | Repeat per field; every input needs a label. |
+| 5 | `button` | component | yes | Single submit with loading state. |
+| 6 | `contact-strip` | component | no | Optional alternate contact paths. |
+| 7 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: The ask ("Request a demo", "Contact sales").
+- Description: What happens after submitting and response time.
+- Heading outline: h1 → h2
+
+## Notes
+
+- One form per page; do not split the goal across tabs.
+- Errors surface in a focusable summary linked to fields.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Article / long-form
+
+Readable long-form page: title block, prose body, related content and newsletter capture.
+
+> Recipe ID: `article`
+> Goal: Deliver one piece of content clearly and route readers onward.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `page-header` | block | yes | Article title is the h1; meta (date/author) goes in description or a meta slot. |
+| 3 | `prose` | block | yes | Body owns h2/h3 outline; no skipped levels. |
+| 4 | `section-heading` | block | no | Optional h2 labeling the related-reading grid. |
+| 5 | `article-card` | block | no | Related-reading cards at the end. |
+| 6 | `newsletter` | block | no | Optional subscribe band. |
+| 7 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: Article title, under 60 chars.
+- Description: Article summary, 120-160 chars — this is the meta description.
+- Heading outline: h1 → h2 → h3
+
+## Notes
+
+- Prose owns the h2/h3 outline; the page supplies exactly one h1.
+- Every content image needs alt text.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Pricing
+
+Plan comparison page: hero, tier table, feature-by-plan matrix, FAQ and a closing CTA.
+
+> Recipe ID: `pricing`
+> Goal: Let a visitor pick a plan and start a trial or talk to sales.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `site-header` | block | yes | — |
+| 2 | `hero` | block | yes | h1 states the pricing promise; level stays 1. |
+| 3 | `pricing-table` | block | yes | — |
+| 4 | `comparison-table` | block | no | Deep feature matrix when tiers need it. |
+| 5 | `section-heading` | block | no | Optional h2 labeling the FAQ. |
+| 6 | `accordion` | component | no | FAQ section; each question is a labelled disclosure. |
+| 7 | `cta-section` | block | yes | Final conversion band ("questions? talk to sales"). |
+| 8 | `site-footer` | block | yes | — |
+
+## SEO
+
+- Title: "Pricing" + brand; include "plans" or "cost" if natural.
+- Description: Plan range + who it is for.
+- Heading outline: h1 → h2 → h2 → h2
+
+## Notes
+
+- Prices must be real and current; billing toggle defaults to monthly.
+- At most one highlighted tier.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
+
+---
+
+# Auth (sign in / sign up)
+
+Single-purpose authentication page: brand, one form card, helper links and legal footer.
+
+> Recipe ID: `auth`
+> Goal: Let a user authenticate with minimal distraction.
+
+## Sections
+
+| # | Section | Kind | Required | Notes |
+|---|---|---|---|---|
+| 1 | `auth-layout` | block | yes | Owns the surface; centered or split variant. |
+| 2 | `form` | component | yes | Fields inside FormLayout; label every input. |
+| 3 | `input` | component | no | Email/password fields with autocomplete attributes. |
+| 4 | `password-input` | component | no | For password fields. |
+| 5 | `button` | component | yes | Submit with loading state. |
+| 6 | `form-error-summary` | component | no | On failed submit, focusable role=alert summary. |
+| 7 | `link` | component | no | Mode-switch and recovery links (forgot password, sign up). |
+
+## SEO
+
+- Title: "Sign in" or "Create account" + brand.
+- Description: Short; auth pages are usually noindex — set robots accordingly.
+- Heading outline: h1 → h2
+
+## Notes
+
+- One auth surface per page; no marketing nav or footer chrome.
+- Autofocus the first field; errors announced via the summary.
+
+Validate a page spec against this recipe with the `validate_page` MCP tool or `slipstream-ui validate <file>`.
