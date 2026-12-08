@@ -35,7 +35,7 @@
     "@slipstream-ui/eslint-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
     "@slipstream-ui/vitest-config": "workspace:*",
-    "@types/node": "^20.10.0",
+    "@types/node": "^22.20.7",
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",
     "vitest": "^5.1.2"
