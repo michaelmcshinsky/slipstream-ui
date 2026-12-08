@@ -9,9 +9,19 @@ export type Release = {
 
 export const RELEASES = [
   {
+    version: '0.19.0',
+    date: 'December 8, 2026',
+    tag: 'current',
+    highlights: [
+      'Charts package (SLIP-074): four new core components — BarChart, LineChart and AreaChart (dependency-free SVG with token-driven categorical series palette, nice-number axes, null-gap path splitting, loading/empty states and a keyboard-reachable data-table fallback) plus Sparkline (axis-free inline trend with tone colors); component count is now 141',
+      'Page-composition layer (SLIP-082): BLOCK_MANIFESTs (19 page-section blocks) and PAGE_RECIPEs (landing, dashboard, directory, content-hub, lead-form, article, pricing, auth) in @slipstream-ui/registry, a structural validatePage for page specs, MCP tools list_blocks/get_page_template/validate_page, and CLI blocks/recipes/validate commands',
+      'Versioned packages: core/ai 0.19.0 (minor); registry 0.3.0, mcp-server 0.6.0 and cli 0.4.0 (minor); themes 0.10.0 and i18n 0.5.0 unchanged',
+    ],
+  },
+  {
     version: '0.18.0',
     date: 'December 7, 2026',
-    tag: 'current',
+    tag: 'previous',
     highlights: [
       'Forms conversion kit (SLIP-077): five new components — FormWizard (multi-step form with mounted step panels preserving values, validateStep gate and visited-step navigation), PhoneInput (country dial-code picker with E.164-ish value contract), CurrencyInput (minor-unit contract with Intl display formatting), FormErrorSummary (focusable role=alert summary linking each error to its field) and ResultPanel (status-toned outcome panel with role=alert/status semantics); component count is now 137',
       'Versioned packages: core/ai 0.18.0 (minor); themes 0.10.0, cli 0.3.1, registry 0.2.2, mcp-server and i18n 0.5.0 unchanged',
