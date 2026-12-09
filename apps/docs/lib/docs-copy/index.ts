@@ -4,18 +4,20 @@ import { introduction } from './introduction';
 import type { DocsPageCopy, DocsPageId } from './types';
 
 /**
- * Locale-keyed docs prose. English is the source; every supported locale
- * carries a full translation so a reader never gets a half-translated body.
- * Add a page by extending `DocsPageId` and adding its catalog here.
+ * Locale-keyed docs prose. English is the source; a locale without a reviewed
+ * body falls back to English. Add a page by extending `DocsPageId` and adding
+ * its catalog here.
  */
-const PAGES: Record<DocsPageId, Record<Locale, DocsPageCopy>> = {
+const PAGES: Record<DocsPageId, Partial<Record<Locale, DocsPageCopy>>> = {
   introduction,
   gettingStarted,
 };
 
 export function getDocsPageCopy(page: DocsPageId, locale: Locale): DocsPageCopy {
   const translated = PAGES[page];
-  return translated[locale] ?? translated.en;
+  const english = translated.en;
+  if (!english) throw new Error(`Missing English copy for ${page}`);
+  return translated[locale] ?? english;
 }
 
 /**

@@ -20,6 +20,8 @@ Launches, content hubs and network notices need a thin bar above the header. Ann
 | message | `ReactNode` | — | yes | Message shown in the bar. |
 | href | `string` | — | no | Optional destination for the action. |
 | actionLabel | `string` | — | no | Action text, shown when href is provided. |
+| label | `string` | `Announcement` | no | Accessible name for the announcement region. |
+| dismissLabel | `string` | `Dismiss announcement` | no | Accessible name for the dismiss control. |
 | dismissible | `boolean` | `true` | no | Show a close control. |
 | onDismiss | `() => void` | — | no | Called after the user dismisses the bar. |
 | tone | `'muted' | 'brand' | 'inverse'` | `muted` | no | Surface treatment. |

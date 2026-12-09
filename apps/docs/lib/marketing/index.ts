@@ -8,7 +8,7 @@ import { ru } from './ru';
 import { zh } from './zh';
 import type { MarketingCopy } from './types';
 
-export const MARKETING_COPY: Record<Locale, MarketingCopy> = { en, ar, es, ja, ko, ru, zh };
+export const MARKETING_COPY: Partial<Record<Locale, MarketingCopy>> = { en, ar, es, ja, ko, ru, zh };
 
 export function getMarketingCopy(locale: Locale): MarketingCopy {
   return MARKETING_COPY[locale] ?? en;

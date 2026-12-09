@@ -301,3 +301,15 @@ test.describe('page templates', () => {
     await expect(page.getByRole('heading', { name: 'Results', level: 2 })).toBeVisible();
   });
 });
+
+test.describe('localization', () => {
+  test('serves French through the locale cookie and keeps the guide accessible', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      document.cookie = 'slipstream-locale=fr; path=/';
+    });
+    await page.goto('/docs/guides/localization');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.getByRole('heading', { name: 'Localization', level: 1 })).toBeVisible();
+  });
+});

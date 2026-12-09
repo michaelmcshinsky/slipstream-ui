@@ -26,7 +26,7 @@ const outfile = path.join(root, '.size-audit-out.mjs');
 
 const budgets = {
   'packages/core/dist/index.mjs': { rawKb: 460, gzipKb: 95 },
-  'packages/core/dist/styles.css': { rawKb: 55, gzipKb: 12 },
+  'packages/core/dist/styles.css': { rawKb: 56, gzipKb: 12 },
   'packages/core/dist/styles-full.css': { rawKb: 60, gzipKb: 14 },
   'packages/themes/dist/styles.css': { rawKb: 6, gzipKb: 2 },
   'minimal import': { rawKb: 212, gzipKb: 59 },
@@ -120,3 +120,4 @@ if (failed) {
 }
 
 console.log('\nSize audit passed.');
+

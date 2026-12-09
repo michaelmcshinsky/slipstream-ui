@@ -33,7 +33,7 @@ const en: ChangelogUi = {
   ],
 };
 
-export const CHANGELOG_UI: Record<Locale, ChangelogUi> = {
+export const CHANGELOG_UI: Partial<Record<Locale, ChangelogUi>> = {
   en,
   ar: {
     title: 'سجل التغييرات',

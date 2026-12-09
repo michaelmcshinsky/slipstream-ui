@@ -61,6 +61,7 @@ const ROUTES = [
   '/docs/templates/pages/lead-form',
   '/docs/templates/pages/calculator',
   '/docs/templates/pages/trends',
+  '/docs/guides/localization',
   '/changelog',
   '/docs/roadmap',
   '/about',
