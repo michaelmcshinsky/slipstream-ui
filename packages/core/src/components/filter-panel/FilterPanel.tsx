@@ -104,7 +104,7 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
                   aria-controls={sectionId}
                   disabled={!collapsible}
                   className={cn(
-                    'flex w-full items-center justify-between gap-2 text-left text-sm font-medium',
+                    'flex w-full items-center justify-between gap-2 text-start text-sm font-medium',
                     collapsible && 'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
                   )}
                 >
@@ -134,7 +134,7 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
         <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-3">
           {actions}
           {onReset && (
-            <Button type="button" variant="ghost" size="sm" onClick={onReset} className="ml-auto">
+            <Button type="button" variant="ghost" size="sm" onClick={onReset} className="ms-auto">
               {resetLabel}
             </Button>
           )}

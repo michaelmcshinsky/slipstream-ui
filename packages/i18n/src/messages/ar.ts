@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const ar = {
   app: {
@@ -280,6 +280,7 @@ export const ar = {
     accountSuspended: 'تم تعليق الحساب',
     accountSuspendedDescription: 'تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ.',
   },
+  components: en.components,
   errors: {
     requestFailed: 'فشل طلب المحادثة: HTTP {status}',
     checkoutMissing: 'الدفع غير مُهيأ. عيّن NEXT_PUBLIC_CHECKOUT_URL إلى رابط Stripe أو صفحة الدفع المستضافة.',

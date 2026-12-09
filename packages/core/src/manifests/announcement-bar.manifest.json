@@ -29,6 +29,20 @@
       "description": "Action text, shown when href is provided."
     },
     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Announcement",
+      "description": "Accessible name for the announcement region."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Dismiss announcement",
+      "description": "Accessible name for the dismiss control."
+    },
+    {
       "name": "dismissible",
       "type": "boolean",
       "required": false,

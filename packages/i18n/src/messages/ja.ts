@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const ja = {
   app: {
@@ -280,6 +280,7 @@ export const ja = {
     accountSuspended: 'アカウントが停止されました',
     accountSuspendedDescription: '誤りだと思われる場合はサポートに連絡してください。',
   },
+  components: en.components,
   errors: {
     requestFailed: 'チャットリクエストに失敗しました: HTTP {status}',
     checkoutMissing: 'チェックアウトが設定されていません。NEXT_PUBLIC_CHECKOUT_URL を Stripe の支払いリンクまたはホスト型チェックアウトURLに設定してください。',

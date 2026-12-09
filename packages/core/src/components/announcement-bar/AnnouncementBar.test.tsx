@@ -45,6 +45,18 @@ describe('AnnouncementBar', () => {
     expect(screen.getByRole('link', { name: 'Read more' })).toHaveAttribute('data-router-to', '/launch');
   });
 
+  it('accepts localized region and dismiss labels', () => {
+    render(
+      <AnnouncementBar
+        message="Nouvelle version disponible"
+        label="Annonce"
+        dismissLabel="Fermer l'annonce"
+      />
+    );
+    expect(screen.getByRole('region', { name: 'Annonce' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: "Fermer l'annonce" })).toBeInTheDocument();
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<AnnouncementBar message="Notice" />);
     expect(await axe(container)).toHaveNoViolations();

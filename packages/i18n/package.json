@@ -42,6 +42,7 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@slipstream-ui/core": "workspace:*",
     "@slipstream-ui/eslint-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
     "@slipstream-ui/vitest-config": "workspace:*",

@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const ko = {
   app: {
@@ -280,6 +280,7 @@ export const ko = {
     accountSuspended: '계정이 정지되었습니다',
     accountSuspendedDescription: '실수라고 생각되면 지원팀에 문의하세요.',
   },
+  components: en.components,
   errors: {
     requestFailed: '채팅 요청 실패: HTTP {status}',
     checkoutMissing: '결제가 구성되지 않았습니다. NEXT_PUBLIC_CHECKOUT_URL을 Stripe 결제 링크 또는 호스팅 결제 URL로 설정하세요.',

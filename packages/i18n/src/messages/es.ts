@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const es = {
   app: {
@@ -280,6 +280,7 @@ export const es = {
     accountSuspended: 'Cuenta suspendida',
     accountSuspendedDescription: 'Contacta con soporte si crees que es un error.',
   },
+  components: en.components,
   errors: {
     requestFailed: 'La solicitud de chat falló: HTTP {status}',
     checkoutMissing: 'El pago no está configurado. Define NEXT_PUBLIC_CHECKOUT_URL a tu enlace de Stripe o pago alojado.',

@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const ru = {
   app: {
@@ -280,6 +280,7 @@ export const ru = {
     accountSuspended: 'Аккаунт приостановлен',
     accountSuspendedDescription: 'Свяжитесь с поддержкой, если считаете это ошибкой.',
   },
+  components: en.components,
   errors: {
     requestFailed: 'Ошибка запроса чата: HTTP {status}',
     checkoutMissing: 'Оплата не настроена. Укажите NEXT_PUBLIC_CHECKOUT_URL: ссылку на оплату Stripe или размещённую страницу оформления.',

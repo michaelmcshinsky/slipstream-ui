@@ -127,7 +127,7 @@ export const DealCard = React.forwardRef<HTMLElement, DealCardProps>(function De
             variant="ghost"
             aria-pressed={saved}
             onClick={onSave}
-            className="ml-auto"
+            className="ms-auto"
           >
             {saved ? 'Saved' : saveLabel}
           </Button>

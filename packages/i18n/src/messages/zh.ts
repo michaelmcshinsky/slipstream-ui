@@ -1,4 +1,4 @@
-import type { Messages } from './en';
+import { en, type Messages } from './en';
 
 export const zh = {
   app: {
@@ -280,6 +280,7 @@ export const zh = {
     accountSuspended: '账户已暂停',
     accountSuspendedDescription: '如果你认为这是错误，请联系支持。',
   },
+  components: en.components,
   errors: {
     requestFailed: '聊天请求失败：HTTP {status}',
     checkoutMissing: '未配置结账。请将 NEXT_PUBLIC_CHECKOUT_URL 设置为 Stripe 支付链接或托管结账 URL。',
