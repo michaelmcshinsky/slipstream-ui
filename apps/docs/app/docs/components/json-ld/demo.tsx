@@ -33,7 +33,10 @@ const site = { name: 'Acme Docs', url: 'https://docs.acme.dev' };
   })}
 />`}
         preview={
-          <pre className="max-h-64 overflow-auto rounded-lg bg-muted p-4 text-xs">
+          <pre
+            tabIndex={0}
+            className="max-h-64 overflow-auto rounded-lg bg-muted p-4 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
             {serializeJsonLd(faq)}
           </pre>
         }

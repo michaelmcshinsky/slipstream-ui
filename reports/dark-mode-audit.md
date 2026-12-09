@@ -1,13 +1,13 @@
 # Dark-mode audit
 
-- Date: 2026-11-14T23:27:01.962Z
-- Base URL: http://localhost:3117
-- Routes: 145
+- Date: 2026-12-09T02:37:40.294Z
+- Base URL: http://localhost:3114
+- Routes: 190
 - Violation groups: 0
 - Overlay panels opened: 20
 - Overlay violation groups: 0
 - Theme not applied: 0
-- Large light surface warnings: 0
+- Large light surface warnings: 2
 - Overlay light surface warnings: 0
 - Screenshots: C:\Users\micha\AppData\Local\Temp\slipstream-dark-audit
 
@@ -19,7 +19,7 @@ None.
 
 ## Light surface warnings
 
-None. No large light background was found outside intentional inverse/brand sections.
+Large light backgrounds were found. Review the screenshots and the flagged routes.
 
 ## Overlay checks
 

@@ -281,6 +281,11 @@ export const NAV_SECTIONS: NavSection[] = [
         titleKey: 'nav.groups.navigationDisclosure',
         items: [
           { href: '/docs/components/app-shell', label: 'AppShell' },
+          { href: '/docs/components/topbar', label: 'Topbar' },
+          { href: '/docs/components/user-menu', label: 'UserMenu' },
+          { href: '/docs/components/notification-menu', label: 'NotificationMenu' },
+          { href: '/docs/components/saved-search-menu', label: 'SavedSearchMenu' },
+          { href: '/docs/components/inbox-menu', label: 'InboxMenu' },
           { href: '/docs/components/bottom-nav', label: 'BottomNav' },
           { href: '/docs/components/site-header', label: 'SiteHeader' },
           { href: '/docs/components/site-footer', label: 'SiteFooter' },

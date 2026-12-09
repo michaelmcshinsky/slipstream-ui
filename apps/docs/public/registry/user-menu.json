@@ -1,0 +1,185 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "user-menu",
+  "name": "user-menu",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "user-menu",
+  "exportName": "UserMenu",
+  "description": "Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.",
+  "designIntent": "Every product shell ends with the same identity control. UserMenu owns the avatar/initials fallback, the account header and the menu keyboard contract so applications do not reimplement sign-out and profile routing in each header.",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Display name shown in the trigger and menu header."
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "required": false,
+      "description": "Secondary line in the trigger and menu header."
+    },
+    {
+      "name": "avatarSrc",
+      "type": "string",
+      "required": false,
+      "description": "Avatar image URL. Falls back to initials when absent."
+    },
+    {
+      "name": "initials",
+      "type": "string",
+      "required": false,
+      "description": "Initials override; derived from name by default."
+    },
+    {
+      "name": "actions",
+      "type": "UserMenuAction[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Account actions rendered above the sign-out item. Each entry has label plus either href or onSelect."
+    },
+    {
+      "name": "onSignOut",
+      "type": "() => void",
+      "required": false,
+      "description": "Render a sign-out item and call this handler when selected."
+    },
+    {
+      "name": "signOutLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Sign out",
+      "description": "Sign-out item label."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Account",
+      "description": "Menu header label."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Account menu for <name>",
+      "description": "Accessible name for the trigger."
+    },
+    {
+      "name": "showName",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the name and email beside the avatar from the sm breakpoint."
+    },
+    {
+      "name": "linkComponent",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "Custom link element for router-aware action links."
+    },
+    {
+      "name": "linkHrefProp",
+      "type": "'href' | 'to'",
+      "required": false,
+      "defaultValue": "href",
+      "description": "Prop name used to pass the destination to linkComponent.",
+      "enum": [
+        "href",
+        "to"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Account menu with profile and billing",
+      "code": "<UserMenu\n  name=\"Ada Lovelace\"\n  email=\"ada@example.com\"\n  avatarSrc=\"/avatar.jpg\"\n  actions={[\n    { label: 'Profile', href: '/settings/profile' },\n    { label: 'Billing', href: '/settings/billing' },\n  ]}\n  onSignOut={() => signOut()}\n/>",
+      "description": "Links use href; sign out calls the handler."
+    },
+    {
+      "title": "Initials fallback",
+      "code": "<UserMenu name=\"Riley Chen\" onSignOut={handleSignOut} />",
+      "description": "Without an image the trigger shows derived initials and the menu works the same."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't use it as a navigation list",
+      "explanation": "The menu is for account-level actions. Primary destinations belong in the sidebar or top navigation.",
+      "example": "// Avoid\n<UserMenu name=\"Ada\" actions={sections.flatMap(s => s.items)} />"
+    },
+    {
+      "title": "Don't hide sign-out behind a second menu",
+      "explanation": "Users expect sign out in the account menu. Nested account menus add a step and break the arrow-key model.",
+      "example": "// Avoid\n<UserMenu name=\"Ada\" actions={[{ label: 'Account', onSelect: openAnotherMenu }]} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Trigger name",
+      "implementation": "The trigger is labelled 'Account menu for <name>' by default and exposes aria-haspopup=menu",
+      "userRequirements": "Pass a different label when two accounts are visible at once"
+    },
+    {
+      "feature": "Keyboard menu",
+      "implementation": "Arrow keys, Home/End, typeahead and Escape are handled by the shared Menu primitive; Escape restores focus to the trigger",
+      "userRequirements": "Add no custom key handlers"
+    },
+    {
+      "feature": "Avatar fallback",
+      "implementation": "The image is decorative (alt=\"\") and initials are visible text; the trigger name carries the identity",
+      "userRequirements": "Keep the name prop current"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Topbar",
+      "relationship": "Fills the user slot",
+      "example": "<Topbar user={<UserMenu name=\"Ada Lovelace\" onSignOut={signOut} />} />"
+    },
+    {
+      "component": "Menu",
+      "relationship": "Built on Menu; use Menu directly for non-account actions",
+      "example": "<Menu><MenuTrigger>Actions</MenuTrigger><MenuContent>...</MenuContent></Menu>"
+    }
+  ],
+  "relatedComponents": [
+    "Topbar",
+    "Menu",
+    "Avatar",
+    "AppShell"
+  ],
+  "componentId": "user-menu",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/user-menu",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/user-menu/UserMenu.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { linkDestination, type LinkLikeProps } from '../../utils/link';\nimport { Avatar, AvatarFallback, AvatarImage } from '../avatar/Avatar';\nimport {\n  Menu,\n  MenuContent,\n  MenuItem,\n  MenuLabel,\n  MenuSeparator,\n  MenuTrigger,\n} from '../menu/Menu';\n\nexport type UserMenuAction = {\n  /** Visible item label. */\n  label: string;\n  /** Destination URL; renders the item as a link. */\n  href?: string;\n  /** Selection handler for non-link items. */\n  onSelect?: () => void;\n  /** Optional leading icon. */\n  icon?: React.ReactNode;\n  /** Render the item in the destructive tone. */\n  destructive?: boolean;\n};\n\nexport type UserMenuProps = LinkLikeProps & {\n  /** Display name shown in the trigger and menu header. */\n  name: string;\n  /** Secondary line in the menu header (email, role). */\n  email?: string;\n  /** Avatar image URL. Falls back to initials when absent. */\n  avatarSrc?: string;\n  /** Initials override; derived from `name` by default. */\n  initials?: string;\n  /** Account actions rendered above the sign-out item. */\n  actions?: UserMenuAction[];\n  /** Render a sign-out item that calls this handler. */\n  onSignOut?: () => void;\n  /** Sign-out item label. Default 'Sign out'. */\n  signOutLabel?: string;\n  /** Menu header label. Default 'Account'. */\n  menuLabel?: string;\n  /** Accessible name for the trigger. Default `Account menu for <name>`. */\n  label?: string;\n  /** Show the name and email beside the avatar from the sm breakpoint. Default true. */\n  showName?: boolean;\n  className?: string;\n};\n\nfunction deriveInitials(name: string): string {\n  const parts = name.trim().split(/\\s+/).filter(Boolean);\n  if (parts.length === 0) return '?';\n  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();\n  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();\n}\n\n/**\n * Account trigger and dropdown. Shows the signed-in identity in the trigger\n * and exposes profile, settings and sign-out actions through the shared Menu\n * primitive, so arrow keys, typeahead, Escape and outside-click behaviour match\n * every other menu in the library.\n */\nexport function UserMenu({\n  name,\n  email,\n  avatarSrc,\n  initials,\n  actions = [],\n  onSignOut,\n  signOutLabel = 'Sign out',\n  menuLabel = 'Account',\n  label,\n  showName = true,\n  linkComponent,\n  linkHrefProp,\n  className,\n}: UserMenuProps) {\n  const Link = linkComponent ?? 'a';\n  const fallback = initials ?? deriveInitials(name);\n\n  return (\n    <Menu className={className}>\n      <MenuTrigger\n        aria-label={label ?? `Account menu for ${name}`}\n        className=\"h-10 gap-2 rounded-full border-0 bg-transparent p-1 pr-1 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring\"\n      >\n        <Avatar className=\"h-8 w-8\">\n          {avatarSrc && <AvatarImage src={avatarSrc} alt=\"\" />}\n          <AvatarFallback className=\"text-xs font-medium\">{fallback}</AvatarFallback>\n        </Avatar>\n        {showName && (\n          <span className=\"hidden min-w-0 flex-col items-start pr-2 text-left sm:flex\">\n            <span className=\"max-w-[12rem] truncate text-sm font-medium leading-tight\">{name}</span>\n            {email && (\n              <span className=\"max-w-[12rem] truncate text-xs leading-tight text-muted-foreground\">\n                {email}\n              </span>\n            )}\n          </span>\n        )}\n      </MenuTrigger>\n      <MenuContent className=\"w-60\">\n        <MenuLabel>{menuLabel}</MenuLabel>\n        <div className=\"px-2 pb-1\">\n          <p className=\"truncate text-sm font-medium\">{name}</p>\n          {email && <p className=\"truncate text-xs text-muted-foreground\">{email}</p>}\n        </div>\n        {(actions.length > 0 || onSignOut) && <MenuSeparator />}\n        {actions.map((action) => {\n          const icon = action.icon ? (\n            <span aria-hidden=\"true\" className=\"mr-2 shrink-0 [&_svg]:h-4 [&_svg]:w-4\">\n              {action.icon}\n            </span>\n          ) : null;\n\n          if (action.href) {\n            return (\n              <MenuItem key={action.label} asChild destructive={action.destructive}>\n                <Link {...linkDestination(action.href, linkHrefProp)}>\n                  {icon}\n                  <span>{action.label}</span>\n                </Link>\n              </MenuItem>\n            );\n          }\n\n          return (\n            <MenuItem\n              key={action.label}\n              destructive={action.destructive}\n              onClick={action.onSelect}\n            >\n              {icon}\n              {action.label}\n            </MenuItem>\n          );\n        })}\n        {onSignOut && (\n          <MenuItem destructive onClick={onSignOut}>\n            {signOutLabel}\n          </MenuItem>\n        )}\n      </MenuContent>\n    </Menu>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/user-menu/index.ts",
+      "content": "export * from './UserMenu';\nexport type { UserMenuAction, UserMenuProps } from './UserMenu';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/user-menu.manifest.json",
+      "content": "{\n  \"id\": \"user-menu\",\n  \"name\": \"UserMenu\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"user-menu\",\n  \"exportName\": \"UserMenu\",\n  \"description\": \"Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.\",\n  \"designIntent\": \"Every product shell ends with the same identity control. UserMenu owns the avatar/initials fallback, the account header and the menu keyboard contract so applications do not reimplement sign-out and profile routing in each header.\",\n  \"props\": [\n    {\n      \"name\": \"name\",\n      \"type\": \"string\",\n      \"required\": true,\n      \"description\": \"Display name shown in the trigger and menu header.\"\n    },\n    {\n      \"name\": \"email\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Secondary line in the trigger and menu header.\"\n    },\n    {\n      \"name\": \"avatarSrc\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Avatar image URL. Falls back to initials when absent.\"\n    },\n    {\n      \"name\": \"initials\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"description\": \"Initials override; derived from name by default.\"\n    },\n    {\n      \"name\": \"actions\",\n      \"type\": \"UserMenuAction[]\",\n      \"required\": false,\n      \"defaultValue\": \"[]\",\n      \"description\": \"Account actions rendered above the sign-out item. Each entry has label plus either href or onSelect.\"\n    },\n    {\n      \"name\": \"onSignOut\",\n      \"type\": \"() => void\",\n      \"required\": false,\n      \"description\": \"Render a sign-out item and call this handler when selected.\"\n    },\n    {\n      \"name\": \"signOutLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Sign out\",\n      \"description\": \"Sign-out item label.\"\n    },\n    {\n      \"name\": \"menuLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Account\",\n      \"description\": \"Menu header label.\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Account menu for <name>\",\n      \"description\": \"Accessible name for the trigger.\"\n    },\n    {\n      \"name\": \"showName\",\n      \"type\": \"boolean\",\n      \"required\": false,\n      \"defaultValue\": \"true\",\n      \"description\": \"Show the name and email beside the avatar from the sm breakpoint.\"\n    },\n    {\n      \"name\": \"linkComponent\",\n      \"type\": \"React.ElementType\",\n      \"required\": false,\n      \"description\": \"Custom link element for router-aware action links.\"\n    },\n    {\n      \"name\": \"linkHrefProp\",\n      \"type\": \"'href' | 'to'\",\n      \"required\": false,\n      \"defaultValue\": \"href\",\n      \"description\": \"Prop name used to pass the destination to linkComponent.\",\n      \"enum\": [\n        \"href\",\n        \"to\"\n      ]\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Account menu with profile and billing\",\n      \"code\": \"<UserMenu\\n  name=\\\"Ada Lovelace\\\"\\n  email=\\\"ada@example.com\\\"\\n  avatarSrc=\\\"/avatar.jpg\\\"\\n  actions={[\\n    { label: 'Profile', href: '/settings/profile' },\\n    { label: 'Billing', href: '/settings/billing' },\\n  ]}\\n  onSignOut={() => signOut()}\\n/>\",\n      \"description\": \"Links use href; sign out calls the handler.\"\n    },\n    {\n      \"title\": \"Initials fallback\",\n      \"code\": \"<UserMenu name=\\\"Riley Chen\\\" onSignOut={handleSignOut} />\",\n      \"description\": \"Without an image the trigger shows derived initials and the menu works the same.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't use it as a navigation list\",\n      \"explanation\": \"The menu is for account-level actions. Primary destinations belong in the sidebar or top navigation.\",\n      \"example\": \"// Avoid\\n<UserMenu name=\\\"Ada\\\" actions={sections.flatMap(s => s.items)} />\"\n    },\n    {\n      \"title\": \"Don't hide sign-out behind a second menu\",\n      \"explanation\": \"Users expect sign out in the account menu. Nested account menus add a step and break the arrow-key model.\",\n      \"example\": \"// Avoid\\n<UserMenu name=\\\"Ada\\\" actions={[{ label: 'Account', onSelect: openAnotherMenu }]} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Trigger name\",\n      \"implementation\": \"The trigger is labelled 'Account menu for <name>' by default and exposes aria-haspopup=menu\",\n      \"userRequirements\": \"Pass a different label when two accounts are visible at once\"\n    },\n    {\n      \"feature\": \"Keyboard menu\",\n      \"implementation\": \"Arrow keys, Home/End, typeahead and Escape are handled by the shared Menu primitive; Escape restores focus to the trigger\",\n      \"userRequirements\": \"Add no custom key handlers\"\n    },\n    {\n      \"feature\": \"Avatar fallback\",\n      \"implementation\": \"The image is decorative (alt=\\\"\\\") and initials are visible text; the trigger name carries the identity\",\n      \"userRequirements\": \"Keep the name prop current\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Topbar\",\n      \"relationship\": \"Fills the user slot\",\n      \"example\": \"<Topbar user={<UserMenu name=\\\"Ada Lovelace\\\" onSignOut={signOut} />} />\"\n    },\n    {\n      \"component\": \"Menu\",\n      \"relationship\": \"Built on Menu; use Menu directly for non-account actions\",\n      \"example\": \"<Menu><MenuTrigger>Actions</MenuTrigger><MenuContent>...</MenuContent></Menu>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Topbar\",\n    \"Menu\",\n    \"Avatar\",\n    \"AppShell\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

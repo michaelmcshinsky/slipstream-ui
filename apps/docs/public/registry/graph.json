@@ -4,8 +4,8 @@
   "releaseDate": "2026-12-08",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 147,
-  "edgeCount": 614,
+  "nodeCount": 152,
+  "edgeCount": 646,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -513,6 +513,13 @@
       "docs": "https://slipstreamui.com/docs/components/image"
     },
     {
+      "id": "inbox-menu",
+      "name": "InboxMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/inbox-menu"
+    },
+    {
       "id": "inline-citation",
       "name": "InlineCitation",
       "package": "@slipstream-ui/ai",
@@ -660,6 +667,13 @@
       "docs": "https://slipstreamui.com/docs/components/newsletter"
     },
     {
+      "id": "notification-menu",
+      "name": "NotificationMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/notification-menu"
+    },
+    {
       "id": "page-header",
       "name": "PageHeader",
       "package": "@slipstream-ui/core",
@@ -777,6 +791,13 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/result-panel"
+    },
+    {
+      "id": "saved-search-menu",
+      "name": "SavedSearchMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/saved-search-menu"
     },
     {
       "id": "search",
@@ -1029,6 +1050,20 @@
       "package": "@slipstream-ui/core",
       "tier": "molecule",
       "docs": "https://slipstreamui.com/docs/components/tooltip"
+    },
+    {
+      "id": "topbar",
+      "name": "Topbar",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "docs": "https://slipstreamui.com/docs/components/topbar"
+    },
+    {
+      "id": "user-menu",
+      "name": "UserMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/user-menu"
     },
     {
       "id": "video-testimonial",
@@ -1292,6 +1327,16 @@
     {
       "from": "avatar",
       "to": "message",
+      "type": "related"
+    },
+    {
+      "from": "avatar",
+      "to": "user-menu",
+      "type": "composition"
+    },
+    {
+      "from": "avatar",
+      "to": "user-menu",
       "type": "related"
     },
     {
@@ -2595,6 +2640,36 @@
       "type": "related"
     },
     {
+      "from": "inbox-menu",
+      "to": "empty-state",
+      "type": "related"
+    },
+    {
+      "from": "inbox-menu",
+      "to": "notification-menu",
+      "type": "composition"
+    },
+    {
+      "from": "inbox-menu",
+      "to": "notification-menu",
+      "type": "related"
+    },
+    {
+      "from": "inbox-menu",
+      "to": "popover",
+      "type": "related"
+    },
+    {
+      "from": "inbox-menu",
+      "to": "topbar",
+      "type": "composition"
+    },
+    {
+      "from": "inbox-menu",
+      "to": "topbar",
+      "type": "related"
+    },
+    {
       "from": "input-group",
       "to": "button",
       "type": "composition"
@@ -3080,6 +3155,36 @@
       "type": "related"
     },
     {
+      "from": "notification-menu",
+      "to": "badge",
+      "type": "related"
+    },
+    {
+      "from": "notification-menu",
+      "to": "inbox-menu",
+      "type": "composition"
+    },
+    {
+      "from": "notification-menu",
+      "to": "inbox-menu",
+      "type": "related"
+    },
+    {
+      "from": "notification-menu",
+      "to": "popover",
+      "type": "related"
+    },
+    {
+      "from": "notification-menu",
+      "to": "topbar",
+      "type": "composition"
+    },
+    {
+      "from": "notification-menu",
+      "to": "topbar",
+      "type": "related"
+    },
+    {
       "from": "page-header",
       "to": "breadcrumb",
       "type": "composition"
@@ -3422,6 +3527,36 @@
     {
       "from": "result-panel",
       "to": "form-wizard",
+      "type": "related"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "filter-panel",
+      "type": "composition"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "filter-panel",
+      "type": "related"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "multi-select",
+      "type": "related"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "search",
+      "type": "related"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "topbar",
+      "type": "composition"
+    },
+    {
+      "from": "saved-search-menu",
+      "to": "topbar",
       "type": "related"
     },
     {
@@ -4077,6 +4212,66 @@
     {
       "from": "tooltip",
       "to": "label",
+      "type": "related"
+    },
+    {
+      "from": "topbar",
+      "to": "app-shell",
+      "type": "composition"
+    },
+    {
+      "from": "topbar",
+      "to": "app-shell",
+      "type": "related"
+    },
+    {
+      "from": "topbar",
+      "to": "breadcrumb",
+      "type": "related"
+    },
+    {
+      "from": "topbar",
+      "to": "search",
+      "type": "related"
+    },
+    {
+      "from": "topbar",
+      "to": "user-menu",
+      "type": "composition"
+    },
+    {
+      "from": "topbar",
+      "to": "user-menu",
+      "type": "related"
+    },
+    {
+      "from": "user-menu",
+      "to": "app-shell",
+      "type": "related"
+    },
+    {
+      "from": "user-menu",
+      "to": "avatar",
+      "type": "related"
+    },
+    {
+      "from": "user-menu",
+      "to": "menu",
+      "type": "composition"
+    },
+    {
+      "from": "user-menu",
+      "to": "menu",
+      "type": "related"
+    },
+    {
+      "from": "user-menu",
+      "to": "topbar",
+      "type": "composition"
+    },
+    {
+      "from": "user-menu",
+      "to": "topbar",
       "type": "related"
     },
     {

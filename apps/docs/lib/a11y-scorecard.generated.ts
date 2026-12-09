@@ -799,6 +799,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/image.md"
     },
     {
+      "id": "inbox-menu",
+      "name": "InboxMenu",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "inbox-menu",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/inbox-menu",
+      "manifest": "/llm/components/inbox-menu.md"
+    },
+    {
       "id": "inline-citation",
       "name": "InlineCitation",
       "package": "@slipstream-ui/ai",
@@ -1030,6 +1041,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/newsletter.md"
     },
     {
+      "id": "notification-menu",
+      "name": "NotificationMenu",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "notification-menu",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/notification-menu",
+      "manifest": "/llm/components/notification-menu.md"
+    },
+    {
       "id": "page-header",
       "name": "PageHeader",
       "package": "@slipstream-ui/core",
@@ -1215,6 +1237,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "notes": 2,
       "docs": "/docs/components/result-panel",
       "manifest": "/llm/components/result-panel.md"
+    },
+    {
+      "id": "saved-search-menu",
+      "name": "SavedSearchMenu",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "saved-search-menu",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/saved-search-menu",
+      "manifest": "/llm/components/saved-search-menu.md"
     },
     {
       "id": "search",
@@ -1613,6 +1646,28 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/tooltip.md"
     },
     {
+      "id": "topbar",
+      "name": "Topbar",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "topbar",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/topbar",
+      "manifest": "/llm/components/topbar.md"
+    },
+    {
+      "id": "user-menu",
+      "name": "UserMenu",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "user-menu",
+      "axe": true,
+      "interaction": true,
+      "notes": 3,
+      "docs": "/docs/components/user-menu",
+      "manifest": "/llm/components/user-menu.md"
+    },
+    {
       "id": "video-testimonial",
       "name": "VideoTestimonial",
       "package": "@slipstream-ui/core",
@@ -1625,10 +1680,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 147,
-    "withAxe": 147,
-    "withInteraction": 55,
-    "withNotes": 147,
-    "totalNotes": 333
+    "total": 152,
+    "withAxe": 152,
+    "withInteraction": 57,
+    "withNotes": 152,
+    "totalNotes": 348
   }
 };
