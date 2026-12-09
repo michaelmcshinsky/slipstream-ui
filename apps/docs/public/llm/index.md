@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.19.0 (2026-12-08) · manifest schema v1 · manifest v1
-> 147 components: 130 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 147 components, each shipping a
+The AI-first React component library. 152 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 130
+## Core components (@slipstream-ui/core) — 135
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -83,6 +83,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [IconButton](https://slipstreamui.com/llm/components/icon-button.md) — Square icon-only button built on Button with a required accessible label
 - [IconTile](https://slipstreamui.com/llm/components/icon-tile.md) — Tinted square surface for icons with an optional corner badge
 - [Image](https://slipstreamui.com/llm/components/image.md) — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
+- [InboxMenu](https://slipstreamui.com/llm/components/inbox-menu.md) — Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.
 - [Input](https://slipstreamui.com/llm/components/input.md) — A text input field with support for various input types and standard HTML input attributes
 - [InputGroup](https://slipstreamui.com/llm/components/input-group.md) — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
 - [JsonLd](https://slipstreamui.com/llm/components/json-ld.md) — Escape-safe JSON-LD script renderer for schema.org structured data
@@ -101,6 +102,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [MonthSchedule](https://slipstreamui.com/llm/components/month-schedule.md) — Month grid that shows dated events inside each day, with a type legend and a small-screen agenda — the schedule counterpart to Calendar's date picker.
 - [MultiSelect](https://slipstreamui.com/llm/components/multi-select.md) — Searchable multi-select filter with visible removable chips and a checkbox panel.
 - [Newsletter](https://slipstreamui.com/llm/components/newsletter.md) — Email capture block with inline or stacked layout, pending state, success and failure feedback.
+- [NotificationMenu](https://slipstreamui.com/llm/components/notification-menu.md) — Bell trigger with an unread badge and a notification panel that announces unread state as text.
 - [PageHeader](https://slipstreamui.com/llm/components/page-header.md) — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
 - [Pagination](https://slipstreamui.com/llm/components/pagination.md) — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - [PasswordInput](https://slipstreamui.com/llm/components/password-input.md) — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
@@ -115,6 +117,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [RangeSlider](https://slipstreamui.com/llm/components/range-slider.md) — Dual-thumb numeric range slider with labeled native inputs and formatted values.
 - [RelatedPosts](https://slipstreamui.com/llm/components/related-posts.md) — Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.
 - [ResultPanel](https://slipstreamui.com/llm/components/result-panel.md) — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
+- [SavedSearchMenu](https://slipstreamui.com/llm/components/saved-search-menu.md) — Trigger and panel for applying or deleting a member's saved searches without leaving the page.
 - [Search](https://slipstreamui.com/llm/components/search.md) — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - [Section](https://slipstreamui.com/llm/components/section.md) — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
 - [SectionHeading](https://slipstreamui.com/llm/components/section-heading.md) — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
@@ -147,6 +150,8 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Toast](https://slipstreamui.com/llm/components/toast.md) — Accessible notifications: tree-scoped provider/hook plus an imperative toast() API rendered by <Toaster />.
 - [TombstoneCard](https://slipstreamui.com/llm/components/tombstone-card.md) — Placeholder card for archived, closed or unavailable marketplace items.
 - [Tooltip](https://slipstreamui.com/llm/components/tooltip.md) — Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal
+- [Topbar](https://slipstreamui.com/llm/components/topbar.md) — Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.
+- [UserMenu](https://slipstreamui.com/llm/components/user-menu.md) — Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.
 - [VideoTestimonial](https://slipstreamui.com/llm/components/video-testimonial.md) — Video testimonial card with aspect frame, attribution and transcript slot
 
 ## AI components (@slipstream-ui/ai) — 17

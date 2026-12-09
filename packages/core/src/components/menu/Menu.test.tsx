@@ -52,12 +52,24 @@ describe('Menu', () => {
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
   });
 
-  it('closes on Escape', async () => {
+  it('closes when the trigger is clicked again', async () => {
     const user = userEvent.setup();
     render(<BasicMenu />);
-    await user.click(screen.getByRole('button', { name: 'Options' }));
+    const trigger = screen.getByRole('button', { name: 'Options' });
+    await user.click(trigger);
+    await waitFor(() => expect(screen.getByRole('menu')).toBeInTheDocument());
+    await user.click(trigger);
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+  });
+
+  it('closes on Escape and restores focus to the trigger', async () => {
+    const user = userEvent.setup();
+    render(<BasicMenu />);
+    const trigger = screen.getByRole('button', { name: 'Options' });
+    await user.click(trigger);
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+    expect(trigger).toHaveFocus();
   });
 
   it('navigates items with arrow keys', async () => {

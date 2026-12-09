@@ -243,7 +243,7 @@ export function MonthSchedule<T>({
                   aria-current={isToday ? 'date' : undefined}
                   className={cn(
                     'flex min-h-16 flex-col gap-0.5 rounded-md border border-transparent p-1',
-                    !day.inMonth && 'opacity-50',
+                    !day.inMonth && 'opacity-70',
                     isToday && 'border-primary/40 bg-primary/5'
                   )}
                 >

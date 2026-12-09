@@ -1,0 +1,149 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "saved-search-menu",
+  "name": "saved-search-menu",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "saved-search-menu",
+  "exportName": "SavedSearchMenu",
+  "description": "Trigger and panel for applying or deleting a member's saved searches without leaving the page.",
+  "designIntent": "Directory and dashboard pages let people keep recurring filters. SavedSearchMenu gives that list one consistent panel with an explicit apply target and a separate delete control, so a destructive action is never the same hit area as the primary one.",
+  "props": [
+    {
+      "name": "searches",
+      "type": "SavedSearch[]",
+      "required": true,
+      "description": "Saved searches in display order. Each entry has id and name, plus an optional description."
+    },
+    {
+      "name": "onApply",
+      "type": "(search: SavedSearch) => void",
+      "required": true,
+      "description": "Called when a saved search is applied; the panel closes."
+    },
+    {
+      "name": "onDelete",
+      "type": "(search: SavedSearch) => void",
+      "required": false,
+      "description": "Enables the per-row delete control when provided."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "No saved searches yet",
+      "description": "Shown when there are no saved searches."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Saved searches",
+      "description": "Accessible name for the trigger; also the visible label from sm upward."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Saved searches",
+      "description": "Panel heading."
+    },
+    {
+      "name": "deleteLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Delete",
+      "description": "Accessible verb for the delete controls; the search name is appended."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Apply and delete",
+      "code": "<SavedSearchMenu\n  searches={[\n    { id: 's1', name: 'My open deals', description: 'Stage: proposal' },\n    { id: 's2', name: 'Renewals this month' },\n  ]}\n  onApply={applySearch}\n  onDelete={deleteSearch}\n/>",
+      "description": "Applying closes the panel; deleting keeps it open so several entries can be removed."
+    },
+    {
+      "title": "Read-only list",
+      "code": "<SavedSearchMenu searches={searches} onApply={applySearch} />",
+      "description": "Omit onDelete to hide the delete controls."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't merge apply and delete into one row click",
+      "explanation": "The row is the apply target and the trash button is the delete target. Combining them makes an accidental delete one mis-click away.",
+      "example": "// Avoid\n<button onClick={() => { onApply(s); onDelete(s); }}>{s.name}</button>"
+    },
+    {
+      "title": "Don't fetch or persist inside the component",
+      "explanation": "The component is presentational. Load searches in the page and update the array after delete or save.",
+      "example": "// Avoid\n<SavedSearchMenu searches={await loadSearches()} onApply={apply} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Separate hit areas",
+      "implementation": "The name/description area applies; a sibling icon button deletes with an aria-label of 'Delete <name>'",
+      "userRequirements": "Pass deleteLabel in non-English locales"
+    },
+    {
+      "feature": "Dialog panel",
+      "implementation": "Built on Popover: labelled by the trigger, closes on Escape and outside click, restores focus",
+      "userRequirements": "Keep the trigger's label meaningful when hiding the visible text on mobile"
+    },
+    {
+      "feature": "Empty state",
+      "implementation": "A plain text message replaces the list so the panel never shows an empty navigation region",
+      "userRequirements": "Localize emptyLabel when needed"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Topbar",
+      "relationship": "Place in the actions or search cluster",
+      "example": "<Topbar actions={<SavedSearchMenu searches={searches} onApply={apply} />} />"
+    },
+    {
+      "component": "FilterPanel",
+      "relationship": "Applying a saved search should set the filter state rendered by FilterPanel",
+      "example": "<><SavedSearchMenu ... /><FilterPanel ... /></>"
+    }
+  ],
+  "relatedComponents": [
+    "Topbar",
+    "FilterPanel",
+    "MultiSelect",
+    "Search"
+  ],
+  "componentId": "saved-search-menu",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/saved-search-menu",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/saved-search-menu/SavedSearchMenu.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Popover, PopoverContent, PopoverTrigger } from '../popover/Popover';\n\nexport type SavedSearch = {\n  /** Stable identity for lists and delete handlers. */\n  id: string;\n  /** Search name shown in the list. */\n  name: string;\n  /** Optional filter summary. */\n  description?: string;\n};\n\nexport type SavedSearchMenuProps = {\n  /** Saved searches in display order. */\n  searches: SavedSearch[];\n  /** Called when a saved search is applied. */\n  onApply: (search: SavedSearch) => void;\n  /** Enables the per-row delete control when provided. */\n  onDelete?: (search: SavedSearch) => void;\n  /** Shown when there are no saved searches. Default 'No saved searches yet'. */\n  emptyLabel?: string;\n  /** Accessible name for the trigger. Default 'Saved searches'. */\n  label?: string;\n  /** Panel heading. Default 'Saved searches'. */\n  title?: string;\n  /** Accessible verb for the delete controls. Default 'Delete'. */\n  deleteLabel?: string;\n  className?: string;\n};\n\nfunction BookmarkIcon() {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      className=\"h-4 w-4\"\n    >\n      <path d=\"M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z\" />\n    </svg>\n  );\n}\n\nfunction TrashIcon() {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      className=\"h-4 w-4\"\n    >\n      <path d=\"M3 6h18\" />\n      <path d=\"M8 6V4h8v2\" />\n      <path d=\"M19 6l-1 14H6L5 6\" />\n      <path d=\"M10 11v5M14 11v5\" />\n    </svg>\n  );\n}\n\n/**\n * Trigger and panel for a member's saved searches: apply one with a click or\n * delete it without leaving the current page. Applying closes the panel; the\n * consumer owns persistence and navigation.\n */\nexport function SavedSearchMenu({\n  searches,\n  onApply,\n  onDelete,\n  emptyLabel = 'No saved searches yet',\n  label = 'Saved searches',\n  title = 'Saved searches',\n  deleteLabel = 'Delete',\n  className,\n}: SavedSearchMenuProps) {\n  const [open, setOpen] = React.useState(false);\n\n  return (\n    <Popover open={open} onOpenChange={setOpen} className={className}>\n      <PopoverTrigger\n        aria-label={label}\n        className=\"h-10 gap-1.5 rounded-full border-0 bg-transparent px-2 text-sm hover:bg-muted\"\n      >\n        <BookmarkIcon />\n        <span className=\"hidden sm:inline\">{label}</span>\n      </PopoverTrigger>\n      <PopoverContent align=\"end\" className=\"w-80 max-w-[calc(100vw-2rem)] p-0\">\n        <div className=\"border-b border-border px-3 py-2\">\n          <h2 className=\"text-sm font-semibold\">{title}</h2>\n        </div>\n        {searches.length === 0 ? (\n          <p className=\"px-3 py-6 text-center text-sm text-muted-foreground\">{emptyLabel}</p>\n        ) : (\n          <ul className=\"max-h-80 overflow-y-auto\">\n            {searches.map((search) => (\n              <li\n                key={search.id}\n                className=\"flex items-center gap-1 border-b border-border px-2 py-1 last:border-b-0\"\n              >\n                <button\n                  type=\"button\"\n                  onClick={() => {\n                    onApply(search);\n                    setOpen(false);\n                  }}\n                  className=\"min-w-0 flex-1 rounded px-1.5 py-1.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                >\n                  <span className=\"block truncate text-sm font-medium\">{search.name}</span>\n                  {search.description && (\n                    <span className=\"block truncate text-xs text-muted-foreground\">\n                      {search.description}\n                    </span>\n                  )}\n                </button>\n                {onDelete && (\n                  <button\n                    type=\"button\"\n                    aria-label={`${deleteLabel} ${search.name}`}\n                    onClick={() => onDelete(search)}\n                    className=\"rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  >\n                    <TrashIcon />\n                  </button>\n                )}\n              </li>\n            ))}\n          </ul>\n        )}\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/saved-search-menu/index.ts",
+      "content": "export * from './SavedSearchMenu';\nexport type { SavedSearch, SavedSearchMenuProps } from './SavedSearchMenu';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/saved-search-menu.manifest.json",
+      "content": "{\n  \"id\": \"saved-search-menu\",\n  \"name\": \"SavedSearchMenu\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"saved-search-menu\",\n  \"exportName\": \"SavedSearchMenu\",\n  \"description\": \"Trigger and panel for applying or deleting a member's saved searches without leaving the page.\",\n  \"designIntent\": \"Directory and dashboard pages let people keep recurring filters. SavedSearchMenu gives that list one consistent panel with an explicit apply target and a separate delete control, so a destructive action is never the same hit area as the primary one.\",\n  \"props\": [\n    {\n      \"name\": \"searches\",\n      \"type\": \"SavedSearch[]\",\n      \"required\": true,\n      \"description\": \"Saved searches in display order. Each entry has id and name, plus an optional description.\"\n    },\n    {\n      \"name\": \"onApply\",\n      \"type\": \"(search: SavedSearch) => void\",\n      \"required\": true,\n      \"description\": \"Called when a saved search is applied; the panel closes.\"\n    },\n    {\n      \"name\": \"onDelete\",\n      \"type\": \"(search: SavedSearch) => void\",\n      \"required\": false,\n      \"description\": \"Enables the per-row delete control when provided.\"\n    },\n    {\n      \"name\": \"emptyLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"No saved searches yet\",\n      \"description\": \"Shown when there are no saved searches.\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Saved searches\",\n      \"description\": \"Accessible name for the trigger; also the visible label from sm upward.\"\n    },\n    {\n      \"name\": \"title\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Saved searches\",\n      \"description\": \"Panel heading.\"\n    },\n    {\n      \"name\": \"deleteLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Delete\",\n      \"description\": \"Accessible verb for the delete controls; the search name is appended.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Apply and delete\",\n      \"code\": \"<SavedSearchMenu\\n  searches={[\\n    { id: 's1', name: 'My open deals', description: 'Stage: proposal' },\\n    { id: 's2', name: 'Renewals this month' },\\n  ]}\\n  onApply={applySearch}\\n  onDelete={deleteSearch}\\n/>\",\n      \"description\": \"Applying closes the panel; deleting keeps it open so several entries can be removed.\"\n    },\n    {\n      \"title\": \"Read-only list\",\n      \"code\": \"<SavedSearchMenu searches={searches} onApply={applySearch} />\",\n      \"description\": \"Omit onDelete to hide the delete controls.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't merge apply and delete into one row click\",\n      \"explanation\": \"The row is the apply target and the trash button is the delete target. Combining them makes an accidental delete one mis-click away.\",\n      \"example\": \"// Avoid\\n<button onClick={() => { onApply(s); onDelete(s); }}>{s.name}</button>\"\n    },\n    {\n      \"title\": \"Don't fetch or persist inside the component\",\n      \"explanation\": \"The component is presentational. Load searches in the page and update the array after delete or save.\",\n      \"example\": \"// Avoid\\n<SavedSearchMenu searches={await loadSearches()} onApply={apply} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Separate hit areas\",\n      \"implementation\": \"The name/description area applies; a sibling icon button deletes with an aria-label of 'Delete <name>'\",\n      \"userRequirements\": \"Pass deleteLabel in non-English locales\"\n    },\n    {\n      \"feature\": \"Dialog panel\",\n      \"implementation\": \"Built on Popover: labelled by the trigger, closes on Escape and outside click, restores focus\",\n      \"userRequirements\": \"Keep the trigger's label meaningful when hiding the visible text on mobile\"\n    },\n    {\n      \"feature\": \"Empty state\",\n      \"implementation\": \"A plain text message replaces the list so the panel never shows an empty navigation region\",\n      \"userRequirements\": \"Localize emptyLabel when needed\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Topbar\",\n      \"relationship\": \"Place in the actions or search cluster\",\n      \"example\": \"<Topbar actions={<SavedSearchMenu searches={searches} onApply={apply} />} />\"\n    },\n    {\n      \"component\": \"FilterPanel\",\n      \"relationship\": \"Applying a saved search should set the filter state rendered by FilterPanel\",\n      \"example\": \"<><SavedSearchMenu ... /><FilterPanel ... /></>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Topbar\",\n    \"FilterPanel\",\n    \"MultiSelect\",\n    \"Search\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

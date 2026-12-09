@@ -77,6 +77,16 @@ describe('Popover', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('closes when the trigger is clicked again', async () => {
+    const user = userEvent.setup();
+    render(<BasicPopover />);
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    await user.click(trigger);
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
+    await user.click(trigger);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
   it('calls onOpenChange', async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();

@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.19.0",
   "releaseDate": "2026-12-08",
-  "count": 147,
+  "count": 152,
   "counts": {
-    "core": 130,
+    "core": 135,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -662,6 +662,15 @@
       "registry": "/registry/image.json"
     },
     {
+      "id": "inbox-menu",
+      "name": "InboxMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.",
+      "docs": "https://slipstreamui.com/docs/components/inbox-menu",
+      "registry": "/registry/inbox-menu.json"
+    },
+    {
       "id": "inline-citation",
       "name": "InlineCitation",
       "package": "@slipstream-ui/ai",
@@ -851,6 +860,15 @@
       "registry": "/registry/newsletter.json"
     },
     {
+      "id": "notification-menu",
+      "name": "NotificationMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Bell trigger with an unread badge and a notification panel that announces unread state as text.",
+      "docs": "https://slipstreamui.com/docs/components/notification-menu",
+      "registry": "/registry/notification-menu.json"
+    },
+    {
       "id": "page-header",
       "name": "PageHeader",
       "package": "@slipstream-ui/core",
@@ -1002,6 +1020,15 @@
       "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",
       "docs": "https://slipstreamui.com/docs/components/result-panel",
       "registry": "/registry/result-panel.json"
+    },
+    {
+      "id": "saved-search-menu",
+      "name": "SavedSearchMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Trigger and panel for applying or deleting a member's saved searches without leaving the page.",
+      "docs": "https://slipstreamui.com/docs/components/saved-search-menu",
+      "registry": "/registry/saved-search-menu.json"
     },
     {
       "id": "search",
@@ -1326,6 +1353,24 @@
       "description": "Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal",
       "docs": "https://slipstreamui.com/docs/components/tooltip",
       "registry": "/registry/tooltip.json"
+    },
+    {
+      "id": "topbar",
+      "name": "Topbar",
+      "package": "@slipstream-ui/core",
+      "tier": "organism",
+      "description": "Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.",
+      "docs": "https://slipstreamui.com/docs/components/topbar",
+      "registry": "/registry/topbar.json"
+    },
+    {
+      "id": "user-menu",
+      "name": "UserMenu",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.",
+      "docs": "https://slipstreamui.com/docs/components/user-menu",
+      "registry": "/registry/user-menu.json"
     },
     {
       "id": "video-testimonial",

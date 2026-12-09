@@ -1,0 +1,120 @@
+{
+  "id": "inbox-menu",
+  "name": "InboxMenu",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "inbox-menu",
+  "exportName": "InboxMenu",
+  "description": "Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.",
+  "designIntent": "Messages and alerts are different surfaces. InboxMenu keeps the message preview small and scannable, shows sender, subject and a one-line preview, and gives people a direct route to the full inbox instead of turning the panel into a mail client.",
+  "props": [
+    {
+      "name": "messages",
+      "type": "InboxMessage[]",
+      "required": true,
+      "description": "Messages in display order. Each entry has id, from and subject, plus optional preview, time, href and unread."
+    },
+    {
+      "name": "unreadCount",
+      "type": "number",
+      "required": false,
+      "description": "Unread count override; defaults to the number of unread messages."
+    },
+    {
+      "name": "onOpenMessage",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the message id when a row without a href is selected."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "No messages",
+      "description": "Shown when there are no messages."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Inbox",
+      "description": "Accessible name for the trigger; the unread count is appended."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Inbox",
+      "description": "Panel heading."
+    },
+    {
+      "name": "viewAllHref",
+      "type": "string",
+      "required": false,
+      "description": "Footer link to the full inbox."
+    },
+    {
+      "name": "viewAllLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "View all",
+      "description": "Footer link label."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Inbox with a full-inbox link",
+      "code": "<InboxMenu\n  messages={[\n    { id: 'm1', from: 'Riley Chen', subject: 'Launch checklist', preview: 'Two items left.', time: '5m', unread: true },\n    { id: 'm2', from: 'Payments', subject: 'Invoice received', time: '2h' },\n  ]}\n  onOpenMessage={openMessage}\n  viewAllHref=\"/inbox\"\n/>",
+      "description": "The trigger announces 'Inbox (1 unread)' and the footer links to the full list."
+    },
+    {
+      "title": "Linked messages",
+      "code": "<InboxMenu messages={messages.map(m => ({ ...m, href: `/inbox/${m.id}` }))} />",
+      "description": "Rows with href render as links."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't put full message bodies in the panel",
+      "explanation": "The panel is a preview surface. Open the message route for the full thread so reading and replying stay on one page.",
+      "example": "// Avoid\n<InboxMenu messages={messages.map(m => ({ ...m, preview: m.body }))} />"
+    },
+    {
+      "title": "Don't use it for system alerts",
+      "explanation": "Use NotificationMenu for activity and status alerts. Mixing both in one list makes unread counts ambiguous.",
+      "example": "// Avoid\n<InboxMenu messages={[...messages, ...alerts]} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Unread count",
+      "implementation": "The trigger's accessible name includes the count, and each unread row carries a screen-reader 'Unread' prefix",
+      "userRequirements": "Keep the count accurate or omit unreadCount so it is derived"
+    },
+    {
+      "feature": "Dialog panel",
+      "implementation": "Built on Popover: labelled by the trigger, closes on Escape and outside click, restores focus",
+      "userRequirements": "Do not wrap rows in another dialog"
+    },
+    {
+      "feature": "Row name",
+      "implementation": "Rows read sender, subject, preview and time in order; the unread prefix comes first",
+      "userRequirements": "Keep subjects descriptive; avoid empty subjects"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Topbar",
+      "relationship": "Place beside NotificationMenu in the actions slot",
+      "example": "<Topbar actions={<><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} /></>} />"
+    },
+    {
+      "component": "NotificationMenu",
+      "relationship": "Keep messages and alerts separate",
+      "example": "<><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} viewAllHref=\"/inbox\" /></>"
+    }
+  ],
+  "relatedComponents": ["Topbar", "NotificationMenu", "Popover", "EmptyState"]
+}

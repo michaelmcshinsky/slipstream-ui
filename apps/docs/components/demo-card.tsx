@@ -106,7 +106,10 @@ export function DemoCard({
           // Block layout (not flex): children with w-full must resolve against
           // the full preview width. The old flex+w-max shrink-wrapped wrappers
           // so Progress collapsed to 0px and Accordions sized to closed content.
-          <div className="overflow-x-auto bg-background p-6">
+          <div
+            tabIndex={0}
+            className="overflow-x-auto bg-background p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
             <div className="min-h-24 w-full">{preview}</div>
           </div>
         ) : (

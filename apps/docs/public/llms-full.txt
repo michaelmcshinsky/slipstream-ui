@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
 > Version: 0.19.0 (2026-12-08) · manifest schema v1 · manifest v1
-> 147 components: 130 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 147 components, each shipping a
+The AI-first React component library. 152 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 130
+## Core components (@slipstream-ui/core) — 135
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -83,6 +83,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [IconButton](https://slipstreamui.com/llm/components/icon-button.md) — Square icon-only button built on Button with a required accessible label
 - [IconTile](https://slipstreamui.com/llm/components/icon-tile.md) — Tinted square surface for icons with an optional corner badge
 - [Image](https://slipstreamui.com/llm/components/image.md) — A resilient image with a two-step fallback chain, intrinsic dimensions, and an LCP priority flag
+- [InboxMenu](https://slipstreamui.com/llm/components/inbox-menu.md) — Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.
 - [Input](https://slipstreamui.com/llm/components/input.md) — A text input field with support for various input types and standard HTML input attributes
 - [InputGroup](https://slipstreamui.com/llm/components/input-group.md) — Composite input shell with flush left/right addons (icons, units, buttons) behind one outer outline; the nested field sheds its own border so the group reads as a single control.
 - [JsonLd](https://slipstreamui.com/llm/components/json-ld.md) — Escape-safe JSON-LD script renderer for schema.org structured data
@@ -101,6 +102,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [MonthSchedule](https://slipstreamui.com/llm/components/month-schedule.md) — Month grid that shows dated events inside each day, with a type legend and a small-screen agenda — the schedule counterpart to Calendar's date picker.
 - [MultiSelect](https://slipstreamui.com/llm/components/multi-select.md) — Searchable multi-select filter with visible removable chips and a checkbox panel.
 - [Newsletter](https://slipstreamui.com/llm/components/newsletter.md) — Email capture block with inline or stacked layout, pending state, success and failure feedback.
+- [NotificationMenu](https://slipstreamui.com/llm/components/notification-menu.md) — Bell trigger with an unread badge and a notification panel that announces unread state as text.
 - [PageHeader](https://slipstreamui.com/llm/components/page-header.md) — Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
 - [Pagination](https://slipstreamui.com/llm/components/pagination.md) — Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or currentPage/totalPages and derives the count (plus a Showing X-Y of Z summary) from total/pageSize.
 - [PasswordInput](https://slipstreamui.com/llm/components/password-input.md) — Password field with an accessible show/hide toggle (aria-pressed), built on Input.
@@ -115,6 +117,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [RangeSlider](https://slipstreamui.com/llm/components/range-slider.md) — Dual-thumb numeric range slider with labeled native inputs and formatted values.
 - [RelatedPosts](https://slipstreamui.com/llm/components/related-posts.md) — Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.
 - [ResultPanel](https://slipstreamui.com/llm/components/result-panel.md) — End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.
+- [SavedSearchMenu](https://slipstreamui.com/llm/components/saved-search-menu.md) — Trigger and panel for applying or deleting a member's saved searches without leaving the page.
 - [Search](https://slipstreamui.com/llm/components/search.md) — Select-with-search: type to filter a full-width dropdown of options, or arrow through the full set from an empty query.
 - [Section](https://slipstreamui.com/llm/components/section.md) — Full-width page section with a surface tone, vertical rhythm and an optional centered container.
 - [SectionHeading](https://slipstreamui.com/llm/components/section-heading.md) — Section heading block: eyebrow, title (level 2-4), description and actions, with left/center alignment and three sizes.
@@ -147,6 +150,8 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [Toast](https://slipstreamui.com/llm/components/toast.md) — Accessible notifications: tree-scoped provider/hook plus an imperative toast() API rendered by <Toaster />.
 - [TombstoneCard](https://slipstreamui.com/llm/components/tombstone-card.md) — Placeholder card for archived, closed or unavailable marketplace items.
 - [Tooltip](https://slipstreamui.com/llm/components/tooltip.md) — Hover/focus tooltip with aria-describedby association, delay, and Escape dismissal
+- [Topbar](https://slipstreamui.com/llm/components/topbar.md) — Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.
+- [UserMenu](https://slipstreamui.com/llm/components/user-menu.md) — Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.
 - [VideoTestimonial](https://slipstreamui.com/llm/components/video-testimonial.md) — Video testimonial card with aspect frame, attribution and transcript slot
 
 ## AI components (@slipstream-ui/ai) — 17
@@ -5735,6 +5740,86 @@ Render an identity tile when no image survives
 
 ---
 
+# InboxMenu
+
+Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.
+
+> Component ID: `inbox-menu`
+> Import: `import { InboxMenu } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/inbox-menu
+> Registry: https://slipstreamui.com/registry/inbox-menu.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Messages and alerts are different surfaces. InboxMenu keeps the message preview small and scannable, shows sender, subject and a one-line preview, and gives people a direct route to the full inbox instead of turning the panel into a mail client.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| messages | `InboxMessage[]` | — | yes | Messages in display order. Each entry has id, from and subject, plus optional preview, time, href and unread. |
+| unreadCount | `number` | — | no | Unread count override; defaults to the number of unread messages. |
+| onOpenMessage | `(id: string) => void` | — | no | Called with the message id when a row without a href is selected. |
+| emptyLabel | `string` | `No messages` | no | Shown when there are no messages. |
+| label | `string` | `Inbox` | no | Accessible name for the trigger; the unread count is appended. |
+| title | `string` | `Inbox` | no | Panel heading. |
+| viewAllHref | `string` | — | no | Footer link to the full inbox. |
+| viewAllLabel | `string` | `View all` | no | Footer link label. |
+
+## Examples
+
+### Inbox with a full-inbox link
+
+The trigger announces 'Inbox (1 unread)' and the footer links to the full list.
+
+```tsx
+<InboxMenu
+  messages={[
+    { id: 'm1', from: 'Riley Chen', subject: 'Launch checklist', preview: 'Two items left.', time: '5m', unread: true },
+    { id: 'm2', from: 'Payments', subject: 'Invoice received', time: '2h' },
+  ]}
+  onOpenMessage={openMessage}
+  viewAllHref="/inbox"
+/>
+```
+
+### Linked messages
+
+Rows with href render as links.
+
+```tsx
+<InboxMenu messages={messages.map(m => ({ ...m, href: `/inbox/${m.id}` }))} />
+```
+
+## Anti-patterns
+
+- **Don't put full message bodies in the panel** — The panel is a preview surface. Open the message route for the full thread so reading and replying stay on one page.
+- **Don't use it for system alerts** — Use NotificationMenu for activity and status alerts. Mixing both in one list makes unread counts ambiguous.
+
+## Accessibility
+
+- **Unread count**: The trigger's accessible name includes the count, and each unread row carries a screen-reader 'Unread' prefix
+- **Dialog panel**: Built on Popover: labelled by the trigger, closes on Escape and outside click, restores focus
+- **Row name**: Rows read sender, subject, preview and time in order; the unread prefix comes first
+
+## Composition
+
+- Compose with **Topbar** — Place beside NotificationMenu in the actions slot
+  
+  ```tsx
+  <Topbar actions={<><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} /></>} />
+  ```
+- Compose with **NotificationMenu** — Keep messages and alerts separate
+  
+  ```tsx
+  <><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} viewAllHref="/inbox" /></>
+  ```
+- Related: Topbar, NotificationMenu, Popover, EmptyState
+
+---
+
 # InlineCitation
 
 Perplexity-style inline citation chip that reveals the source title and snippet on hover or keyboard focus.
@@ -7357,6 +7442,88 @@ Inline email capture with consent copy.
 
 ---
 
+# NotificationMenu
+
+Bell trigger with an unread badge and a notification panel that announces unread state as text.
+
+> Component ID: `notification-menu`
+> Import: `import { NotificationMenu } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/notification-menu
+> Registry: https://slipstreamui.com/registry/notification-menu.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Dashboards need one stable place for activity alerts. NotificationMenu standardises the bell, unread count, mark-all-read action and row anatomy, and makes the unread state audible instead of colour-only.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| notifications | `NotificationItem[]` | — | yes | Notifications in display order. Each entry has id and title, plus optional description, time, href, unread and onSelect. |
+| unreadCount | `number` | — | no | Unread count override; defaults to the number of unread items. |
+| onMarkAllRead | `() => void` | — | no | Renders a mark-all-read action inside the panel when provided. |
+| onOpenItem | `(id: string) => void` | — | no | Called with the item id when a row is selected. |
+| emptyLabel | `string` | `No notifications` | no | Shown when there are no notifications. |
+| label | `string` | `Notifications` | no | Accessible name for the trigger; the unread count is appended. |
+| title | `string` | `Notifications` | no | Panel heading. |
+| markAllLabel | `string` | `Mark all read` | no | Mark-all-read action label. |
+
+## Examples
+
+### Activity bell
+
+The trigger announces 'Notifications (1 unread)' and the panel offers mark-all-read.
+
+```tsx
+<NotificationMenu
+  notifications={[
+    { id: 'n1', title: 'New comment on Atlas', description: 'Riley mentioned you.', time: '2m', unread: true },
+    { id: 'n2', title: 'Invoice paid', time: '1h' },
+  ]}
+  onMarkAllRead={markAllRead}
+  onOpenItem={openNotification}
+/>
+```
+
+### Linked notifications
+
+Rows with href render as links and still close the panel on selection.
+
+```tsx
+<NotificationMenu
+  notifications={items.map(n => ({ ...n, href: `/activity/${n.id}` }))}
+/>
+```
+
+## Anti-patterns
+
+- **Don't poll inside the component** — Fetch and persist notifications in the application, then pass the current list. The component has no transport or storage.
+- **Don't use colour as the only unread signal** — Rows already get a dot plus an 'Unread' screen-reader suffix. Replacing the row content with colour-only styling loses that signal.
+
+## Accessibility
+
+- **Unread count**: The trigger's accessible name includes the count, and each unread row carries a screen-reader 'Unread' prefix
+- **Dialog panel**: Built on Popover: role=dialog labelled by the trigger, focuses the panel, closes on Escape and restores focus
+- **Mark all read**: A real button with a visible label, only rendered when unread items exist and a handler is supplied
+
+## Composition
+
+- Compose with **Topbar** — Place in the actions slot
+  
+  ```tsx
+  <Topbar actions={<NotificationMenu notifications={items} />} />
+  ```
+- Compose with **InboxMenu** — Pair with InboxMenu for messages; keep alerts and messages distinct
+  
+  ```tsx
+  <><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} /></>
+  ```
+- Related: Topbar, InboxMenu, Popover, Badge
+
+---
+
 # PageHeader
 
 Standard page heading: optional breadcrumbs, level-1 title, description, right-aligned actions and a sub-row slot.
@@ -8702,6 +8869,85 @@ role=alert interrupts — reserved for genuine failures.
   {submitted && <ResultPanel status="success" ... />}
   ```
 - Related: Alert, Button, EmptyState, FormWizard
+
+---
+
+# SavedSearchMenu
+
+Trigger and panel for applying or deleting a member's saved searches without leaving the page.
+
+> Component ID: `saved-search-menu`
+> Import: `import { SavedSearchMenu } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/saved-search-menu
+> Registry: https://slipstreamui.com/registry/saved-search-menu.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Directory and dashboard pages let people keep recurring filters. SavedSearchMenu gives that list one consistent panel with an explicit apply target and a separate delete control, so a destructive action is never the same hit area as the primary one.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| searches | `SavedSearch[]` | — | yes | Saved searches in display order. Each entry has id and name, plus an optional description. |
+| onApply | `(search: SavedSearch) => void` | — | yes | Called when a saved search is applied; the panel closes. |
+| onDelete | `(search: SavedSearch) => void` | — | no | Enables the per-row delete control when provided. |
+| emptyLabel | `string` | `No saved searches yet` | no | Shown when there are no saved searches. |
+| label | `string` | `Saved searches` | no | Accessible name for the trigger; also the visible label from sm upward. |
+| title | `string` | `Saved searches` | no | Panel heading. |
+| deleteLabel | `string` | `Delete` | no | Accessible verb for the delete controls; the search name is appended. |
+
+## Examples
+
+### Apply and delete
+
+Applying closes the panel; deleting keeps it open so several entries can be removed.
+
+```tsx
+<SavedSearchMenu
+  searches={[
+    { id: 's1', name: 'My open deals', description: 'Stage: proposal' },
+    { id: 's2', name: 'Renewals this month' },
+  ]}
+  onApply={applySearch}
+  onDelete={deleteSearch}
+/>
+```
+
+### Read-only list
+
+Omit onDelete to hide the delete controls.
+
+```tsx
+<SavedSearchMenu searches={searches} onApply={applySearch} />
+```
+
+## Anti-patterns
+
+- **Don't merge apply and delete into one row click** — The row is the apply target and the trash button is the delete target. Combining them makes an accidental delete one mis-click away.
+- **Don't fetch or persist inside the component** — The component is presentational. Load searches in the page and update the array after delete or save.
+
+## Accessibility
+
+- **Separate hit areas**: The name/description area applies; a sibling icon button deletes with an aria-label of 'Delete <name>'
+- **Dialog panel**: Built on Popover: labelled by the trigger, closes on Escape and outside click, restores focus
+- **Empty state**: A plain text message replaces the list so the panel never shows an empty navigation region
+
+## Composition
+
+- Compose with **Topbar** — Place in the actions or search cluster
+  
+  ```tsx
+  <Topbar actions={<SavedSearchMenu searches={searches} onApply={apply} />} />
+  ```
+- Compose with **FilterPanel** — Applying a saved search should set the filter state rendered by FilterPanel
+  
+  ```tsx
+  <><SavedSearchMenu ... /><FilterPanel ... /></>
+  ```
+- Related: Topbar, FilterPanel, MultiSelect, Search
 
 ---
 
@@ -11367,6 +11613,176 @@ Tooltip placed to the right with a short delay
   <Tooltip content="Close"><Button aria-label="Close">×</Button></Tooltip>
   ```
 - Related: Button, Label
+
+---
+
+# Topbar
+
+Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.
+
+> Component ID: `topbar`
+> Import: `import { Topbar } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/topbar
+> Registry: https://slipstreamui.com/registry/topbar.json
+> Tier: organism · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Product chrome repeats the same five-part row on every screen: navigation control, page context, search, actions and identity. Topbar owns that layout and its responsive wrapping so each page does not rebuild the same flex row and breakpoint rules.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| leading | `ReactNode` | — | no | Slot before the breadcrumbs: a menu button, logo or back link. |
+| breadcrumbs | `ReactNode` | — | no | Breadcrumb trail or page context, hidden below the md breakpoint. |
+| search | `ReactNode` | — | no | Search field or command trigger; wraps to its own full-width row below sm. |
+| actions | `ReactNode` | — | no | Action buttons shown before the user slot. |
+| user | `ReactNode` | — | no | User menu or avatar at the trailing edge. |
+| bordered | `boolean` | `true` | no | Show the bottom border. |
+| sticky | `boolean` | `false` | no | Stick to the top of the scroll container. |
+| label | `string` | `Application toolbar` | no | Accessible name for the toolbar group. |
+
+## Examples
+
+### Dashboard chrome
+
+The common application bar with all five regions filled.
+
+```tsx
+<Topbar
+  leading={<IconButton label="Open navigation" icon={<MenuIcon />} />}
+  breadcrumbs={<Breadcrumb items={trail} />}
+  search={<Input aria-label="Search" placeholder="Search workspace" />}
+  actions={<Button size="sm">Invite</Button>}
+  user={<UserMenu name="Ada Lovelace" email="ada@example.com" />}
+/>
+```
+
+### Search-first mobile layout
+
+Below sm the search moves to its own row while the actions and identity stay on the first line.
+
+```tsx
+<Topbar
+  breadcrumbs={<Breadcrumb items={trail} />}
+  search={<Input aria-label="Search" />}
+  actions={<NotificationMenu notifications={items} />}
+  user={<UserMenu name="Ada Lovelace" />}
+/>
+```
+
+## Anti-patterns
+
+- **Don't nest another header landmark** — AppShell already renders the header element. Topbar is layout inside it; rendering a second header on the same page creates duplicate banner landmarks.
+- **Don't put page navigation in the action cluster** — Actions are commands for the current page. Primary destinations belong in the sidebar or a menu.
+
+## Accessibility
+
+- **Toolbar group**: Renders role=group with an accessible name from the label prop
+- **Slot content**: Topbar adds no interactivity; every control keeps its own name and focus ring
+- **Responsive wrapping**: Search wraps below sm instead of shrinking controls below the 24px target
+
+## Composition
+
+- Compose with **AppShell** — Place Topbar in AppShell's header slot; set hideMobileMenu when Topbar owns its leading control
+  
+  ```tsx
+  <AppShell header={<Topbar leading={<MenuButton />} user={<UserMenu name="Ada" />} />} sidebar={<Sidebar ... />}>...</AppShell>
+  ```
+- Compose with **UserMenu** — Fills the user slot
+  
+  ```tsx
+  <Topbar user={<UserMenu name="Ada Lovelace" />} />
+  ```
+- Related: AppShell, Sidebar, UserMenu, Breadcrumb, Search
+
+---
+
+# UserMenu
+
+Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.
+
+> Component ID: `user-menu`
+> Import: `import { UserMenu } from '@slipstream-ui/core'`
+> Docs: https://slipstreamui.com/docs/components/user-menu
+> Registry: https://slipstreamui.com/registry/user-menu.json
+> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Manifest schema: v1 · manifest: v1
+
+## Design intent
+
+Every product shell ends with the same identity control. UserMenu owns the avatar/initials fallback, the account header and the menu keyboard contract so applications do not reimplement sign-out and profile routing in each header.
+
+## Props
+
+| Prop | Type | Default | Required | Description |
+|---|---|---|---|---|
+| name | `string` | — | yes | Display name shown in the trigger and menu header. |
+| email | `string` | — | no | Secondary line in the trigger and menu header. |
+| avatarSrc | `string` | — | no | Avatar image URL. Falls back to initials when absent. |
+| initials | `string` | — | no | Initials override; derived from name by default. |
+| actions | `UserMenuAction[]` | `[]` | no | Account actions rendered above the sign-out item. Each entry has label plus either href or onSelect. |
+| onSignOut | `() => void` | — | no | Render a sign-out item and call this handler when selected. |
+| signOutLabel | `string` | `Sign out` | no | Sign-out item label. |
+| menuLabel | `string` | `Account` | no | Menu header label. |
+| label | `string` | `Account menu for <name>` | no | Accessible name for the trigger. |
+| showName | `boolean` | `true` | no | Show the name and email beside the avatar from the sm breakpoint. |
+| linkComponent | `React.ElementType` | — | no | Custom link element for router-aware action links. |
+| linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+
+## Examples
+
+### Account menu with profile and billing
+
+Links use href; sign out calls the handler.
+
+```tsx
+<UserMenu
+  name="Ada Lovelace"
+  email="ada@example.com"
+  avatarSrc="/avatar.jpg"
+  actions={[
+    { label: 'Profile', href: '/settings/profile' },
+    { label: 'Billing', href: '/settings/billing' },
+  ]}
+  onSignOut={() => signOut()}
+/>
+```
+
+### Initials fallback
+
+Without an image the trigger shows derived initials and the menu works the same.
+
+```tsx
+<UserMenu name="Riley Chen" onSignOut={handleSignOut} />
+```
+
+## Anti-patterns
+
+- **Don't use it as a navigation list** — The menu is for account-level actions. Primary destinations belong in the sidebar or top navigation.
+- **Don't hide sign-out behind a second menu** — Users expect sign out in the account menu. Nested account menus add a step and break the arrow-key model.
+
+## Accessibility
+
+- **Trigger name**: The trigger is labelled 'Account menu for <name>' by default and exposes aria-haspopup=menu
+- **Keyboard menu**: Arrow keys, Home/End, typeahead and Escape are handled by the shared Menu primitive; Escape restores focus to the trigger
+- **Avatar fallback**: The image is decorative (alt="") and initials are visible text; the trigger name carries the identity
+
+## Composition
+
+- Compose with **Topbar** — Fills the user slot
+  
+  ```tsx
+  <Topbar user={<UserMenu name="Ada Lovelace" onSignOut={signOut} />} />
+  ```
+- Compose with **Menu** — Built on Menu; use Menu directly for non-account actions
+  
+  ```tsx
+  <Menu><MenuTrigger>Actions</MenuTrigger><MenuContent>...</MenuContent></Menu>
+  ```
+- Related: Topbar, Menu, Avatar, AppShell
 
 ---
 

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "id": "notification-menu",
+  "name": "notification-menu",
+  "tier": "molecule",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "notification-menu",
+  "exportName": "NotificationMenu",
+  "description": "Bell trigger with an unread badge and a notification panel that announces unread state as text.",
+  "designIntent": "Dashboards need one stable place for activity alerts. NotificationMenu standardises the bell, unread count, mark-all-read action and row anatomy, and makes the unread state audible instead of colour-only.",
+  "props": [
+    {
+      "name": "notifications",
+      "type": "NotificationItem[]",
+      "required": true,
+      "description": "Notifications in display order. Each entry has id and title, plus optional description, time, href, unread and onSelect."
+    },
+    {
+      "name": "unreadCount",
+      "type": "number",
+      "required": false,
+      "description": "Unread count override; defaults to the number of unread items."
+    },
+    {
+      "name": "onMarkAllRead",
+      "type": "() => void",
+      "required": false,
+      "description": "Renders a mark-all-read action inside the panel when provided."
+    },
+    {
+      "name": "onOpenItem",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the item id when a row is selected."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "No notifications",
+      "description": "Shown when there are no notifications."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Notifications",
+      "description": "Accessible name for the trigger; the unread count is appended."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Notifications",
+      "description": "Panel heading."
+    },
+    {
+      "name": "markAllLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Mark all read",
+      "description": "Mark-all-read action label."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Activity bell",
+      "code": "<NotificationMenu\n  notifications={[\n    { id: 'n1', title: 'New comment on Atlas', description: 'Riley mentioned you.', time: '2m', unread: true },\n    { id: 'n2', title: 'Invoice paid', time: '1h' },\n  ]}\n  onMarkAllRead={markAllRead}\n  onOpenItem={openNotification}\n/>",
+      "description": "The trigger announces 'Notifications (1 unread)' and the panel offers mark-all-read."
+    },
+    {
+      "title": "Linked notifications",
+      "code": "<NotificationMenu\n  notifications={items.map(n => ({ ...n, href: `/activity/${n.id}` }))}\n/>",
+      "description": "Rows with href render as links and still close the panel on selection."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't poll inside the component",
+      "explanation": "Fetch and persist notifications in the application, then pass the current list. The component has no transport or storage.",
+      "example": "// Avoid\n<NotificationMenu notifications={useFetch('/api/notifications')} />"
+    },
+    {
+      "title": "Don't use colour as the only unread signal",
+      "explanation": "Rows already get a dot plus an 'Unread' screen-reader suffix. Replacing the row content with colour-only styling loses that signal.",
+      "example": "// Avoid\n<NotificationMenu notifications={items.map(n => ({ ...n, unread: undefined, className: 'bg-primary/10' }))} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Unread count",
+      "implementation": "The trigger's accessible name includes the count, and each unread row carries a screen-reader 'Unread' prefix",
+      "userRequirements": "Keep the count accurate or omit unreadCount so it is derived"
+    },
+    {
+      "feature": "Dialog panel",
+      "implementation": "Built on Popover: role=dialog labelled by the trigger, focuses the panel, closes on Escape and restores focus",
+      "userRequirements": "Do not remove the Popover wrapper"
+    },
+    {
+      "feature": "Mark all read",
+      "implementation": "A real button with a visible label, only rendered when unread items exist and a handler is supplied",
+      "userRequirements": "Persist the change and update the notifications prop"
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Topbar",
+      "relationship": "Place in the actions slot",
+      "example": "<Topbar actions={<NotificationMenu notifications={items} />} />"
+    },
+    {
+      "component": "InboxMenu",
+      "relationship": "Pair with InboxMenu for messages; keep alerts and messages distinct",
+      "example": "<><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} /></>"
+    }
+  ],
+  "relatedComponents": [
+    "Topbar",
+    "InboxMenu",
+    "Popover",
+    "Badge"
+  ],
+  "componentId": "notification-menu",
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "packageVersion": "0.19.0",
+  "docs": "https://slipstreamui.com/docs/components/notification-menu",
+  "type": "registry:component",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/slipstream/notification-menu/NotificationMenu.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\nimport { Popover, PopoverContent, PopoverTrigger } from '../popover/Popover';\n\nexport type NotificationItem = {\n  /** Stable identity for lists and mark-as-read handlers. */\n  id: string;\n  /** Primary line. */\n  title: string;\n  /** Secondary line. */\n  description?: string;\n  /** Preformatted timestamp (\"2m\", \"Yesterday\"). */\n  time?: string;\n  /** Destination URL; renders the row as a link. */\n  href?: string;\n  /** Unread rows get a dot and an announced suffix. */\n  unread?: boolean;\n  /** Selection handler for rows without a href. */\n  onSelect?: () => void;\n};\n\nexport type NotificationMenuProps = {\n  /** Notifications in display order. */\n  notifications: NotificationItem[];\n  /** Unread count override; defaults to the number of unread items. */\n  unreadCount?: number;\n  /** Renders a \"mark all read\" action when provided. */\n  onMarkAllRead?: () => void;\n  /** Called with the item id when a row is selected. */\n  onOpenItem?: (id: string) => void;\n  /** Shown when there are no notifications. Default 'No notifications'. */\n  emptyLabel?: string;\n  /** Accessible name for the trigger. Default 'Notifications'. */\n  label?: string;\n  /** Panel heading. Default 'Notifications'. */\n  title?: string;\n  /** Mark-all action label. Default 'Mark all read'. */\n  markAllLabel?: string;\n  className?: string;\n};\n\nfunction BellIcon() {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      className=\"h-5 w-5\"\n    >\n      <path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9\" />\n      <path d=\"M13.7 21a2 2 0 0 1-3.4 0\" />\n    </svg>\n  );\n}\n\n/**\n * Bell trigger with an unread badge and a notification panel. The unread count\n * is part of the trigger's accessible name, and unread rows carry a textual\n * marker, so the state is never conveyed by colour alone. Selection closes the\n * panel; navigation is left to the consumer.\n */\nexport function NotificationMenu({\n  notifications,\n  unreadCount,\n  onMarkAllRead,\n  onOpenItem,\n  emptyLabel = 'No notifications',\n  label = 'Notifications',\n  title = 'Notifications',\n  markAllLabel = 'Mark all read',\n  className,\n}: NotificationMenuProps) {\n  const [open, setOpen] = React.useState(false);\n  const unread = Math.max(\n    0,\n    unreadCount ?? notifications.filter((item) => item.unread).length\n  );\n\n  const select = (item: NotificationItem) => {\n    item.onSelect?.();\n    onOpenItem?.(item.id);\n    setOpen(false);\n  };\n\n  const rowClass =\n    'flex w-full items-start gap-2 px-3 py-2.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';\n\n  return (\n    <Popover open={open} onOpenChange={setOpen} className={className}>\n      <PopoverTrigger\n        aria-label={unread > 0 ? `${label} (${unread} unread)` : label}\n        className=\"relative h-10 w-10 rounded-full border-0 bg-transparent p-0 hover:bg-muted\"\n      >\n        <BellIcon />\n        {unread > 0 && (\n          <span\n            aria-hidden=\"true\"\n            className=\"absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold leading-none text-destructive-foreground\"\n          >\n            {unread > 99 ? '99+' : unread}\n          </span>\n        )}\n      </PopoverTrigger>\n      <PopoverContent align=\"end\" className=\"w-80 max-w-[calc(100vw-2rem)] p-0\">\n        <div className=\"flex items-center justify-between gap-3 border-b border-border px-3 py-2\">\n          <h2 className=\"text-sm font-semibold\">{title}</h2>\n          {unread > 0 && onMarkAllRead && (\n            <button\n              type=\"button\"\n              onClick={onMarkAllRead}\n              className=\"rounded text-xs font-medium text-primary-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              {markAllLabel}\n            </button>\n          )}\n        </div>\n        {notifications.length === 0 ? (\n          <p className=\"px-3 py-6 text-center text-sm text-muted-foreground\">{emptyLabel}</p>\n        ) : (\n          <ul className=\"max-h-80 overflow-y-auto\">\n            {notifications.map((item) => {\n              const content = (\n                <>\n                  <span\n                    aria-hidden=\"true\"\n                    className={cn(\n                      'mt-1.5 h-2 w-2 shrink-0 rounded-full',\n                      item.unread ? 'bg-primary' : 'bg-transparent'\n                    )}\n                  />\n                  <span className=\"min-w-0 flex-1\">\n                    <span className=\"flex items-baseline justify-between gap-2\">\n                      <span className=\"text-sm font-medium\">\n                        {item.unread && <span className=\"sr-only\">Unread </span>}\n                        {item.title}\n                      </span>\n                      {item.time && (\n                        <span className=\"shrink-0 text-xs text-muted-foreground\">{item.time}</span>\n                      )}\n                    </span>\n                    {item.description && (\n                      <span className=\"mt-0.5 line-clamp-2 block text-xs text-muted-foreground\">\n                        {item.description}\n                      </span>\n                    )}\n                  </span>\n                </>\n              );\n\n              return (\n                <li key={item.id} className=\"border-b border-border last:border-b-0\">\n                  {item.href ? (\n                    <a href={item.href} onClick={() => select(item)} className={rowClass}>\n                      {content}\n                    </a>\n                  ) : (\n                    <button type=\"button\" onClick={() => select(item)} className={rowClass}>\n                      {content}\n                    </button>\n                  )}\n                </li>\n              );\n            })}\n          </ul>\n        )}\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/notification-menu/index.ts",
+      "content": "export * from './NotificationMenu';\nexport type { NotificationItem, NotificationMenuProps } from './NotificationMenu';\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/slipstream/manifests/notification-menu.manifest.json",
+      "content": "{\n  \"id\": \"notification-menu\",\n  \"name\": \"NotificationMenu\",\n  \"tier\": \"molecule\",\n  \"package\": \"@slipstream-ui/core\",\n  \"importPath\": \"@slipstream-ui/core\",\n  \"version\": \"0.19.0\",\n  \"sourceDir\": \"notification-menu\",\n  \"exportName\": \"NotificationMenu\",\n  \"description\": \"Bell trigger with an unread badge and a notification panel that announces unread state as text.\",\n  \"designIntent\": \"Dashboards need one stable place for activity alerts. NotificationMenu standardises the bell, unread count, mark-all-read action and row anatomy, and makes the unread state audible instead of colour-only.\",\n  \"props\": [\n    {\n      \"name\": \"notifications\",\n      \"type\": \"NotificationItem[]\",\n      \"required\": true,\n      \"description\": \"Notifications in display order. Each entry has id and title, plus optional description, time, href, unread and onSelect.\"\n    },\n    {\n      \"name\": \"unreadCount\",\n      \"type\": \"number\",\n      \"required\": false,\n      \"description\": \"Unread count override; defaults to the number of unread items.\"\n    },\n    {\n      \"name\": \"onMarkAllRead\",\n      \"type\": \"() => void\",\n      \"required\": false,\n      \"description\": \"Renders a mark-all-read action inside the panel when provided.\"\n    },\n    {\n      \"name\": \"onOpenItem\",\n      \"type\": \"(id: string) => void\",\n      \"required\": false,\n      \"description\": \"Called with the item id when a row is selected.\"\n    },\n    {\n      \"name\": \"emptyLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"No notifications\",\n      \"description\": \"Shown when there are no notifications.\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Notifications\",\n      \"description\": \"Accessible name for the trigger; the unread count is appended.\"\n    },\n    {\n      \"name\": \"title\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Notifications\",\n      \"description\": \"Panel heading.\"\n    },\n    {\n      \"name\": \"markAllLabel\",\n      \"type\": \"string\",\n      \"required\": false,\n      \"defaultValue\": \"Mark all read\",\n      \"description\": \"Mark-all-read action label.\"\n    }\n  ],\n  \"examples\": [\n    {\n      \"title\": \"Activity bell\",\n      \"code\": \"<NotificationMenu\\n  notifications={[\\n    { id: 'n1', title: 'New comment on Atlas', description: 'Riley mentioned you.', time: '2m', unread: true },\\n    { id: 'n2', title: 'Invoice paid', time: '1h' },\\n  ]}\\n  onMarkAllRead={markAllRead}\\n  onOpenItem={openNotification}\\n/>\",\n      \"description\": \"The trigger announces 'Notifications (1 unread)' and the panel offers mark-all-read.\"\n    },\n    {\n      \"title\": \"Linked notifications\",\n      \"code\": \"<NotificationMenu\\n  notifications={items.map(n => ({ ...n, href: `/activity/${n.id}` }))}\\n/>\",\n      \"description\": \"Rows with href render as links and still close the panel on selection.\"\n    }\n  ],\n  \"antiPatterns\": [\n    {\n      \"title\": \"Don't poll inside the component\",\n      \"explanation\": \"Fetch and persist notifications in the application, then pass the current list. The component has no transport or storage.\",\n      \"example\": \"// Avoid\\n<NotificationMenu notifications={useFetch('/api/notifications')} />\"\n    },\n    {\n      \"title\": \"Don't use colour as the only unread signal\",\n      \"explanation\": \"Rows already get a dot plus an 'Unread' screen-reader suffix. Replacing the row content with colour-only styling loses that signal.\",\n      \"example\": \"// Avoid\\n<NotificationMenu notifications={items.map(n => ({ ...n, unread: undefined, className: 'bg-primary/10' }))} />\"\n    }\n  ],\n  \"accessibility\": [\n    {\n      \"feature\": \"Unread count\",\n      \"implementation\": \"The trigger's accessible name includes the count, and each unread row carries a screen-reader 'Unread' prefix\",\n      \"userRequirements\": \"Keep the count accurate or omit unreadCount so it is derived\"\n    },\n    {\n      \"feature\": \"Dialog panel\",\n      \"implementation\": \"Built on Popover: role=dialog labelled by the trigger, focuses the panel, closes on Escape and restores focus\",\n      \"userRequirements\": \"Do not remove the Popover wrapper\"\n    },\n    {\n      \"feature\": \"Mark all read\",\n      \"implementation\": \"A real button with a visible label, only rendered when unread items exist and a handler is supplied\",\n      \"userRequirements\": \"Persist the change and update the notifications prop\"\n    }\n  ],\n  \"compositionRules\": [\n    {\n      \"component\": \"Topbar\",\n      \"relationship\": \"Place in the actions slot\",\n      \"example\": \"<Topbar actions={<NotificationMenu notifications={items} />} />\"\n    },\n    {\n      \"component\": \"InboxMenu\",\n      \"relationship\": \"Pair with InboxMenu for messages; keep alerts and messages distinct\",\n      \"example\": \"<><NotificationMenu notifications={alerts} /><InboxMenu messages={messages} /></>\"\n    }\n  ],\n  \"relatedComponents\": [\n    \"Topbar\",\n    \"InboxMenu\",\n    \"Popover\",\n    \"Badge\"\n  ]\n}\n",
+      "type": "registry:item"
+    }
+  ]
+}

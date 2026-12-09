@@ -260,3 +260,17 @@ test.describe('machine-readable surfaces', () => {
     expect(markdown).toContain('https://slipstreamui.com/docs/components/button');
   });
 });
+
+test.describe('application shell components', () => {
+  test('Topbar stays inside 390 and 1280 viewports', async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/docs/components/topbar');
+      await expect(page.getByRole('heading', { name: 'Topbar', level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
+});

@@ -12,6 +12,8 @@ type MenuContextValue = {
   setActiveIndex: (index: number) => void;
   /** The relative wrapper the menu is anchored to (measured for portal positioning). */
   wrapperRef: React.MutableRefObject<HTMLDivElement | null>;
+  /** The trigger, so closing the menu can hand focus back. */
+  triggerRef: React.MutableRefObject<HTMLButtonElement | null>;
 };
 
 const MenuContext = React.createContext<MenuContextValue>({
@@ -20,6 +22,7 @@ const MenuContext = React.createContext<MenuContextValue>({
   activeIndex: -1,
   setActiveIndex: () => {},
   wrapperRef: { current: null },
+  triggerRef: { current: null },
 });
 
 export type MenuProps = {
@@ -42,6 +45,7 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
     const [activeIndex, setActiveIndex] = React.useState(-1);
     const current = open ?? internalOpen;
     const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
     const setRefs = React.useCallback(
       (node: HTMLDivElement | null) => {
         wrapperRef.current = node;
@@ -63,7 +67,7 @@ const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
     return (
       <div ref={setRefs} className={cn('relative inline-block', className)}>
         <MenuContext.Provider
-          value={{ open: current, setOpen, activeIndex, setActiveIndex, wrapperRef }}
+          value={{ open: current, setOpen, activeIndex, setActiveIndex, wrapperRef, triggerRef }}
         >
           {children}
         </MenuContext.Provider>
@@ -78,10 +82,18 @@ export type MenuTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 /** The button that opens the menu. */
 const MenuTrigger = React.forwardRef<HTMLButtonElement, MenuTriggerProps>(
   ({ className, children, ...props }, ref) => {
-    const { open, setOpen } = React.useContext(MenuContext);
+    const { open, setOpen, triggerRef } = React.useContext(MenuContext);
+    const setRefs = React.useCallback(
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref, triggerRef]
+    );
     return (
       <button
-        ref={ref}
+        ref={setRefs}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -105,7 +117,8 @@ export type MenuContentProps = React.HTMLAttributes<HTMLDivElement>;
 /** The floating panel containing menu items. */
 const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
   ({ className, children, ...props }, ref) => {
-    const { open, setOpen, activeIndex, setActiveIndex, wrapperRef } = React.useContext(MenuContext);
+    const { open, setOpen, activeIndex, setActiveIndex, wrapperRef, triggerRef } =
+      React.useContext(MenuContext);
     const contentRef = React.useRef<HTMLDivElement | null>(null);
     // Viewport coordinates measured from the wrapper; the panel portals to
     // document.body with position:fixed so ancestor overflow (scrollable
@@ -141,11 +154,14 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
     React.useEffect(() => {
       if (!open) return;
       function onPointerDown(event: PointerEvent) {
-        if (!contentRef.current?.contains(event.target as Node)) setOpen(false);
+        const target = event.target as Node;
+        if (contentRef.current?.contains(target)) return;
+        if (wrapperRef.current?.contains(target)) return;
+        setOpen(false);
       }
       document.addEventListener('pointerdown', onPointerDown);
       return () => document.removeEventListener('pointerdown', onPointerDown);
-    }, [open, setOpen]);
+    }, [open, setOpen, wrapperRef]);
 
     // Collect items for keyboard navigation and move focus into the menu
     // when it opens so arrow keys reach the onKeyDown handler. Depends on
@@ -155,7 +171,8 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
         itemsRef.current = Array.from(
           contentRef.current.querySelectorAll('[role="menuitem"]:not([disabled])')
         );
-        itemsRef.current[0]?.focus();
+        // An empty menu (header-only) still needs focus so Escape closes it.
+        (itemsRef.current[0] ?? contentRef.current).focus();
         setActiveIndex(0);
       }
     }, [open, pos, setActiveIndex]);
@@ -165,6 +182,7 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
       if (event.key === 'Escape') {
         event.preventDefault();
         setOpen(false);
+        triggerRef.current?.focus();
       } else if (event.key === 'ArrowDown') {
         event.preventDefault();
         const next = activeIndex < items.length - 1 ? activeIndex + 1 : 0;
@@ -215,6 +233,7 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
           else if (ref) ref.current = node;
         }}
         role="menu"
+        tabIndex={-1}
         onKeyDown={onKeyDown}
         style={{ position: 'fixed', top: pos.top, right: pos.right, zIndex: 50 }}
         className={cn(
