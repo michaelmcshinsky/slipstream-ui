@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SAMPLE_PAGES } from '@slipstream-ui/templates/content';
 import { ARTICLES } from '@/lib/articles';
 import { FLAT_NAV } from '@/lib/nav';
 import { RELEASE } from '@/lib/release';
@@ -64,5 +65,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...docsRoutes, ...articleRoutes];
+  const templateRoutes = Object.keys(SAMPLE_PAGES).map((template) => ({
+    url: `${BASE_URL}/docs/templates/pages/${template}`,
+    lastModified: LAST_UPDATED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...docsRoutes, ...articleRoutes, ...templateRoutes];
 }

@@ -392,10 +392,14 @@ export default function TemplatesPage() {
       <p className="text-lg text-muted-foreground mb-8">
         Complete, copy-paste patterns built entirely from Slipstream UI components. Each one is
         stateless: you own the data flow and transport. For full-page compositions see the{' '}
+        <Link href="/docs/templates/pages" className="font-medium text-primary underline underline-offset-2">
+          typed page templates
+        </Link>{' '}
+        or the{' '}
         <Link href="/docs/page-recipes" className="font-medium text-primary underline underline-offset-2">
           page recipes
         </Link>{' '}
-        — including a live{' '}
+        - including a live{' '}
         <Link href="/docs/templates/landing" className="font-medium text-primary underline underline-offset-2">
           landing page
         </Link>{' '}

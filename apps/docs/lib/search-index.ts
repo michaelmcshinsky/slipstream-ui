@@ -1,4 +1,5 @@
 import articleMetadata from '../content/articles.json';
+import { SAMPLE_PAGES } from '@slipstream-ui/templates/content';
 import type { ArticleMeta } from './articles';
 
 export type SearchEntry = {
@@ -29,6 +30,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: 'CLI', href: '/docs/cli', content: 'slipstream-ui init add list diff command terminal detection outdated', group: 'AI-First' },
   { title: 'Patterns', href: '/docs/patterns', content: 'recipes chat interface agent activity composed examples', group: 'AI-First' },
   { title: 'Templates', href: '/docs/templates', content: 'examples streaming chat agent dashboard rag citations copy-paste', group: 'AI-First' },
+  { title: 'Page templates', href: '/docs/templates/pages', content: 'page templates typed content PageContent CMS sanity contentful storyblok payload wordpress acf yoast landing directory profile pricing careers calculator lead form dashboard', group: 'AI-First', aliases: ['cms templates', 'page content model', 'headless wordpress'] },
+  ...Object.keys(SAMPLE_PAGES).map((template) => ({
+    title: `${template} template`,
+    href: `/docs/templates/pages/${template}`,
+    content: `page template ${template} typed content sample copy-paste required optional sections`,
+    group: 'AI-First',
+  })),
   { title: 'MCP Server', href: '/docs/mcp', content: 'model context protocol claude cursor tools recommend_components list_components get_manifest validate_usage search_components', group: 'AI-First', aliases: ['mcp server setup', 'claude code mcp', 'cursor mcp', 'connect my agent'] },
   ...['Button', 'Input', 'Badge', 'Avatar', 'Spinner'].map((name) => ({
     title: name,
