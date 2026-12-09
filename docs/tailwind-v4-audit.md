@@ -1,6 +1,6 @@
 # Tailwind v4 audit
 
-**Date:** 2026-11-05
+**Date:** 2026-12-09
 **Scope:** `packages/core`, `packages/ai`, `packages/themes`, `tooling/tailwind-config`, `apps/*`
 **Question:** what blocks a consumer from using Slipstream UI with Tailwind CSS v4?
 
@@ -67,8 +67,8 @@ document.documentElement.setAttribute('style', css);
 | Accordion animations preserved | Tested |
 | Dark variant declared | Tested |
 | Tailwind v4 compile fixture against component sources | **Tested** (`pnpm verify:tailwind-v4`, v4.3.4) |
-| Fresh Vite/Next app build on v4 | **Not yet verified** (compile fixture only) |
-| Animated overlays with `tailwindcss-animate` under v4 | **Not yet verified** |
+| Fresh Vite/Next app build on v4 | **Tested** (`pnpm verify:tailwind-v4:apps`: Next 16 App Router + Vite 8) |
+| Animated overlays with `tailwindcss-animate` under v4 | **Tested** (both fixtures load `@plugin "tailwindcss-animate"` and render Dialog/Menu; motion itself is not asserted) |
 
 ## Known risks
 

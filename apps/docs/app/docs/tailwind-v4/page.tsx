@@ -19,7 +19,7 @@ export default function TailwindV4Page() {
         and dark mode keep working without a <code className="text-foreground">tailwind.config.js</code>.
       </p>
       <div className="mb-8 rounded-lg border border-warning/40 bg-warning/10 p-4 text-sm">
-        <strong className="text-foreground">Status:</strong> the theme contract compiles against the real component sources in CI (`pnpm verify:tailwind-v4`). A full Next/Vite app build on v4 is still not part of CI, so treat layout-level behaviour as expected rather than certified. See <Link className="text-primary underline underline-offset-2" href="/docs/compatibility">Compatibility</Link>.
+        <strong className="text-foreground">Status:</strong> the theme contract compiles against the real component sources and a real Next.js 16 App Router app and Vite 8 app build on v4 in CI (`pnpm verify:tailwind-v4` and `pnpm verify:tailwind-v4:apps`). Both fixtures render marketing blocks, charts, overlays, dark mode and inverse surfaces. See <Link className="text-primary underline underline-offset-2" href="/docs/compatibility">Compatibility</Link> for the exact tested versions and the per-component runtime table.
       </div>
 
       <h2 id="1-import-the-theme" className="text-2xl font-semibold mt-8 mb-4">1. Import the theme</h2>
