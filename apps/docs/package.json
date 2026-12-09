@@ -25,6 +25,7 @@
     "@slipstream-ui/core": "workspace:*",
     "@slipstream-ui/i18n": "workspace:*",
     "@slipstream-ui/registry": "workspace:*",
+    "@slipstream-ui/templates": "workspace:*",
     "@slipstream-ui/themes": "workspace:*",
     "next": "^16.4.5",
     "react": "^19.3.1",

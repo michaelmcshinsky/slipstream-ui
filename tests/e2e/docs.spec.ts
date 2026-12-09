@@ -274,3 +274,30 @@ test.describe('application shell components', () => {
     }
   });
 });
+
+test.describe('page templates', () => {
+  test('lists every template and renders a programmatic detail route', async ({ page }) => {
+    await page.goto('/docs/templates/pages');
+    await expect(page.getByRole('heading', { name: 'Page templates', level: 1 })).toBeVisible();
+
+    for (const template of [
+      'landing',
+      'industry-hub',
+      'resource-hub',
+      'article',
+      'directory',
+      'profile',
+      'pricing',
+      'careers',
+      'lead-form',
+      'calculator',
+      'trends',
+    ]) {
+      await expect(page.getByRole('link', { name: template, exact: true }).first()).toBeVisible();
+    }
+
+    await page.getByRole('link', { name: 'directory', exact: true }).first().click();
+    await expect(page.getByRole('heading', { name: 'DirectoryTemplate', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Results', level: 2 })).toBeVisible();
+  });
+});
