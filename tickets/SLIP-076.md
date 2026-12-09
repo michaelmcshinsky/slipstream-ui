@@ -37,7 +37,7 @@ UserMenu (avatar/initials, router-aware actions, sign out), NotificationMenu
 and InboxMenu (unread count in the trigger name plus an "Unread" screen-reader
 prefix, mark-all-read, full-inbox link) and SavedSearchMenu (apply and delete on
 separate hit areas). 28 new tests incl. jest-axe; manifests, docs pages/demos,
-nav/search, changeset. Component count 147 -> 152.
+nav/search, changeset. Component count 147 -> 152. PR #307.
 
 Shared primitives were hardened in the same pass: `Menu` and `Popover` now
 restore/deliver focus correctly on Escape and clicking an open trigger toggles
