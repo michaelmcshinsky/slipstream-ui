@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@slipstream-ui/themes/tailwind-v4.css';
+@plugin 'tailwindcss-animate';
+
+@source '../../../packages/core/dist';
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 85% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 85% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 85% 7%;
+  --primary: 224 89% 53%;
+  --primary-foreground: 0 0% 100%;
+  --primary-ink: 224 89% 38%;
+  --secondary: 214 45% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 214 40% 96%;
+  --muted-foreground: 219 12% 42%;
+  --accent: 214 45% 96%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 348 68% 44%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 63% 32%;
+  --success-foreground: 0 0% 100%;
+  --success-ink: 142 70% 26%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 26 83% 14%;
+  --warning-ink: 32 90% 32%;
+  --info: 190 76% 38%;
+  --info-foreground: 222 75% 10%;
+  --info-ink: 190 90% 28%;
+  --border: 214 28% 89%;
+  --input: 214 28% 89%;
+  --ring: 224 89% 53%;
+  --radius: 0.375rem;
+  --inverse: 222 47% 11%;
+  --inverse-foreground: 210 40% 98%;
+  --inverse-muted: 217 33% 20%;
+  --inverse-muted-foreground: 215 20% 70%;
+  --inverse-border: 217 33% 24%;
+  --inverse-card: 222 47% 14%;
+  --inverse-card-foreground: 210 40% 98%;
+  --inverse-primary: 224 89% 60%;
+  --inverse-primary-foreground: 222 47% 11%;
+}
+
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 10%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 10%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 224 89% 60%;
+  --primary-foreground: 222 47% 11%;
+  --primary-ink: 224 89% 72%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 217 33% 20%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 348 70% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 60% 48%;
+  --success-foreground: 0 0% 100%;
+  --success-ink: 142 60% 62%;
+  --warning: 38 92% 56%;
+  --warning-foreground: 26 83% 14%;
+  --warning-ink: 38 92% 70%;
+  --info: 190 76% 48%;
+  --info-foreground: 222 75% 10%;
+  --info-ink: 190 90% 66%;
+  --border: 217 33% 20%;
+  --input: 217 33% 20%;
+  --ring: 224 89% 60%;
+}
