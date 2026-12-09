@@ -1,0 +1,135 @@
+{
+  "id": "topbar",
+  "name": "Topbar",
+  "tier": "organism",
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.19.0",
+  "sourceDir": "topbar",
+  "exportName": "Topbar",
+  "description": "Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.",
+  "designIntent": "Product chrome repeats the same five-part row on every screen: navigation control, page context, search, actions and identity. Topbar owns that layout and its responsive wrapping so each page does not rebuild the same flex row and breakpoint rules.",
+  "props": [
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Slot before the breadcrumbs: a menu button, logo or back link."
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Breadcrumb trail or page context, hidden below the md breakpoint."
+    },
+    {
+      "name": "search",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Search field or command trigger; wraps to its own full-width row below sm."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Action buttons shown before the user slot."
+    },
+    {
+      "name": "user",
+      "type": "ReactNode",
+      "required": false,
+      "description": "User menu or avatar at the trailing edge."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the bottom border."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Stick to the top of the scroll container."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Application toolbar",
+      "description": "Accessible name for the toolbar group."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Dashboard chrome",
+      "code": "<Topbar\n  leading={<IconButton label=\"Open navigation\" icon={<MenuIcon />} />}\n  breadcrumbs={<Breadcrumb items={trail} />}\n  search={<Input aria-label=\"Search\" placeholder=\"Search workspace\" />}\n  actions={<Button size=\"sm\">Invite</Button>}\n  user={<UserMenu name=\"Ada Lovelace\" email=\"ada@example.com\" />}\n/>",
+      "description": "The common application bar with all five regions filled."
+    },
+    {
+      "title": "Search-first mobile layout",
+      "code": "<Topbar\n  breadcrumbs={<Breadcrumb items={trail} />}\n  search={<Input aria-label=\"Search\" />}\n  actions={<NotificationMenu notifications={items} />}\n  user={<UserMenu name=\"Ada Lovelace\" />}\n/>",
+      "description": "Below sm the search moves to its own row while the actions and identity stay on the first line."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't nest another header landmark",
+      "explanation": "AppShell already renders the header element. Topbar is layout inside it; rendering a second header on the same page creates duplicate banner landmarks.",
+      "example": "// Avoid\n<header><Topbar><header>...</header></Topbar></header>"
+    },
+    {
+      "title": "Don't put page navigation in the action cluster",
+      "explanation": "Actions are commands for the current page. Primary destinations belong in the sidebar or a menu.",
+      "example": "// Avoid\n<Topbar actions={<><a href=\"/billing\">Billing</a><a href=\"/team\">Team</a></>} />"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Toolbar group",
+      "implementation": "Renders role=group with an accessible name from the label prop",
+      "userRequirements": "Use the default name or pass a specific one when several toolbars exist"
+    },
+    {
+      "feature": "Slot content",
+      "implementation": "Topbar adds no interactivity; every control keeps its own name and focus ring",
+      "userRequirements": "Give inputs a label and icon-only buttons an aria-label"
+    },
+    {
+      "feature": "Responsive wrapping",
+      "implementation": "Search wraps below sm instead of shrinking controls below the 24px target",
+      "userRequirements": "Keep the search input's own label when it moves to its own row"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Breadcrumbs",
+      "guidelines": [
+        "End the trail with the current page, not a link to it.",
+        "Keep labels short; the trail hides below the md breakpoint."
+      ]
+    },
+    {
+      "contentType": "Actions",
+      "guidelines": [
+        "Keep one primary action; move the rest into an overflow menu on narrow screens.",
+        "Label icon-only actions for screen readers."
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "AppShell",
+      "relationship": "Place Topbar in AppShell's header slot; set hideMobileMenu when Topbar owns its leading control",
+      "example": "<AppShell header={<Topbar leading={<MenuButton />} user={<UserMenu name=\"Ada\" />} />} sidebar={<Sidebar ... />}>...</AppShell>"
+    },
+    {
+      "component": "UserMenu",
+      "relationship": "Fills the user slot",
+      "example": "<Topbar user={<UserMenu name=\"Ada Lovelace\" />} />"
+    }
+  ],
+  "relatedComponents": ["AppShell", "Sidebar", "UserMenu", "Breadcrumb", "Search"]
+}

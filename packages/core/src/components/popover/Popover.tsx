@@ -268,11 +268,17 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
     React.useEffect(() => {
       if (!open) return;
       function onPointerDown(event: PointerEvent) {
-        if (!contentRef.current?.contains(event.target as Node)) setOpen(false);
+        const target = event.target as Node;
+        // The trigger lives inside the wrapper; ignoring it lets the trigger's
+        // own onClick toggle the panel closed instead of the pointerdown
+        // closing it and the click reopening it.
+        if (contentRef.current?.contains(target)) return;
+        if (wrapperRef.current?.contains(target)) return;
+        setOpen(false);
       }
       document.addEventListener('pointerdown', onPointerDown);
       return () => document.removeEventListener('pointerdown', onPointerDown);
-    }, [open, setOpen]);
+    }, [open, setOpen, wrapperRef]);
 
     // Focus the content when it opens so Escape reaches it. Depends on `pos`
     // because the panel only mounts once measured.
