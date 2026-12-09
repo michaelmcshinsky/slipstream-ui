@@ -57,4 +57,4 @@ package.
 Verified: typecheck 20/20, lint 12/12, tests 20/20 tasks, build 14/14,
 `validate:manifests`, `check:components`, `check:llm`, size audit, 176-route
 smoke, 100 axe page runs, 18 E2E. Component count unchanged at 152 (this package
-ships page templates, not registered components).
+ships page templates, not registered components). PR #309.
