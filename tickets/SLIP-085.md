@@ -55,4 +55,4 @@ in a real Next or Vite build. There is also no per-component RSC/no-JS table.
 
 Verified: typecheck 22/22, lint 12/12, tests 20/20 tasks, build 16/16,
 `verify:tailwind-v4:apps`, `validate:manifests`, size audit, docs axe 100 page
-runs and 18 E2E. PR #TBD.
+runs and 18 E2E. PR #310.
