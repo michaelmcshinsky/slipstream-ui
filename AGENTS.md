@@ -14,7 +14,8 @@ pnpm workspace + Turborepo. Work only in this checkout (`D:/Projects/slipstream-
 - `packages/ai` (`@slipstream-ui/ai`) — 17 AI chat/agent components
 - `packages/themes` (`@slipstream-ui/themes`) — `createTheme()` + presets + CSS-variable contract
 - `packages/cli` (`@slipstream-ui/cli`) — `init` / `add` / `list` / `diff`
-- `packages/registry` (`@slipstream-ui/registry`) — manifest-registry resolution used by CLI + MCP
+- `packages/registry` (`@slipstream-ui/registry`) - manifest-registry resolution used by CLI + MCP
+- `packages/templates` (`@slipstream-ui/templates`) - typed page templates, route builders and CMS adapters
 - `packages/mcp-server` (`@slipstream-ui/mcp-server`) — five MCP tools
 - `apps/docs` — Next.js 16 App Router docs + marketing site (built with the library)
 - `apps/app` — reference dashboard (auth, billing, admin)

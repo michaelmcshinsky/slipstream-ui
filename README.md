@@ -53,6 +53,7 @@ pnpm workspace + Turborepo monorepo:
 | `packages/themes` | `@slipstream-ui/themes` | `createTheme()` + default/dark/violet/zinc presets and the CSS-variable contract |
 | `packages/cli` | `@slipstream-ui/cli` | `init` / `add` / `list` / `diff` |
 | `packages/registry` | `@slipstream-ui/registry` | Shared manifest-registry resolution for the CLI and MCP server |
+| `packages/templates` | `@slipstream-ui/templates` | Typed page templates + CMS adapters (Sanity, Contentful, Storyblok, Payload, WordPress REST) |
 | `packages/mcp-server` | `@slipstream-ui/mcp-server` | MCP server exposing six tools to AI clients |
 | `apps/docs` | — | Next.js 16 App Router documentation + marketing site (built with this library) |
 | `apps/app` | — | Reference dashboard (auth, billing, admin) built with this library |
@@ -165,7 +166,7 @@ pnpm version-packages     # bump versions + changelogs (needs GITHUB_TOKEN)
 git push                  # CI publishes all unpublished versions with provenance
 ```
 
-Published packages: `@slipstream-ui/{core,ai,themes,cli,registry,mcp-server}`.
+Published packages: `@slipstream-ui/{core,ai,themes,cli,registry,mcp-server,templates}`.
 
 ## Adoption
 
