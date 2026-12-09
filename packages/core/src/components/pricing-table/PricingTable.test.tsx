@@ -60,6 +60,22 @@ describe('PricingTable', () => {
     expect(screen.queryByText('$29')).not.toBeInTheDocument();
   });
 
+  it('accepts localized billing and highlight labels', () => {
+    render(
+      <PricingTable
+        tiers={tiers}
+        billingLabel="Période de facturation"
+        monthlyLabel="Mensuel"
+        annualLabel="Annuel"
+        popularLabel="Le plus populaire"
+      />
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Période de facturation' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Mensuel' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Annuel' })).toBeInTheDocument();
+    expect(screen.getByText('Le plus populaire')).toBeInTheDocument();
+  });
+
   it('hides the toggle when billing is forced and no tier has both prices', () => {
     const single: PricingTier[] = [
       { name: 'Only', monthlyPrice: '$5', features: [] },

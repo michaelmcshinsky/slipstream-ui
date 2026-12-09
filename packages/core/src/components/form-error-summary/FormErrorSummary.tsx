@@ -50,7 +50,7 @@ export const FormErrorSummary = React.forwardRef<HTMLDivElement, FormErrorSummar
         {...props}
       >
         <p className="font-medium">{title}</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
+        <ul className="mt-2 list-disc space-y-1 ps-5">
           {errors.map((error) => (
             <li key={error.fieldId}>
               <a href={`#${error.fieldId}`} className="underline underline-offset-2">

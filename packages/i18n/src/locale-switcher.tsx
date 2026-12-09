@@ -1,6 +1,6 @@
 'use client';
 
-import { LOCALE_LABELS, SUPPORTED_LOCALES, type Locale } from './locales';
+import { LOCALE_LABELS, UI_LOCALES, type Locale } from './locales';
 import { useI18n } from './react';
 
 const LOCALE_COOKIE = 'slipstream-locale';
@@ -37,7 +37,7 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
         value={locale}
         onChange={(event) => change(event.target.value as Locale)}
       >
-        {SUPPORTED_LOCALES.map((value) => (
+        {UI_LOCALES.map((value) => (
           <option key={value} value={value}>
             {LOCALE_LABELS[value]}
           </option>

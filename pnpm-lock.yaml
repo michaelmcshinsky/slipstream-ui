@@ -657,6 +657,9 @@ importers:
 
   packages/i18n:
     devDependencies:
+      '@slipstream-ui/core':
+        specifier: workspace:*
+        version: link:../core
       '@slipstream-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config

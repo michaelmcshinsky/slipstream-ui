@@ -37,4 +37,4 @@ export type DocsPageCopy = {
 
 export type DocsPageId = 'introduction' | 'gettingStarted';
 
-export type DocsCopyByLocale = Record<Locale, DocsPageCopy>;
+export type DocsCopyByLocale = Partial<Record<Locale, DocsPageCopy>>;

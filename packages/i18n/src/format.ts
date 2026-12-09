@@ -8,6 +8,23 @@ export function formatNumber(
   return new Intl.NumberFormat(locale, options).format(value);
 }
 
+export function formatCurrency(
+  locale: Locale,
+  value: number,
+  currency = 'USD',
+  options?: Intl.NumberFormatOptions,
+): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, ...options }).format(value);
+}
+
+export function formatPercent(
+  locale: Locale,
+  value: number,
+  options?: Intl.NumberFormatOptions,
+): string {
+  return new Intl.NumberFormat(locale, { style: 'percent', ...options }).format(value);
+}
+
 export function formatDate(
   locale: Locale,
   value: Date | number | string,

@@ -82,6 +82,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/docs/guides/state-threads', label: 'State & threads', labelKey: 'nav.items.stateThreads' },
       { href: '/docs/guides/vercel-ai-sdk', label: 'Vercel AI SDK', labelKey: 'nav.items.vercelAiSdk' },
       { href: '/docs/guides/accessibility-ai', label: 'Accessibility', labelKey: 'nav.items.accessibility' },
+      { href: '/docs/guides/localization', label: 'Localization' },
       { href: '/docs/guides/agent-integration', label: 'Agent integration', labelKey: 'nav.items.agentIntegration' },
       { href: '/docs/guides/ide-setup', label: 'IDE setup (Claude/Cursor)', labelKey: 'nav.items.ideSetup' },
       { href: '/docs/guides/testing', label: 'Testing', labelKey: 'nav.items.testing' },

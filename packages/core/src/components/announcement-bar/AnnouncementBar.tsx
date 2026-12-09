@@ -11,6 +11,10 @@ export type AnnouncementBarProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'c
   href?: string;
   /** Action text, shown when href is provided. */
   actionLabel?: string;
+  /** Accessible name for the region. Default "Announcement". */
+  label?: string;
+  /** Accessible name for the dismiss control. Default "Dismiss announcement". */
+  dismissLabel?: string;
   /** Show a close control. Default true. */
   dismissible?: boolean;
   /** Called after the user dismisses the bar. */
@@ -37,6 +41,8 @@ export const AnnouncementBar = React.forwardRef<HTMLDivElement, AnnouncementBarP
       message,
       href,
       actionLabel,
+      label = 'Announcement',
+      dismissLabel = 'Dismiss announcement',
       dismissible = true,
       onDismiss,
       tone = 'muted',
@@ -62,7 +68,7 @@ export const AnnouncementBar = React.forwardRef<HTMLDivElement, AnnouncementBarP
       <div
         ref={ref}
         role="region"
-        aria-label="Announcement"
+        aria-label={label}
         className={cn(
           'w-full border-b border-border/60',
           toneClasses[tone],
@@ -85,7 +91,7 @@ export const AnnouncementBar = React.forwardRef<HTMLDivElement, AnnouncementBarP
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Dismiss announcement"
+              aria-label={dismissLabel}
               className="shrink-0 rounded p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
             >
               <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

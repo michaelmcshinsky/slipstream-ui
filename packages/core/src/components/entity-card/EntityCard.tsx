@@ -137,7 +137,7 @@ export const EntityCard = React.forwardRef<HTMLElement, EntityCardProps>(functio
               View profile
             </Link>
           )}
-          {actions && <div className="ml-auto flex items-center gap-2">{actions}</div>}
+          {actions && <div className="ms-auto flex items-center gap-2">{actions}</div>}
         </CardFooter>
       )}
     </Card>

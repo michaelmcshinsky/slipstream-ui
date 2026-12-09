@@ -1,4 +1,12 @@
-export const SUPPORTED_LOCALES = ['en', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
+export const SUPPORTED_LOCALES = ['en', 'fr', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
+
+/**
+ * Locales offered by the bundled switcher. French ships a component-label
+ * catalog first; site-wide marketing copy is still English, so it is available
+ * to applications explicitly (e.g. `<I18nProvider locale="fr">`) without
+ * advertising a half-translated docs site.
+ */
+export const UI_LOCALES = ['en', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
@@ -6,6 +14,7 @@ export const DEFAULT_LOCALE: Locale = 'en';
 
 export const LOCALE_LABELS: Record<Locale, string> = {
   en: 'English',
+  fr: 'Français',
   ar: 'العربية',
   es: 'Español',
   ko: '한국어',
@@ -16,6 +25,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 
 export const DIRECTION: Record<Locale, 'ltr' | 'rtl'> = {
   en: 'ltr',
+  fr: 'ltr',
   ar: 'rtl',
   es: 'ltr',
   ko: 'ltr',

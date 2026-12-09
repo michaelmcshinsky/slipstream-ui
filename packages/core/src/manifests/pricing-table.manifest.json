@@ -26,6 +26,27 @@
       "description": "Accessible name for the billing toggle"
     },
     {
+      "name": "monthlyLabel",
+      "type": "string",
+      "defaultValue": "'Monthly'",
+      "required": false,
+      "description": "Visible label for the monthly billing option"
+    },
+    {
+      "name": "annualLabel",
+      "type": "string",
+      "defaultValue": "'Annual'",
+      "required": false,
+      "description": "Visible label for the annual billing option"
+    },
+    {
+      "name": "popularLabel",
+      "type": "string",
+      "defaultValue": "'Most popular'",
+      "required": false,
+      "description": "Default badge text for a highlighted tier when that tier has no highlightLabel"
+    },
+    {
       "name": "linkComponent",
       "type": "ElementType",
       "required": false,

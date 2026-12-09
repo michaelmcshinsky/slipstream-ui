@@ -117,7 +117,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(fu
           {visibleChips.map((option) => (
             <span
               key={option.value}
-              className="inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-muted/60 py-0.5 pl-2.5 pr-1 text-xs"
+              className="inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-muted/60 py-0.5 ps-2.5 pe-1 text-xs"
             >
               <span className="truncate">{option.label}</span>
               <button

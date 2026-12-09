@@ -21,6 +21,8 @@ export default function Page() {
         { name: 'message', type: 'ReactNode', defaultValue: 'required', description: 'Message shown in the bar.' },
         { name: 'href', type: 'string', description: 'Optional destination for the action.' },
         { name: 'actionLabel', type: 'string', description: 'Action text, shown when href is provided.' },
+        { name: 'label', type: 'string', defaultValue: "'Announcement'", description: 'Accessible name for the announcement region.' },
+        { name: 'dismissLabel', type: 'string', defaultValue: "'Dismiss announcement'", description: 'Accessible name for the dismiss control.' },
         { name: 'dismissible', type: 'boolean', defaultValue: 'true', description: 'Show a close control.' },
         { name: 'onDismiss', type: '() => void', description: 'Called after dismissal.' },
         { name: 'tone', type: "'muted' | 'brand' | 'inverse'", defaultValue: "'muted'", description: 'Surface treatment.' },

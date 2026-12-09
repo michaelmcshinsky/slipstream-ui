@@ -84,7 +84,7 @@ const RELEASES: {
     items: [
       'Validation benchmark: 100 cases across 7 defect classes and 4 conditions — published baseline of 65.7% structural recall, 100% precision and 0 false positives on valid cases',
       'Tailwind CSS v4 theme contract in @slipstream-ui/themes alongside v3.4, with a cross-platform compile fixture that verifies semantic utilities against real component sources',
-      '@slipstream-ui/i18n: typed catalogs (en/ar/es/ko/ja/ru/zh), RTL direction, plural selection and Intl formatters',
+      '@slipstream-ui/i18n: typed catalogs (en/fr/ar/es/ko/ja/ru/zh), RTL direction, plural selection and Intl formatters',
       'AI Chat Starter (apps/starters/ai-chat): streaming, reasoning, tool calls, human approvals, citations and local history over one SSE ChatEvent contract, with mock and OpenAI-compatible backends',
       'MCP depth: recommend_components turns a goal into a component set; validate_usage returns fix suggestions and validates whole trees',
       'Rich date selection: Calendar, DatePickerPopover, DateRangePicker and MonthSchedule<T> for events inside month grids',

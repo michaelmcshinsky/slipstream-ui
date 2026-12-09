@@ -49,6 +49,12 @@ export type PricingTableProps = React.HTMLAttributes<HTMLDivElement> &
     billing?: 'auto' | 'monthly' | 'annual';
     /** Accessible name for the billing toggle (default "Billing period"). */
     billingLabel?: string;
+    /** Monthly option label (default "Monthly"). */
+    monthlyLabel?: string;
+    /** Annual option label (default "Annual"). */
+    annualLabel?: string;
+    /** Default highlight badge text when a tier does not override it (default "Most popular"). */
+    popularLabel?: string;
   };
 
 const featureMarker = (
@@ -90,6 +96,9 @@ export function PricingTable({
   tiers,
   billing = 'auto',
   billingLabel = 'Billing period',
+  monthlyLabel = 'Monthly',
+  annualLabel = 'Annual',
+  popularLabel = 'Most popular',
   linkComponent,
   linkHrefProp = 'href',
   ...props
@@ -113,8 +122,8 @@ export function PricingTable({
           <SegmentedControl
             aria-label={billingLabel}
             options={[
-              { value: 'monthly', label: 'Monthly' },
-              { value: 'annual', label: 'Annual' },
+              { value: 'monthly', label: monthlyLabel },
+              { value: 'annual', label: annualLabel },
             ]}
             value={period}
             onValueChange={(value) => setPeriod(value as 'monthly' | 'annual')}
@@ -140,8 +149,8 @@ export function PricingTable({
               )}
             >
               {tier.highlight && (
-                <Badge variant="default" size="sm" className="absolute -top-2.5 left-1/2 -translate-x-1/2">
-                  {tier.highlightLabel ?? 'Most popular'}
+                <Badge variant="default" size="sm" className="absolute -top-2.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2">
+                  {tier.highlightLabel ?? popularLabel}
                 </Badge>
               )}
               <h3 className="text-base font-semibold">{tier.name}</h3>

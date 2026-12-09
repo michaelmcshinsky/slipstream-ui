@@ -36,8 +36,21 @@ export function interpolate(template: string, params: MessageParams = {}): strin
   });
 }
 
-export function translate(messages: unknown, key: MessageKey, params?: MessageParams): string {
-  const value = getMessage(messages, key);
+export function translate(
+  messages: unknown,
+  key: MessageKey,
+  params?: MessageParams,
+  fallback?: unknown,
+): string {
+  let value = getMessage(messages, key);
+  if (value === undefined && fallback) {
+    value = getMessage(fallback, key);
+    const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.NODE_ENV;
+    if (value !== undefined && nodeEnv !== 'production') {
+      // Helpful while a new locale is being filled in; never noisy in prod.
+      console.warn(`[i18n] Missing "${key}" in catalog; using the English fallback.`);
+    }
+  }
   return value === undefined ? key : interpolate(value, params);
 }
 

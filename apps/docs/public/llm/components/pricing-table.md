@@ -20,6 +20,9 @@ PricingTable renders conversion-focused tier cards: display-string prices (the c
 | tiers | `PricingTier[]` | — | yes | Tier definitions: name, description, monthlyPrice, annualPrice, priceSuffix, features, highlight, ctaHref, ctaLabel |
 | billing | `'auto' | 'monthly' | 'annual'` | `'auto'` | no | Billing period: auto shows the toggle when any tier has both prices; monthly/annual force a period and hide it |
 | billingLabel | `string` | `'Billing period'` | no | Accessible name for the billing toggle |
+| monthlyLabel | `string` | `'Monthly'` | no | Visible label for the monthly billing option |
+| annualLabel | `string` | `'Annual'` | no | Visible label for the annual billing option |
+| popularLabel | `string` | `'Most popular'` | no | Default badge text for a highlighted tier when that tier has no highlightLabel |
 | linkComponent | `ElementType` | — | no | Router link element for tier CTAs (Next Link, react-router Link) |
 | linkHrefProp | `'href' | 'to'` | `'href'` | no | Prop carrying the destination on linkComponent |
 | className | `string` | — | no | Additional CSS classes to apply |
