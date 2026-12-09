@@ -53,4 +53,4 @@ Canada, so French is a realistic requirement for public pages and member flows.
 
 Verified: typecheck 22/22, lint 12/12, tests 20/20 tasks, build 16/16,
 `validate:manifests`, `check:components`, `check:llm`, size audit, docs axe 102
-page runs, E2E 19 including French locale resolution. PR #TBD.
+page runs, E2E 19 including French locale resolution. PR #311.
