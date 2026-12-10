@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "saved-search-menu",
   "exportName": "SavedSearchMenu",
   "description": "Trigger and panel for applying or deleting a member's saved searches without leaving the page.",
@@ -110,5 +110,10 @@
       "example": "<><SavedSearchMenu ... /><FilterPanel ... /></>"
     }
   ],
-  "relatedComponents": ["Topbar", "FilterPanel", "MultiSelect", "Search"]
+  "relatedComponents": [
+    "Topbar",
+    "FilterPanel",
+    "MultiSelect",
+    "Search"
+  ]
 }

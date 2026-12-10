@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "user-menu",
   "exportName": "UserMenu",
   "description": "Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.",
@@ -87,7 +87,10 @@
       "required": false,
       "defaultValue": "href",
       "description": "Prop name used to pass the destination to linkComponent.",
-      "enum": ["href", "to"]
+      "enum": [
+        "href",
+        "to"
+      ]
     }
   ],
   "examples": [
@@ -143,5 +146,10 @@
       "example": "<Menu><MenuTrigger>Actions</MenuTrigger><MenuContent>...</MenuContent></Menu>"
     }
   ],
-  "relatedComponents": ["Topbar", "Menu", "Avatar", "AppShell"]
+  "relatedComponents": [
+    "Topbar",
+    "Menu",
+    "Avatar",
+    "AppShell"
+  ]
 }

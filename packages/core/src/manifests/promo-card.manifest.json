@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "promo-card",
   "exportName": "PromoCard",
   "description": "Compact promotional panel with eyebrow, copy and action slot for hub sidebars and inline promos.",
@@ -39,7 +39,12 @@
       "type": "'default' | 'muted' | 'brand' | 'inverse'",
       "required": false,
       "defaultValue": "default",
-      "enum": ["default", "muted", "brand", "inverse"],
+      "enum": [
+        "default",
+        "muted",
+        "brand",
+        "inverse"
+      ],
       "description": "Surface treatment. 'brand' uses the primary tint; 'inverse' is for dark sections."
     }
   ],
