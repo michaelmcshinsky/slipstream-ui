@@ -76,6 +76,9 @@ const ROUTES = [
 
 const SCHEMES = ['light', 'dark'] as const;
 
+/** Representative pages audited again with the French locale cookie. */
+const LOCALE_ROUTES = ['/', '/accessibility', '/accessibility/conformance', '/docs/versioning'];
+
 type AxeNode = { target: string[]; html: string; failureSummary?: string };
 type AxeViolation = { id: string; impact: string | null; help: string; nodes: AxeNode[] };
 
@@ -112,32 +115,46 @@ async function main(): Promise<void> {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const page = await browser.newPage();
   let total = 0;
+  let runs = 0;
 
-  for (const scheme of SCHEMES) {
-    await page.emulateMedia({ colorScheme: scheme });
-    for (const route of ROUTES) {
-      const label = `${route} (${scheme})`;
-      const violations = await auditPage(page, route);
-      total += violations.length;
-      if (violations.length === 0) {
-        console.log(`PASS ${label}`);
-        continue;
-      }
-      console.log(`FAIL ${label}`);
-      for (const violation of violations) {
-        console.log(
-          `  [${violation.impact ?? 'unknown'}] ${violation.id}: ${violation.help} (${violation.nodes.length})`
-        );
-        for (const node of violation.nodes.slice(0, 3)) {
-          console.log(`    ${node.target.join(' ')}`);
-          if (node.failureSummary) console.log(`    ${node.failureSummary.split('\n').join(' | ')}`);
-        }
+  function report(label: string, violations: AxeViolation[]) {
+    total += violations.length;
+    runs += 1;
+    if (violations.length === 0) {
+      console.log(`PASS ${label}`);
+      return;
+    }
+    console.log(`FAIL ${label}`);
+    for (const violation of violations) {
+      console.log(
+        `  [${violation.impact ?? 'unknown'}] ${violation.id}: ${violation.help} (${violation.nodes.length})`
+      );
+      for (const node of violation.nodes.slice(0, 3)) {
+        console.log(`    ${node.target.join(' ')}`);
+        if (node.failureSummary) console.log(`    ${node.failureSummary.split('\n').join(' | ')}`);
       }
     }
   }
 
+  for (const scheme of SCHEMES) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const route of ROUTES) {
+      report(`${route} (${scheme})`, await auditPage(page, route));
+    }
+  }
+
+  // French is a first-class switcher locale: audit representative pages with
+  // the locale cookie so translated labels and copy get the same rules.
+  await page.context().addCookies([{ name: 'slipstream-locale', value: 'fr', url: BASE }]);
+  for (const scheme of SCHEMES) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const route of LOCALE_ROUTES) {
+      report(`${route} (fr, ${scheme})`, await auditPage(page, route));
+    }
+  }
+
   await browser.close();
-  console.log(`\n${ROUTES.length * SCHEMES.length} page runs, ${total} violation group(s).`);
+  console.log(`\n${runs} page runs, ${total} violation group(s).`);
   process.exit(total > 0 ? 1 : 0);
 }
 

@@ -346,6 +346,11 @@ test.describe('localization', () => {
     await page.evaluate(() => {
       document.cookie = 'slipstream-locale=fr; path=/';
     });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Attrape les props hallucinées');
+    await expect(page.getByRole('combobox', { name: 'Langue' })).toContainText('Français');
+
     await page.goto('/docs/guides/localization');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.getByRole('heading', { name: 'Localization', level: 1 })).toBeVisible();
