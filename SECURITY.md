@@ -4,7 +4,11 @@
 
 Security fixes are applied to the latest published minor of each package
 (`@slipstream-ui/{core,ai,themes,cli,registry,mcp-server}`) on the default branch.
-Older minors are not patched; upgrade to the latest release.
+Older minors are not patched; upgrade to the latest release. After a major
+release, the previous major receives security fixes for six months.
+
+The full support window, deprecation policy and semver contract live in the
+[versioning and support policy](https://slipstreamui.com/docs/versioning).
 
 ## Reporting a vulnerability
 
@@ -13,8 +17,17 @@ Please report security vulnerabilities privately via GitHub Security Advisories
 
 Do **not** open a public issue for security reports.
 
-You can expect an acknowledgement within 72 hours and an initial assessment within
-two weeks. Fixes for confirmed vulnerabilities are released as soon as practical.
+Response targets:
+
+| Step | Target |
+| --- | --- |
+| Acknowledgement | Within 72 hours |
+| Initial assessment | Within 14 days |
+| Critical fix released | Within 7 days of confirmation |
+| High fix released | Within 30 days |
+| Moderate / low | Next scheduled minor, or within 90 days |
+
+Fixes for confirmed vulnerabilities are released as soon as practical.
 
 ## Open advisories
 

@@ -80,7 +80,7 @@ jobs:
         run: pnpm build
 
       - name: Install Playwright browser
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
 
       # Baselines were generated on Windows; regenerate them on the runner image
       # with `pnpm test:visual:update` before making this blocking.
@@ -119,6 +119,9 @@ jobs:
       - name: E2E journeys
         run: pnpm test:e2e
 
+      - name: Cross-browser support matrix
+        run: pnpm test:browsers
+
       - name: Docs route smoke test
         run: pnpm --filter slipstream-ui-docs exec tsx scripts/smoke-routes.ts http://localhost:3114
 
@@ -154,7 +157,7 @@ jobs:
         run: pnpm generate:article-content && pnpm generate:a11y-scorecard && pnpm generate:registry-manifests
 
       - name: Check generated files are committed
-        run: git diff --exit-code -- README.md llms.txt release.json apps/docs/lib/component-count.ts apps/docs/public/llms.txt apps/docs/public/llms-full.txt apps/docs/public/llm apps/docs/public/registry apps/docs/lib/article-content.generated.ts apps/docs/lib/a11y-scorecard.generated.ts apps/docs/lib/registry-manifests.generated.ts apps/docs/lib/runtime-compatibility.generated.ts apps/docs/lib/storybook-stories.generated.ts
+        run: git diff --exit-code -- README.md llms.txt release.json apps/docs/lib/component-count.ts apps/docs/public/llms.txt apps/docs/public/llms-full.txt apps/docs/public/llm apps/docs/public/registry apps/docs/lib/article-content.generated.ts apps/docs/lib/a11y-scorecard.generated.ts apps/docs/lib/registry-manifests.generated.ts apps/docs/lib/runtime-compatibility.generated.ts apps/docs/lib/browser-support.generated.ts apps/docs/lib/storybook-stories.generated.ts
 
       - name: Check LLM documentation surfaces
         run: pnpm check:llm

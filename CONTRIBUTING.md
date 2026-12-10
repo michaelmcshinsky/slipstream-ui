@@ -66,6 +66,10 @@ docker run --rm -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.65.2-no
   bash -lc "mkdir -p /mnt/host/d/Projects && ln -sfn /work /mnt/host/d/Projects/slipstream-ui && node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts --update-snapshots"
 ```
 
+### Browser support matrix
+
+`pnpm generate:browsers` writes the exact engine versions from Playwright's manifest into `apps/docs/lib/browser-support.generated.ts`. Run it after a Playwright bump, then `pnpm test:browsers` against a built docs server (:3114). The matrix page and its test fail when the committed versions drift from the installed Playwright build.
+
 ## Accessibility
 
 Every interactive component must be keyboard operable, expose correct roles/aria, show a focus ring, respect `prefers-reduced-motion`, and pass jest-axe. Accessibility regressions are treated as bugs.

@@ -7,7 +7,7 @@
     "dev": "next dev",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "tsx ../../scripts/generate-stories.ts && storybook build -o storybook-static",
-    "build": "tsx ../../scripts/generate-registry.ts && tsx ../../scripts/generate-llm-docs.ts && tsx ../../scripts/generate-article-content.ts && tsx ../../scripts/generate-a11y-scorecard.ts && tsx ../../scripts/generate-registry-manifests.ts && tsx ../../scripts/generate-runtime-compatibility.ts && pnpm run build:storybook && node ../../scripts/copy-storybook.mjs && next build",
+    "build": "tsx ../../scripts/generate-registry.ts && tsx ../../scripts/generate-llm-docs.ts && tsx ../../scripts/generate-article-content.ts && tsx ../../scripts/generate-a11y-scorecard.ts && tsx ../../scripts/generate-registry-manifests.ts && tsx ../../scripts/generate-runtime-compatibility.ts && tsx ../../scripts/generate-browser-support.ts && pnpm run build:storybook && node ../../scripts/copy-storybook.mjs && next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && tsx ../../scripts/submit-indexnow.ts --soft",

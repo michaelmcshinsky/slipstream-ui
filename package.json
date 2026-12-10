@@ -49,12 +49,14 @@
     "test:storybook": "playwright test --config playwright.storybook.config.ts",
     "test:storybook:update": "playwright test --config playwright.storybook.config.ts --update-snapshots",
     "test:e2e": "playwright test --config playwright.e2e.config.ts",
+    "test:browsers": "playwright test --config playwright.browsers.config.ts",
     "test:e2e:report": "playwright show-report",
     "generate:article-content": "tsx scripts/generate-article-content.ts",
     "generate:a11y-scorecard": "tsx scripts/generate-a11y-scorecard.ts",
     "generate:registry-manifests": "tsx scripts/generate-registry-manifests.ts",
     "generate:compatibility": "tsx scripts/generate-runtime-compatibility.ts",
     "generate:stories": "tsx scripts/generate-stories.ts",
+    "generate:browsers": "tsx scripts/generate-browser-support.ts",
     "audit:stories": "tsx scripts/audit-storybook.mts"
   },
   "devDependencies": {

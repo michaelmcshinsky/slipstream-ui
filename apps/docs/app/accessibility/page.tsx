@@ -32,11 +32,25 @@ export default async function AccessibilityPage() {
       />
       <MarketingPage title={copy.title} description={copy.description} updated={copy.updated}>
         <MarketingSections sections={copy.sections} vars={marketingVars()} />
-        <p className="text-sm">
-          <Link href="/accessibility/scorecard" className="font-medium text-primary hover:underline">
-            Per-component accessibility scorecard →
-          </Link>
-        </p>
+        <div className="mt-6 space-y-2 text-sm">
+          <p>
+            <Link href="/accessibility/conformance" className="font-medium text-primary hover:underline">
+              Accessibility Conformance Report (ACR, WCAG 2.2 AA)
+            </Link>{' '}
+            — every success criterion with its conformance level and evidence.
+          </p>
+          <p>
+            <Link href="/accessibility/browser-support" className="font-medium text-primary hover:underline">
+              Browser support matrix
+            </Link>{' '}
+            — exact tested engine versions and test dates.
+          </p>
+          <p>
+            <Link href="/accessibility/scorecard" className="font-medium text-primary hover:underline">
+              Per-component accessibility scorecard →
+            </Link>
+          </p>
+        </div>
       </MarketingPage>
     </>
   );
