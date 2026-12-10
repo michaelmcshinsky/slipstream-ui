@@ -51,7 +51,12 @@ const missing = [];
 
 for (const pkg of packages) {
   const manifestDir = path.join(pkg.dir, 'src', 'manifests');
-  for (const file of fs.readdirSync(manifestDir).filter((name) => name.endsWith('.json'))) {
+  // Sort: directory order is filesystem-dependent, and the committed id map
+  // is diff-checked in CI, so generation must be byte-stable across OSes.
+  for (const file of fs
+    .readdirSync(manifestDir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()) {
     const manifest = JSON.parse(fs.readFileSync(path.join(manifestDir, file), 'utf8'));
     const id = manifest.id;
     const demoId = id === 'source' ? 'sources' : id;
