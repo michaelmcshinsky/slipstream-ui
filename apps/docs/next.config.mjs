@@ -56,6 +56,16 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];
 
+/**
+ * Storybook renders each story inside `iframe.html` on the same origin, so the
+ * catalog needs same-origin framing. The global policy below denies framing
+ * outright; this variant only relaxes that one directive.
+ */
+const storybookContentSecurityPolicy = contentSecurityPolicy.replace(
+  "frame-ancestors 'none'",
+  "frame-ancestors 'self'",
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -71,6 +81,15 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      // Applied after the global rule so it wins for the catalog: allow the
+      // manager to frame story iframes from this origin.
+      {
+        source: '/storybook/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: storybookContentSecurityPolicy },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
       },
     ];
   },
@@ -101,6 +120,11 @@ const nextConfig = {
       },
       // Old/alternate changelog URL - keep external links from 404ing.
       { source: '/docs/changelog', destination: '/changelog', permanent: true },
+      // The static Storybook build ships in public/storybook. Its HTML uses
+      // relative asset URLs, so it must be served from inside that folder: send
+      // the catalog entry point (and `?path=/story/...` deep links) to
+      // index.html rather than rewriting the URL, which would break assets.
+      { source: '/storybook', destination: '/storybook/index.html', permanent: false },
     ];
   },
 };

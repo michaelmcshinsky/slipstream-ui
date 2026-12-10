@@ -5,6 +5,7 @@ import { CopyForAi } from './copy-for-ai';
 import { JsonLd } from './site/json-ld';
 import { techArticleSchema } from '@/lib/structured-data';
 import { getNeighbors, navItemLabel, FLAT_NAV } from '@/lib/nav';
+import { storybookHrefForManifest } from '@/lib/storybook-stories';
 import { getServerI18n } from '@/lib/i18n-server';
 import type { RegistryManifestSlice } from '@/lib/registry-manifests.generated';
 
@@ -81,6 +82,7 @@ export async function ComponentPage({
   const related = (manifest?.relatedComponents ?? []).filter((name) =>
     COMPONENT_HREFS.has(`/docs/components/${toComponentId(name)}`)
   );
+  const storybookUrl = storybookHrefForManifest(manifestId ?? id);
 
   return (
     <article>
@@ -99,6 +101,16 @@ export async function ComponentPage({
         {/* Two agent hand-offs: the canonical markdown page, and a compact
             instruction copied from the same registry payload validate_usage reads. */}
         <div className="flex flex-wrap items-start gap-2">
+          {storybookUrl && (
+            <a
+              href={storybookUrl}
+              className="mt-1.5 inline-flex h-7 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              title={`Open ${title} in the Storybook catalog`}
+            >
+              Storybook
+              <span className="sr-only"> (opens the visual catalog)</span>
+            </a>
+          )}
           <CopyForAi componentId={manifestId ?? id} />
           <a
             href={`/llm/components/${manifestId ?? id}.md`}
