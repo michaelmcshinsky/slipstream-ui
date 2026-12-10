@@ -163,6 +163,18 @@ test.describe('command palette', () => {
 });
 
 test.describe('accessibility evidence', () => {
+  // The consent banner is fixed to the bottom and can cover the statement's
+  // footer links; record a decision up front so these navigation tests are
+  // not racing the banner.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'slipstream-consent',
+        JSON.stringify({ p: { analytics: false }, at: Date.now() })
+      );
+    });
+  });
+
   test('links from the statement and renders the per-component scorecard', async ({ page }) => {
     await page.goto('/accessibility');
     await page.getByRole('link', { name: /Per-component accessibility scorecard/ }).click();
@@ -173,6 +185,32 @@ test.describe('accessibility evidence', () => {
     await expect(page.getByText('Components', { exact: true }).first()).toBeVisible();
     await expect(page.getByRole('row', { name: /Button/ }).first()).toContainText('Yes');
     await expect(page.getByRole('table')).toContainText('Manifest');
+  });
+
+  test('publishes the ACR with evidence and the browser matrix with versions', async ({ page }) => {
+    await page.goto('/accessibility');
+    await page.getByRole('link', { name: /Accessibility Conformance Report/ }).click();
+    await expect(page).toHaveURL(/\/accessibility\/conformance$/);
+    await expect(
+      page.getByRole('heading', { name: 'Accessibility Conformance Report', level: 1 })
+    ).toBeVisible();
+    // Every Level A/AA criterion is listed with a conformance level.
+    await expect(page.getByText('1.4.3', { exact: true })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Contrast \(Minimum\)/ })).toContainText('Supports');
+    await expect(page.getByRole('row', { name: /Non-text Contrast/ })).toContainText(
+      'Partially Supports'
+    );
+    await expect(page.getByText('55', { exact: true }).first()).toBeVisible();
+
+    await page.goto('/accessibility/browser-support');
+    await expect(
+      page.getByRole('heading', { name: 'Browser support matrix', level: 1 })
+    ).toBeVisible();
+    const rows = page.getByRole('row');
+    await expect(rows.filter({ hasText: 'Firefox (desktop)' })).toContainText('Tested');
+    await expect(rows.filter({ hasText: 'Internet Explorer 11' })).toContainText('Not supported');
+    // The matrix quotes a concrete engine build, not a browser name alone.
+    await expect(rows.filter({ hasText: 'Chrome (desktop)' })).toContainText(/\d+\.\d+/);
   });
 });
 

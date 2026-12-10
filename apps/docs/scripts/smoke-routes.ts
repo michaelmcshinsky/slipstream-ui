@@ -40,6 +40,8 @@ const EXTRA_ROUTES = [
   '/articles/dancepath-production-case-study',
   '/accessibility',
   '/accessibility/scorecard',
+  '/accessibility/conformance',
+  '/accessibility/browser-support',
   '/changelog',
   '/privacy',
   '/terms',

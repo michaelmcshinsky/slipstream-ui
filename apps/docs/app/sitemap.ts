@@ -21,6 +21,8 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'daily' 
   { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/accessibility', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/accessibility/scorecard', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/accessibility/conformance', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/accessibility/browser-support', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
