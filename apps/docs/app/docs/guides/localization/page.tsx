@@ -25,8 +25,10 @@ export default function LocalizationGuide() {
       <section className="space-y-3">
         <h2 className="text-2xl font-semibold">Add a locale</h2>
         <p className="text-muted-foreground">
-          Wrap the app in <code>I18nProvider</code>. French is supported out of the box alongside
-          English, Arabic, Spanish, Korean, Japanese, Russian and Chinese; Arabic selects RTL.
+          Wrap the app in <code>I18nProvider</code>. All eight locales (English, French, Arabic,
+          Spanish, Korean, Japanese, Russian and Chinese) ship a complete message catalog and
+          marketing copy; Arabic selects RTL. Documentation bodies fall back to English behind the
+          translation notice until they are translated.
         </p>
         <CodeBlock
           language="tsx"
