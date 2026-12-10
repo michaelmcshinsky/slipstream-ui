@@ -189,7 +189,8 @@ test.describe('accessibility evidence', () => {
 
   test('publishes the ACR with evidence and the browser matrix with versions', async ({ page }) => {
     await page.goto('/accessibility');
-    await page.getByRole('link', { name: /Accessibility Conformance Report/ }).click();
+    // The statement copy and the page footer both link the ACR.
+    await page.getByRole('link', { name: /Accessibility Conformance Report/ }).first().click();
     await expect(page).toHaveURL(/\/accessibility\/conformance$/);
     await expect(
       page.getByRole('heading', { name: 'Accessibility Conformance Report', level: 1 })
