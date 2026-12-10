@@ -53,6 +53,7 @@ pnpm workspace + Turborepo monorepo:
 | `packages/themes` | `@slipstream-ui/themes` | `createTheme()` + default/dark/violet/zinc presets and the CSS-variable contract |
 | `packages/cli` | `@slipstream-ui/cli` | `init` / `add` / `list` / `diff` |
 | `packages/registry` | `@slipstream-ui/registry` | Shared manifest-registry resolution for the CLI and MCP server |
+| `packages/i18n` | `@slipstream-ui/i18n` | Locale provider, message catalogs, Intl formatters and RTL support |
 | `packages/templates` | `@slipstream-ui/templates` | Typed page templates + CMS adapters (Sanity, Contentful, Storyblok, Payload, WordPress REST) |
 | `packages/mcp-server` | `@slipstream-ui/mcp-server` | MCP server exposing six tools to AI clients |
 | `apps/docs` | — | Next.js 16 App Router documentation + marketing site (built with this library) |
@@ -114,7 +115,7 @@ export function ChatApp() {
 
 ## Documentation site
 
-`apps/docs` is a Next.js 16 App Router site: marketing pages, 80 component pages with live demos, nine guides, templates, the interactive MCP playground, and the canonical agent surfaces. It also ships the operational pieces:
+`apps/docs` is a Next.js 16 App Router site: marketing pages, a page per component with a live demo, nine guides, templates, the interactive MCP playground, and the canonical agent surfaces. It also ships the operational pieces:
 
 - Metadata per route (title/description, canonical, OG/Twitter cards, 1200×630 image), favicon set + web manifest
 - `robots.txt` + dynamic `sitemap.xml`
@@ -173,7 +174,7 @@ pnpm version-packages     # bump versions + changelogs (needs GITHUB_TOKEN)
 git push                  # CI publishes all unpublished versions with provenance
 ```
 
-Published packages: `@slipstream-ui/{core,ai,themes,cli,registry,mcp-server,templates}`.
+Published packages: `@slipstream-ui/{core,ai,themes,i18n,cli,registry,mcp-server,templates}`.
 
 ## Adoption
 

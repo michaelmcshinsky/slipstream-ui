@@ -44,6 +44,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - @slipstream-ui/mcp-server - MCP server for AI agents
 - @slipstream-ui/cli - CLI tool for installation and management
 - @slipstream-ui/i18n - Locale provider, message catalogs and RTL support
+- @slipstream-ui/templates - Typed page templates, validateTemplateContent, route builders and CMS adapters (WordPress REST, Sanity, Contentful, Storyblok, Payload)
 
 <!-- generated:articles:start -->
 ## Articles
@@ -304,6 +305,9 @@ Add it to an MCP client:
 
 ## Documentation
 Full documentation at https://slipstreamui.com/docs
+- Accessibility Conformance Report (VPAT 2.5, WCAG 2.2 AA): https://slipstreamui.com/accessibility/conformance
+- Browser support matrix: https://slipstreamui.com/accessibility/browser-support
+- Versioning and support policy: https://slipstreamui.com/docs/versioning
 
 ## For AI Agents
 When generating UI code:
