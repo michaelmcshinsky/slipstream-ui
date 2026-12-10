@@ -391,7 +391,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
     title: 'Accessibility statement',
     description:
       'Slipstream UI targets WCAG 2.2 Level AA for both the component library and this documentation site.',
-    updated: 'November 2026',
+    updated: 'December 2026',
     sections: [
       {
         heading: 'Conformance target',
@@ -437,7 +437,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
           },
           {
             type: 'p',
-            text: 'Routes covered: home, docs index, installation, representative component pages, MCP, templates, changelog, about, this page, contact, and the legal pages. Each route is audited in **both light and dark mode**. On November 4, 2026 the suite passed all 13 routes in both schemes (26 page runs, 0 violations), and Lighthouse reported Accessibility 100 on the sampled routes.',
+            text: 'Routes covered: home, docs index, installation, representative component pages, MCP, templates, changelog, about, this page, contact, the conformance report, the browser matrix, versioning, and the legal pages. Each route is audited in **both light and dark mode**, plus a French sample for translated chrome. Evidence, including the latest run and any violations, is published in the [Accessibility Conformance Report](/accessibility/conformance). Lighthouse reported Accessibility 100 on the sampled routes in November 2026.',
           },
           {
             type: 'p',

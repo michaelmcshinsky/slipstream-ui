@@ -474,15 +474,15 @@ export const ACR_SUMMARY = {
 
 export const ACR_META = {
   standard: 'WCAG 2.2 Level AA (VPAT 2.5, WCAG edition)',
-  reportDate: '2026-12-09',
-  lastReviewed: '2026-12-09',
-  nextReview: '2027-06-09',
+  reportDate: '2026-12-10',
+  lastReviewed: '2026-12-10',
+  nextReview: '2027-06-10',
   owner: 'Michael McShinsky, maintainer',
   contact: '/contact',
   feedback: 'https://github.com/michaelmcshinsky/slipstream-ui/issues',
   methods: [
     'axe-core 4.14 over 224 Storybook stories (WCAG 2.2 A/AA tags) on every pull request, report committed at reports/storybook-a11y.md',
-    'axe-core over 102 docs page runs in light and dark mode on every pull request',
+    'axe-core over every docs and marketing route in light and dark mode, plus a French sample, on every pull request',
     'jest-axe assertions and interaction tests in every component suite',
     'Code review against the component manifests, which document accessibility requirements per component',
     'Keyboard-only walkthroughs of the docs site and each interactive component',
