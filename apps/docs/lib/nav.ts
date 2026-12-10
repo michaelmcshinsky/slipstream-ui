@@ -53,6 +53,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/docs/installation', label: 'Installation', labelKey: 'nav.items.installation' },
       { href: '/docs/tailwind-v4', label: 'Tailwind v4', labelKey: 'nav.items.tailwindV4' },
       { href: '/docs/compatibility', label: 'Compatibility', labelKey: 'nav.items.compatibility' },
+      { href: '/docs/versioning', label: 'Versioning & support' },
       { href: '/docs/theming', label: 'Theming', labelKey: 'nav.items.theming' },
       { href: '/docs/roadmap', label: 'Roadmap', labelKey: 'nav.items.roadmap' },
     ],

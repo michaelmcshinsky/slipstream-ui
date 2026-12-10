@@ -67,6 +67,8 @@ const ROUTES = [
   '/about',
   '/accessibility',
   '/accessibility/scorecard',
+  '/accessibility/conformance',
+  '/accessibility/browser-support',
   '/contact',
   '/privacy',
   '/terms',

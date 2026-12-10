@@ -123,6 +123,13 @@ export function ChatApp() {
 - Structured data (Organization, WebSite, SoftwareApplication, BreadcrumbList) and hardened response headers (CSP in report-only, frame-ancestors, HSTS, Permissions-Policy); report vulnerabilities via `/.well-known/security.txt`
 - Contact details live in `apps/docs/lib/site.ts`
 
+## Accessibility, browser support and stability
+
+Procurement-facing documents, published on the docs site:
+
+- [Accessibility Conformance Report (VPAT 2.5, WCAG 2.2 AA)](https://slipstreamui.com/accessibility/conformance) - every Level A and AA criterion with a conformance level, remarks and evidence links
+- [Browser support matrix](https://slipstreamui.com/accessibility/browser-support) - tested engine versions and dates, plus expected and unsupported browsers
+- [Versioning and support policy](https://slipstreamui.com/docs/versioning) - 1.0 API freeze, what can break in a minor vs major, deprecation and codemod policy, support window and security response targets
 ## Development
 
 ```bash
