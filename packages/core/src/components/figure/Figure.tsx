@@ -27,7 +27,7 @@ const Figure = React.forwardRef<HTMLElement, FigureProps>(
           )}
         >
           {caption}
-          {credit && <span className="mt-0.5 block text-muted-foreground/80">{credit}</span>}
+          {credit && <span className="mt-0.5 block text-muted-foreground">{credit}</span>}
         </figcaption>
       )}
     </figure>

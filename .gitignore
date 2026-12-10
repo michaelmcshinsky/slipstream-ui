@@ -10,6 +10,7 @@ coverage
 # Generated reports (see pnpm report:manifests)
 reports/*
 !reports/dark-mode-audit.md
+!reports/storybook-a11y.md
 benchmarks/results/
 
 # Databases (generated locally by prisma db push / seed)
@@ -23,6 +24,10 @@ benchmarks/results/
 
 # Next.js
 .next/
+apps/docs/storybook-static/
+apps/docs/public/storybook/
+apps/docs/storybook/generated/
+apps/docs/storybook/stories.generated.json
 out/
 build
 dist

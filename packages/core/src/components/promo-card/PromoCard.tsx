@@ -24,14 +24,14 @@ const toneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {
 const contentToneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {
   default: 'text-muted-foreground',
   muted: 'text-muted-foreground',
-  brand: 'text-primary-foreground/80',
+  brand: 'text-primary-foreground',
   inverse: 'text-background/70',
 };
 
 const eyebrowToneClasses: Record<NonNullable<PromoCardProps['tone']>, string> = {
   default: 'text-primary-ink',
   muted: 'text-primary-ink',
-  brand: 'text-primary-foreground/80',
+  brand: 'text-primary-foreground',
   inverse: 'text-background/70',
 };
 

@@ -37,6 +37,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     content: `page template ${template} typed content sample copy-paste required optional sections`,
     group: 'AI-First',
   })),
+  { title: 'Storybook', href: '/storybook', content: 'storybook catalog components stories visual review design qa axe a11y', group: 'AI-First', aliases: ['component catalog', 'story explorer'] },
   { title: 'Localization', href: '/docs/guides/localization', content: 'localization i18n french fr locale language rtl arabic labels currency percent date formatting intl', group: 'Guides', aliases: ['french', 'rtl', 'translate components'] },
   { title: 'MCP Server', href: '/docs/mcp', content: 'model context protocol claude cursor tools recommend_components list_components get_manifest validate_usage search_components', group: 'AI-First', aliases: ['mcp server setup', 'claude code mcp', 'cursor mcp', 'connect my agent'] },
   ...['Button', 'Input', 'Badge', 'Avatar', 'Spinner'].map((name) => ({

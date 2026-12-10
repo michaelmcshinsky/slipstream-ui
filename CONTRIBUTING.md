@@ -39,6 +39,33 @@ Component documentation uses a two-file split in `apps/docs/app/docs/components/
 
 Keep the wrapper's title/description in sync with the component's `COMPONENT_MANIFEST`. When the manifest id differs from the route id, pass `manifestId` to `ComponentPage` so registry/CLI/llm links stay correct.
 
+## Storybook catalog
+
+The public catalog is generated from the manifests, so a new manifest gets a story without a hand-written file:
+
+```bash
+pnpm generate:stories                      # writes apps/docs/storybook/generated
+pnpm --filter slipstream-ui-docs storybook # dev server on :6006
+pnpm --filter slipstream-ui-docs build:storybook
+pnpm audit:stories                         # axe over every story -> reports/storybook-a11y.md
+pnpm test:storybook                        # visual snapshots (light, dark, inverse)
+```
+
+Overlays and forms additionally get `Rtl` and `ReducedMotion` stories; use the Surface/Direction/Motion toolbar in the manager to review the same story on every combination. The docs build copies the static output into `apps/docs/public/storybook`, so the catalog ships at `/storybook` and each component page links to its story.
+
+Snapshots are per platform. Windows baselines are produced by `pnpm test:storybook:update`; Linux baselines (the ones CI compares against) are produced in the pinned Playwright image so fonts and rendering match the runner. CI runs the Linux comparison inside that same image.
+
+```bash
+# POSIX (CI, macOS with Docker): mount at an identical path.
+docker run --rm -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.65.2-noble \
+  node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts --update-snapshots
+
+# Docker Desktop on Windows: pnpm symlinks are absolute host paths, so alias the
+# mounted copy inside the container first (adjust the drive/path).
+docker run --rm -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.65.2-noble \
+  bash -lc "mkdir -p /mnt/host/d/Projects && ln -sfn /work /mnt/host/d/Projects/slipstream-ui && node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts --update-snapshots"
+```
+
 ## Accessibility
 
 Every interactive component must be keyboard operable, expose correct roles/aria, show a focus ring, respect `prefers-reduced-motion`, and pass jest-axe. Accessibility regressions are treated as bugs.

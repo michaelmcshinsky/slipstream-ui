@@ -64,7 +64,7 @@ const ListItem = React.forwardRef<HTMLLIElement, ListItemProps>(
       'flex w-full items-center gap-3 text-left text-sm',
       selected && 'bg-accent text-accent-foreground',
       onClick && !disabled && 'hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      disabled && 'opacity-50',
+      disabled && 'cursor-not-allowed text-muted-foreground',
       className
     );
 
