@@ -1,5 +1,11 @@
 # @slipstream-ui/i18n
 
+## 0.6.0
+
+### Minor Changes
+
+- [#311](https://github.com/michaelmcshinsky/slipstream-ui/pull/311) [`7fa1c18`](https://github.com/michaelmcshinsky/slipstream-ui/commit/7fa1c185468229961b70c19cf204b192d7c95d77) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Localize the marketing, filter, marketplace and form surfaces. Core adds label overrides for the remaining hardcoded strings (`AnnouncementBar` region/dismiss labels and `PricingTable` monthly/annual/popular labels) and switches the new surfaces from physical to logical spacing/alignment utilities for RTL. I18n adds a French catalog with a `components.*` namespace, `formatCurrency`/`formatPercent`, English fallback with a development warning, and locale resolution for `fr`.
+
 ## 0.5.0
 
 ### Minor Changes

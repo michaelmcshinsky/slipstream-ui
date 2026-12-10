@@ -6,7 +6,7 @@ Horizontal application bar with leading control, breadcrumbs, search, actions an
 > Import: `import { Topbar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/topbar
 > Registry: https://slipstreamui.com/registry/topbar.json
-> Tier: organism · Package: @slipstream-ui/core@0.19.0
+> Tier: organism · Package: @slipstream-ui/core@0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

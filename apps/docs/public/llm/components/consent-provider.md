@@ -6,7 +6,7 @@ React context provider that shares a single useConsent decision across the tree 
 > Import: `import { ConsentProvider } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-provider
 > Registry: https://slipstreamui.com/registry/consent-provider.json
-> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

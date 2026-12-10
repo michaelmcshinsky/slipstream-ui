@@ -4,7 +4,7 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "related-posts",
   "exportName": "RelatedPosts",
   "description": "Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.",
@@ -28,7 +28,10 @@
       "type": "2 | 3",
       "required": false,
       "defaultValue": "2",
-      "enum": ["2", "3"],
+      "enum": [
+        "2",
+        "3"
+      ],
       "description": "Heading level for the section title."
     },
     {
@@ -97,5 +100,11 @@
       "example": "<><AuthorCard ... /><ShareBar ... /><RelatedPosts ... /></>"
     }
   ],
-  "relatedComponents": ["ArticleCard", "FeaturedPost", "Grid", "Section", "EmptyState"]
+  "relatedComponents": [
+    "ArticleCard",
+    "FeaturedPost",
+    "Grid",
+    "Section",
+    "EmptyState"
+  ]
 }

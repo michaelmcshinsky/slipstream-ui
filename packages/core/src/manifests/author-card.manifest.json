@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "author-card",
   "exportName": "AuthorCard",
   "description": "Author byline card with avatar, role, bio and social links for article pages.",
@@ -65,14 +65,20 @@
       "required": false,
       "defaultValue": "href",
       "description": "Prop name used to pass the destination to linkComponent.",
-      "enum": ["href", "to"]
+      "enum": [
+        "href",
+        "to"
+      ]
     },
     {
       "name": "variant",
       "type": "'card' | 'plain'",
       "required": false,
       "defaultValue": "card",
-      "enum": ["card", "plain"],
+      "enum": [
+        "card",
+        "plain"
+      ],
       "description": "Card surface or plain row for inline bylines."
     }
   ],
