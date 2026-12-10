@@ -95,7 +95,14 @@ jobs:
         run: pnpm audit:stories
 
       - name: Storybook visual regression
-        run: pnpm test:storybook
+        run: |
+          # Compare inside the image the Linux baselines were generated in:
+          # story layout depends on installed fonts, and the runner image does
+          # not match mcr.microsoft.com/playwright.
+          docker run --rm -e CI=1 \
+            -v "$PWD:$PWD" -w "$PWD" \
+            mcr.microsoft.com/playwright:v1.65.2-noble \
+            node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts
 
       - name: Start docs server
         run: |
