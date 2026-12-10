@@ -1,7 +1,7 @@
 {
   "name": "slipstream-ui",
   "version": "0.20.0",
-  "releaseDate": "2026-12-08",
+  "releaseDate": "2026-12-10",
   "schemaVersion": 1,
   "manifestVersion": 1,
   "generatedFrom": "packages/mcp-server/src/tools/recipes.ts",
