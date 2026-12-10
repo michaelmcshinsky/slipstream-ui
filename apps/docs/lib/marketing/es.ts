@@ -384,7 +384,7 @@ Tu agente consulta los mismos manifiestos por MCP, lee el esquema de props y los
     title: 'Declaración de accesibilidad',
     description:
       'Slipstream UI apunta a WCAG 2.2 nivel AA tanto para la biblioteca de componentes como para este sitio de documentación.',
-    updated: 'noviembre de 2026',
+    updated: 'diciembre de 2026',
     sections: [
       {
         heading: 'Objetivo de conformidad',
@@ -430,7 +430,7 @@ Tu agente consulta los mismos manifiestos por MCP, lee el esquema de props y los
           },
           {
             type: 'p',
-            text: 'Rutas cubiertas: inicio, índice de docs, instalación, páginas de componentes representativas, MCP, plantillas, novedades, acerca de, esta página, contacto y las páginas legales. Cada ruta se audita en **modo claro y oscuro**. El 4 de noviembre de 2026 la suite superó las 13 rutas en ambos esquemas (26 ejecuciones, 0 infracciones) y Lighthouse informó Accesibilidad 100 en las rutas muestreadas.',
+            text: 'Rutas cubiertas: inicio, índice de docs, instalación, páginas de componentes representativas, MCP, plantillas, novedades, acerca de, esta página, contacto, el informe de conformidad, la matriz de navegadores, versiones y las páginas legales. Cada ruta se audita en **modo claro y oscuro**, con una muestra en francés para el chrome traducido. Las pruebas, incluida la última ejecución y las infracciones, se publican en el [informe de conformidad de accesibilidad](/accessibility/conformance). Lighthouse informó Accesibilidad 100 en las rutas muestreadas en noviembre de 2026.',
           },
           {
             type: 'p',

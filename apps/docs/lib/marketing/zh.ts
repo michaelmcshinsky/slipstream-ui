@@ -380,7 +380,7 @@ export const zh: MarketingCopy = {
   accessibility: {
     title: '无障碍声明',
     description: 'Slipstream UI 的组件库和本文档站点均以 WCAG 2.2 AA 级为目标。',
-    updated: '2026 年 11 月',
+    updated: '2026 年 12 月',
     sections: [
       {
         heading: '合规目标',
@@ -426,7 +426,7 @@ export const zh: MarketingCopy = {
           },
           {
             type: 'p',
-            text: '覆盖路由：首页、文档索引、安装、代表性组件页、MCP、模板、更新日志、关于、本页、联系和法务页面。每条路由均在**浅色和深色模式**下审计。2026 年 11 月 4 日，套件在两种模式下通过了全部 13 条路由（26 次页面运行，0 违规），Lighthouse 在抽样路由上报告无障碍 100 分。',
+            text: '覆盖路由：首页、文档索引、安装、代表性组件页、MCP、模板、更新日志、关于、本页、联系、合规报告、浏览器支持矩阵、版本管理和法务页面。每条路由均在**浅色和深色模式**下审计，并包含一份法语样本以覆盖翻译后的界面。包括最新运行结果和违规情况在内的证据发布在[无障碍合规报告](/accessibility/conformance)中。Lighthouse 在 2026 年 11 月的抽样路由上报告无障碍 100 分。',
           },
           {
             type: 'p',
