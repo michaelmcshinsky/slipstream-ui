@@ -67,4 +67,4 @@ library.
 
 Verified: typecheck 22/22, lint 12/12, tests 20/20 tasks (docs 112), docs build
 16/16, `pnpm test:browsers` 15/15, docs axe 106 page runs with 0 violations,
-route smoke 178 routes, E2E 20.
+route smoke 178 routes, E2E 20. PR #313.
