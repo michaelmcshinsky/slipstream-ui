@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx ../../scripts/generate-registry.ts && tsx ../../scripts/generate-llm-docs.ts && tsx ../../scripts/generate-article-content.ts && tsx ../../scripts/generate-a11y-scorecard.ts && tsx ../../scripts/generate-registry-manifests.ts && tsx ../../scripts/generate-runtime-compatibility.ts && next build",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "tsx ../../scripts/generate-stories.ts && storybook build -o storybook-static",
+    "build": "tsx ../../scripts/generate-registry.ts && tsx ../../scripts/generate-llm-docs.ts && tsx ../../scripts/generate-article-content.ts && tsx ../../scripts/generate-a11y-scorecard.ts && tsx ../../scripts/generate-registry-manifests.ts && tsx ../../scripts/generate-runtime-compatibility.ts && pnpm run build:storybook && node ../../scripts/copy-storybook.mjs && next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && tsx ../../scripts/submit-indexnow.ts --soft",
@@ -33,6 +35,8 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.16",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@slipstream-ui/eslint-config": "workspace:*",
     "@slipstream-ui/tailwind-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
@@ -47,6 +51,7 @@
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.1.0",
     "jsdom": "^31.0.1",
+    "storybook": "^11.0.3",
     "lighthouse": "^13.7.0",
     "playwright-core": "^1.65.2",
     "postcss": "^8.5.34",

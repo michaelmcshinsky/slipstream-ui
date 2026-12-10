@@ -51,6 +51,9 @@ pnpm validate:manifests
 pnpm generate:registry
 pnpm generate:llm-docs
 pnpm test:e2e        # built docs on :3114
+pnpm generate:stories # one Storybook story per manifest (+ RTL/reduced-motion for forms/overlays)
+pnpm audit:stories   # axe over every built story -> reports/storybook-a11y.md
+pnpm test:storybook  # Storybook visual snapshots (light, dark, inverse)
 pnpm check:tokens    # no hardcoded palette colors in component source
 pnpm check:release   # site release notes match packages + release.json
 ```

@@ -88,6 +88,15 @@ jobs:
         continue-on-error: true
         run: pnpm test:visual
 
+      # Storybook catalog: axe over every story, then visual snapshots.
+      # Snapshots are generated inside the Playwright Docker image so the
+      # committed Linux baselines match this runner (see docs/contributing).
+      - name: Storybook accessibility audit
+        run: pnpm audit:stories
+
+      - name: Storybook visual regression
+        run: pnpm test:storybook
+
       - name: Start docs server
         run: |
           pnpm --filter slipstream-ui-docs exec next start -p 3114 &
@@ -136,7 +145,7 @@ jobs:
         run: pnpm generate:article-content && pnpm generate:a11y-scorecard && pnpm generate:registry-manifests
 
       - name: Check generated files are committed
-        run: git diff --exit-code -- README.md llms.txt release.json apps/docs/lib/component-count.ts apps/docs/public/llms.txt apps/docs/public/llms-full.txt apps/docs/public/llm apps/docs/public/registry apps/docs/lib/article-content.generated.ts apps/docs/lib/a11y-scorecard.generated.ts apps/docs/lib/registry-manifests.generated.ts apps/docs/lib/runtime-compatibility.generated.ts
+        run: git diff --exit-code -- README.md llms.txt release.json apps/docs/lib/component-count.ts apps/docs/public/llms.txt apps/docs/public/llms-full.txt apps/docs/public/llm apps/docs/public/registry apps/docs/lib/article-content.generated.ts apps/docs/lib/a11y-scorecard.generated.ts apps/docs/lib/registry-manifests.generated.ts apps/docs/lib/runtime-compatibility.generated.ts apps/docs/lib/storybook-stories.generated.ts
 
       - name: Check LLM documentation surfaces
         run: pnpm check:llm

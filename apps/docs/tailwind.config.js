@@ -5,6 +5,7 @@ module.exports = {
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './lib/**/*.{ts,tsx}',
+    './storybook/**/*.{ts,tsx}',
     // Library source: component classes must be scanned where they live.
     '../../packages/core/src/**/*.{ts,tsx}',
     '../../packages/ai/src/**/*.{ts,tsx}',
