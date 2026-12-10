@@ -70,4 +70,4 @@ catalog ships with the docs deploy, and Playwright already exists in the repo.
 Verified: typecheck 22/22, lint 12/12, tests 20/20 tasks (docs 102), build
 16/16, `pnpm audit:stories` 224 stories / 0 violations, `pnpm test:storybook`
 18/18 on Windows and in the Linux image, docs axe 102 page runs, route smoke
-176 routes, E2E 19.
+176 routes, E2E 19. PR #312.
