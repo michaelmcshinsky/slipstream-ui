@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const ru = {
   app: {
@@ -280,7 +280,54 @@ export const ru = {
     accountSuspended: 'Аккаунт приостановлен',
     accountSuspendedDescription: 'Свяжитесь с поддержкой, если считаете это ошибкой.',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: 'Объявление',
+      announcementDismiss: 'Закрыть объявление',
+      newsletterButton: 'Подписаться',
+      newsletterEmailLabel: 'Адрес электронной почты',
+      newsletterSuccess: 'Спасибо. Проверьте почту для подтверждения.',
+      newsletterError: 'Что-то пошло не так. Попробуйте ещё раз.',
+      teamLabel: 'Команда',
+      pricingBillingLabel: 'Период оплаты',
+      pricingMonthly: 'Ежемесячно',
+      pricingAnnual: 'Ежегодно',
+      pricingPopular: 'Самый популярный',
+      relatedPostsHeading: 'Похожие статьи',
+      tagFilterLabel: 'Фильтр по тегу',
+      tagFilterClear: 'Очистить всё',
+      shareLabel: 'Поделиться страницей',
+      shareCopy: 'Копировать ссылку',
+      shareCopied: 'Скопировано',
+    },
+    filters: {
+      multiSelectTrigger: 'Добавить',
+      multiSelectSearch: 'Поиск вариантов',
+      multiSelectEmpty: 'Нет вариантов',
+      panelTitle: 'Фильтры',
+      panelReset: 'Сбросить',
+      panelApply: 'Применить',
+      dateRangeStart: 'С',
+      dateRangeEnd: 'По',
+      appliedFiltersEdit: 'Изменить фильтры',
+    },
+    marketplace: {
+      dealSave: 'Сохранить',
+      dealRequest: 'Запросить доступ',
+      tombstoneAction: 'Подробнее',
+      documentDownload: 'Скачать',
+      loadMoreLoad: 'Загрузить ещё',
+      loadMoreLoading: 'Загрузка.',
+      loadMoreEnd: 'Вы всё просмотрели.',
+    },
+    forms: {
+      next: 'Далее',
+      back: 'Назад',
+      finish: 'Готово',
+      countryCode: 'Код страны',
+      errorSummaryTitle: 'Есть проблема',
+    },
+  },
   errors: {
     requestFailed: 'Ошибка запроса чата: HTTP {status}',
     checkoutMissing: 'Оплата не настроена. Укажите NEXT_PUBLIC_CHECKOUT_URL: ссылку на оплату Stripe или размещённую страницу оформления.',

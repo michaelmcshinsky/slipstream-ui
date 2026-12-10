@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const ja = {
   app: {
@@ -280,7 +280,54 @@ export const ja = {
     accountSuspended: 'アカウントが停止されました',
     accountSuspendedDescription: '誤りだと思われる場合はサポートに連絡してください。',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: 'お知らせ',
+      announcementDismiss: 'お知らせを閉じる',
+      newsletterButton: '購読する',
+      newsletterEmailLabel: 'メールアドレス',
+      newsletterSuccess: 'ありがとうございます。受信トレイを確認してください。',
+      newsletterError: '問題が発生しました。もう一度お試しください。',
+      teamLabel: 'チーム',
+      pricingBillingLabel: '請求期間',
+      pricingMonthly: '月額',
+      pricingAnnual: '年額',
+      pricingPopular: '最も人気',
+      relatedPostsHeading: '関連記事',
+      tagFilterLabel: 'タグで絞り込む',
+      tagFilterClear: 'すべてクリア',
+      shareLabel: 'このページを共有',
+      shareCopy: 'リンクをコピー',
+      shareCopied: 'コピーしました',
+    },
+    filters: {
+      multiSelectTrigger: '追加',
+      multiSelectSearch: 'オプションを検索',
+      multiSelectEmpty: 'オプションなし',
+      panelTitle: 'フィルター',
+      panelReset: 'リセット',
+      panelApply: '適用',
+      dateRangeStart: '開始',
+      dateRangeEnd: '終了',
+      appliedFiltersEdit: 'フィルターを編集',
+    },
+    marketplace: {
+      dealSave: '保存',
+      dealRequest: 'アクセスをリクエスト',
+      tombstoneAction: '詳細を表示',
+      documentDownload: 'ダウンロード',
+      loadMoreLoad: 'さらに読み込む',
+      loadMoreLoading: '読み込み中。',
+      loadMoreEnd: 'すべて確認済みです。',
+    },
+    forms: {
+      next: '次へ',
+      back: '戻る',
+      finish: '完了',
+      countryCode: '国コード',
+      errorSummaryTitle: '問題があります',
+    },
+  },
   errors: {
     requestFailed: 'チャットリクエストに失敗しました: HTTP {status}',
     checkoutMissing: 'チェックアウトが設定されていません。NEXT_PUBLIC_CHECKOUT_URL を Stripe の支払いリンクまたはホスト型チェックアウトURLに設定してください。',

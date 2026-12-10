@@ -45,6 +45,12 @@ export function Root({ children }: { children: React.ReactNode }) {
           to English in any catalog with a development warning, so a partially reviewed translation
           never blocks a release.
         </p>
+        <p className="text-muted-foreground">
+          Every shipped catalog translates all 266 message keys today. A coverage test in
+          <code className="mx-1">@slipstream-ui/i18n</code> fails when a locale misses a key, leaves
+          an English string in place outside a proper-noun allowlist, or drops an interpolation
+          placeholder.
+        </p>
         <CodeBlock
           language="tsx"
           code={`import { useI18n } from '@slipstream-ui/i18n/react';

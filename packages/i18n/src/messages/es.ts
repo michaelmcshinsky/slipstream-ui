@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const es = {
   app: {
@@ -280,7 +280,54 @@ export const es = {
     accountSuspended: 'Cuenta suspendida',
     accountSuspendedDescription: 'Contacta con soporte si crees que es un error.',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: 'Anuncio',
+      announcementDismiss: 'Cerrar el anuncio',
+      newsletterButton: 'Suscribirse',
+      newsletterEmailLabel: 'Dirección de correo electrónico',
+      newsletterSuccess: 'Gracias. Revisa tu bandeja de entrada para confirmar.',
+      newsletterError: 'Algo salió mal. Inténtalo de nuevo.',
+      teamLabel: 'Equipo',
+      pricingBillingLabel: 'Periodo de facturación',
+      pricingMonthly: 'Mensual',
+      pricingAnnual: 'Anual',
+      pricingPopular: 'Más popular',
+      relatedPostsHeading: 'Artículos relacionados',
+      tagFilterLabel: 'Filtrar por etiqueta',
+      tagFilterClear: 'Borrar todo',
+      shareLabel: 'Compartir esta página',
+      shareCopy: 'Copiar enlace',
+      shareCopied: 'Copiado',
+    },
+    filters: {
+      multiSelectTrigger: 'Añadir',
+      multiSelectSearch: 'Buscar opciones',
+      multiSelectEmpty: 'Sin opciones',
+      panelTitle: 'Filtros',
+      panelReset: 'Restablecer',
+      panelApply: 'Aplicar',
+      dateRangeStart: 'Desde',
+      dateRangeEnd: 'Hasta',
+      appliedFiltersEdit: 'Editar filtros',
+    },
+    marketplace: {
+      dealSave: 'Guardar',
+      dealRequest: 'Solicitar acceso',
+      tombstoneAction: 'Ver detalles',
+      documentDownload: 'Descargar',
+      loadMoreLoad: 'Cargar más',
+      loadMoreLoading: 'Cargando.',
+      loadMoreEnd: 'Estás al día.',
+    },
+    forms: {
+      next: 'Siguiente',
+      back: 'Atrás',
+      finish: 'Finalizar',
+      countryCode: 'Código de país',
+      errorSummaryTitle: 'Hay un problema',
+    },
+  },
   errors: {
     requestFailed: 'La solicitud de chat falló: HTTP {status}',
     checkoutMissing: 'El pago no está configurado. Define NEXT_PUBLIC_CHECKOUT_URL a tu enlace de Stripe o pago alojado.',

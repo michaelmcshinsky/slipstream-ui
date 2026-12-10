@@ -1,10 +1,10 @@
 export const SUPPORTED_LOCALES = ['en', 'fr', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
 
 /**
- * Locales offered by the bundled switcher. French ships a component-label
- * catalog first; site-wide marketing copy is still English, so it is available
- * to applications explicitly (e.g. `<I18nProvider locale="fr">`) without
- * advertising a half-translated docs site.
+ * Locales offered by the bundled switcher. French has a complete message
+ * catalog, but the docs marketing prose is still English, so it stays
+ * available to applications explicitly (e.g. `<I18nProvider locale="fr">`),
+ * without advertising a half-translated docs site.
  */
 export const UI_LOCALES = ['en', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
 

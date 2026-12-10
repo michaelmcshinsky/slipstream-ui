@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const ar = {
   app: {
@@ -280,7 +280,54 @@ export const ar = {
     accountSuspended: 'تم تعليق الحساب',
     accountSuspendedDescription: 'تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ.',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: 'إعلان',
+      announcementDismiss: 'إغلاق الإعلان',
+      newsletterButton: 'اشترك',
+      newsletterEmailLabel: 'عنوان البريد الإلكتروني',
+      newsletterSuccess: 'شكرًا. تحقق من بريدك الوارد للتأكيد.',
+      newsletterError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
+      teamLabel: 'الفريق',
+      pricingBillingLabel: 'فترة الفوترة',
+      pricingMonthly: 'شهري',
+      pricingAnnual: 'سنوي',
+      pricingPopular: 'الأكثر شيوعًا',
+      relatedPostsHeading: 'مقالات ذات صلة',
+      tagFilterLabel: 'تصفية حسب الوسم',
+      tagFilterClear: 'مسح الكل',
+      shareLabel: 'شارك هذه الصفحة',
+      shareCopy: 'نسخ الرابط',
+      shareCopied: 'تم النسخ',
+    },
+    filters: {
+      multiSelectTrigger: 'إضافة',
+      multiSelectSearch: 'البحث في الخيارات',
+      multiSelectEmpty: 'لا توجد خيارات',
+      panelTitle: 'عوامل التصفية',
+      panelReset: 'إعادة تعيين',
+      panelApply: 'تطبيق',
+      dateRangeStart: 'من',
+      dateRangeEnd: 'إلى',
+      appliedFiltersEdit: 'تعديل عوامل التصفية',
+    },
+    marketplace: {
+      dealSave: 'حفظ',
+      dealRequest: 'طلب الوصول',
+      tombstoneAction: 'عرض التفاصيل',
+      documentDownload: 'تنزيل',
+      loadMoreLoad: 'تحميل المزيد',
+      loadMoreLoading: 'جارٍ التحميل.',
+      loadMoreEnd: 'أنت على اطلاع بكل جديد.',
+    },
+    forms: {
+      next: 'التالي',
+      back: 'السابق',
+      finish: 'إنهاء',
+      countryCode: 'رمز الدولة',
+      errorSummaryTitle: 'هناك مشكلة',
+    },
+  },
   errors: {
     requestFailed: 'فشل طلب المحادثة: HTTP {status}',
     checkoutMissing: 'الدفع غير مُهيأ. عيّن NEXT_PUBLIC_CHECKOUT_URL إلى رابط Stripe أو صفحة الدفع المستضافة.',
