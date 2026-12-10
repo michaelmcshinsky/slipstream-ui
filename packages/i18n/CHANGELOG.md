@@ -1,5 +1,13 @@
 # @slipstream-ui/i18n
 
+## 0.7.0
+
+### Minor Changes
+
+- [#317](https://github.com/michaelmcshinsky/slipstream-ui/pull/317) [`31f692d`](https://github.com/michaelmcshinsky/slipstream-ui/commit/31f692ddfbeaedbe650d54f1d679d1d8b7fd23a5) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Complete every shipped catalog: the 38 `components.*` label keys are now translated in Arabic, Spanish, Korean, Japanese, Russian and Chinese, and the French catalog translates all 266 message keys instead of falling back to English outside the component labels. A coverage test fails when a locale misses a key, leaves an English string in place outside the proper-noun allowlist, or drops an interpolation placeholder.
+
+- [#319](https://github.com/michaelmcshinsky/slipstream-ui/pull/319) [`a0f05da`](https://github.com/michaelmcshinsky/slipstream-ui/commit/a0f05da753c2f6593a283f11d9680df95b83573e) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add French to `UI_LOCALES` and ship the complete French marketing, about, contact, accessibility, privacy and terms copy for the docs site. All eight switcher locales now have a full message catalog and a full marketing catalog; documentation bodies still fall back to English behind the translation notice.
+
 ## 0.6.0
 
 ### Minor Changes
