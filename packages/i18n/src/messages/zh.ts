@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const zh = {
   app: {
@@ -280,7 +280,54 @@ export const zh = {
     accountSuspended: '账户已暂停',
     accountSuspendedDescription: '如果你认为这是错误，请联系支持。',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: '公告',
+      announcementDismiss: '关闭公告',
+      newsletterButton: '订阅',
+      newsletterEmailLabel: '电子邮箱地址',
+      newsletterSuccess: '谢谢。请查收邮件以确认。',
+      newsletterError: '出现问题。请重试。',
+      teamLabel: '团队',
+      pricingBillingLabel: '计费周期',
+      pricingMonthly: '按月',
+      pricingAnnual: '按年',
+      pricingPopular: '最受欢迎',
+      relatedPostsHeading: '相关文章',
+      tagFilterLabel: '按标签筛选',
+      tagFilterClear: '全部清除',
+      shareLabel: '分享此页面',
+      shareCopy: '复制链接',
+      shareCopied: '已复制',
+    },
+    filters: {
+      multiSelectTrigger: '添加',
+      multiSelectSearch: '搜索选项',
+      multiSelectEmpty: '无选项',
+      panelTitle: '筛选',
+      panelReset: '重置',
+      panelApply: '应用',
+      dateRangeStart: '开始',
+      dateRangeEnd: '结束',
+      appliedFiltersEdit: '编辑筛选',
+    },
+    marketplace: {
+      dealSave: '保存',
+      dealRequest: '申请访问',
+      tombstoneAction: '查看详情',
+      documentDownload: '下载',
+      loadMoreLoad: '加载更多',
+      loadMoreLoading: '加载中。',
+      loadMoreEnd: '你已全部看完。',
+    },
+    forms: {
+      next: '下一步',
+      back: '返回',
+      finish: '完成',
+      countryCode: '国家代码',
+      errorSummaryTitle: '出现问题',
+    },
+  },
   errors: {
     requestFailed: '聊天请求失败：HTTP {status}',
     checkoutMissing: '未配置结账。请将 NEXT_PUBLIC_CHECKOUT_URL 设置为 Stripe 支付链接或托管结账 URL。',

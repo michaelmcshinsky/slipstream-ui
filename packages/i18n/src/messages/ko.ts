@@ -1,4 +1,4 @@
-import { en, type Messages } from './en';
+import type { Messages } from './en';
 
 export const ko = {
   app: {
@@ -280,7 +280,54 @@ export const ko = {
     accountSuspended: '계정이 정지되었습니다',
     accountSuspendedDescription: '실수라고 생각되면 지원팀에 문의하세요.',
   },
-  components: en.components,
+  components: {
+    marketing: {
+      announcementLabel: '공지',
+      announcementDismiss: '공지 닫기',
+      newsletterButton: '구독',
+      newsletterEmailLabel: '이메일 주소',
+      newsletterSuccess: '감사합니다. 받은편지함에서 확인해 주세요.',
+      newsletterError: '문제가 발생했습니다. 다시 시도해 주세요.',
+      teamLabel: '팀',
+      pricingBillingLabel: '결제 기간',
+      pricingMonthly: '월간',
+      pricingAnnual: '연간',
+      pricingPopular: '가장 인기 있음',
+      relatedPostsHeading: '관련 게시물',
+      tagFilterLabel: '태그로 필터링',
+      tagFilterClear: '모두 지우기',
+      shareLabel: '이 페이지 공유',
+      shareCopy: '링크 복사',
+      shareCopied: '복사됨',
+    },
+    filters: {
+      multiSelectTrigger: '추가',
+      multiSelectSearch: '옵션 검색',
+      multiSelectEmpty: '옵션 없음',
+      panelTitle: '필터',
+      panelReset: '초기화',
+      panelApply: '적용',
+      dateRangeStart: '시작',
+      dateRangeEnd: '종료',
+      appliedFiltersEdit: '필터 편집',
+    },
+    marketplace: {
+      dealSave: '저장',
+      dealRequest: '액세스 요청',
+      tombstoneAction: '세부 정보 보기',
+      documentDownload: '다운로드',
+      loadMoreLoad: '더 불러오기',
+      loadMoreLoading: '불러오는 중.',
+      loadMoreEnd: '모두 확인했습니다.',
+    },
+    forms: {
+      next: '다음',
+      back: '뒤로',
+      finish: '완료',
+      countryCode: '국가 코드',
+      errorSummaryTitle: '문제가 있습니다',
+    },
+  },
   errors: {
     requestFailed: '채팅 요청 실패: HTTP {status}',
     checkoutMissing: '결제가 구성되지 않았습니다. NEXT_PUBLIC_CHECKOUT_URL을 Stripe 결제 링크 또는 호스팅 결제 URL로 설정하세요.',
