@@ -8,10 +8,15 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 
 const root = path.resolve(import.meta.dirname, '..');
-const browsersJson = path.join(root, 'node_modules', 'playwright-core', 'browsers.json');
-const playwrightPkg = path.join(root, 'node_modules', 'playwright-core', 'package.json');
+// Resolve from the docs package (a direct dependency) instead of assuming a
+// hoisted root node_modules; pnpm layouts differ between versions.
+const requireFromDocs = createRequire(path.join(root, 'apps', 'docs', 'package.json'));
+const playwrightRoot = path.dirname(requireFromDocs.resolve('playwright-core'));
+const browsersJson = path.join(playwrightRoot, 'browsers.json');
+const playwrightPkg = path.join(playwrightRoot, 'package.json');
 const out = path.join(root, 'apps', 'docs', 'lib', 'browser-support.generated.ts');
 
 const { browsers } = JSON.parse(fs.readFileSync(browsersJson, 'utf8'));
