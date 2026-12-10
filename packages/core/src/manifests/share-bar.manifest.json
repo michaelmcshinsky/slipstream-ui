@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "sourceDir": "share-bar",
   "exportName": "ShareBar",
   "description": "Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.",
@@ -136,5 +136,10 @@
       "example": "<SocialLinks links={author.links} />"
     }
   ],
-  "relatedComponents": ["SocialLinks", "AuthorCard", "Button", "ArticleCard"]
+  "relatedComponents": [
+    "SocialLinks",
+    "AuthorCard",
+    "Button",
+    "ArticleCard"
+  ]
 }

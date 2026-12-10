@@ -6,7 +6,7 @@ Bell trigger with an unread badge and a notification panel that announces unread
 > Import: `import { NotificationMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/notification-menu
 > Registry: https://slipstreamui.com/registry/notification-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.19.0
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

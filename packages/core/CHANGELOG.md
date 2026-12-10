@@ -1,5 +1,19 @@
 # @slipstream-ui/core
 
+## 0.20.0
+
+### Minor Changes
+
+- [#307](https://github.com/michaelmcshinsky/slipstream-ui/pull/307) [`21adea6`](https://github.com/michaelmcshinsky/slipstream-ui/commit/21adea6be10da8613513b1de853869b28da99809) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add the application shell topbar and menu set: `Topbar`, `UserMenu`, `NotificationMenu`, `SavedSearchMenu` and `InboxMenu`. Topbar composes the five regions of product chrome and wraps search to its own row below `sm`; the menus build on `Menu`/`Popover` for arrow-key, Escape and focus-restore behaviour, announce unread counts as text, and keep apply and delete on separate hit areas. `Menu` now restores focus to its trigger on Escape and keeps header-only menus dismissible. Component count 147 → 152.
+
+- [#304](https://github.com/michaelmcshinsky/slipstream-ui/pull/304) [`ab7ebc5`](https://github.com/michaelmcshinsky/slipstream-ui/commit/ab7ebc59c736c8ef3a545e56d887b2ca667e64a6) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add the content hub component set: `FeaturedPost`, `PromoCard`, `TagFilter`, `AuthorCard`, `ShareBar`, and `RelatedPosts` — hero tiles, tag filters with counts and clear-all, author bylines, tracker-free share rows, and a keep-reading section. Component count 141 → 147.
+
+- [#311](https://github.com/michaelmcshinsky/slipstream-ui/pull/311) [`7fa1c18`](https://github.com/michaelmcshinsky/slipstream-ui/commit/7fa1c185468229961b70c19cf204b192d7c95d77) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Localize the marketing, filter, marketplace and form surfaces. Core adds label overrides for the remaining hardcoded strings (`AnnouncementBar` region/dismiss labels and `PricingTable` monthly/annual/popular labels) and switches the new surfaces from physical to logical spacing/alignment utilities for RTL. I18n adds a French catalog with a `components.*` namespace, `formatCurrency`/`formatPercent`, English fallback with a development warning, and locale resolution for `fr`.
+
+### Patch Changes
+
+- [#312](https://github.com/michaelmcshinsky/slipstream-ui/pull/312) [`fd53b1a`](https://github.com/michaelmcshinsky/slipstream-ui/commit/fd53b1a6c9b5cb34f685ed078278d6b810f04cda) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Raise contrast on five surfaces the new Storybook axe report flagged: `Figure` credit lines, disabled `ListItem` text, `PromoCard` brand copy, `Calendar` outside days and `MonthSchedule` outside days now use tokens that clear WCAG 2.2 AA instead of reduced-opacity muted text.
+
 ## 0.19.0
 
 ### Minor Changes
