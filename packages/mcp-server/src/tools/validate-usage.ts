@@ -379,29 +379,31 @@ function isIconSize(usage: ComponentUsage): boolean {
 /** Validate every usage of one component in a single source string. */
 function validateComponentUsage(
   manifest: RegistryManifest,
-  code: string
+  code: string,
+  usageTag?: string
 ): ComponentValidation {
   const issues: UsageIssue[] = [];
   const exportName = exportNameOf(manifest);
+  const tagName = usageTag ?? exportName;
   const schemaByName = new Map((manifest.props ?? []).map((prop) => [prop.name, prop]));
   const documentedProps = [...schemaByName.keys()].filter((name) => name !== 'children');
   const secondaryProps = new Set(
     (manifest.secondaryExports ?? []).flatMap((entry) => entry.props)
   );
 
-  const usages = findComponentUsages(code, exportName);
-  if (usages.length === 0 && code.includes(exportName)) {
+  const usages = findComponentUsages(code, tagName);
+  if (usages.length === 0 && code.includes(tagName)) {
     issues.push({
       severity: 'warning',
-      message: `Found "${exportName}" in code but not as a JSX element; verify it is used as <${exportName} ... />.`,
-      fix: `Replace the text reference with a rendered element, for example <${exportName} />.`,
+      message: `Found "${tagName}" in code but not as a JSX element; verify it is used as <${tagName} ... />.`,
+      fix: `Replace the text reference with a rendered element, for example <${tagName} />.`,
     });
   }
   if (usages.length === 0) {
     issues.push({
       severity: 'error',
-      message: `No <${exportName}> usage found in the provided code.`,
-      fix: `Render the component as <${exportName} ... /> in this file.`,
+      message: `No <${tagName}> usage found in the provided code.`,
+      fix: `Render the component as <${tagName} ... /> in this file.`,
     });
   }
 
@@ -417,9 +419,9 @@ function validateComponentUsage(
         const suggestion = closestMatch(attribute.name, documentedProps);
         issues.push({
           severity: 'error',
-          message: `Unknown prop "${attribute.name}" on <${exportName}> (${where}). This prop does not exist in the manifest.`,
+          message: `Unknown prop "${attribute.name}" on <${tagName}> (${where}). This prop does not exist in the manifest.`,
           fix: suggestion
-            ? `Rename "${attribute.name}" to "${suggestion}" on <${exportName}>.`
+            ? `Rename "${attribute.name}" to "${suggestion}" on <${tagName}>.`
             : `Remove "${attribute.name}". Documented props: ${documentedProps.slice(0, 8).join(', ')}${documentedProps.length > 8 ? ', ...' : ''}.`,
         });
         continue;
@@ -435,7 +437,7 @@ function validateComponentUsage(
         const suggestion = closestMatch(attribute.value, schema.enum);
         issues.push({
           severity: 'error',
-          message: `Invalid value "${attribute.value}" for prop "${attribute.name}" on <${exportName}> (${where}). Allowed values: ${schema.enum.join(', ')}.`,
+          message: `Invalid value "${attribute.value}" for prop "${attribute.name}" on <${tagName}> (${where}). Allowed values: ${schema.enum.join(', ')}.`,
           fix: suggestion
             ? `Set ${attribute.name}="${suggestion}" (nearest allowed value; allowed: ${schema.enum.join(', ')}).`
             : `Set ${attribute.name} to one of: ${schema.enum.join(', ')}.`,
@@ -464,16 +466,16 @@ function validateComponentUsage(
       );
       issues.push({
         severity: 'error',
-        message: `Missing required prop(s) on <${exportName}> (${where}): ${names.join(', ')}.`,
-        fix: `Add ${fixes.join(', ')} to <${exportName}>.`,
+        message: `Missing required prop(s) on <${tagName}> (${where}): ${names.join(', ')}.`,
+        fix: `Add ${fixes.join(', ')} to <${tagName}>.`,
       });
     }
 
     if (isIconSize(usage) && !hasAccessibleName(usage)) {
       issues.push({
         severity: 'error',
-        message: `Icon-only <${exportName}> has no accessible name (${where}). Screen readers announce an unlabeled button.`,
-        fix: `Add aria-label="Describe the action" (or visible text) to <${exportName}>. A tooltip does not replace the accessible name.`,
+        message: `Icon-only <${tagName}> has no accessible name (${where}). Screen readers announce an unlabeled button.`,
+        fix: `Add aria-label="Describe the action" (or visible text) to <${tagName}>. A tooltip does not replace the accessible name.`,
       });
     }
   }
@@ -540,6 +542,28 @@ function findLocalComponentNames(code: string): Set<string> {
   return names;
 }
 
+/**
+ * Named imports from Slipstream packages, keyed by the local name. An alias
+ * such as `import { Button as PrimaryButton }` makes `<PrimaryButton>` a
+ * library component even though the tag differs from the export name.
+ */
+function findLibraryAliases(code: string): Map<string, string> {
+  const aliases = new Map<string, string>();
+  for (const match of code.matchAll(/import\s+([^;]+?)\s+from\s+['"](@slipstream-ui\/[^'"]+)['"]/g)) {
+    const braces = /\{([^}]*)\}/.exec(match[1]);
+    if (!braces) continue;
+    for (const part of braces[1].split(',')) {
+      const pieces = part.trim().split(/\s+as\s+/);
+      if (pieces.length !== 2) continue;
+      const [exported, local] = pieces.map((piece) => piece.trim());
+      if (/^[A-Z][A-Za-z0-9_]*$/.test(local) && /^[A-Z][A-Za-z0-9_]*$/.test(exported)) {
+        aliases.set(local, exported);
+      }
+    }
+  }
+  return aliases;
+}
+
 function readSources(args: Record<string, unknown> | undefined): SourceFile[] {
   const raw = args?.files;
   if (!Array.isArray(raw) || raw.length === 0) return [];
@@ -595,13 +619,14 @@ export const validateUsageTool: McpTool = {
       const files = sources.map((file) => {
         const results: ComponentValidation[] = [];
         const localNames = findLocalComponentNames(file.code);
+        const aliases = findLibraryAliases(file.code);
         for (const tag of findJsxTagNames(file.code)) {
-          const manifest = byExportName.get(tag);
+          const manifest = byExportName.get(aliases.get(tag) ?? tag);
           if (!manifest || localNames.has(tag)) {
             skippedTags.add(tag);
             continue;
           }
-          const result = validateComponentUsage(manifest, file.code);
+          const result = validateComponentUsage(manifest, file.code, tag);
           componentsChecked += 1;
           for (const issue of result.issues) {
             if (issue.severity === 'error') errors += 1;
