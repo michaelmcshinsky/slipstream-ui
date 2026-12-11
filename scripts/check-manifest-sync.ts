@@ -194,8 +194,47 @@ export function loadManifests(dir: string): { manifest: Record<string, unknown>;
     }));
 }
 
+/**
+ * Prop types this component's props declaration inherits from another
+ * component, e.g. `Omit<ButtonProps, 'size'>` or `extends FigureProps`.
+ * Returns the referenced type name and the omitted prop names.
+ */
+export function extractInheritedProps(
+  source: string,
+  interfaceName: string
+): { base: string; omit: string[] }[] {
+  const pattern = new RegExp(`(?:interface|type)\\s+${interfaceName}\\b`);
+  const match = pattern.exec(source);
+  if (!match) return [];
+  const declaration = source.slice(match.index, match.index + 500);
+  const header = declaration.slice(0, declaration.indexOf('{') === -1 ? declaration.length : declaration.indexOf('{'));
+  const refs: { base: string; omit: string[] }[] = [];
+  for (const entry of header.matchAll(/Omit<\s*([A-Za-z0-9_]+)\s*,\s*([^>]*)>/g)) {
+    const omit = [...entry[2].matchAll(/'([^']+)'/g)].map((quoted) => quoted[1]);
+    refs.push({ base: entry[1], omit });
+  }
+  for (const entry of header.matchAll(/extends\s+([A-Za-z0-9_]+)/g)) {
+    refs.push({ base: entry[1], omit: [] });
+  }
+  return refs;
+}
+
+/** `ButtonProps` -> `button`, `MonthScheduleProps` -> `month-schedule`. */
+function propsTypeToComponentId(typeName: string): string {
+  return typeName
+    .replace(/Props$/, '')
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .toLowerCase();
+}
+
 function main(): void {
   const drifts: Drift[] = [];
+  const manifestsById = new Map<string, Record<string, unknown>>();
+  for (const pkg of PACKAGES) {
+    for (const { manifest } of loadManifests(pkg.dir)) {
+      if (typeof manifest.id === 'string') manifestsById.set(manifest.id, manifest);
+    }
+  }
 
   for (const pkg of PACKAGES) {
     for (const { manifest, file } of loadManifests(pkg.dir)) {
@@ -228,8 +267,25 @@ function main(): void {
         : [];
       const manifestNames = new Map(manifestProps.map((p) => [p.name, p.required === true]));
 
+      // Props inherited from another component's manifest, e.g.
+      // `Omit<ButtonProps, 'size'>` or `extends FigureProps`. Local
+      // declarations win over inherited ones.
+      const inherited = new Map<string, boolean>();
+      for (const ref of extractInheritedProps(source, interfaceName)) {
+        const base = manifestsById.get(propsTypeToComponentId(ref.base));
+        const baseProps = Array.isArray(base?.props)
+          ? (base.props as { name: string; required?: boolean }[])
+          : [];
+        for (const prop of baseProps) {
+          if (ref.omit.includes(prop.name)) continue;
+          // Map value is "optional", matching extractTsProps.
+          inherited.set(prop.name, prop.required !== true);
+        }
+      }
+      const declared = new Map([...inherited, ...tsProps]);
+
       // TS props missing from the manifest (inherited HTML props exempt).
-      for (const [name, optional] of tsProps) {
+      for (const [name, optional] of declared) {
         if (INHERITED_HTML_PROPS.has(name)) continue;
         if (!manifestNames.has(name)) {
           drifts.push({
@@ -249,7 +305,12 @@ function main(): void {
       // in destructured params (inline prop declarations).
       const destructured = extractDestructuredParams(source);
       for (const name of manifestNames.keys()) {
-        if (!tsProps.has(name) && !destructured.has(name) && !source.includes(name) && !INHERITED_HTML_PROPS.has(name)) {
+        if (
+          !declared.has(name) &&
+          !destructured.has(name) &&
+          !source.includes(name) &&
+          !INHERITED_HTML_PROPS.has(name)
+        ) {
           drifts.push({
             component: id,
             issue: `prop "${name}" exists in the manifest but is NOT in TypeScript (${interfaceName}) — stale entry`,

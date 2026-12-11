@@ -23,6 +23,64 @@
       "type": "string",
       "required": false,
       "description": "Additional CSS classes to apply"
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'primary' | 'destructive' | 'danger' | 'success' | 'warning' | 'info' | 'outline' | 'outline-destructive' | 'outline-success' | 'outline-warning' | 'outline-info' | 'secondary' | 'ghost' | 'link' | 'contrast' | 'onDark'",
+      "defaultValue": "default",
+      "required": false,
+      "description": "Visual style variant of the button",
+      "enum": [
+        "default",
+        "primary",
+        "destructive",
+        "danger",
+        "success",
+        "warning",
+        "info",
+        "outline",
+        "outline-destructive",
+        "outline-success",
+        "outline-warning",
+        "outline-info",
+        "secondary",
+        "ghost",
+        "link",
+        "contrast",
+        "onDark"
+      ],
+      "examples": [
+        "default",
+        "destructive",
+        "outline",
+        "success",
+        "warning"
+      ]
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "defaultValue": "false",
+      "required": false,
+      "description": "When true, renders as a child component using Radix Slot for composition",
+      "examples": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Shows a spinner, disables the button and sets aria-busy."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Loading'",
+      "description": "Screen-reader text while loading; localize this for non-English apps."
     }
   ],
   "examples": [
