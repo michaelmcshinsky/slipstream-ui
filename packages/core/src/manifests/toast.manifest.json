@@ -163,5 +163,17 @@
   "importPath": "@slipstream-ui/core",
   "version": "0.20.0",
   "sourceDir": "toast",
-  "exportName": "ToastProvider"
+  "exportName": "ToastProvider",
+  "secondaryExports": [
+    {
+      "exportName": "ToastOptions",
+      "props": [
+        "title",
+        "description",
+        "variant",
+        "action",
+        "duration"
+      ]
+    }
+  ]
 }

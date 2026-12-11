@@ -26,7 +26,7 @@ export default function Demo() {
   title="The state of design systems"
   description="How teams keep one source of truth from tokens to documentation."
   meta="8 min read"
-  media={<Image src="/cover.jpg" alt="" fill className="object-cover" />}
+  media={<Image src="/cover.jpg" alt="" width={640} height={360} className="object-cover" />}
 />`}
         usage={`// The whole card is one link — keep actions outside it.
 // media is a slot: next/image, a plain img or an illustration.

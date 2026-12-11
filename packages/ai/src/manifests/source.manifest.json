@@ -68,5 +68,13 @@
   "importPath": "@slipstream-ui/ai",
   "version": "0.20.0",
   "sourceDir": "source",
-  "exportName": "Source"
+  "exportName": "Source",
+  "secondaryExports": [
+    {
+      "exportName": "Sources",
+      "props": [
+        "sources"
+      ]
+    }
+  ]
 }

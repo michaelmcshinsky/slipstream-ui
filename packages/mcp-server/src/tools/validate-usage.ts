@@ -119,6 +119,81 @@ function findOpeningTagEnd(code: string, start: number): number {
   return -1;
 }
 
+/**
+ * True when `index` falls inside a JS line or block comment. Used so a
+ * commented-out usage (or a component named in prose) is not validated.
+ * Quotes on the same line are tracked to avoid treating `https://` as a
+ * comment.
+ */
+function isInsideComment(code: string, index: number): boolean {
+  const before = code.slice(0, index);
+  const blockStart = before.lastIndexOf('/*');
+  const blockEnd = before.lastIndexOf('*/');
+  if (blockStart > blockEnd) return true;
+
+  const lineStart = before.lastIndexOf('\n') + 1;
+  const line = before.slice(lineStart);
+  let quote: string | null = null;
+  for (let cursor = 0; cursor < line.length - 1; cursor += 1) {
+    const char = line[cursor];
+    if (quote) {
+      if (char === '\\') cursor += 1;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === '`') {
+      quote = char;
+      continue;
+    }
+    if (char === '/' && line[cursor + 1] === '/' && line[cursor - 1] !== ':') return true;
+  }
+  return false;
+}
+
+/**
+ * True when `index` falls inside a quoted string on the same line. Docs code
+ * samples live inside strings and are not rendered components; real JSX tags
+ * are not inside string literals (attribute values start after the tag name).
+ */
+function isInsideStringLiteral(code: string, index: number): boolean {
+  const lineStart = code.lastIndexOf('\n', index - 1) + 1;
+  let quote: string | null = null;
+  for (let cursor = lineStart; cursor < index; cursor += 1) {
+    const char = code[cursor];
+    if (quote) {
+      if (char === '\\') cursor += 1;
+      else if (char === quote) quote = null;
+    } else if (char === '"' || char === "'" || char === '`') {
+      quote = char;
+    }
+  }
+  return quote !== null;
+}
+
+/**
+ * True when `index` falls inside a backtick template literal, which may span
+ * lines (docs `code={`...`}` blocks). Real JSX never sits in a template.
+ */
+function isInsideTemplateLiteral(code: string, index: number): boolean {
+  const before = code.slice(0, index);
+  let ticks = 0;
+  for (let cursor = 0; cursor < before.length; cursor += 1) {
+    if (before[cursor] === '\\') cursor += 1;
+    else if (before[cursor] === '`') ticks += 1;
+  }
+  return ticks % 2 === 1;
+}
+
+/**
+ * `<Tag` immediately after an identifier is a TypeScript generic argument
+ * (`DataTableColumn<Conversation>[]`), not JSX. JSX after text always has
+ * whitespace or punctuation before it.
+ */
+function isGenericTypeArgument(code: string, index: number): boolean {
+  const previous = index > 0 ? code[index - 1] : '';
+  return /[A-Za-z0-9_$]/.test(previous);
+}
+
 function parseAttributes(raw: string): ComponentAttribute[] {
   const attributes: ComponentAttribute[] = [];
   let index = 0;
@@ -126,6 +201,17 @@ function parseAttributes(raw: string): ComponentAttribute[] {
   while (index < raw.length) {
     while (index < raw.length && /\s/.test(raw[index])) index += 1;
     if (index >= raw.length) break;
+    // JS comments between attributes (common in docs snippets) are not props.
+    if (raw[index] === '/' && raw[index + 1] === '/') {
+      const newline = raw.indexOf('\n', index);
+      index = newline === -1 ? raw.length : newline + 1;
+      continue;
+    }
+    if (raw[index] === '/' && raw[index + 1] === '*') {
+      const close = raw.indexOf('*/', index + 2);
+      index = close === -1 ? raw.length : close + 2;
+      continue;
+    }
     if (raw[index] === '/') {
       index += 1;
       continue;
@@ -180,6 +266,16 @@ function findComponentUsages(code: string, exportName: string): ComponentUsage[]
     const start = code.indexOf(`<${exportName}`, searchFrom);
     if (start === -1) break;
 
+    if (
+      isInsideComment(code, start) ||
+      isInsideStringLiteral(code, start) ||
+      isInsideTemplateLiteral(code, start) ||
+      isGenericTypeArgument(code, start)
+    ) {
+      searchFrom = start + 1;
+      continue;
+    }
+
     const afterName = code[start + exportName.length + 1];
     if (afterName && !/[\s/>]/.test(afterName)) {
       searchFrom = start + 1;
@@ -190,6 +286,11 @@ function findComponentUsages(code: string, exportName: string): ComponentUsage[]
     if (end === -1) break;
 
     const raw = code.slice(start + exportName.length + 1, end);
+    // Docs samples abbreviate props with a bare `...`; there is nothing to validate.
+    if (/(^|[\s/])\.\.\.([\s/]|$)/.test(raw)) {
+      searchFrom = end + 1;
+      continue;
+    }
     const selfClosing = /\/\s*$/.test(raw);
     const attributes = parseAttributes(raw);
 
@@ -284,6 +385,9 @@ function validateComponentUsage(
   const exportName = exportNameOf(manifest);
   const schemaByName = new Map((manifest.props ?? []).map((prop) => [prop.name, prop]));
   const documentedProps = [...schemaByName.keys()].filter((name) => name !== 'children');
+  const secondaryProps = new Set(
+    (manifest.secondaryExports ?? []).flatMap((entry) => entry.props)
+  );
 
   const usages = findComponentUsages(code, exportName);
   if (usages.length === 0 && code.includes(exportName)) {
@@ -321,7 +425,13 @@ function validateComponentUsage(
         continue;
       }
 
-      if (schema.enum && attribute.value !== undefined && !schema.enum.includes(attribute.value)) {
+      if (
+        schema.enum &&
+        attribute.value !== undefined &&
+        // Template placeholders such as side="${side}" in docs samples are dynamic.
+        !attribute.value.includes('${') &&
+        !schema.enum.includes(attribute.value)
+      ) {
         const suggestion = closestMatch(attribute.value, schema.enum);
         issues.push({
           severity: 'error',
@@ -336,6 +446,11 @@ function validateComponentUsage(
     const missingRequired = (manifest.props ?? [])
       .filter((prop) => prop.required)
       .filter((prop) => {
+        // Spreads make presence unknowable: `{...post}` may supply any prop.
+        if (usage.attributes.some((attribute) => attribute.name === '...')) return false;
+        // Props owned by a secondary export (Sidebar inside app-shell) are not
+        // required on the primary component.
+        if (secondaryProps.has(prop.name)) return false;
         if (prop.name === 'children') {
           return !usage.hasChildren && !usage.attributes.some((a) => a.name === prop.name);
         }
@@ -380,13 +495,49 @@ function findJsxTagNames(code: string): string[] {
   let match = pattern.exec(code);
   while (match) {
     const name = match[1];
-    if (!seen.has(name)) {
-      seen.add(name);
-      tags.push(name);
+    if (
+      !isInsideComment(code, match.index) &&
+      !isInsideStringLiteral(code, match.index) &&
+      !isInsideTemplateLiteral(code, match.index) &&
+      !isGenericTypeArgument(code, match.index)
+    ) {
+      if (!seen.has(name)) {
+        seen.add(name);
+        tags.push(name);
+      }
     }
     match = pattern.exec(code);
   }
   return tags;
+}
+
+/**
+ * PascalCase components the file defines or imports from a non-Slipstream
+ * module. A local `Button` or `Icon` shares a name with the library export but
+ * is not that component, so whole-tree validation must skip it.
+ */
+function findLocalComponentNames(code: string): Set<string> {
+  const names = new Set<string>();
+  for (const match of code.matchAll(/(?:function|class)\s+([A-Z][A-Za-z0-9_]*)\s*[(<{]/g)) {
+    names.add(match[1]);
+  }
+  for (const match of code.matchAll(/(?:const|let|var)\s+([A-Z][A-Za-z0-9_]*)\s*=/g)) {
+    names.add(match[1]);
+  }
+  for (const match of code.matchAll(/import\s+([^;]+?)\s+from\s+['"]([^'"]+)['"]/g)) {
+    const [, clause, source] = match;
+    if (source.startsWith('@slipstream-ui/')) continue;
+    const defaultImport = /^([A-Z][A-Za-z0-9_]*)/.exec(clause);
+    if (defaultImport) names.add(defaultImport[1]);
+    const braces = /\{([^}]*)\}/.exec(clause);
+    if (!braces) continue;
+    for (const part of braces[1].split(',')) {
+      const pieces = part.trim().split(/\s+as\s+/);
+      const local = (pieces[1] ?? pieces[0]).trim();
+      if (/^[A-Z][A-Za-z0-9_]*$/.test(local)) names.add(local);
+    }
+  }
+  return names;
 }
 
 function readSources(args: Record<string, unknown> | undefined): SourceFile[] {
@@ -443,9 +594,10 @@ export const validateUsageTool: McpTool = {
 
       const files = sources.map((file) => {
         const results: ComponentValidation[] = [];
+        const localNames = findLocalComponentNames(file.code);
         for (const tag of findJsxTagNames(file.code)) {
           const manifest = byExportName.get(tag);
-          if (!manifest) {
+          if (!manifest || localNames.has(tag)) {
             skippedTags.add(tag);
             continue;
           }

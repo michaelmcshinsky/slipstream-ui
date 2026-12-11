@@ -227,5 +227,24 @@
   "importPath": "@slipstream-ui/core",
   "version": "0.20.0",
   "sourceDir": "app-shell",
-  "exportName": "AppShell"
+  "exportName": "AppShell",
+  "secondaryExports": [
+    {
+      "exportName": "Sidebar",
+      "props": [
+        "sections",
+        "heading",
+        "footer",
+        "activeHref",
+        "linkComponent",
+        "linkHrefProp",
+        "label",
+        "collapsible",
+        "defaultCollapsed",
+        "collapsed",
+        "onCollapsedChange",
+        "defaultExpanded"
+      ]
+    }
+  ]
 }
