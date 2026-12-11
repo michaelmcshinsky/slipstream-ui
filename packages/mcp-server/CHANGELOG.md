@@ -1,5 +1,15 @@
 # @slipstream-ui/mcp-server
 
+## 0.6.2
+
+### Patch Changes
+
+- [#324](https://github.com/michaelmcshinsky/slipstream-ui/pull/324) [`efac45b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/efac45bd0c7de5d601de81b42a1f824077f37701) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `recommend_components` now has a dedicated pricing recipe (`PricingTable`, `ComparisonTable`, FAQ `Accordion`, CTA and footer) instead of folding "pricing" into the generic marketing set, and lexical fallback scores a component-name match above a description mention so exact names rank first.
+
+- [#326](https://github.com/michaelmcshinsky/slipstream-ui/pull/326) [`0236d66`](https://github.com/michaelmcshinsky/slipstream-ui/commit/0236d6603e3d8757534d7fc582b9cba11d0ddea1) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now resolves named import aliases, so `import { Button as PrimaryButton } from '@slipstream-ui/core'` validates `<PrimaryButton>` against the Button manifest instead of skipping it.
+
+- [#327](https://github.com/michaelmcshinsky/slipstream-ui/pull/327) [`f4337d9`](https://github.com/michaelmcshinsky/slipstream-ui/commit/f4337d99f71a2ebfd411522fa29e29f88d12b990) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now resolves namespace imports (`import * as UI from '@slipstream-ui/core'`), so `<UI.Button>` is validated against the Button manifest instead of being skipped.
+
 ## 0.6.1
 
 ### Patch Changes
