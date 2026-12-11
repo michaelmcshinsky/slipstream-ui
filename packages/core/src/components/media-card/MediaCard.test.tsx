@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MediaCard } from './MediaCard';
 
 describe('MediaCard', () => {
@@ -79,6 +79,40 @@ describe('MediaCard', () => {
     );
     const link = screen.getByRole('link', { name: /Routed/ });
     expect(link).toHaveAttribute('data-router-link', '/events/x');
+  });
+
+  it('supports a stretched-link card with interactive overlay controls', () => {
+    const onSave = vi.fn();
+    const { container } = render(
+      <MediaCard
+        cardHref="/events/fall-classic"
+        title="Fall Classic"
+        cover={{ alt: 'Fall Classic cover', seed: 'fall-classic' }}
+        overlay={
+          <button type="button" onClick={onSave}>
+            Save
+          </button>
+        }
+      />
+    );
+    const link = screen.getByRole('link', { name: /Fall Classic/ });
+    expect(link).toHaveAttribute('href', '/events/fall-classic');
+    expect(container.querySelectorAll('a')).toHaveLength(1);
+    expect(container.querySelector('article')).not.toBeNull();
+    screen.getByRole('button', { name: 'Save' }).click();
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
+  it('renders a cover slot instead of the default CoverImage', () => {
+    render(
+      <MediaCard
+        cardHref="/events/x"
+        title="Custom art"
+        coverSlot={<div data-testid="custom-cover">Art</div>}
+      />
+    );
+    expect(screen.getByTestId('custom-cover')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('has no axe violations', async () => {

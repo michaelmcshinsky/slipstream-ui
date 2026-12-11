@@ -23,6 +23,25 @@
       "type": "string",
       "required": false,
       "description": "Additional CSS classes to apply"
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Actions rendered on their own row under the message (retry, details, dismiss)."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Adds a dismiss button in the top corner when provided."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "Dismiss",
+      "description": "Accessible name for the dismiss button."
     }
   ],
   "examples": [
@@ -35,6 +54,11 @@
       "title": "Success alert",
       "code": "<Alert variant=\"success\">\n  <AlertTitle>Success</AlertTitle>\n  <AlertDescription>Your changes have been saved.</AlertDescription>\n</Alert>",
       "description": "Confirmation of a completed action"
+    },
+    {
+      "title": "Actionable and dismissible",
+      "code": "<Alert variant=\"warning\" actions={<Button size=\"sm\" variant=\"outline\" onClick={retry}>Retry</Button>} onDismiss={close}>\n  <AlertTitle>Sync failed</AlertTitle>\n  <AlertDescription>We could not reach the calendar feed.</AlertDescription>\n</Alert>",
+      "description": "Notice with a retry action and a corner dismiss control"
     }
   ],
   "antiPatterns": [

@@ -20,6 +20,8 @@ Directory and dashboard pages let people keep recurring filters. SavedSearchMenu
 | searches | `SavedSearch[]` | — | yes | Saved searches in display order. Each entry has id and name, plus an optional description. |
 | onApply | `(search: SavedSearch) => void` | — | yes | Called when a saved search is applied; the panel closes. |
 | onDelete | `(search: SavedSearch) => void` | — | no | Enables the per-row delete control when provided. |
+| renderItemAction | `(search: SavedSearch) => ReactNode` | — | no | Extra per-row control rendered before the delete button, such as an email-alert toggle or edit action. |
+| footer | `ReactNode` | — | no | Footer slot below the list, such as a Save current search action. |
 | emptyLabel | `string` | `No saved searches yet` | no | Shown when there are no saved searches. |
 | label | `string` | `Saved searches` | no | Accessible name for the trigger; also the visible label from sm upward. |
 | title | `string` | `Saved searches` | no | Panel heading. |
@@ -39,6 +41,22 @@ Applying closes the panel; deleting keeps it open so several entries can be remo
   ]}
   onApply={applySearch}
   onDelete={deleteSearch}
+/>
+```
+
+### Row actions and footer
+
+Keeps per-search extras (alert toggle) and a save action inside the same panel.
+
+```tsx
+<SavedSearchMenu
+  searches={searches}
+  onApply={applySearch}
+  onDelete={deleteSearch}
+  renderItemAction={(search) => (
+    <IconButton label={search.alerts ? 'Pause alerts' : 'Enable alerts'} onClick={() => toggleAlerts(search)} />
+  )}
+  footer={<Button size="sm" onClick={saveCurrent}>Save current search</Button>}
 />
 ```
 

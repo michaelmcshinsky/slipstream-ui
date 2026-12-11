@@ -6,6 +6,12 @@ import { Button } from '../button/Button';
 import { Input } from '../input/Input';
 
 export type FilterBarProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Visible label or heading for the strip, rendered above the controls (e.g. "Filter events"). */
+  label?: React.ReactNode;
+  /** Full-width row above the controls for a toolbar the strip must not scroll with (month navigation, saved-view tabs, summary line). */
+  toolbar?: React.ReactNode;
+  /** 'card' (default) draws the bordered surface; 'plain' renders a bare strip for embedding in an existing card. */
+  variant?: 'card' | 'plain';
   /** Controlled search text. */
   searchValue?: string;
   onSearchChange?: (value: string) => void;
@@ -35,6 +41,9 @@ export type FilterBarProps = React.HTMLAttributes<HTMLDivElement> & {
  */
 export const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(function FilterBar(
   {
+    label,
+    toolbar,
+    variant = 'card',
     searchValue,
     onSearchChange,
     searchPlaceholder = 'Search…',
@@ -56,39 +65,48 @@ export const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(functi
       ref={ref}
       role="search"
       className={cn(
-        'flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2',
+        'flex flex-col gap-2',
+        variant === 'card' && 'rounded-lg border border-border bg-card p-2',
         className
       )}
       {...props}
     >
-      {onSearchChange !== undefined && (
-        <Input
-          type="search"
-          value={searchValue}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder={searchPlaceholder}
-          aria-label={searchPlaceholder}
-          className="h-9 w-full min-w-40 flex-1 sm:w-auto"
-        />
-      )}
-      <div className="flex flex-wrap items-center gap-2">{children}</div>
-      {onOpenFilters && (
-        <Button type="button" variant="outline" size="sm" onClick={onOpenFilters}>
-          {filtersLabel}
-          {activeCount > 0 ? ` (${activeCount})` : ''}
-        </Button>
-      )}
-      {onReset && (
-        <Button type="button" variant="ghost" size="sm" onClick={onReset}>
-          Reset{activeCount > 0 ? ` (${activeCount})` : ''}
-        </Button>
-      )}
-      {resultsCount !== undefined && (
-        <span className="ml-auto text-sm text-muted-foreground">
-          {resultsCount} {resultsLabel}
-        </span>
-      )}
-      {trailing && <div className={cn('flex items-center gap-2', resultsCount === undefined && 'ml-auto')}>{trailing}</div>}
+      {label && <div className="px-1 text-sm font-semibold">{label}</div>}
+      {toolbar}
+      <div className="flex flex-wrap items-center gap-2">
+        {onSearchChange !== undefined && (
+          <Input
+            type="search"
+            value={searchValue}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
+            className="h-9 w-full min-w-40 flex-1 sm:w-auto"
+          />
+        )}
+        <div className="flex flex-wrap items-center gap-2">{children}</div>
+        {onOpenFilters && (
+          <Button type="button" variant="outline" size="sm" onClick={onOpenFilters}>
+            {filtersLabel}
+            {activeCount > 0 ? ` (${activeCount})` : ''}
+          </Button>
+        )}
+        {onReset && (
+          <Button type="button" variant="ghost" size="sm" onClick={onReset}>
+            Reset{activeCount > 0 ? ` (${activeCount})` : ''}
+          </Button>
+        )}
+        {resultsCount !== undefined && (
+          <span className="ml-auto text-sm text-muted-foreground">
+            {resultsCount} {resultsLabel}
+          </span>
+        )}
+        {trailing && (
+          <div className={cn('flex items-center gap-2', resultsCount === undefined && 'ml-auto')}>
+            {trailing}
+          </div>
+        )}
+      </div>
     </div>
   );
 });

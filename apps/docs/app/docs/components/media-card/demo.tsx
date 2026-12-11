@@ -1,6 +1,7 @@
 'use client';
 
-import { MediaCard } from '@slipstream-ui/core';
+import { useState } from 'react';
+import { Badge, IconButton, MediaCard } from '@slipstream-ui/core';
 import { DemoCard } from '@/components/demo-card';
 
 const events = [
@@ -31,6 +32,8 @@ const events = [
 ];
 
 export default function Demo() {
+  const [saved, setSaved] = useState<string[]>([]);
+
   return (
     <>
       <DemoCard
@@ -114,8 +117,78 @@ export default function Demo() {
 />
 
 // Real art works too — broken images fall back to the seeded gradient.`}
-        usage={`// layout="row" keeps a fixed-width cover beside the content —
+        usage={`// layout="row" keeps a fixed-width cover beside the content -
 // good for search results and compact lists.`}
+      />
+
+      <DemoCard
+        title="Floating controls over the cover"
+        preview={
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+            {events.map((event) => {
+              const isSaved = saved.includes(event.slug);
+              return (
+                <MediaCard
+                  key={event.slug}
+                  cardHref={`/events/${event.slug}`}
+                  title={event.title}
+                  description={event.description}
+                  cover={{ alt: `${event.title} cover`, seed: event.slug, aspect: 'video' }}
+                  meta={event.meta}
+                  overlay={
+                    <div className="flex items-start justify-between p-2">
+                      <Badge variant="outline" size="sm" dot>
+                        {event.chips[0].label}
+                      </Badge>
+                      <IconButton
+                        label={isSaved ? `Remove ${event.title}` : `Save ${event.title}`}
+                        variant={isSaved ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() =>
+                          setSaved((current) =>
+                            isSaved
+                              ? current.filter((slug) => slug !== event.slug)
+                              : [...current, event.slug]
+                          )
+                        }
+                      >
+                        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+                          <path d="M8 13.5 3.2 8.9A3 3 0 0 1 8 4.7a3 3 0 0 1 4.8 4.2L8 13.5Z" />
+                        </svg>
+                      </IconButton>
+                    </div>
+                  }
+                />
+              );
+            })}
+          </div>
+        }
+        code={`<MediaCard
+  cardHref={event.href}          // stretched link: whole card is clickable
+  title={event.title}
+  cover={{ src: event.imageUrl, alt: event.title, seed: event.slug }}
+  overlay={<IconButton label="Save event" onClick={save}>♥</IconButton>}
+  meta={event.venue}
+/>`}
+        usage={`// Use cardHref, not href, when the cover hosts controls: the title
+// carries a stretched link so the buttons stay clickable and no interactive
+// element nests inside an anchor. coverSlot replaces CoverImage entirely when
+// the art needs its own composition.`}
+        types={`type MediaCardProps = {
+  title: string;
+  description?: React.ReactNode;
+  href?: string;                    // whole card becomes one link
+  cardHref?: string;                // stretched-link variant for overlay controls
+  cover?: CoverImageProps;          // src, alt, aspect, seed, mark.
+  coverSlot?: React.ReactNode;      // replaces CoverImage
+  overlay?: React.ReactNode;        // absolute layer over the cover
+  meta?: React.ReactNode;
+  chips?: { label: string; variant?: BadgeVariant; dot?: boolean }[];
+  footer?: React.ReactNode;         // non-interactive when href is set
+  layout?: 'vertical' | 'row';
+  linkComponent?: React.ElementType;
+  linkHrefProp?: 'href' | 'to';
+};`}
       />
     </>
   );

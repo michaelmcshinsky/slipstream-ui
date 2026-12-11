@@ -327,6 +327,9 @@ Alert communicates status or requires attention. Use it for form errors, success
 | variant | `'default' | 'destructive' | 'danger' | 'success' | 'warning' | 'info'` | `'default'` | no | Semantic style variant; danger is an alias of destructive. |
 | children | `ReactNode` | — | yes | Alert content (AlertTitle and AlertDescription) |
 | className | `string` | — | no | Additional CSS classes to apply |
+| actions | `ReactNode` | — | no | Actions rendered on their own row under the message (retry, details, dismiss). |
+| onDismiss | `() => void` | — | no | Adds a dismiss button in the top corner when provided. |
+| dismissLabel | `string` | `Dismiss` | no | Accessible name for the dismiss button. |
 
 ## Examples
 
@@ -349,6 +352,17 @@ Confirmation of a completed action
 <Alert variant="success">
   <AlertTitle>Success</AlertTitle>
   <AlertDescription>Your changes have been saved.</AlertDescription>
+</Alert>
+```
+
+### Actionable and dismissible
+
+Notice with a retry action and a corner dismiss control
+
+```tsx
+<Alert variant="warning" actions={<Button size="sm" variant="outline" onClick={retry}>Retry</Button>} onDismiss={close}>
+  <AlertTitle>Sync failed</AlertTitle>
+  <AlertDescription>We could not reach the calendar feed.</AlertDescription>
 </Alert>
 ```
 
@@ -4511,6 +4525,9 @@ Filter rows drift: some pages wrap, some scroll, resets appear inconsistently. F
 
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
+| label | `ReactNode` | — | no | Visible label or heading rendered above the controls. |
+| toolbar | `ReactNode` | — | no | Full-width row above the controls for content that must not scroll with the strip (month navigation, saved-view tabs, summary line). |
+| variant | `'card' | 'plain'` | `card` | no | card draws the bordered surface; plain renders a bare strip for embedding in an existing card. |
 | searchValue | `string` | — | no | Controlled search text. |
 | onSearchChange | `(value: string) => void` | — | no | Fires on each keystroke; hides the search box when omitted. |
 | searchPlaceholder | `string` | `Search…` | no | Search input placeholder (also its accessible name). |
@@ -6801,7 +6818,10 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | title | `string` | — | yes | Card title. |
 | description | `ReactNode` | — | no | Supporting copy under the title. |
 | href | `string` | — | no | Destination URL; the whole card becomes a single link when set. |
+| cardHref | `string` | — | no | Stretched-link destination: the title becomes the link and its overlay covers the card, so overlay controls stay clickable. Use instead of href when the cover hosts interactive elements. |
 | cover | `CoverImageProps` | — | no | Cover art rendered through CoverImage; seeded gradient fallback included. Pass src, alt, aspect, seed, mark, priority and sizes. |
+| coverSlot | `ReactNode` | — | no | Replaces the default CoverImage when the surface needs custom art, badges or controls baked into the cover. |
+| overlay | `ReactNode` | — | no | Absolutely positioned layer over the cover for a date badge or favourite/compare controls. Pair with cardHref so the controls stay clickable. |
 | meta | `ReactNode` | — | no | Metadata line under the description, e.g. date, location or registration deadline. |
 | chips | `MediaCardChip[]` | — | no | Status or category chips rendered as Badges; each chip takes label, variant and dot. |
 | footer | `ReactNode` | — | no | Bottom slot for a details affordance or secondary text. Keep it non-interactive when the card is a link. |
@@ -6827,6 +6847,25 @@ Whole-card link with a seeded cover fallback, a deadline meta line and a status 
 />
 ```
 
+### Event card with floating controls
+
+Stretched-link card with a date badge and a save control over the cover; the whole card still opens the event.
+
+```tsx
+<MediaCard
+  cardHref={event.href}
+  title={event.title}
+  cover={{ src: event.imageUrl, alt: event.title, seed: event.slug }}
+  overlay={
+    <div className="flex items-start justify-between p-2">
+      <Badge>Mar 14</Badge>
+      <IconButton label="Save event" onClick={save}>{heart}</IconButton>
+    </div>
+  }
+  meta={event.venue}
+/>
+```
+
 ### List row
 
 Fixed-width cover beside the content for compact result rows.
@@ -6843,7 +6882,7 @@ Fixed-width cover beside the content for compact result rows.
 
 ## Anti-patterns
 
-- **Don't nest links or buttons in the footer** — With href set the whole card is one link, so nested interactive elements are invalid HTML. Keep footer to text, or drop href and compose your own actions.
+- **Don't nest links or buttons in the footer** — With href set the whole card is one anchor, so nested interactive elements are invalid HTML. Keep footer to text, or use cardHref and place controls in overlay.
 - **Don't use it for directory profiles** — Entity profiles with avatars, stats and tags belong in EntityCard; MediaCard is for media-first surfaces (events, articles, listings).
 
 ## Accessibility
@@ -8903,6 +8942,8 @@ Directory and dashboard pages let people keep recurring filters. SavedSearchMenu
 | searches | `SavedSearch[]` | — | yes | Saved searches in display order. Each entry has id and name, plus an optional description. |
 | onApply | `(search: SavedSearch) => void` | — | yes | Called when a saved search is applied; the panel closes. |
 | onDelete | `(search: SavedSearch) => void` | — | no | Enables the per-row delete control when provided. |
+| renderItemAction | `(search: SavedSearch) => ReactNode` | — | no | Extra per-row control rendered before the delete button, such as an email-alert toggle or edit action. |
+| footer | `ReactNode` | — | no | Footer slot below the list, such as a Save current search action. |
 | emptyLabel | `string` | `No saved searches yet` | no | Shown when there are no saved searches. |
 | label | `string` | `Saved searches` | no | Accessible name for the trigger; also the visible label from sm upward. |
 | title | `string` | `Saved searches` | no | Panel heading. |
@@ -8922,6 +8963,22 @@ Applying closes the panel; deleting keeps it open so several entries can be remo
   ]}
   onApply={applySearch}
   onDelete={deleteSearch}
+/>
+```
+
+### Row actions and footer
+
+Keeps per-search extras (alert toggle) and a save action inside the same panel.
+
+```tsx
+<SavedSearchMenu
+  searches={searches}
+  onApply={applySearch}
+  onDelete={deleteSearch}
+  renderItemAction={(search) => (
+    <IconButton label={search.alerts ? 'Pause alerts' : 'Enable alerts'} onClick={() => toggleAlerts(search)} />
+  )}
+  footer={<Button size="sm" onClick={saveCurrent}>Save current search</Button>}
 />
 ```
 
@@ -9576,7 +9633,10 @@ Every article needs a share affordance, and every site reinvents it badly (track
 | copyLink | `boolean` | `true` | no | Renders the copy-link button. |
 | copyLabel | `string` | `Copy link` | no | Label on the copy button before copying. |
 | copiedLabel | `string` | `Copied` | no | Label shown on the copy button after a successful copy. |
-| copiedResetMs | `number` | `2000` | no | Milliseconds the copied confirmation stays visible. |
+| copyErrorLabel | `string` | `Copy failed` | no | Label shown on the copy button when the clipboard write is rejected. |
+| onCopyError | `() => void` | — | no | Called when the clipboard write is rejected so the caller can offer a manual fallback. |
+| copiedResetMs | `number` | `2000` | no | Milliseconds the copied or failed confirmation stays visible. |
+| size | `'default' | 'sm'` | `default` | no | Action size; sm fits toolbars and dense article headers. |
 | nativeShare | `boolean` | `true` | no | Also offers the platform share sheet when navigator.share exists. |
 | label | `string` | `Share this page` | no | Accessible name for the group. |
 

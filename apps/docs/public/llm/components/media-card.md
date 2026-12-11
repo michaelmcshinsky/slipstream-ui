@@ -20,7 +20,10 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | title | `string` | — | yes | Card title. |
 | description | `ReactNode` | — | no | Supporting copy under the title. |
 | href | `string` | — | no | Destination URL; the whole card becomes a single link when set. |
+| cardHref | `string` | — | no | Stretched-link destination: the title becomes the link and its overlay covers the card, so overlay controls stay clickable. Use instead of href when the cover hosts interactive elements. |
 | cover | `CoverImageProps` | — | no | Cover art rendered through CoverImage; seeded gradient fallback included. Pass src, alt, aspect, seed, mark, priority and sizes. |
+| coverSlot | `ReactNode` | — | no | Replaces the default CoverImage when the surface needs custom art, badges or controls baked into the cover. |
+| overlay | `ReactNode` | — | no | Absolutely positioned layer over the cover for a date badge or favourite/compare controls. Pair with cardHref so the controls stay clickable. |
 | meta | `ReactNode` | — | no | Metadata line under the description, e.g. date, location or registration deadline. |
 | chips | `MediaCardChip[]` | — | no | Status or category chips rendered as Badges; each chip takes label, variant and dot. |
 | footer | `ReactNode` | — | no | Bottom slot for a details affordance or secondary text. Keep it non-interactive when the card is a link. |
@@ -46,6 +49,25 @@ Whole-card link with a seeded cover fallback, a deadline meta line and a status 
 />
 ```
 
+### Event card with floating controls
+
+Stretched-link card with a date badge and a save control over the cover; the whole card still opens the event.
+
+```tsx
+<MediaCard
+  cardHref={event.href}
+  title={event.title}
+  cover={{ src: event.imageUrl, alt: event.title, seed: event.slug }}
+  overlay={
+    <div className="flex items-start justify-between p-2">
+      <Badge>Mar 14</Badge>
+      <IconButton label="Save event" onClick={save}>{heart}</IconButton>
+    </div>
+  }
+  meta={event.venue}
+/>
+```
+
 ### List row
 
 Fixed-width cover beside the content for compact result rows.
@@ -62,7 +84,7 @@ Fixed-width cover beside the content for compact result rows.
 
 ## Anti-patterns
 
-- **Don't nest links or buttons in the footer** — With href set the whole card is one link, so nested interactive elements are invalid HTML. Keep footer to text, or drop href and compose your own actions.
+- **Don't nest links or buttons in the footer** — With href set the whole card is one anchor, so nested interactive elements are invalid HTML. Keep footer to text, or use cardHref and place controls in overlay.
 - **Don't use it for directory profiles** — Entity profiles with avatars, stats and tags belong in EntityCard; MediaCard is for media-first surfaces (events, articles, listings).
 
 ## Accessibility

@@ -19,6 +19,10 @@ export type SavedSearchMenuProps = {
   onApply: (search: SavedSearch) => void;
   /** Enables the per-row delete control when provided. */
   onDelete?: (search: SavedSearch) => void;
+  /** Extra per-row control rendered before the delete button (alert toggle, edit, share). */
+  renderItemAction?: (search: SavedSearch) => React.ReactNode;
+  /** Footer slot below the list, e.g. a "Save current search" action. */
+  footer?: React.ReactNode;
   /** Shown when there are no saved searches. Default 'No saved searches yet'. */
   emptyLabel?: string;
   /** Accessible name for the trigger. Default 'Saved searches'. */
@@ -76,6 +80,8 @@ export function SavedSearchMenu({
   searches,
   onApply,
   onDelete,
+  renderItemAction,
+  footer,
   emptyLabel = 'No saved searches yet',
   label = 'Saved searches',
   title = 'Saved searches',
@@ -121,6 +127,7 @@ export function SavedSearchMenu({
                     </span>
                   )}
                 </button>
+                {renderItemAction?.(search)}
                 {onDelete && (
                   <button
                     type="button"
@@ -135,6 +142,7 @@ export function SavedSearchMenu({
             ))}
           </ul>
         )}
+        {footer && <div className="border-t border-border p-2">{footer}</div>}
       </PopoverContent>
     </Popover>
   );

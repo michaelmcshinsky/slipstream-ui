@@ -24,7 +24,10 @@ Every article needs a share affordance, and every site reinvents it badly (track
 | copyLink | `boolean` | `true` | no | Renders the copy-link button. |
 | copyLabel | `string` | `Copy link` | no | Label on the copy button before copying. |
 | copiedLabel | `string` | `Copied` | no | Label shown on the copy button after a successful copy. |
-| copiedResetMs | `number` | `2000` | no | Milliseconds the copied confirmation stays visible. |
+| copyErrorLabel | `string` | `Copy failed` | no | Label shown on the copy button when the clipboard write is rejected. |
+| onCopyError | `() => void` | — | no | Called when the clipboard write is rejected so the caller can offer a manual fallback. |
+| copiedResetMs | `number` | `2000` | no | Milliseconds the copied or failed confirmation stays visible. |
+| size | `'default' | 'sm'` | `default` | no | Action size; sm fits toolbars and dense article headers. |
 | nativeShare | `boolean` | `true` | no | Also offers the platform share sheet when navigator.share exists. |
 | label | `string` | `Share this page` | no | Accessible name for the group. |
 

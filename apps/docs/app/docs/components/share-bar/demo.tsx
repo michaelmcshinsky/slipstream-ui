@@ -28,7 +28,10 @@ type ShareBarProps = {
   copyLink?: boolean;
   copyLabel?: string;
   copiedLabel?: string;
+  copyErrorLabel?: string;   // shown when the clipboard rejects
+  onCopyError?: () => void;  // offer a manual-copy fallback
   copiedResetMs?: number;
+  size?: 'default' | 'sm';
   nativeShare?: boolean;
   label?: string;
 };`}
@@ -59,8 +62,37 @@ type ShareBarProps = {
   title={title}
   networks={['x', 'facebook', 'email']}
 />`}
-        usage={`// Pick the networks that matter for your audience — each renders
+        usage={`// Pick the networks that matter for your audience - each renders
 // as a named icon link to the platform's share intent.`}
+      />
+      <DemoCard
+        title="Compact, with a copy fallback"
+        preview={
+          <div className="flex w-full flex-col items-start gap-2">
+            <ShareBar
+              url="https://slipstreamui.com/articles/compact"
+              size="sm"
+              networks={[]}
+              nativeShare={false}
+              copyErrorLabel="Select the URL below"
+              onCopyError={() => undefined}
+            />
+            <p className="text-xs text-muted-foreground">
+              When the clipboard is blocked the button says so and onCopyError fires.
+            </p>
+          </div>
+        }
+        code={`<ShareBar
+  url={url}
+  size="sm"
+  networks={[]}
+  nativeShare={false}
+  copyErrorLabel="Select the URL below"
+  onCopyError={() => setShowManualCopy(true)}
+/>`}
+        usage={`// size="sm" fits article headers and toolbars. onCopyError lets the
+// page reveal a selectable URL instead of failing silently when the browser
+// denies clipboard access.`}
       />
     </>
   );

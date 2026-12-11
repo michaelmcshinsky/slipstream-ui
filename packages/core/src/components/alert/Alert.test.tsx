@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Alert, AlertDescription, AlertTitle } from './Alert';
 
 describe('Alert', () => {
@@ -36,6 +37,26 @@ describe('Alert', () => {
   it('forwards className', () => {
     render(<Alert className="custom-class">msg</Alert>);
     expect(screen.getByRole('alert')).toHaveClass('custom-class');
+  });
+
+  it('renders an actions row', () => {
+    render(
+      <Alert actions={<button type="button">Retry</button>}>
+        <AlertDescription>Sync failed</AlertDescription>
+      </Alert>
+    );
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
+
+  it('renders a labelled dismiss control when onDismiss is set', async () => {
+    const onDismiss = vi.fn();
+    render(
+      <Alert onDismiss={onDismiss} dismissLabel="Close notice">
+        msg
+      </Alert>
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Close notice' }));
+    expect(onDismiss).toHaveBeenCalledOnce();
   });
 
   it('has no accessibility violations', async () => {

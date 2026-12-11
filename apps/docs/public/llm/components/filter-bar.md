@@ -17,6 +17,9 @@ Filter rows drift: some pages wrap, some scroll, resets appear inconsistently. F
 
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
+| label | `ReactNode` | — | no | Visible label or heading rendered above the controls. |
+| toolbar | `ReactNode` | — | no | Full-width row above the controls for content that must not scroll with the strip (month navigation, saved-view tabs, summary line). |
+| variant | `'card' | 'plain'` | `card` | no | card draws the bordered surface; plain renders a bare strip for embedding in an existing card. |
 | searchValue | `string` | — | no | Controlled search text. |
 | onSearchChange | `(value: string) => void` | — | no | Fires on each keystroke; hides the search box when omitted. |
 | searchPlaceholder | `string` | `Search…` | no | Search input placeholder (also its accessible name). |

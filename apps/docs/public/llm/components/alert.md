@@ -20,6 +20,9 @@ Alert communicates status or requires attention. Use it for form errors, success
 | variant | `'default' | 'destructive' | 'danger' | 'success' | 'warning' | 'info'` | `'default'` | no | Semantic style variant; danger is an alias of destructive. |
 | children | `ReactNode` | — | yes | Alert content (AlertTitle and AlertDescription) |
 | className | `string` | — | no | Additional CSS classes to apply |
+| actions | `ReactNode` | — | no | Actions rendered on their own row under the message (retry, details, dismiss). |
+| onDismiss | `() => void` | — | no | Adds a dismiss button in the top corner when provided. |
+| dismissLabel | `string` | `Dismiss` | no | Accessible name for the dismiss button. |
 
 ## Examples
 
@@ -42,6 +45,17 @@ Confirmation of a completed action
 <Alert variant="success">
   <AlertTitle>Success</AlertTitle>
   <AlertDescription>Your changes have been saved.</AlertDescription>
+</Alert>
+```
+
+### Actionable and dismissible
+
+Notice with a retry action and a corner dismiss control
+
+```tsx
+<Alert variant="warning" actions={<Button size="sm" variant="outline" onClick={retry}>Retry</Button>} onDismiss={close}>
+  <AlertTitle>Sync failed</AlertTitle>
+  <AlertDescription>We could not reach the calendar feed.</AlertDescription>
 </Alert>
 ```
 

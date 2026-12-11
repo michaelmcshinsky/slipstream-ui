@@ -29,10 +29,28 @@
       "description": "Destination URL; the whole card becomes a single link when set."
     },
     {
+      "name": "cardHref",
+      "type": "string",
+      "required": false,
+      "description": "Stretched-link destination: the title becomes the link and its overlay covers the card, so overlay controls stay clickable. Use instead of href when the cover hosts interactive elements."
+    },
+    {
       "name": "cover",
       "type": "CoverImageProps",
       "required": false,
       "description": "Cover art rendered through CoverImage; seeded gradient fallback included. Pass src, alt, aspect, seed, mark, priority and sizes."
+    },
+    {
+      "name": "coverSlot",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replaces the default CoverImage when the surface needs custom art, badges or controls baked into the cover."
+    },
+    {
+      "name": "overlay",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Absolutely positioned layer over the cover for a date badge or favourite/compare controls. Pair with cardHref so the controls stay clickable."
     },
     {
       "name": "meta",
@@ -88,6 +106,11 @@
       "description": "Whole-card link with a seeded cover fallback, a deadline meta line and a status chip."
     },
     {
+      "title": "Event card with floating controls",
+      "code": "<MediaCard\n  cardHref={event.href}\n  title={event.title}\n  cover={{ src: event.imageUrl, alt: event.title, seed: event.slug }}\n  overlay={\n    <div className=\"flex items-start justify-between p-2\">\n      <Badge>Mar 14</Badge>\n      <IconButton label=\"Save event\" onClick={save}>{heart}</IconButton>\n    </div>\n  }\n  meta={event.venue}\n/>",
+      "description": "Stretched-link card with a date badge and a save control over the cover; the whole card still opens the event."
+    },
+    {
       "title": "List row",
       "code": "<MediaCard\n  layout=\"row\"\n  href={article.href}\n  title={article.title}\n  cover={{ alt: article.title, seed: article.slug, aspect: 'square' }}\n  meta={article.date}\n/>",
       "description": "Fixed-width cover beside the content for compact result rows."
@@ -96,8 +119,8 @@
   "antiPatterns": [
     {
       "title": "Don't nest links or buttons in the footer",
-      "explanation": "With href set the whole card is one link, so nested interactive elements are invalid HTML. Keep footer to text, or drop href and compose your own actions.",
-      "example": "// Avoid\n<MediaCard href=\"/events/1\" footer={<Button>Register</Button>} />\n\n// Prefer\n<MediaCard href=\"/events/1\" footer='Details →' />"
+      "explanation": "With href set the whole card is one anchor, so nested interactive elements are invalid HTML. Keep footer to text, or use cardHref and place controls in overlay.",
+      "example": "// Avoid\n<MediaCard href=\"/events/1\" footer={<Button>Register</Button>} />\n\n// Prefer\n<MediaCard cardHref=\"/events/1\" overlay={<IconButton label=\"Save\" />} footer='Details →' />"
     },
     {
       "title": "Don't use it for directory profiles",

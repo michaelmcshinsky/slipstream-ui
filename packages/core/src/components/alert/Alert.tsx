@@ -22,7 +22,15 @@ const alertVariants = cva(
   }
 );
 
-export type AlertProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>;
+export type AlertProps = React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof alertVariants> & {
+    /** Actions rendered on their own row under the message (retry, dismiss, details). */
+    actions?: React.ReactNode;
+    /** Adds a dismiss button in the top corner when provided. */
+    onDismiss?: () => void;
+    /** Accessible name for the dismiss button. Default "Dismiss". */
+    dismissLabel?: string;
+  };
 
 /**
  * Inline alert for status messages and notifications. Supports
@@ -30,13 +38,28 @@ export type AlertProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typ
  * matching icon colors. Renders role="alert" for screen readers.
  */
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
-  ({ className, variant, ...props }, ref) => (
+  ({ className, variant, actions, onDismiss, dismissLabel = 'Dismiss', children, ...props }, ref) => (
     <div
       ref={ref}
       role="alert"
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant }), onDismiss && 'pe-10', className)}
       {...props}
-    />
+    >
+      {children}
+      {actions && <div className="mt-2 flex flex-wrap items-center gap-2">{actions}</div>}
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          aria-label={dismissLabel}
+          className="absolute end-2 top-2 rounded p-1 text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="h-3.5 w-3.5">
+            <path d="m4 4 8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      )}
+    </div>
   )
 );
 Alert.displayName = 'Alert';

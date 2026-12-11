@@ -37,6 +37,24 @@ describe('FilterBar', () => {
     expect(screen.getByText('312 deals')).toBeInTheDocument();
   });
 
+  it('renders a label and a full-width toolbar row above the controls', () => {
+    render(
+      <FilterBar
+        label="Filter events"
+        toolbar={<nav aria-label="Months">March</nav>}
+        onSearchChange={() => undefined}
+      />
+    );
+    expect(screen.getByText('Filter events')).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Months' })).toBeInTheDocument();
+  });
+
+  it('drops the card surface in the plain variant', () => {
+    const { container } = render(<FilterBar variant="plain" onReset={() => undefined} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.className).not.toMatch(/border-border/);
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(
       <FilterBar searchValue="" onSearchChange={() => undefined} onReset={() => undefined}>

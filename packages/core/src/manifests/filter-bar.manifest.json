@@ -6,6 +6,29 @@
   "designIntent": "Filter rows drift: some pages wrap, some scroll, resets appear inconsistently. FilterBar fixes the order (search → filters → reset → trailing) and keeps the strip compact on narrow screens.",
   "props": [
     {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Visible label or heading rendered above the controls."
+    },
+    {
+      "name": "toolbar",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Full-width row above the controls for content that must not scroll with the strip (month navigation, saved-view tabs, summary line)."
+    },
+    {
+      "name": "variant",
+      "type": "'card' | 'plain'",
+      "required": false,
+      "defaultValue": "card",
+      "description": "card draws the bordered surface; plain renders a bare strip for embedding in an existing card.",
+      "enum": [
+        "card",
+        "plain"
+      ]
+    },
+    {
       "name": "searchValue",
       "type": "string",
       "required": false,

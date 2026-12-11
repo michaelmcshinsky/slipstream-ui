@@ -1,7 +1,12 @@
+'use client';
+
+import { useState } from 'react';
 import { DemoCard } from '@/components/demo-card';
-import { Alert, AlertDescription, AlertTitle } from '@slipstream-ui/core';
+import { Alert, AlertDescription, AlertTitle, Button } from '@slipstream-ui/core';
 
 export default function Demo() {
+  const [dismissed, setDismissed] = useState(false);
+
   return (
     <>
       <DemoCard
@@ -70,8 +75,50 @@ export default function Demo() {
 <Alert variant="destructive">Payment failed. Try again.</Alert>`}
         types={`type AlertProps = {
   variant?: 'default' | 'destructive' | 'success' | 'warning' | 'info';
+  actions?: ReactNode;        // own row under the message
+  onDismiss?: () => void;     // corner dismiss button
+  dismissLabel?: string;
   children?: ReactNode;
 };`}
+      />
+
+      <DemoCard
+        title="Actions and dismiss"
+        preview={
+          <div className="w-full space-y-3">
+            {dismissed ? (
+              <Button size="sm" variant="outline" onClick={() => setDismissed(false)}>
+                Show the notice again
+              </Button>
+            ) : (
+              <Alert
+                variant="warning"
+                actions={
+                  <Button size="sm" variant="outline">
+                    Retry sync
+                  </Button>
+                }
+                onDismiss={() => setDismissed(true)}
+                dismissLabel="Dismiss sync notice"
+              >
+                <AlertTitle>Sync failed</AlertTitle>
+                <AlertDescription>We could not reach the calendar feed.</AlertDescription>
+              </Alert>
+            )}
+          </div>
+        }
+        code={`<Alert
+  variant="warning"
+  actions={<Button size="sm" variant="outline">Retry sync</Button>}
+  onDismiss={() => setDismissed(true)}
+  dismissLabel="Dismiss sync notice"
+>
+  <AlertTitle>Sync failed</AlertTitle>
+  <AlertDescription>We could not reach the calendar feed.</AlertDescription>
+</Alert>`}
+        usage={`// actions gets its own row, so notices stop stitching buttons into
+// the description. onDismiss adds a labelled corner control; the caller
+// owns whether the notice renders at all.`}
       />
     </>
   );

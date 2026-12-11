@@ -20,8 +20,14 @@ export type ShareBarProps = React.HTMLAttributes<HTMLDivElement> & {
   copyLabel?: string;
   /** Label shown on the copy button after a successful copy. Default "Copied". */
   copiedLabel?: string;
-  /** Seconds the copied confirmation stays visible. Default 2. */
+  /** Label shown on the copy button when the clipboard is unavailable. Default "Copy failed". */
+  copyErrorLabel?: string;
+  /** Called when the clipboard write is rejected so the caller can offer a manual fallback (for example, a selectable URL). */
+  onCopyError?: () => void;
+  /** Seconds the copied/failed confirmation stays visible. Default 2. */
   copiedResetMs?: number;
+  /** Action size; `sm` fits toolbars and dense article headers. Default "default". */
+  size?: 'default' | 'sm';
   /** Also offers the platform share sheet when navigator.share exists. Default true. */
   nativeShare?: boolean;
   /** Accessible name for the group. Default "Share this page". */
@@ -107,11 +113,16 @@ function NetworkIcon({ network }: { network: ShareNetwork }) {
   );
 }
 
-const actionClass = cn(
-  'inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3',
-  'text-sm font-medium text-foreground transition-colors hover:bg-accent',
+const actionBase = cn(
+  'inline-flex items-center gap-1.5 rounded-md border border-border bg-background',
+  'font-medium text-foreground transition-colors hover:bg-accent',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 );
+
+const actionSizes = {
+  default: 'h-9 px-3 text-sm',
+  sm: 'h-8 px-2.5 text-xs',
+} as const;
 
 /**
  * Share row for article and resource pages. Renders a copy-link button with a
@@ -127,7 +138,10 @@ export const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function
     copyLink = true,
     copyLabel = 'Copy link',
     copiedLabel = 'Copied',
+    copyErrorLabel = 'Copy failed',
+    onCopyError,
     copiedResetMs = 2000,
+    size = 'default',
     nativeShare = true,
     label = 'Share this page',
     className,
@@ -135,8 +149,11 @@ export const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function
   },
   ref
 ) {
-  const [copied, setCopied] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<'idle' | 'copied' | 'error'>('idle');
+  const copied = copyState === 'copied';
+  const copyFailed = copyState === 'error';
   const resetTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const actionClass = cn(actionBase, actionSizes[size]);
 
   const resolvedUrl = React.useCallback((): string => {
     if (url) return url;
@@ -153,14 +170,22 @@ export const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function
 
   const canNativeShare = nativeShare && typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
+  const scheduleReset = () => {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopyState('idle'), copiedResetMs);
+  };
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(resolvedUrl());
-      setCopied(true);
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-      resetTimer.current = setTimeout(() => setCopied(false), copiedResetMs);
+      setCopyState('copied');
+      scheduleReset();
     } catch {
-      // Clipboard unavailable (permissions, insecure context): leave state unchanged.
+      // Clipboard unavailable (permissions, insecure context): surface it so
+      // the caller can offer the manual-copy fallback instead of failing mute.
+      setCopyState('error');
+      scheduleReset();
+      onCopyError?.();
     }
   };
 
@@ -186,9 +211,12 @@ export const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function
       {copyLink && (
         <button type="button" onClick={copy} className={actionClass}>
           {copied ? <LinkIcon /> : <CopyIcon />}
-          {copied ? copiedLabel : copyLabel}
+          {copied ? copiedLabel : copyFailed ? copyErrorLabel : copyLabel}
         </button>
       )}
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? copiedLabel : copyFailed ? copyErrorLabel : ''}
+      </span>
       {canNativeShare && (
         <button type="button" onClick={share} className={actionClass}>
           <ShareIcon />
@@ -202,7 +230,7 @@ export const ShareBar = React.forwardRef<HTMLDivElement, ShareBarProps>(function
           target={network === 'email' ? undefined : '_blank'}
           rel={network === 'email' ? undefined : 'noopener noreferrer'}
           aria-label={NETWORK_LABELS[network]}
-          className={cn(actionClass, 'w-9 justify-center px-0')}
+          className={cn(actionClass, size === 'sm' ? 'w-8 justify-center px-0' : 'w-9 justify-center px-0')}
         >
           <NetworkIcon network={network} />
           <span className="sr-only">{NETWORK_LABELS[network]}</span>

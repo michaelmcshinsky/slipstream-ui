@@ -19,8 +19,18 @@ export type MediaCardProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> & 
   description?: React.ReactNode;
   /** Destination URL; the whole card becomes one link when set. */
   href?: string;
+  /**
+   * Stretched-link destination: the title becomes the link and its overlay
+   * covers the card, so `overlay` controls stay clickable. Use this instead of
+   * `href` when the cover hosts interactive elements.
+   */
+  cardHref?: string;
   /** Cover art rendered through CoverImage (seeded gradient fallback included). */
   cover?: Omit<CoverImageProps, 'className'>;
+  /** Replaces `cover` when the default CoverImage cannot express the surface (custom art, badges or controls baked into the cover). */
+  coverSlot?: React.ReactNode;
+  /** Absolutely positioned layer over the cover for a date badge or favourite/compare controls. Pair with `cardHref` so the controls stay clickable. */
+  overlay?: React.ReactNode;
   /** Metadata line under the description (date, location, deadline). */
   meta?: React.ReactNode;
   /** Status/category chips rendered as Badges. */
@@ -43,7 +53,10 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
     title,
     description,
     href,
+    cardHref,
     cover,
+    coverSlot,
+    overlay,
     meta,
     chips,
     footer,
@@ -56,19 +69,34 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
   ref
 ) {
   const Link = linkComponent ?? 'a';
-  const destination = href ? linkDestination(href, linkHrefProp) : undefined;
+  const stretched = Boolean(cardHref);
+  const destination = href && !stretched ? linkDestination(href, linkHrefProp) : undefined;
+  const stretchedDestination = cardHref ? linkDestination(cardHref, linkHrefProp) : undefined;
   const row = layout === 'row';
 
   const body = (
     <>
-      {cover && (
-        <CoverImage
-          {...cover}
-          className={cn(
-            row ? 'w-36 shrink-0 sm:w-44' : 'w-full',
-            !row && 'rounded-none border-b border-border'
+      {(cover || coverSlot) && (
+        <div className={cn('relative', row ? 'w-36 shrink-0 sm:w-44' : 'w-full')}>
+          {coverSlot ? (
+            <div className={cn('relative h-full', !row && 'border-b border-border')}>{coverSlot}</div>
+          ) : cover ? (
+            <CoverImage
+              {...cover}
+              className={cn('h-full', !row && 'rounded-none border-b border-border')}
+            />
+          ) : null}
+          {overlay && (
+            <div
+              className={cn(
+                'pointer-events-none absolute inset-0',
+                stretched && 'z-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto'
+              )}
+            >
+              {overlay}
+            </div>
           )}
-        />
+        </div>
       )}
       <div className={cn('flex min-w-0 flex-1 flex-col gap-2', row ? 'p-4' : 'p-5')}>
         {chips && chips.length > 0 && (
@@ -80,12 +108,27 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
             ))}
           </div>
         )}
-        <h3 className="font-semibold tracking-tight transition-colors group-hover:text-primary-ink">{title}</h3>
+        <h3 className="font-semibold tracking-tight transition-colors group-hover:text-primary-ink">
+          {stretched && stretchedDestination ? (
+            <Link
+              {...stretchedDestination}
+              className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
         {description && (
           <div className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{description}</div>
         )}
         {meta && <div className="text-xs text-muted-foreground">{meta}</div>}
-        {footer && <div className="mt-auto pt-2 text-xs text-muted-foreground">{footer}</div>}
+        {footer && (
+          <div className={cn('mt-auto pt-2 text-xs text-muted-foreground', stretched && 'relative z-10')}>
+            {footer}
+          </div>
+        )}
       </div>
     </>
   );
@@ -94,6 +137,7 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
     'group flex h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-primary/40',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     row ? 'flex-row' : 'flex-col',
+    stretched && 'relative isolate',
     className
   );
 

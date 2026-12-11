@@ -53,6 +53,22 @@ describe('ShareBar', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('surfaces a clipboard failure and calls onCopyError', async () => {
+    const user = userEvent.setup();
+    const onCopyError = vi.fn();
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+    render(<ShareBar url="https://example.com/post" onCopyError={onCopyError} />);
+    await user.click(screen.getByRole('button', { name: 'Copy link' }));
+    expect(onCopyError).toHaveBeenCalledOnce();
+    expect(await screen.findByRole('button', { name: 'Copy failed' })).toBeInTheDocument();
+  });
+
+  it('supports the compact size', () => {
+    render(<ShareBar url="https://example.com/post" size="sm" networks={[]} />);
+    const button = screen.getByRole('button', { name: 'Copy link' });
+    expect(button).toHaveClass('h-8');
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(<ShareBar url="https://example.com/post" />);
     expect(await axe(container)).toHaveNoViolations();

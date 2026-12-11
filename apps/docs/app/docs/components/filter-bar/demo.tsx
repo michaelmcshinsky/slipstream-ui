@@ -58,6 +58,9 @@ export default function Demo() {
 // labelHidden keeps a control's name for screen readers without pushing the
 // select below the search field, so the row stays on one baseline.`}
         types={`type FilterBarProps = {
+  label?: React.ReactNode;             // visible heading above the controls
+  toolbar?: React.ReactNode;           // full-width row above the controls
+  variant?: 'card' | 'plain';          // plain drops the bordered surface
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
@@ -69,6 +72,40 @@ export default function Demo() {
   resultsLabel?: string;
   trailing?: React.ReactNode;
 };`}
+      />
+
+      <DemoCard
+        title="Labelled strip with a toolbar row"
+        preview={
+          <div className="w-full">
+            <FilterBar
+              label="Schedule"
+              toolbar={
+                <div className="flex items-center justify-between rounded-md bg-muted px-2 py-1.5 text-sm">
+                  <button type="button" className="rounded px-2 py-1 hover:bg-accent">‹ February</button>
+                  <span className="font-medium">March 2027</span>
+                  <button type="button" className="rounded px-2 py-1 hover:bg-accent">April ›</button>
+                </div>
+              }
+              searchValue={query}
+              onSearchChange={setQuery}
+              searchPlaceholder="Search the month"
+              resultsCount={18}
+              resultsLabel="events"
+            />
+          </div>
+        }
+        code={`<FilterBar
+  label="Schedule"
+  toolbar={<MonthNav month={month} onMonthChange={setMonth} />}
+  searchValue={query}
+  onSearchChange={setQuery}
+  resultsCount={18}
+  resultsLabel="events"
+/>`}
+        usage={`// toolbar spans the strip above the controls, so month navigation or
+// saved-view tabs do not sit inside the horizontally scrolling row.
+// variant="plain" drops the border when an outer Card already owns the surface.`}
       />
     </>
   );

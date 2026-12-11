@@ -45,6 +45,29 @@ describe('SavedSearchMenu', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
+  it('renders per-row actions and a footer', async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+    const onSave = vi.fn();
+    render(
+      <SavedSearchMenu
+        searches={searches}
+        onApply={() => {}}
+        renderItemAction={(search) => (
+          <button type="button" aria-label={`Toggle alerts for ${search.name}`} onClick={() => onToggle(search)}>
+            bell
+          </button>
+        )}
+        footer={<button type="button" onClick={onSave}>Save current search</button>}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: 'Saved searches' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle alerts for My open deals' }));
+    expect(onToggle).toHaveBeenCalledWith(searches[0]);
+    await user.click(screen.getByRole('button', { name: 'Save current search' }));
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
   it('renders the empty state', async () => {
     const user = userEvent.setup();
     render(<SavedSearchMenu searches={[]} onApply={() => {}} />);

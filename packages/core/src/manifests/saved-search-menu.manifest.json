@@ -29,6 +29,18 @@
       "description": "Enables the per-row delete control when provided."
     },
     {
+      "name": "renderItemAction",
+      "type": "(search: SavedSearch) => ReactNode",
+      "required": false,
+      "description": "Extra per-row control rendered before the delete button, such as an email-alert toggle or edit action."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Footer slot below the list, such as a Save current search action."
+    },
+    {
       "name": "emptyLabel",
       "type": "string",
       "required": false,
@@ -62,6 +74,11 @@
       "title": "Apply and delete",
       "code": "<SavedSearchMenu\n  searches={[\n    { id: 's1', name: 'My open deals', description: 'Stage: proposal' },\n    { id: 's2', name: 'Renewals this month' },\n  ]}\n  onApply={applySearch}\n  onDelete={deleteSearch}\n/>",
       "description": "Applying closes the panel; deleting keeps it open so several entries can be removed."
+    },
+    {
+      "title": "Row actions and footer",
+      "code": "<SavedSearchMenu\n  searches={searches}\n  onApply={applySearch}\n  onDelete={deleteSearch}\n  renderItemAction={(search) => (\n    <IconButton label={search.alerts ? 'Pause alerts' : 'Enable alerts'} onClick={() => toggleAlerts(search)} />\n  )}\n  footer={<Button size=\"sm\" onClick={saveCurrent}>Save current search</Button>}\n/>",
+      "description": "Keeps per-search extras (alert toggle) and a save action inside the same panel."
     },
     {
       "title": "Read-only list",
