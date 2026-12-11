@@ -23,6 +23,18 @@
       "required": false,
       "defaultValue": "false",
       "description": "Render the child element (router Link, <a>) with card styling instead of a div."
+    },
+    {
+      "name": "CardTitle.as",
+      "type": "'h2' | 'h3' | 'h4'",
+      "required": false,
+      "defaultValue": "h3",
+      "description": "Heading level for the card title; use h2 when the card is the first heading under a page h1.",
+      "enum": [
+        "h2",
+        "h3",
+        "h4"
+      ]
     }
   ],
   "examples": [

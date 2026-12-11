@@ -64,12 +64,15 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
 );
 Alert.displayName = 'Alert';
 
-export type AlertTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
+export type AlertTitleProps = React.HTMLAttributes<HTMLHeadingElement> & {
+  /** Element for the title. Default 'h5'; use 'p' when an alert is a callout rather than a document section. */
+  as?: 'p' | 'h2' | 'h3' | 'h4' | 'h5';
+};
 
 /** Title heading inside an Alert. */
 const AlertTitle = React.forwardRef<HTMLHeadingElement, AlertTitleProps>(
-  ({ className, ...props }, ref) => (
-    <h5
+  ({ className, as: Title = 'h5', ...props }, ref) => (
+    <Title
       ref={ref}
       className={cn('mb-1 font-medium leading-none tracking-tight', className)}
       {...props}

@@ -23,6 +23,7 @@ Alert communicates status or requires attention. Use it for form errors, success
 | actions | `ReactNode` | — | no | Actions rendered on their own row under the message (retry, details, dismiss). |
 | onDismiss | `() => void` | — | no | Adds a dismiss button in the top corner when provided. |
 | dismissLabel | `string` | `Dismiss` | no | Accessible name for the dismiss button. |
+| AlertTitle.as | `'p' | 'h2' | 'h3' | 'h4' | 'h5'` | `h5` | no | Element for the alert title; p keeps a callout from breaking the page heading order. |
 
 ## Examples
 

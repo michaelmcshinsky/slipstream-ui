@@ -69,3 +69,12 @@ describe('Alert', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('AlertTitle element', () => {
+  it('renders a paragraph when as="p"', () => {
+    render(<Alert><AlertTitle as="p">Heads up</AlertTitle></Alert>);
+    expect(screen.getByText('Heads up').tagName).toBe('P');
+    expect(screen.queryByRole('heading', { name: 'Heads up' })).not.toBeInTheDocument();
+  });
+});

@@ -42,6 +42,20 @@
       "required": false,
       "defaultValue": "Dismiss",
       "description": "Accessible name for the dismiss button."
+    },
+    {
+      "name": "AlertTitle.as",
+      "type": "'p' | 'h2' | 'h3' | 'h4' | 'h5'",
+      "required": false,
+      "defaultValue": "h5",
+      "description": "Element for the alert title; p keeps a callout from breaking the page heading order.",
+      "enum": [
+        "p",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ]
     }
   ],
   "examples": [

@@ -49,6 +49,7 @@ const inverseVars = {
   '--input': 'var(--inverse-border)',
   '--ring': 'var(--inverse-primary)',
   '--primary': 'var(--inverse-primary)',
+  '--primary-ink': 'var(--inverse-primary)',
   '--primary-foreground': 'var(--inverse-primary-foreground)',
   '--card': 'var(--inverse-card)',
   '--card-foreground': 'var(--inverse-card-foreground)',

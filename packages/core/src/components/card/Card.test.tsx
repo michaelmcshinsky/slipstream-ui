@@ -58,3 +58,11 @@ describe('Card asChild', () => {
     expect(link).toHaveClass('rounded-xl', 'border-border', 'bg-card');
   });
 });
+
+
+describe('CardTitle heading level', () => {
+  it('renders h2 when asked', () => {
+    render(<Card><CardHeader><CardTitle as="h2">Plan</CardTitle></CardHeader></Card>);
+    expect(screen.getByRole('heading', { level: 2, name: 'Plan' })).toBeInTheDocument();
+  });
+});

@@ -45,3 +45,12 @@ describe('Section', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('Section inverse tokens', () => {
+  it('remaps primary-ink inside an inverse band', () => {
+    const { container } = render(<Section tone="inverse"><p>Band</p></Section>);
+    const section = container.firstElementChild as HTMLElement;
+    expect(section.getAttribute('style')).toContain('--primary-ink');
+  });
+});

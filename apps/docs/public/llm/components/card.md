@@ -20,6 +20,7 @@ Card groups related content into a scannable container. Use it for settings pane
 | children | `ReactNode` | — | yes | Card sub-components (CardHeader, CardContent, CardFooter) |
 | className | `string` | — | no | Additional CSS classes to apply |
 | asChild | `boolean` | `false` | no | Render the child element (router Link, <a>) with card styling instead of a div. |
+| CardTitle.as | `'h2' | 'h3' | 'h4'` | `h3` | no | Heading level for the card title; use h2 when the card is the first heading under a page h1. |
 
 ## Examples
 
