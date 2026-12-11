@@ -298,7 +298,7 @@ function findComponentUsages(code: string, exportName: string): ComponentUsage[]
     let childrenCode = '';
     if (!selfClosing) {
       const after = code.slice(end + 1);
-      const closing = new RegExp(`</${exportName}\\s*>`).exec(after);
+      const closing = new RegExp(`</${escapeRegExp(exportName)}\\s*>`).exec(after);
       if (closing) {
         childrenCode = after.slice(0, closing.index);
         hasChildren = childrenCode.trim().length > 0;
@@ -493,7 +493,7 @@ function validateComponentUsage(
 function findJsxTagNames(code: string): string[] {
   const seen = new Set<string>();
   const tags: string[] = [];
-  const pattern = /<([A-Z][A-Za-z0-9_]*)/g;
+  const pattern = /<([A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*)/g;
   let match = pattern.exec(code);
   while (match) {
     const name = match[1];
@@ -540,6 +540,22 @@ function findLocalComponentNames(code: string): Set<string> {
     }
   }
   return names;
+}
+
+/** Escape a tag name for use inside a RegExp (namespace tags contain dots). */
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Namespace imports from Slipstream packages: import * as UI from '@slipstream-ui/core'. */
+function findNamespaceImports(code: string): Set<string> {
+  const namespaces = new Set<string>();
+  for (const match of code.matchAll(
+    /import\s+\*\s+as\s+([A-Z][A-Za-z0-9_]*)\s+from\s+['"](@slipstream-ui\/[^'"]+)['"]/g
+  )) {
+    namespaces.add(match[1]);
+  }
+  return namespaces;
 }
 
 /**
@@ -620,8 +636,14 @@ export const validateUsageTool: McpTool = {
         const results: ComponentValidation[] = [];
         const localNames = findLocalComponentNames(file.code);
         const aliases = findLibraryAliases(file.code);
+        const namespaces = findNamespaceImports(file.code);
         for (const tag of findJsxTagNames(file.code)) {
-          const manifest = byExportName.get(aliases.get(tag) ?? tag);
+          let exportName = aliases.get(tag) ?? tag;
+          if (exportName.includes('.')) {
+            const [namespace, member] = exportName.split('.');
+            if (namespaces.has(namespace)) exportName = member;
+          }
+          const manifest = byExportName.get(exportName);
           if (!manifest || localNames.has(tag)) {
             skippedTags.add(tag);
             continue;
