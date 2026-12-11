@@ -29,7 +29,7 @@ jobs:
           asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           curl -sSfL -o "$asset" "${base}/${asset}"
           curl -sSfL -o gitleaks_checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
-          grep " ${asset}\$" gitleaks_checksums.txt | sha256sum -c -
+          grep " ${asset}" gitleaks_checksums.txt | sha256sum -c -
           tar -xzf "$asset" gitleaks
 
       - name: Gitleaks
