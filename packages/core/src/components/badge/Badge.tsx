@@ -52,6 +52,8 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
      * pair it with text that carries the meaning.
      */
     dot?: boolean;
+    /** Override the dot colour when the badge is restyled with custom classes. */
+    dotClassName?: string;
   };
 
 /** Dot fill per variant: foreground ink on solid fills, tone color on outlines. */
@@ -74,12 +76,16 @@ const dotVariants: Record<NonNullable<BadgeProps['variant']>, string> = {
 };
 
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ className, variant, size, asChild = false, dot = false, children, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, dot = false, dotClassName, children, ...props }, ref) => {
     const classNames = cn(badgeVariants({ variant, size }), dot && 'gap-1.5', className);
     const dotEl = dot ? (
       <span
         aria-hidden="true"
-        className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dotVariants[variant ?? 'default'])}
+        className={cn(
+          'h-1.5 w-1.5 shrink-0 rounded-full',
+          dotVariants[variant ?? 'default'],
+          dotClassName
+        )}
       />
     ) : null;
 

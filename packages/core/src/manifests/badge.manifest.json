@@ -68,6 +68,12 @@
       "description": "Leading status dot colored to match the variant. Decorative only; pair with text that carries the meaning."
     },
     {
+      "name": "dotClassName",
+      "type": "string",
+      "required": false,
+      "description": "Override the dot colour when the badge is restyled with custom classes."
+    },
+    {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "required": false,
