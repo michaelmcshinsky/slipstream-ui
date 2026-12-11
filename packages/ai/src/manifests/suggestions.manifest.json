@@ -39,7 +39,7 @@
   ],
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "suggestion",
   "exportName": "Suggestions"
 }

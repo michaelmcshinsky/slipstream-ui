@@ -1,6 +1,6 @@
 # Slipstream UI — LLM Documentation Index
 
-> Version: 0.20.0 (2026-12-10) · manifest schema v1 · manifest v1
+> Version: 0.20.1 (2026-12-11) · manifest schema v1 · manifest v1
 > 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json

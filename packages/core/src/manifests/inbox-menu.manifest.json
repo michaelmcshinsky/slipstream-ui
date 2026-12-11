@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "inbox-menu",
   "exportName": "InboxMenu",
   "description": "Compact inbox trigger and panel for application chrome, with unread announcements and a full-inbox link.",
