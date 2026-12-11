@@ -17,6 +17,16 @@ describe('LinkTabs', () => {
     expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
   });
 
+  it('applies per-tab className', () => {
+    render(
+      <LinkTabs
+        items={[...items.slice(0, 2), { label: 'Billing', href: '/app/billing', className: 'brand-pill' }]}
+        activeHref="/app"
+      />
+    );
+    expect(screen.getByRole('link', { name: 'Billing' })).toHaveClass('brand-pill');
+  });
+
   it('honors exact matching', () => {
     render(<LinkTabs items={items} activeHref="/app/settings" />);
     expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');

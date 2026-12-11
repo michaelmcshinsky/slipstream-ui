@@ -97,6 +97,18 @@
         "href",
         "to"
       ]
+    },
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading column beside the cover in layout=\"row\" (date tile, avatar, status rail)."
+    },
+    {
+      "name": "linkProps",
+      "type": "React.AnchorHTMLAttributes<HTMLAnchorElement>",
+      "required": false,
+      "description": "Extra attributes for the card link (rel=\"sponsored\", target, data-*). Ignored when the card is not a link."
     }
   ],
   "examples": [

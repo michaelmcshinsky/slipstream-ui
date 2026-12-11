@@ -70,6 +70,12 @@
       "type": "string",
       "required": false,
       "description": "Additional CSS classes to apply."
+    },
+    {
+      "name": "items[].className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for one tab, for brand treatments the variants do not cover."
     }
   ],
   "examples": [

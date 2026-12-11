@@ -22,6 +22,19 @@ describe('SiteHeader', () => {
     expect(external).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('accepts a per-link class hook that sees the active state', () => {
+    render(
+      <SiteHeader
+        brand={<span>Acme</span>}
+        items={items}
+        activeHref="/docs"
+        linkClassName={(item, active) => (active ? `active-${item.label}` : 'idle-link')}
+      />
+    );
+    expect(screen.getByRole('link', { name: 'Docs' })).toHaveClass('active-Docs');
+    expect(screen.getByRole('link', { name: 'Changelog' })).toHaveClass('idle-link');
+  });
+
   it('links the brand to brandHref, defaulting to /', () => {
     const { rerender } = render(<SiteHeader brand={<span>Acme</span>} items={items} />);
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');

@@ -16,6 +16,8 @@ export type HeroProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> & {
   actions?: React.ReactNode;
   /** Product shot, illustration, video or form shown beside or behind the copy. */
   media?: React.ReactNode;
+  /** Small print under the action row (free tier, no account needed, works offline). */
+  footnote?: React.ReactNode;
   /** Which side the media sits on at lg and up in the split layout. Default 'right'. */
   mediaPosition?: 'left' | 'right';
   /** Copy alignment. Centered is typically used without media. */
@@ -65,6 +67,7 @@ export const Hero = React.forwardRef<HTMLElement, HeroProps>(function Hero(
     eyebrow,
     badge,
     actions,
+    footnote,
     media,
     mediaPosition = 'right',
     align = 'left',
@@ -150,6 +153,17 @@ export const Hero = React.forwardRef<HTMLElement, HeroProps>(function Hero(
           )}
         >
           {actions}
+        </div>
+      )}
+      {footnote && (
+        <div
+          className={cn(
+            'mt-4 text-xs leading-relaxed',
+            overlay ? 'text-background/80' : 'text-muted-foreground',
+            centered && 'text-center'
+          )}
+        >
+          {footnote}
         </div>
       )}
     </div>

@@ -28,6 +28,8 @@ Dashboards and directories need a consistent filter surface that works in a side
 | defaultOpen | `string[]` | — | no | Section titles open on first render. |
 | actions | `ReactNode` | — | no | Extra footer content. |
 | as | `'div' | 'aside' | 'section'` | `div` | no | Semantic element to render. |
+| applyType | `'button' | 'submit'` | `button` | no | Render the apply control as a submit button so the panel works inside a plain GET form. |
+| applyForm | `string` | — | no | Id of the owning form when the apply button lives outside it. |
 
 ## Examples
 

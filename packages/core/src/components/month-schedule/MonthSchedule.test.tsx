@@ -28,6 +28,26 @@ const base = {
 };
 
 describe('MonthSchedule', () => {
+  it('places a multi-day event on every date getDates returns', () => {
+    const span: Event & { dates: string[] } = {
+      id: 'span',
+      date: '2026-03-14',
+      title: 'Three-Day Festival',
+      dates: ['2026-03-14', '2026-03-15', '2026-03-16'],
+    };
+    render(
+      <MonthSchedule
+        events={[span]}
+        getDates={(event) => event.dates}
+        getLabel={(event) => event.title}
+        month="2026-03"
+        today="2026-03-01"
+      />
+    );
+    // Grid plus agenda copies for each of the three days.
+    expect(screen.getAllByText('Three-Day Festival').length).toBeGreaterThanOrEqual(3);
+  });
+
   it('renders the month label and events inside their days', () => {
     render(<MonthSchedule {...base} month="2026-03" today="2026-03-01" />);
     expect(screen.getByText('March 2026')).toBeInTheDocument();

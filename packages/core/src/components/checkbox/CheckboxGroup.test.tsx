@@ -23,6 +23,22 @@ function Basic({
 }
 
 describe('CheckboxGroup', () => {
+  it('re-seeds an uncontrolled group on form reset', async () => {
+    const user = userEvent.setup();
+    render(
+      <form>
+        <Basic defaultValue={['ts']} />
+        <button type="reset">Reset</button>
+      </form>
+    );
+    const go = screen.getByRole('checkbox', { name: 'Go' });
+    await user.click(go);
+    expect(go).toBeChecked();
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(go).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'TypeScript' })).toBeChecked();
+  });
+
   it('renders a fieldset with a legend and shared-name checkboxes', () => {
     const { container } = render(<Basic />);
     const fieldset = container.querySelector('fieldset')!;

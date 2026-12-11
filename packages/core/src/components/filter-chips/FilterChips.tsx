@@ -8,8 +8,12 @@ export type FilterChip = {
   key: string;
   /** Filter name (e.g. "Industry"). */
   label: string;
-  /** Selected value (e.g. "Technology"). */
-  value?: string;
+  /**
+   * Selected value (e.g. "Technology"). Omit for a two-part chip that falls
+   * back to "Any"; pass `null` for a label-only chip (search terms, cities,
+   * boolean toggles that have no second half).
+   */
+  value?: string | null;
   /** Removes this filter. */
   onRemove?: () => void;
 };
@@ -95,8 +99,14 @@ export const FilterChips = React.forwardRef<HTMLDivElement, FilterChipsProps>(fu
           )}
         >
           <span className="truncate">
-            <span className="text-muted-foreground">{filter.label}:</span>{' '}
-            <span className="font-medium">{filter.value ?? 'Any'}</span>
+            {filter.value === null ? (
+              <span className="font-medium">{filter.label}</span>
+            ) : (
+              <>
+                <span className="text-muted-foreground">{filter.label}:</span>{' '}
+                <span className="font-medium">{filter.value ?? 'Any'}</span>
+              </>
+            )}
           </span>
           {filter.onRemove && (
             <button

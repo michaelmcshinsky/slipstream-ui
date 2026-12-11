@@ -50,6 +50,26 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
   ) => {
     const [internalValue, setInternalValue] = React.useState<string[]>(defaultValue ?? []);
     const currentValue = value ?? internalValue;
+    const fieldsetRef = React.useRef<HTMLFieldSetElement | null>(null);
+
+    // Uncontrolled groups hold their selection in React state, so a native
+    // form.reset() clears the checkboxes but leaves the state stale. Re-seed
+    // from defaultValue on the owning form's reset event.
+    React.useEffect(() => {
+      const form = fieldsetRef.current?.form;
+      if (!form) return;
+      const onReset = () => {
+        if (value === undefined) setInternalValue(defaultValue ?? []);
+      };
+      form.addEventListener('reset', onReset);
+      return () => form.removeEventListener('reset', onReset);
+    }, [defaultValue, value]);
+
+    const setRefs = (node: HTMLFieldSetElement | null) => {
+      fieldsetRef.current = node;
+      if (typeof ref === 'function') ref(node);
+      else if (ref) (ref as React.MutableRefObject<HTMLFieldSetElement | null>).current = node;
+    };
 
     const toggle = (next: string) => {
       const updated = currentValue.includes(next)
@@ -60,7 +80,7 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
     };
 
     return (
-      <fieldset ref={ref} className={cn(orientation === 'vertical' ? 'space-y-2' : 'flex flex-row flex-wrap gap-x-4 gap-y-2', className)}>
+      <fieldset ref={setRefs} className={cn(orientation === 'vertical' ? 'space-y-2' : 'flex flex-row flex-wrap gap-x-4 gap-y-2', className)}>
         {legend && <legend className="text-sm font-medium">{legend}</legend>}
         <CheckboxGroupContext.Provider value={{ name, values: currentValue, toggle }}>
           {children}

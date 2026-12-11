@@ -85,6 +85,23 @@
         "section"
       ],
       "description": "Semantic element to render."
+    },
+    {
+      "name": "applyType",
+      "type": "'button' | 'submit'",
+      "required": false,
+      "defaultValue": "button",
+      "description": "Render the apply control as a submit button so the panel works inside a plain GET form.",
+      "enum": [
+        "button",
+        "submit"
+      ]
+    },
+    {
+      "name": "applyForm",
+      "type": "string",
+      "required": false,
+      "description": "Id of the owning form when the apply button lives outside it."
     }
   ],
   "examples": [

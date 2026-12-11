@@ -22,6 +22,17 @@ describe('Hero', () => {
     expect(screen.getByAltText('Product preview')).toBeInTheDocument();
   });
 
+  it('renders a footnote under the actions', () => {
+    render(
+      <Hero
+        title="Try it"
+        actions={<a href="/start">Start</a>}
+        footnote="Free, no account required"
+      />
+    );
+    expect(screen.getByText('Free, no account required')).toBeInTheDocument();
+  });
+
   it('renders a centered h2 when requested and no media', () => {
     render(<Hero title="Section hero" level={2} align="center" />);
     expect(screen.getByRole('heading', { level: 2, name: 'Section hero' })).toBeInTheDocument();

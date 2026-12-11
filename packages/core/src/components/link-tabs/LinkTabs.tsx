@@ -19,6 +19,8 @@ export type LinkTabsItem = {
   icon?: React.ReactNode;
   /** Render a disabled, non-interactive tab. */
   disabled?: boolean;
+  /** Extra classes for this tab, for brand pill or active treatments the variants do not cover. */
+  className?: string;
 };
 
 export type LinkTabsProps = Omit<React.HTMLAttributes<HTMLElement>, 'children'> & LinkLikeProps & {
@@ -118,7 +120,11 @@ export const LinkTabs = React.forwardRef<HTMLElement, LinkTabsProps>(function Li
               key={item.href}
               aria-disabled="true"
               data-active={active ? 'true' : 'false'}
-              className={cn(itemVariants({ variant, size }), 'pointer-events-none opacity-50')}
+              className={cn(
+                itemVariants({ variant, size }),
+                'pointer-events-none opacity-50',
+                item.className
+              )}
             >
               {content}
             </span>
@@ -131,7 +137,7 @@ export const LinkTabs = React.forwardRef<HTMLElement, LinkTabsProps>(function Li
             {...linkDestination(item.href, linkHrefProp)}
             aria-current={active ? 'page' : undefined}
             data-active={active ? 'true' : 'false'}
-            className={itemVariants({ variant, size })}
+            className={cn(itemVariants({ variant, size }), item.className)}
           >
             {content}
           </Link>

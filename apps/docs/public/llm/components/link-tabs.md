@@ -25,6 +25,7 @@ Tabs switch client-side panels; LinkTabs navigates between routes. Settings, acc
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Control density. |
 | label | `string` | `Section` | no | Accessible name for the navigation landmark. |
 | className | `string` | — | no | Additional CSS classes to apply. |
+| items[].className | `string` | — | no | Extra classes for one tab, for brand treatments the variants do not cover. |
 
 ## Examples
 

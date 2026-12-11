@@ -21,6 +21,22 @@ describe('FilterPanel', () => {
     expect(screen.getByText('Revenue controls')).toBeInTheDocument();
   });
 
+  it('renders a submit apply button for no-JS GET forms', () => {
+    const { container } = render(
+      <form>
+        <FilterPanel
+          sections={[{ title: 'Type', content: <p>controls</p> }]}
+          applyType="submit"
+          applyForm="filters"
+        />
+      </form>
+    );
+    const apply = screen.getByRole('button', { name: 'Apply' });
+    expect(apply).toHaveAttribute('type', 'submit');
+    expect(apply).toHaveAttribute('form', 'filters');
+    expect(container.querySelector('form')).toBeInTheDocument();
+  });
+
   it('fires reset and apply actions', () => {
     const onReset = vi.fn();
     const onApply = vi.fn();

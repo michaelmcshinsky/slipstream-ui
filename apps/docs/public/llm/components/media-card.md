@@ -30,6 +30,8 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | layout | `'vertical' | 'row'` | `vertical` | no | 'vertical' stacks the cover over the content; 'row' puts a fixed-width cover beside it for list rows. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for routers such as Next Link or react-router Link. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+| leading | `ReactNode` | — | no | Leading column beside the cover in layout="row" (date tile, avatar, status rail). |
+| linkProps | `React.AnchorHTMLAttributes<HTMLAnchorElement>` | — | no | Extra attributes for the card link (rel="sponsored", target, data-*). Ignored when the card is not a link. |
 
 ## Examples
 

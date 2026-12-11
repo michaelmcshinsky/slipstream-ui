@@ -26,6 +26,10 @@ export type FilterPanelProps = React.HTMLAttributes<HTMLElement> & {
   onReset?: () => void;
   /** Apply action shown in the footer. */
   onApply?: () => void;
+  /** Render the apply control as a submit button so the panel works inside a plain GET form. Default 'button'. */
+  applyType?: 'button' | 'submit';
+  /** Id of the owning form when the apply button lives outside it. */
+  applyForm?: string;
   /** Reset button label. Default "Reset". */
   resetLabel?: string;
   /** Apply button label. Default "Apply". */
@@ -52,6 +56,8 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
     description,
     onReset,
     onApply,
+    applyType = 'button',
+    applyForm,
     resetLabel = 'Reset',
     applyLabel = 'Apply',
     collapsible = true,
@@ -130,7 +136,7 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
           );
         })}
       </div>
-      {(onReset || onApply || actions) && (
+      {(onReset || onApply || applyType === 'submit' || actions) && (
         <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-3">
           {actions}
           {onReset && (
@@ -138,8 +144,8 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
               {resetLabel}
             </Button>
           )}
-          {onApply && (
-            <Button type="button" size="sm" onClick={onApply}>
+          {(onApply || applyType === 'submit') && (
+            <Button type={applyType} form={applyForm} size="sm" onClick={onApply}>
               {applyLabel}
             </Button>
           )}

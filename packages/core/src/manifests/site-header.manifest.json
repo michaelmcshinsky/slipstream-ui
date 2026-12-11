@@ -167,6 +167,12 @@
       "type": "string",
       "required": false,
       "description": "Extra classes for the inner nav row."
+    },
+    {
+      "name": "linkClassName",
+      "type": "string | ((item: SiteNavLink, active: boolean) => string)",
+      "required": false,
+      "description": "Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments."
     }
   ],
   "examples": [

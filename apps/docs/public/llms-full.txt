@@ -4597,7 +4597,7 @@ Filter bars collapse, scroll or hide on mobile, so users lose track of what is a
 
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
-| filters | `FilterChip[]` | — | yes | Active filters: key, label, optional value and onRemove. |
+| filters | `FilterChip[]` | — | yes | Active filters: key, label, optional value and onRemove. Omit value for "Any"; pass null for a label-only chip (search term, city, boolean toggle). |
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Chip scale: padding, text size and remove-button icon size. |
 | onClearAll | `() => void` | — | no | Shows a clear-all action when provided. |
 | clearLabel | `string` | `Clear all` | no | Label for the clear-all action. |
@@ -4674,6 +4674,8 @@ Dashboards and directories need a consistent filter surface that works in a side
 | defaultOpen | `string[]` | — | no | Section titles open on first render. |
 | actions | `ReactNode` | — | no | Extra footer content. |
 | as | `'div' | 'aside' | 'section'` | `div` | no | Semantic element to render. |
+| applyType | `'button' | 'submit'` | `button` | no | Render the apply control as a submit button so the panel works inside a plain GET form. |
+| applyForm | `string` | — | no | Id of the owning form when the apply button lives outside it. |
 
 ## Examples
 
@@ -5351,6 +5353,7 @@ Landing pages repeat a headline cluster with an optional product shot. Hero stan
 | eyebrowClassName | `string` | — | no | Extra classes for the eyebrow. |
 | badgeClassName | `string` | — | no | Extra classes for the badge wrapper. |
 | mediaClassName | `string` | — | no | Extra classes for the media wrapper. |
+| footnote | `ReactNode` | — | no | Small print under the action row (free tier, no account needed, works offline). |
 
 ## Examples
 
@@ -6396,6 +6399,7 @@ Tabs switch client-side panels; LinkTabs navigates between routes. Settings, acc
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Control density. |
 | label | `string` | `Section` | no | Accessible name for the navigation landmark. |
 | className | `string` | — | no | Additional CSS classes to apply. |
+| items[].className | `string` | — | no | Extra classes for one tab, for brand treatments the variants do not cover. |
 
 ## Examples
 
@@ -6828,6 +6832,8 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | layout | `'vertical' | 'row'` | `vertical` | no | 'vertical' stacks the cover over the content; 'row' puts a fixed-width cover beside it for list rows. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for routers such as Next Link or react-router Link. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+| leading | `ReactNode` | — | no | Leading column beside the cover in layout="row" (date tile, avatar, status rail). |
+| linkProps | `React.AnchorHTMLAttributes<HTMLAnchorElement>` | — | no | Extra attributes for the card link (rel="sponsored", target, data-*). Ignored when the card is not a link. |
 
 ## Examples
 
@@ -7258,7 +7264,7 @@ Directories need to show events inside days, not just pick one. MonthSchedule re
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
 | events | `T[]` | — | yes | Events to place inside days; each is dated via getDate. |
-| getDate | `(event: T) => string` | — | yes | ISO date key (YYYY-MM-DD) for an event. |
+| getDate | `(event: T) => string` | — | no | ISO date key (YYYY-MM-DD) for a single-day event. |
 | getLabel | `(event: T) => string` | — | yes | Short label shown on the day chip and in the agenda. |
 | getType | `(event: T) => string` | — | no | Optional type key used for chip color and legend matching. |
 | getHref | `(event: T) => string` | — | no | Optional destination per event. |
@@ -7275,6 +7281,7 @@ Directories need to show events inside days, not just pick one. MonthSchedule re
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 | className | `string` | — | no | Classes merged onto the root container. |
 | aria-label | `string` | — | no | Accessible name for the month grid; defaults to the month label. |
+| getDates | `(event: T) => string[]` | — | no | Every ISO date key an event occupies, for multi-day events. Takes precedence over getDate. |
 
 ## Examples
 
@@ -9792,6 +9799,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | showMobileTrigger | `boolean` | `true` | no | Render the built-in mobile trigger and drawer. Set false when the host owns mobile navigation. |
 | desktopBreakpoint | `'md' | 'lg'` | `md` | no | Breakpoint where the horizontal navigation appears. |
 | navClassName | `string` | — | no | Extra classes for the inner nav row. |
+| linkClassName | `string | ((item: SiteNavLink, active: boolean) => string)` | — | no | Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments. |
 
 ## Examples
 

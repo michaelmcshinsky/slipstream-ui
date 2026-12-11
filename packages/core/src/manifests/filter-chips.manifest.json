@@ -14,7 +14,7 @@
       "name": "filters",
       "type": "FilterChip[]",
       "required": true,
-      "description": "Active filters: key, label, optional value and onRemove."
+      "description": "Active filters: key, label, optional value and onRemove. Omit value for \"Any\"; pass null for a label-only chip (search term, city, boolean toggle)."
     },
     {
       "name": "size",

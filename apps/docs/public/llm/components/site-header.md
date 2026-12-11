@@ -39,6 +39,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | showMobileTrigger | `boolean` | `true` | no | Render the built-in mobile trigger and drawer. Set false when the host owns mobile navigation. |
 | desktopBreakpoint | `'md' | 'lg'` | `md` | no | Breakpoint where the horizontal navigation appears. |
 | navClassName | `string` | — | no | Extra classes for the inner nav row. |
+| linkClassName | `string | ((item: SiteNavLink, active: boolean) => string)` | — | no | Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments. |
 
 ## Examples
 

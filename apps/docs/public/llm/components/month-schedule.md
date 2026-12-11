@@ -18,7 +18,7 @@ Directories need to show events inside days, not just pick one. MonthSchedule re
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
 | events | `T[]` | — | yes | Events to place inside days; each is dated via getDate. |
-| getDate | `(event: T) => string` | — | yes | ISO date key (YYYY-MM-DD) for an event. |
+| getDate | `(event: T) => string` | — | no | ISO date key (YYYY-MM-DD) for a single-day event. |
 | getLabel | `(event: T) => string` | — | yes | Short label shown on the day chip and in the agenda. |
 | getType | `(event: T) => string` | — | no | Optional type key used for chip color and legend matching. |
 | getHref | `(event: T) => string` | — | no | Optional destination per event. |
@@ -35,6 +35,7 @@ Directories need to show events inside days, not just pick one. MonthSchedule re
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 | className | `string` | — | no | Classes merged onto the root container. |
 | aria-label | `string` | — | no | Accessible name for the month grid; defaults to the month label. |
+| getDates | `(event: T) => string[]` | — | no | Every ISO date key an event occupies, for multi-day events. Takes precedence over getDate. |
 
 ## Examples
 

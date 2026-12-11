@@ -23,10 +23,12 @@ export type MonthScheduleLegendItem = {
 };
 
 export type MonthScheduleProps<T> = LinkLikeProps & {
-  /** Events to place inside days; each is dated via getDate. */
+  /** Events to place inside days; each is dated via getDate or getDates. */
   events: T[];
-  /** ISO date key (YYYY-MM-DD) for an event. */
-  getDate: (event: T) => string;
+  /** ISO date key (YYYY-MM-DD) for a single-day event. */
+  getDate?: (event: T) => string;
+  /** Every ISO date key an event occupies, for multi-day events. Takes precedence over getDate. */
+  getDates?: (event: T) => string[];
   /** Short label shown on the day chip and in the agenda. */
   getLabel: (event: T) => string;
   /** Optional type key used for chip color and the legend. */
@@ -100,6 +102,7 @@ function shiftMonth(monthKey: string, delta: number): string {
 export function MonthSchedule<T>({
   events,
   getDate,
+  getDates,
   getLabel,
   getType,
   getHref,
@@ -128,16 +131,22 @@ export function MonthSchedule<T>({
   const byDay = React.useMemo(() => {
     const map = new Map<string, T[]>();
     for (const event of events) {
-      const key = getDate(event);
-      const list = map.get(key);
-      if (list) list.push(event);
-      else map.set(key, [event]);
+      const keys = getDates
+        ? getDates(event)
+        : getDate
+          ? [getDate(event)]
+          : [];
+      for (const key of keys) {
+        const list = map.get(key);
+        if (list) list.push(event);
+        else map.set(key, [event]);
+      }
     }
     for (const list of map.values()) {
       list.sort((a, b) => getLabel(a).localeCompare(getLabel(b)));
     }
     return map;
-  }, [events, getDate, getLabel]);
+  }, [events, getDate, getDates, getLabel]);
 
   const weeks = React.useMemo(
     () => calendarWeeks(year, monthIndex, weekStartsOn),

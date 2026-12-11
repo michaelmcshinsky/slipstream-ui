@@ -31,6 +31,10 @@ export type MediaCardProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> & 
   coverSlot?: React.ReactNode;
   /** Absolutely positioned layer over the cover for a date badge or favourite/compare controls. Pair with `cardHref` so the controls stay clickable. */
   overlay?: React.ReactNode;
+  /** Leading column beside the cover in `layout="row"` (date tile, avatar, status rail). */
+  leading?: React.ReactNode;
+  /** Extra attributes for the card link (`rel="sponsored"`, target, data-*). Ignored when the card is not a link. */
+  linkProps?: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'>;
   /** Metadata line under the description (date, location, deadline). */
   meta?: React.ReactNode;
   /** Status/category chips rendered as Badges. */
@@ -57,6 +61,8 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
     cover,
     coverSlot,
     overlay,
+    leading,
+    linkProps,
     meta,
     chips,
     footer,
@@ -76,6 +82,7 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
 
   const body = (
     <>
+      {row && leading && <div className="flex shrink-0 items-stretch">{leading}</div>}
       {(cover || coverSlot) && (
         <div className={cn('relative', row ? 'w-36 shrink-0 sm:w-44' : 'w-full')}>
           {coverSlot ? (
@@ -111,6 +118,7 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
         <h3 className="font-semibold tracking-tight transition-colors group-hover:text-primary-ink">
           {stretched && stretchedDestination ? (
             <Link
+              {...linkProps}
               {...stretchedDestination}
               className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -144,7 +152,7 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
   return (
     <article ref={ref as never} className="h-full" {...props}>
       {href && destination ? (
-        <Link {...destination} className={cardClass}>
+        <Link {...linkProps} {...destination} className={cardClass}>
           {body}
         </Link>
       ) : (

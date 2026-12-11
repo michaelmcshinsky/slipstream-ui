@@ -103,6 +103,31 @@ describe('MediaCard', () => {
     expect(onSave).toHaveBeenCalledOnce();
   });
 
+  it('renders a leading column in row layout', () => {
+    render(
+      <MediaCard
+        layout="row"
+        title="Row"
+        cover={{ alt: 'Row cover' }}
+        leading={<div data-testid="date-tile">14</div>}
+      />
+    );
+    expect(screen.getByTestId('date-tile')).toBeInTheDocument();
+  });
+
+  it('forwards linkProps to the card link', () => {
+    render(
+      <MediaCard
+        href="/promoted"
+        title="Promoted"
+        linkProps={{ rel: 'sponsored', target: '_blank' }}
+      />
+    );
+    const link = screen.getByRole('link', { name: /Promoted/ });
+    expect(link).toHaveAttribute('rel', 'sponsored');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('renders a cover slot instead of the default CoverImage', () => {
     render(
       <MediaCard

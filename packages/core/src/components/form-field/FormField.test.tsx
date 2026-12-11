@@ -26,6 +26,16 @@ describe('FormField', () => {
     expect(screen.getByText('We never share your email')).toHaveAttribute('id', 'email-hint');
   });
 
+  it('merges the hint id with the control’s own aria-describedby', () => {
+    render(
+      <FormField id="email" label="Email" hint="We never share your email">
+        <Input aria-describedby="email-status" />
+      </FormField>
+    );
+    const input = screen.getByLabelText('Email');
+    expect(input).toHaveAttribute('aria-describedby', 'email-status email-hint');
+  });
+
   it('swaps the hint for an announced error and sets aria-invalid', () => {
     render(
       <FormField id="email" label="Email" hint="Hint" error="Enter a valid email">

@@ -42,6 +42,13 @@ describe('FilterChips', () => {
     expect(onClearAll).toHaveBeenCalled();
   });
 
+  it('renders a label-only chip when value is null', () => {
+    render(<FilterChips filters={[{ key: 'q', label: 'Spring gala', value: null, onRemove: () => {} }]} />);
+    expect(screen.getByText('Spring gala')).toBeInTheDocument();
+    expect(screen.queryByText('Spring gala:')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove Spring gala' })).toBeInTheDocument();
+  });
+
   it('shows the empty label or nothing when there are no filters', () => {
     const { rerender } = render(<FilterChips filters={[]} emptyLabel="No filters applied" />);
     expect(screen.getByText('No filters applied')).toBeInTheDocument();

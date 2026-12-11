@@ -19,8 +19,8 @@
     {
       "name": "getDate",
       "type": "(event: T) => string",
-      "required": true,
-      "description": "ISO date key (YYYY-MM-DD) for an event."
+      "required": false,
+      "description": "ISO date key (YYYY-MM-DD) for a single-day event."
     },
     {
       "name": "getLabel",
@@ -130,6 +130,12 @@
       "type": "string",
       "required": false,
       "description": "Accessible name for the month grid; defaults to the month label."
+    },
+    {
+      "name": "getDates",
+      "type": "(event: T) => string[]",
+      "required": false,
+      "description": "Every ISO date key an event occupies, for multi-day events. Takes precedence over getDate."
     }
   ],
   "examples": [

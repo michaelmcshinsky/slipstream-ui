@@ -68,12 +68,17 @@ const FormField = ({
   const describedBy = error ? errorId : hint ? hintId : undefined;
 
   let control = children;
-  // Fragments/multi-children can't receive wired props — consumers must set
+  // Fragments/multi-children can't receive wired props - consumers must set
   // id/aria-describedby on those children themselves (documented).
   if (React.isValidElement<CloneableProps>(children) && children.type !== React.Fragment) {
+    // Merge with any describedby the control already points at (character
+    // count, format hint, status line) instead of replacing it.
+    const existingDescribedBy = children.props['aria-describedby'];
+    const mergedDescribedBy =
+      [existingDescribedBy, describedBy].filter(Boolean).join(' ') || undefined;
     control = React.cloneElement<CloneableProps>(children, {
       id,
-      'aria-describedby': describedBy,
+      'aria-describedby': mergedDescribedBy,
       ...(error ? { 'aria-invalid': true } : {}),
     });
   }

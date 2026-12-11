@@ -139,6 +139,12 @@
       "type": "string",
       "required": false,
       "description": "Extra classes for the media wrapper."
+    },
+    {
+      "name": "footnote",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small print under the action row (free tier, no account needed, works offline)."
     }
   ],
   "examples": [

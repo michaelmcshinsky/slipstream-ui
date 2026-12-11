@@ -87,6 +87,12 @@ export type SiteHeaderProps = React.HTMLAttributes<HTMLElement> & LinkLikeProps 
   desktopBreakpoint?: 'md' | 'lg';
   /** Extra classes for the inner nav row (height, padding). */
   navClassName?: string;
+  /**
+   * Extra classes for each navigation link, or a function of the item and its
+   * active state, for sites whose active treatment is a brand pill or underline
+   * rather than the default text-colour swap.
+   */
+  linkClassName?: string | ((item: SiteNavLink, active: boolean) => string);
 };
 
 function isActive(
@@ -150,6 +156,7 @@ export function SiteHeader({
   showMobileTrigger = true,
   desktopBreakpoint = 'md',
   navClassName,
+  linkClassName,
   className,
   ...props
 }: SiteHeaderProps) {
@@ -193,6 +200,8 @@ export function SiteHeader({
 
   const navLink = (item: SiteNavLink, extra?: 'mobile' | 'panel') => {
     const active = isActive(item.href, activeHref, match);
+    const perLinkClass =
+      typeof linkClassName === 'function' ? linkClassName(item, active) : linkClassName;
     return (
       <Link
         key={item.href}
@@ -206,7 +215,8 @@ export function SiteHeader({
             'block rounded-md px-3 py-2 text-base hover:bg-accent',
           extra === 'panel' && 'block rounded-md p-2 hover:bg-accent',
           !extra && 'text-sm hover:text-foreground',
-          !extra && (active ? 'font-medium text-foreground' : 'text-muted-foreground')
+          !extra && (active ? 'font-medium text-foreground' : 'text-muted-foreground'),
+          perLinkClass
         )}
       >
         {extra === 'panel' ? (

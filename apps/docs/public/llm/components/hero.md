@@ -34,6 +34,7 @@ Landing pages repeat a headline cluster with an optional product shot. Hero stan
 | eyebrowClassName | `string` | — | no | Extra classes for the eyebrow. |
 | badgeClassName | `string` | — | no | Extra classes for the badge wrapper. |
 | mediaClassName | `string` | — | no | Extra classes for the media wrapper. |
+| footnote | `ReactNode` | — | no | Small print under the action row (free tier, no account needed, works offline). |
 
 ## Examples
 
