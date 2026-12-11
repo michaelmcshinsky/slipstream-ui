@@ -84,11 +84,19 @@ const ListItem = React.forwardRef<HTMLLIElement, ListItemProps>(
     return (
       <li ref={ref} {...props}>
         {onClick ? (
-          <button type="button" onClick={onClick} disabled={disabled} className={cn(padding, rowClass)}>
+          <button
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            aria-pressed={selected}
+            className={cn(padding, rowClass)}
+          >
             {body}
           </button>
         ) : (
-          <div className={cn(padding, rowClass)}>{body}</div>
+          <div aria-current={selected ? 'true' : undefined} className={cn(padding, rowClass)}>
+            {body}
+          </div>
         )}
       </li>
     );

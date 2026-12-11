@@ -24,6 +24,7 @@ Long-form pages drift into bespoke TOC implementations. TableOfContents fixes th
 | ariaLabel | `string` | — | no | Accessible name for the nav landmark when it differs from the visible label. |
 | labelClassName | `string` | — | no | Extra classes for the visible label. |
 | onNavigate | `(id: string) => void` | — | no | Called with the heading id when a link is activated. The browser still performs the native anchor jump; use it to sync a controlled activeId, analytics, or close a mobile TOC. |
+| stickyOffset | `number` | — | no | Pixels from the viewport top when sticky; defaults to the top-20 token. |
 
 ## Examples
 

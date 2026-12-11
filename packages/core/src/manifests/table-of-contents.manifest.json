@@ -53,6 +53,12 @@
       "type": "(id: string) => void",
       "required": false,
       "description": "Called with the heading id when a link is activated. The browser still performs the native anchor jump; use it to sync a controlled activeId, analytics, or close a mobile TOC."
+    },
+    {
+      "name": "stickyOffset",
+      "type": "number",
+      "required": false,
+      "description": "Pixels from the viewport top when sticky; defaults to the top-20 token."
     }
   ],
   "examples": [

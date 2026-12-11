@@ -18,7 +18,7 @@ Empty states are where users decide what to do next. A consistent icon/title/des
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
 | title | `string` | — | yes | Primary message. |
-| description | `string` | — | no | Supporting line explaining the next step. |
+| description | `ReactNode` | — | no | Supporting copy; accepts inline links. |
 | icon | `ReactNode` | — | no | Decorative icon/illustration above the title. |
 | action | `ReactNode` | — | no | Primary action (Button or link). |
 | actions | `ReactNode` | — | no | Alias for `action` for codebases that pass a list of actions. |

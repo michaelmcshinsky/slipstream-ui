@@ -175,3 +175,20 @@ describe('SegmentedControl', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('SegmentedControl deselect', () => {
+  it('clears a single selection when allowDeselect is set', async () => {
+    const onValueChange = vi.fn();
+    render(
+      <SegmentedControl
+        options={[{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }]}
+        defaultValue="yes"
+        allowDeselect
+        onValueChange={onValueChange}
+      />
+    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Yes' }));
+    expect(onValueChange).toHaveBeenLastCalledWith('');
+  });
+});

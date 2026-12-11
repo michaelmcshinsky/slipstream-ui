@@ -36,6 +36,8 @@ export type SegmentedControlProps = Omit<React.HTMLAttributes<HTMLDivElement>, '
   onValueChange?: (value: string | string[]) => void;
   /** Allow more than one segment to be active. Default false. */
   multiple?: boolean;
+  /** Allow clicking the active single-select segment to clear the selection (emits ''). */
+  allowDeselect?: boolean;
   /** Control density. Default 'md'. */
   size?: 'sm' | 'md' | 'lg';
   /**
@@ -81,6 +83,7 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
       defaultValue,
       onValueChange,
       multiple = false,
+      allowDeselect = false,
       size = 'md',
       fullWidth = false,
       linkComponent,
@@ -134,7 +137,8 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
             : [...currentValues, option.value]
         );
       } else {
-        commit(option.value);
+        // Clicking the active segment clears it when the choice is optional.
+        commit(allowDeselect && selected === option.value ? '' : option.value);
       }
     };
 

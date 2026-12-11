@@ -16,7 +16,7 @@ export type EmptyStateProps = React.HTMLAttributes<HTMLDivElement> & LinkLikePro
   /** Icon or illustration shown above the title. */
   icon?: React.ReactNode;
   title: string;
-  description?: string;
+  description?: React.ReactNode;
   /** Primary action: a rendered node, or an action object. */
   action?: React.ReactNode | EmptyStateAction;
   /** Alias for `action` for codebases that pass a list of actions. */

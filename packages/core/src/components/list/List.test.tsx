@@ -104,3 +104,17 @@ describe('List / ListItem', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('List selection semantics', () => {
+  it('exposes aria-pressed on pressable rows and aria-current on static rows', () => {
+    render(
+      <List>
+        <ListItem onClick={() => {}} selected>Pressable</ListItem>
+        <ListItem selected>Static</ListItem>
+      </List>
+    );
+    expect(screen.getByRole('button', { name: 'Pressable' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Static').closest('[aria-current]')).toHaveAttribute('aria-current', 'true');
+  });
+});

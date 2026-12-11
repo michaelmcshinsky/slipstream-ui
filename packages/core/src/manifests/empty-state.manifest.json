@@ -16,9 +16,9 @@
     },
     {
       "name": "description",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
-      "description": "Supporting line explaining the next step."
+      "description": "Supporting copy; accepts inline links."
     },
     {
       "name": "icon",

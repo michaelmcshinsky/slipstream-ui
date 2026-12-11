@@ -40,3 +40,11 @@ describe('TableOfContents', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('TableOfContents sticky offset', () => {
+  it('applies stickyOffset to the nav top', () => {
+    render(<TableOfContents headings={[{ id: 'a', text: 'A', level: 2 }]} stickyOffset={88} />);
+    expect(screen.getByRole('navigation', { name: 'On this page' }).style.top).toBe('88px');
+  });
+});

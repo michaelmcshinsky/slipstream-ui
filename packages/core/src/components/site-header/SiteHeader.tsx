@@ -166,6 +166,23 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [openMenu, setOpenMenu] = React.useState<string | null>(null);
+
+  // A tablet rotation past the desktop breakpoint leaves the mobile Drawer
+  // open with its trigger hidden; close it as soon as the nav can render.
+  React.useEffect(() => {
+    if (!mobileOpen || typeof window.matchMedia !== 'function') return;
+    const px = desktopBreakpoint === 'lg' ? 1024 : 768;
+    const query = window.matchMedia(`(min-width: ${px}px)`);
+    if (query.matches) {
+      setMobileOpen(false);
+      return;
+    }
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [mobileOpen, desktopBreakpoint]);
   const pendingFocus = React.useRef<string | null>(null);
   const generatedId = React.useId();
   const menuId = `${generatedId}-menu`;

@@ -76,6 +76,13 @@
         "to"
       ],
       "description": "Prop used to pass the destination to linkComponent."
+    },
+    {
+      "name": "allowDeselect",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Clicking the active single-select segment clears the selection and emits ''."
     }
   ],
   "examples": [

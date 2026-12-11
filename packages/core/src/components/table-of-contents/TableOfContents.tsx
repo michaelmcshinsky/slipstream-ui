@@ -21,6 +21,8 @@ export type TableOfContentsProps = React.HTMLAttributes<HTMLElement> & {
   labelClassName?: string;
   /** Stick to the viewport while the article scrolls (default true). */
   sticky?: boolean;
+  /** Pixels from the viewport top when sticky (default uses the top-20 token, 5rem). */
+  stickyOffset?: number;
   /**
    * Called with the heading id when a link is activated. The browser still
    * performs the native anchor jump, so this is for syncing a controlled
@@ -43,6 +45,7 @@ export function TableOfContents({
   ariaLabel,
   labelClassName,
   sticky = true,
+  stickyOffset,
   onNavigate,
   className,
   ...props
@@ -51,6 +54,7 @@ export function TableOfContents({
     <nav
       aria-label={ariaLabel ?? label}
       className={cn('text-sm', sticky && 'sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto', className)}
+      style={sticky && stickyOffset !== undefined ? { top: stickyOffset } : undefined}
       {...props}
     >
       <p className={cn('mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground', labelClassName)}>{label}</p>
@@ -84,10 +88,15 @@ export function TableOfContents({
  * Tracks which of the given element ids is currently in view. Returns the
  * active id (the last heading scrolled past) and stays SSR-safe.
  */
-export function useScrollSpy(ids: string[], options?: { rootMargin?: string }): string | undefined {
+export function useScrollSpy(
+  ids: string[],
+  options?: { rootMargin?: string; offset?: number }
+): string | undefined {
   const [activeId, setActiveId] = React.useState<string | undefined>();
   const idKey = ids.join('|');
-  const rootMargin = options?.rootMargin ?? '0px 0px -70% 0px';
+  const offset = options?.offset;
+  const rootMargin =
+    options?.rootMargin ?? (offset !== undefined ? `-${offset}px 0px -70% 0px` : '0px 0px -70% 0px');
 
   React.useEffect(() => {
     if (idKey.length === 0 || typeof IntersectionObserver === 'undefined') return;
