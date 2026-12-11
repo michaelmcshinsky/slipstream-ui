@@ -281,8 +281,9 @@ get_page_template(recipe="landing")
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/core</code> /{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/ai</code> version
           is installed alongside the server, which may differ from the server version. In
-          whole-tree mode it resolves named import aliases (for example{' '}
-          <code className="rounded bg-muted px-1 py-0.5 text-sm">Button as PrimaryButton</code>),
+          whole-tree mode it resolves named or namespace import aliases (for example{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">Button as PrimaryButton</code> or{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">UI.Button</code>),
           ignores commented-out or quoted JSX and locally defined components with the same name,
           and treats props owned by a secondary export as optional for the primary component.
         </p>

@@ -441,6 +441,54 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.files[0].components[0].componentId).toBe('button');
   });
 
+  it('validates namespace-member usage from a Slipstream namespace import', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from '@slipstream-ui/core';\nexport const Page = () => <UI.Button magic>Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+    expect(
+      payload.files[0].components[0].issues.some((issue: { message: string }) =>
+        issue.message.includes('"magic"')
+      )
+    ).toBe(true);
+  });
+
+  it('accepts valid namespace-member usage', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from '@slipstream-ui/core';\nexport const Page = () => <UI.Button variant=\"ghost\">Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+  });
+
+  it('skips namespace imports from another module', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from './ui';\nexport const Page = () => <UI.Button magic>Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(0);
+    expect(payload.summary.skippedTags).toContain('UI.Button');
+  });
+
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'
