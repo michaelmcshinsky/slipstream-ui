@@ -398,6 +398,16 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.summary.components).toBe(1);
   });
 
+  it('accepts props inherited from another component manifest', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'icon-button',
+      code: '<IconButton label="Delete row" variant="ghost" loading><TrashIcon /></IconButton>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.issues).toEqual([]);
+  });
+
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'

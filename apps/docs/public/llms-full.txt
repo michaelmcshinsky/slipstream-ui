@@ -5534,6 +5534,10 @@ IconButton removes the footgun of unlabeled icon controls: label is a required p
 | label | `string` | — | yes | Accessible name for the control, rendered as aria-label |
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Square edge length: sm h-8, md h-10 (Button icon size), lg h-11. All Button variants, loading and asChild are inherited. |
 | className | `string` | — | no | Additional CSS classes to apply |
+| variant | `'default' | 'primary' | 'destructive' | 'danger' | 'success' | 'warning' | 'info' | 'outline' | 'outline-destructive' | 'outline-success' | 'outline-warning' | 'outline-info' | 'secondary' | 'ghost' | 'link' | 'contrast' | 'onDark'` | `default` | no | Visual style variant of the button |
+| asChild | `boolean` | `false` | no | When true, renders as a child component using Radix Slot for composition |
+| loading | `boolean` | `false` | no | Shows a spinner, disables the button and sets aria-busy. |
+| loadingLabel | `string` | `'Loading'` | no | Screen-reader text while loading; localize this for non-English apps. |
 
 ## Examples
 
