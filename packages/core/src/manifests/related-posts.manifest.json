@@ -4,7 +4,7 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "related-posts",
   "exportName": "RelatedPosts",
   "description": "Keep-reading rail for article and resource pages — a headed grid of ArticleCards sized to the item count, with an empty state.",

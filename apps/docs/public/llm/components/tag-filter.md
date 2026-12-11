@@ -6,7 +6,7 @@ Selectable tag chips for filtering content-hub lists, with counts, single/multi 
 > Import: `import { TagFilter } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/tag-filter
 > Registry: https://slipstreamui.com/registry/tag-filter.json
-> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "consent-provider",
   "exportName": "ConsentProvider",
   "description": "React context provider that shares a single useConsent decision across the tree so ConsentBanner, ConsentPreferencesDialog, ConsentScript and consumer code all read the same stored choice. Accepts every useConsent option including version (re-prompt on policy change) and a pluggable storage adapter.",

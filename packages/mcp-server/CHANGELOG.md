@@ -1,5 +1,11 @@
 # @slipstream-ui/mcp-server
 
+## 0.6.1
+
+### Patch Changes
+
+- [#321](https://github.com/michaelmcshinsky/slipstream-ui/pull/321) [`048871b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/048871bc9539bfed0c7c70492740cda3ac5bd351) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Make `validate_usage` reliable on real files: ignore JSX in line/block comments, quoted strings and template literals (comment and docs code samples), skip components the file defines locally or imports from a non-Slipstream module, ignore generic type arguments such as `DataTableColumn<Conversation>`, skip abbreviated `...` samples, treat spreads as opaque for required-prop checks, and stop requiring props owned by a secondary export (`Sidebar` on `AppShell`).
+
 ## 0.6.0
 
 ### Minor Changes

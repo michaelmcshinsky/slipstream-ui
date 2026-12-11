@@ -180,7 +180,7 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "popover",
   "exportName": "Popover"
 }

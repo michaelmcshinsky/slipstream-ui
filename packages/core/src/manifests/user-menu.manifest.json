@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "sourceDir": "user-menu",
   "exportName": "UserMenu",
   "description": "Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.",

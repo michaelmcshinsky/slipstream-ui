@@ -1,5 +1,13 @@
 # @slipstream-ui/core
 
+## 0.20.1
+
+### Patch Changes
+
+- [#323](https://github.com/michaelmcshinsky/slipstream-ui/pull/323) [`bde681b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/bde681b1733957f3ce9d05013a1df0cdbc05003f) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Document the props `IconButton` inherits from `Button` (`variant`, `asChild`, `loading`, `loadingLabel`) in its manifest. The drift checker now resolves `Omit<XProps, ...>` and `extends XProps` references against the other component's manifest, so inherited props can no longer be missing from an agent-facing spec.
+
+- [#321](https://github.com/michaelmcshinsky/slipstream-ui/pull/321) [`048871b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/048871bc9539bfed0c7c70492740cda3ac5bd351) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add `secondaryExports` to the `app-shell`, `toast` and `source` manifests so props documented for a sibling component in the same directory (`Sidebar`, toast options, `Sources`) are no longer required when validating the primary export. This makes valid `<AppShell>`, `<ToastProvider>` and `<Source>` usage pass `validate_usage`.
+
 ## 0.20.0
 
 ### Minor Changes
