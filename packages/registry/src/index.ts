@@ -24,6 +24,12 @@ export type RegistryManifest = {
   }[];
   /** Anti-patterns read by validation and docs tools. */
   antiPatterns?: { title: string; explanation: string; example?: string }[];
+  /**
+   * Extra components exported from the same directory. Their props are
+   * documented in this manifest for drift checks, but required-prop checks
+   * only apply when validating that export.
+   */
+  secondaryExports?: { exportName: string; props: string[] }[];
   [key: string]: unknown;
 };
 

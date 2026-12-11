@@ -86,7 +86,7 @@ export default function Demo() {
           { href: '/classes', label: 'Classes', badge: 4 },
         ] },
       ]}
-      footer={<UserMenu />}
+      footer={<UserMenu name="Ada Lovelace" />}
     />
   }
 >

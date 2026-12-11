@@ -245,6 +245,159 @@ describe('validate_usage whole-tree mode', () => {
     ]);
   });
 
+  it('ignores commented-out usages', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'button',
+      code: '// <Button magic>Nope</Button>\n{/* <Button alsoMagic /> */}\n<Button>Save</Button>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.usageCount).toBe(1);
+    expect(payload.issues).toEqual([]);
+  });
+
+  it('ignores comment words inside an opening tag', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'button',
+      code: '<Button // primary action\n  size="lg">Save</Button>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.issues).toEqual([]);
+  });
+
+  it('treats template placeholders as dynamic, not invalid enum values', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'button',
+      code: '<Button variant="${variant}">Save</Button>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.issues).toEqual([]);
+  });
+
+  it('keeps validating after a URL in surrounding text', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'button',
+      code: '<p>See https://example.com/docs</p><Button magic>Go</Button>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.issues.some((issue: { message: string }) => issue.message.includes('"magic"'))).toBe(
+      true
+    );
+  });
+
+  it('skips locally defined components that share a library name', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/nav.tsx',
+          code: "function Icon({ path }: { path: string }) {\n  return <svg viewBox=\"0 0 24 24\"><path d={path} /></svg>;\n}\nexport const Nav = () => <Icon path=\"M3 11\" />;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(0);
+    expect(payload.summary.skippedTags).toContain('Icon');
+  });
+
+  it('skips components imported from a non-Slipstream module', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button } from './ui/button';\nexport const Page = () => <Button magic>Go</Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(0);
+    expect(payload.summary.skippedTags).toContain('Button');
+  });
+
+  it('still validates components imported from Slipstream', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button } from '@slipstream-ui/core';\nexport const Page = () => <Button magic>Go</Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(
+      payload.files[0].components.some((component: { issues: { message: string }[] }) =>
+        component.issues.some((issue) => issue.message.includes('"magic"'))
+      )
+    ).toBe(true);
+  });
+
+  it('does not treat generic type arguments as JSX usage', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'button',
+      code: 'type Buttons = Array<Button>;\nexport const Row = () => <Button>Save</Button>;',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.usageCount).toBe(1);
+  });
+
+  it('does not require secondary-export props on the primary component', async () => {
+    const result = await validateUsageTool.handler({
+      componentId: 'app-shell',
+      code: '<AppShell sidebar={<Sidebar sections={NAV} />}><main>Content</main></AppShell>',
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.issues).toEqual([]);
+  });
+
+  it('ignores abbreviated docs samples with a bare ellipsis', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/table.tsx',
+          code: '<DataTable ... />\n<DataTable columns={columns} data={rows} rowId={(row) => row.id} />',
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(1);
+  });
+
+  it('ignores JSX inside template literals (code samples)', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/docs.tsx',
+          code: 'const sample = `<Button magic>Nope</Button>`;\nexport const Real = () => <Button>Save</Button>;',
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(1);
+  });
+
+  it('ignores JSX inside quoted strings (code samples)', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/docs.tsx',
+          code: 'const sample = "import { Separator } from \'@slipstream-ui/core\';\\n\\n<Separator trigger=\\"x\\" />";\nexport const Real = () => <Separator />;',
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(1);
+  });
+
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'
