@@ -408,6 +408,39 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.issues).toEqual([]);
   });
 
+  it('validates aliased Slipstream imports', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button as PrimaryButton } from '@slipstream-ui/core';\nexport const Page = () => <PrimaryButton magic>Go</PrimaryButton>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+    expect(
+      payload.files[0].components[0].issues.some((issue: { message: string }) =>
+        issue.message.includes('"magic"')
+      )
+    ).toBe(true);
+  });
+
+  it('accepts valid usage through an alias', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button as PrimaryButton } from '@slipstream-ui/core';\nexport const Page = () => <PrimaryButton variant=\"ghost\">Go</PrimaryButton>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+  });
+
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'
