@@ -42,6 +42,20 @@
       "type": "boolean",
       "required": false,
       "description": "Force external handling; absolute http(s) URLs are auto-detected, mailto/tel never open a new tab."
+    },
+    {
+      "name": "externalMarker",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the arrow marker and screen-reader note on external links."
+    },
+    {
+      "name": "externalLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "(opens in a new tab)",
+      "description": "Screen-reader note appended to external links."
     }
   ],
   "examples": [

@@ -9,7 +9,7 @@ export type CTASectionProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> &
   /** Headline for the call to action. */
   title: string;
   /** Supporting copy under the headline. */
-  description?: string;
+  description?: React.ReactNode;
   /** Small overline above the headline. */
   eyebrow?: string;
   /** Buttons or links. */
@@ -22,6 +22,12 @@ export type CTASectionProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> &
   size?: 'sm' | 'md' | 'lg';
   /** Inner container width. Default 'lg'. */
   width?: ContainerWidth;
+  /** Wrap the content in a centered Container. Set false when the page already owns one. Default true. */
+  container?: boolean;
+  /** Extra classes for the inner container. */
+  containerClassName?: string;
+  /** Small print under the actions (no card required, terms, contact). */
+  children?: React.ReactNode;
 };
 
 const sizePadding = {
@@ -46,7 +52,10 @@ export const CTASection = React.forwardRef<HTMLElement, CTASectionProps>(functio
     align = 'center',
     size = 'md',
     width = 'lg',
+    container = true,
+    containerClassName,
     className,
+    children,
     ...props
   },
   ref
@@ -57,6 +66,8 @@ export const CTASection = React.forwardRef<HTMLElement, CTASectionProps>(functio
       tone={tone}
       padding={sizePadding[size]}
       width={width}
+      container={container}
+      containerClassName={containerClassName}
       className={className}
       {...props}
     >
@@ -81,6 +92,9 @@ export const CTASection = React.forwardRef<HTMLElement, CTASectionProps>(functio
           <div className={cn('mt-2 flex flex-wrap items-center gap-3', align === 'center' && 'justify-center')}>
             {actions}
           </div>
+        )}
+        {children && (
+          <div className="mt-1 text-xs leading-relaxed opacity-80">{children}</div>
         )}
       </div>
     </Section>

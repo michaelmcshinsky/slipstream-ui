@@ -28,3 +28,16 @@ describe('CTASection', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('CTASection slots', () => {
+  it('renders children as small print and can skip its own container', () => {
+    const { container } = render(
+      <CTASection title="Start" container={false}>
+        No card required
+      </CTASection>
+    );
+    expect(screen.getByText('No card required')).toBeInTheDocument();
+    expect(container.querySelector('.mx-auto')).toBeNull();
+  });
+});

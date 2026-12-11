@@ -39,6 +39,10 @@ export type AreaChartProps = {
   valueFormatter?: ChartValueFormatter;
   title?: string;
   description?: string;
+  /** Accessible name for the chart; unlike `title` it renders no visible caption. */
+  label?: string;
+  /** Format category-axis ticks only; the data table keeps the raw label. */
+  xFormatter?: (label: string) => string;
   /** Label for the category column in the data table. Default 'Category'. */
   xLabel?: string;
   loading?: boolean;
@@ -58,6 +62,8 @@ function AreaChart({
   valueFormatter = formatFull,
   title,
   description,
+  label,
+  xFormatter,
   xLabel = 'Category',
   loading,
   empty,
@@ -138,6 +144,7 @@ function AreaChart({
     <ChartFrame
       title={title}
       description={description}
+      label={label}
       loading={loading}
       empty={empty}
       isEmpty={isEmpty}
@@ -195,7 +202,7 @@ function AreaChart({
                   textAnchor="middle"
                   className="fill-muted-foreground text-[10px]"
                 >
-                  {String(rows[ri].label)}
+                  {xFormatter ? xFormatter(String(rows[ri].label)) : String(rows[ri].label)}
                 </text>
               ))}
               <line x1={0} x2={innerW} y1={baselineY} y2={baselineY} className="stroke-border" strokeWidth={1} />

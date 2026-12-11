@@ -25,6 +25,9 @@ Dashboards need one stable place for activity alerts. NotificationMenu standardi
 | label | `string` | `Notifications` | no | Accessible name for the trigger; the unread count is appended. |
 | title | `string` | `Notifications` | no | Panel heading. |
 | markAllLabel | `string` | `Mark all read` | no | Mark-all-read action label. |
+| onOpenChange | `(open: boolean) => void` | — | no | Called when the panel opens or closes, e.g. to mark notifications read on open. |
+| linkComponent | `React.ElementType` | — | no | Router link element for rows with an href. |
+| linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 
 ## Examples
 

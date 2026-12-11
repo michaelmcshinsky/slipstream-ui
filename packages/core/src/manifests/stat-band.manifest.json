@@ -69,6 +69,19 @@
       "type": "string",
       "required": false,
       "description": "Extra classes for the value element, e.g. font-mono for tabular numerals."
+    },
+    {
+      "name": "items[].tone",
+      "type": "'default' | 'info' | 'success' | 'warning' | 'destructive'",
+      "required": false,
+      "description": "Colour the value by meaning.",
+      "enum": [
+        "default",
+        "info",
+        "success",
+        "warning",
+        "destructive"
+      ]
     }
   ],
   "examples": [

@@ -77,6 +77,18 @@
       "type": "AccordionSection[]",
       "required": false,
       "description": "Declarative sections ({ id, title, content, disabled }); rendered as an AccordionItem per entry instead of children."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "description": "Wrap each trigger in an h2/h3/h4 so the page outline keeps heading ranks."
+    },
+    {
+      "name": "contentClassName",
+      "type": "string",
+      "required": false,
+      "description": "Classes for the padded AccordionContent block (padding, text size, ink colour)."
     }
   ],
   "examples": [

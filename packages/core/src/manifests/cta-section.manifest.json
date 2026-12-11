@@ -18,7 +18,7 @@
     },
     {
       "name": "description",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": "Supporting copy under the headline."
     },
@@ -83,6 +83,25 @@
         "full"
       ],
       "description": "Inner container width."
+    },
+    {
+      "name": "container",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Wrap the content in a centered Container; set false when the page already owns one."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the inner container."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small print rendered under the actions."
     }
   ],
   "examples": [

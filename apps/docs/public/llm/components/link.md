@@ -21,6 +21,8 @@ Every codebase re-implements inline links with inconsistent variants and unsafe 
 | variant | `'default' | 'muted' | 'underline' | 'arrow' | 'external'` | `default` | no | Visual style. |
 | asChild | `boolean` | `false` | no | Render the child (router Link) with link styling. |
 | external | `boolean` | — | no | Force external handling; absolute http(s) URLs are auto-detected, mailto/tel never open a new tab. |
+| externalMarker | `boolean` | `true` | no | Show the arrow marker and screen-reader note on external links. |
+| externalLabel | `string` | `(opens in a new tab)` | no | Screen-reader note appended to external links. |
 
 ## Examples
 

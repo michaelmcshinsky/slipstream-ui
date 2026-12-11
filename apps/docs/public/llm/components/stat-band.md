@@ -24,6 +24,7 @@ Proof sections repeat the same number/label cluster. StatBand standardizes the s
 | divided | `boolean` | `true` | no | Draw dividers between stats at sm and up. |
 | variant | `'plain' | 'panel'` | `plain` | no | Surface treatment. 'panel' is a bordered strip of hairline-separated cells with denser type for data pages; 'plain' is the marketing band. |
 | valueClassName | `string` | — | no | Extra classes for the value element, e.g. font-mono for tabular numerals. |
+| items[].tone | `'default' | 'info' | 'success' | 'warning' | 'destructive'` | — | no | Colour the value by meaning. |
 
 ## Examples
 

@@ -82,3 +82,16 @@ describe('TagFilter', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('TagFilter option labels', () => {
+  it('uses a per-option aria-label', () => {
+    render(
+      <TagFilter
+        options={[{ key: 'ndca', label: 'NDCA', ariaLabel: 'Get rule alerts for NDCA' }]}
+        defaultValue={[]}
+      />
+    );
+    expect(screen.getByRole('button', { name: 'Get rule alerts for NDCA' })).toBeInTheDocument();
+  });
+});

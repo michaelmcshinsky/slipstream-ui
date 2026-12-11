@@ -98,3 +98,27 @@ describe('NotificationMenu', () => {
     ).toHaveNoViolations();
   });
 });
+
+
+describe('NotificationMenu wiring', () => {
+  it('reports open state and routes href rows through linkComponent', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    const RouterLink = ({ to, children, ...rest }: React.ComponentProps<'a'> & { to: string }) => (
+      <a href={to} data-router="true" {...rest}>{children}</a>
+    );
+    render(
+      <NotificationMenu
+        notifications={[{ id: '1', title: 'Payout sent', href: '/payouts/1' }]}
+        onOpenChange={onOpenChange}
+        linkComponent={RouterLink}
+        linkHrefProp="to"
+      />
+    );
+    await user.click(screen.getByRole('button', { name: /Notifications/ }));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    const row = screen.getByRole('link', { name: /Payout sent/ });
+    expect(row).toHaveAttribute('data-router', 'true');
+    expect(row).toHaveAttribute('href', '/payouts/1');
+  });
+});

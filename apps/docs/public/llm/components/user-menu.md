@@ -29,6 +29,7 @@ Every product shell ends with the same identity control. UserMenu owns the avata
 | showName | `boolean` | `true` | no | Show the name and email beside the avatar from the sm breakpoint. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for router-aware action links. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+| secondary | `ReactNode` | — | no | Custom secondary line (plan, team, role); overrides email in the trigger and header. |
 
 ## Examples
 

@@ -18,6 +18,10 @@ export type CoverImageProps = {
   priority?: boolean;
   /** Responsive `sizes` hint forwarded to the image. */
   sizes?: string;
+  /** Second-chance URL before the seeded gradient (e.g. generated placeholder art). */
+  fallbackSrc?: string;
+  /** Image fitting inside the frame. Default 'cover'; use 'contain' for transparent art. */
+  fit?: 'cover' | 'contain';
   /** Custom fallback content; defaults to the seed-derived gradient. */
   fallback?: React.ReactNode;
   /** Optional mark centered on the default gradient (icon, monogram). */
@@ -66,6 +70,8 @@ export function CoverImage({
   seed,
   priority = false,
   sizes,
+  fallbackSrc,
+  fit = 'cover',
   fallback,
   mark,
   className,
@@ -94,10 +100,11 @@ export function CoverImage({
         <Image
           src={src}
           alt={alt}
+          fallbackSrc={fallbackSrc}
           priority={priority}
           sizes={sizes}
           fallback={fallbackNode}
-          className="h-full w-full object-cover"
+          className={cn('h-full w-full', fit === 'contain' ? 'object-contain' : 'object-cover')}
         />
       ) : (
         fallbackNode

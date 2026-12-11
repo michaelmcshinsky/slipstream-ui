@@ -29,6 +29,8 @@ Empty states are where users decide what to do next. A consistent icon/title/des
 | tone | `'plain' | 'panel'` | `plain` | no | Surface treatment. 'panel' is a tinted, solid-bordered surface for content pages; 'plain' keeps the dashed outline. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for action hrefs (Next Link, react-router Link). |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop used to pass the destination to linkComponent. |
+| titleClassName | `string` | — | no | Extra classes for the title (display scale, ink colour). |
+| descriptionClassName | `string` | — | no | Extra classes for the description. |
 
 ## Examples
 

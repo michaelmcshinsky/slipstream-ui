@@ -26,6 +26,8 @@ Media cards need a cover that never looks broken: imageless entities still get a
 | fallback | `React.ReactNode` | — | no | Custom fallback content; defaults to the seed-derived token gradient. |
 | mark | `React.ReactNode` | — | no | Optional mark (icon, monogram) centered on the default gradient. |
 | className | `string` | — | no | Classes merged onto the aspect-ratio container. |
+| fallbackSrc | `string` | — | no | Second-chance URL before the seeded gradient, such as generated placeholder art. |
+| fit | `'cover' | 'contain'` | `cover` | no | How the image fits the frame; contain keeps transparent art letterboxed rather than cropped. |
 
 ## Examples
 

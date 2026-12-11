@@ -38,6 +38,12 @@ export type NotificationMenuProps = {
   title?: string;
   /** Mark-all action label. Default 'Mark all read'. */
   markAllLabel?: string;
+  /** Called when the panel opens or closes, e.g. to mark notifications read on open. */
+  onOpenChange?: (open: boolean) => void;
+  /** Router link element for rows with an href (Next Link, react-router Link). */
+  linkComponent?: React.ElementType;
+  /** Prop name used to pass the destination to linkComponent. Default 'href'. */
+  linkHrefProp?: 'href' | 'to';
   className?: string;
 };
 
@@ -74,9 +80,17 @@ export function NotificationMenu({
   label = 'Notifications',
   title = 'Notifications',
   markAllLabel = 'Mark all read',
+  onOpenChange,
+  linkComponent,
+  linkHrefProp = 'href',
   className,
 }: NotificationMenuProps) {
   const [open, setOpen] = React.useState(false);
+  const Link = linkComponent ?? 'a';
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    onOpenChange?.(next);
+  };
   const unread = Math.max(
     0,
     unreadCount ?? notifications.filter((item) => item.unread).length
@@ -85,14 +99,14 @@ export function NotificationMenu({
   const select = (item: NotificationItem) => {
     item.onSelect?.();
     onOpenItem?.(item.id);
-    setOpen(false);
+    handleOpenChange(false);
   };
 
   const rowClass =
     'flex w-full items-start gap-2 px-3 py-2.5 text-left transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 
   return (
-    <Popover open={open} onOpenChange={setOpen} className={className}>
+    <Popover open={open} onOpenChange={handleOpenChange} className={className}>
       <PopoverTrigger
         aria-label={unread > 0 ? `${label} (${unread} unread)` : label}
         className="relative h-10 w-10 rounded-full border-0 bg-transparent p-0 hover:bg-muted"
@@ -156,9 +170,13 @@ export function NotificationMenu({
               return (
                 <li key={item.id} className="border-b border-border last:border-b-0">
                   {item.href ? (
-                    <a href={item.href} onClick={() => select(item)} className={rowClass}>
+                    <Link
+                      {...(linkHrefProp === 'to' ? { to: item.href } : { href: item.href })}
+                      onClick={() => select(item)}
+                      className={rowClass}
+                    >
                       {content}
-                    </a>
+                    </Link>
                   ) : (
                     <button type="button" onClick={() => select(item)} className={rowClass}>
                       {content}

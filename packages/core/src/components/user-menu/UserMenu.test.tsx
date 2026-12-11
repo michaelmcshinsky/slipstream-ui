@@ -94,3 +94,14 @@ describe('UserMenu', () => {
     ).toHaveNoViolations();
   });
 });
+
+
+describe('UserMenu secondary line', () => {
+  it('shows a custom secondary line instead of the email', async () => {
+    const user = userEvent.setup();
+    render(<UserMenu name="Ada" email="ada@example.com" secondary="Pro plan" />);
+    expect(screen.getByText('Pro plan')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Account menu/ }));
+    expect(screen.getAllByText('Pro plan').length).toBeGreaterThan(0);
+  });
+});

@@ -31,3 +31,15 @@ describe('ProcessSteps', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('ProcessSteps media', () => {
+  it('renders step media under the copy', () => {
+    render(
+      <ProcessSteps
+        steps={[{ title: 'Install', description: 'Run the CLI', media: <img alt="Terminal" src="/t.png" /> }]}
+      />
+    );
+    expect(screen.getByAltText('Terminal')).toBeInTheDocument();
+  });
+});

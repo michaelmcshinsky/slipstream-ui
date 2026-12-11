@@ -72,6 +72,23 @@
       "type": "string",
       "required": false,
       "description": "Classes merged onto the aspect-ratio container."
+    },
+    {
+      "name": "fallbackSrc",
+      "type": "string",
+      "required": false,
+      "description": "Second-chance URL before the seeded gradient, such as generated placeholder art."
+    },
+    {
+      "name": "fit",
+      "type": "'cover' | 'contain'",
+      "required": false,
+      "defaultValue": "cover",
+      "description": "How the image fits the frame; contain keeps transparent art letterboxed rather than cropped.",
+      "enum": [
+        "cover",
+        "contain"
+      ]
     }
   ],
   "examples": [

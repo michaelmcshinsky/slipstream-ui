@@ -143,6 +143,24 @@
       "required": false,
       "defaultValue": "Navigation",
       "description": "Title of the mobile navigation drawer."
+    },
+    {
+      "name": "mainId",
+      "type": "string",
+      "required": false,
+      "description": "Id for the rendered main landmark, for skip links."
+    },
+    {
+      "name": "mainClassName",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the rendered main element."
+    },
+    {
+      "name": "mainProps",
+      "type": "React.HTMLAttributes<HTMLElement>",
+      "required": false,
+      "description": "Extra attributes for the rendered main element (tabIndex for skip-link focus)."
     }
   ],
   "examples": [

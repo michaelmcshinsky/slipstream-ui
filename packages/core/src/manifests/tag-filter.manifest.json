@@ -83,6 +83,12 @@
         "md"
       ],
       "description": "Chip scale."
+    },
+    {
+      "name": "options[].ariaLabel",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when the visible tag label is too terse."
     }
   ],
   "examples": [

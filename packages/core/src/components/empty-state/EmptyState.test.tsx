@@ -98,3 +98,12 @@ describe('align and tone', () => {
     expect(root).not.toHaveClass('bg-muted');
   });
 });
+
+
+describe('EmptyState title styling', () => {
+  it('applies title and description class hooks', () => {
+    render(<EmptyState title="Nothing here" description="Try again" titleClassName="text-3xl" descriptionClassName="italic" />);
+    expect(screen.getByText('Nothing here')).toHaveClass('text-3xl');
+    expect(screen.getByText('Try again')).toHaveClass('italic');
+  });
+});

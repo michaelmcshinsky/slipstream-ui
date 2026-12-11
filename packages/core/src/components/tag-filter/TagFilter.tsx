@@ -10,6 +10,8 @@ export type TagFilterOption = {
   label: string;
   /** Optional result count shown next to the label. */
   count?: number;
+  /** Accessible name when the visible label is too terse (e.g. "Get rule alerts for NDCA"). */
+  ariaLabel?: string;
 };
 
 export type TagFilterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> & {
@@ -112,6 +114,7 @@ export const TagFilter = React.forwardRef<HTMLDivElement, TagFilterProps>(functi
             key={option.key}
             type="button"
             aria-pressed={pressed}
+            aria-label={option.ariaLabel}
             onClick={() => toggle(option.key)}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full border font-medium transition-colors',

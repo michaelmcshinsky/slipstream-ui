@@ -70,6 +70,18 @@ describe('CoverImage', () => {
     expect(screen.getByTestId('mark')).toBeInTheDocument();
   });
 
+  it('renders fallbackSrc as the second chance and honors fit', () => {
+    const { container } = render(
+      <CoverImage src="/missing.jpg" fallbackSrc="/generated.svg" fit="contain" alt="Cover" />
+    );
+    const img = screen.getByRole('img', { name: 'Cover' });
+    expect(img).toHaveAttribute('src', '/missing.jpg');
+    expect(img.className).toContain('object-contain');
+    fireEvent.error(img);
+    expect(screen.getByRole('img', { name: 'Cover' })).toHaveAttribute('src', '/generated.svg');
+    expect(container.querySelector('.aspect-video')).toBeInTheDocument();
+  });
+
   it('keeps the aspect box in server-rendered markup', () => {
     const html = renderToString(<CoverImage src="/c.jpg" alt="Cover" />);
     expect(html).toContain('aspect-video');

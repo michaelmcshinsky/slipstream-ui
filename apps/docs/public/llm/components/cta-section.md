@@ -18,13 +18,16 @@ Every marketing page ends with the same call-to-action band, but teams rebuild t
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
 | title | `string` | — | yes | Headline for the call to action. |
-| description | `string` | — | no | Supporting copy under the headline. |
+| description | `ReactNode` | — | no | Supporting copy under the headline. |
 | eyebrow | `string` | — | no | Small overline above the headline. |
 | actions | `ReactNode` | — | no | Buttons or links. |
 | tone | `'default' | 'muted' | 'brand' | 'inverse'` | `inverse` | no | Surface treatment. |
 | align | `'left' | 'center'` | `center` | no | Copy alignment. |
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Vertical space. |
 | width | `'sm' | 'md' | 'lg' | 'xl' | 'full'` | `lg` | no | Inner container width. |
+| container | `boolean` | `true` | no | Wrap the content in a centered Container; set false when the page already owns one. |
+| containerClassName | `string` | — | no | Extra classes for the inner container. |
+| children | `ReactNode` | — | no | Small print rendered under the actions. |
 
 ## Examples
 

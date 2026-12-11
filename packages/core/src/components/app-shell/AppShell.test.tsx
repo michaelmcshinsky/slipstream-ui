@@ -167,6 +167,38 @@ describe('Sidebar nesting and collapse', () => {
   });
 });
 
+describe('main landmark', () => {
+  it('exposes mainId, mainClassName and mainProps for skip links', () => {
+    render(
+      <AppShell mainId="main-content" mainClassName="p-4" mainProps={{ tabIndex: -1 }}>
+        <p>Body</p>
+      </AppShell>
+    );
+    const main = screen.getByRole('main');
+    expect(main).toHaveAttribute('id', 'main-content');
+    expect(main).toHaveClass('p-4');
+    expect(main).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('matches sidebar items exactly when match="exact"', () => {
+    render(
+      <Sidebar
+        activeHref="/app/keys/123"
+        sections={[
+          {
+            items: [
+              { href: '/app', label: 'Overview', match: 'exact' },
+              { href: '/app/keys', label: 'Keys' },
+            ],
+          },
+        ]}
+      />
+    );
+    expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Keys' })).toHaveAttribute('aria-current', 'page');
+  });
+});
+
 describe('localized labels', () => {
   it('uses the navigation label overrides', async () => {
     const user = userEvent.setup();

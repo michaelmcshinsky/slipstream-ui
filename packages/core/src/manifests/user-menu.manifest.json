@@ -91,6 +91,12 @@
         "href",
         "to"
       ]
+    },
+    {
+      "name": "secondary",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Custom secondary line (plan, team, role); overrides email in the trigger and header."
     }
   ],
   "examples": [

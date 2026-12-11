@@ -154,3 +154,16 @@ describe('MediaCard', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('MediaCard rich chips', () => {
+  it('renders a ReactNode chip label', () => {
+    render(
+      <MediaCard
+        title="Listing"
+        chips={[{ label: <span data-testid="rich-chip">4.9 / 5</span>, variant: 'outline-info' }]}
+      />
+    );
+    expect(screen.getByTestId('rich-chip')).toBeInTheDocument();
+  });
+});

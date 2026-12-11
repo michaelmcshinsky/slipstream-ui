@@ -27,6 +27,8 @@ Accordion organizes content into expandable sections, reducing visual density on
 | variant | `'default' | 'borderless'` | `default` | no | 'default' = bordered card with dividers; 'borderless' = plain stacked sections. |
 | gap | `'none' | 'sm' | 'md' | 'lg' | 'xl' | number` | — | no | Token gap ('lg') or exact pixels (16) between items. |
 | items | `AccordionSection[]` | — | no | Declarative sections ({ id, title, content, disabled }); rendered as an AccordionItem per entry instead of children. |
+| headingLevel | `2 | 3 | 4` | — | no | Wrap each trigger in an h2/h3/h4 so the page outline keeps heading ranks. |
+| contentClassName | `string` | — | no | Classes for the padded AccordionContent block (padding, text size, ink colour). |
 
 ## Examples
 

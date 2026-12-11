@@ -109,6 +109,12 @@
       "type": "React.AnchorHTMLAttributes<HTMLAnchorElement>",
       "required": false,
       "description": "Extra attributes for the card link (rel=\"sponsored\", target, data-*). Ignored when the card is not a link."
+    },
+    {
+      "name": "chips[].label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Chip content: text, an icon plus text, or a small score. Non-string labels are keyed by index."
     }
   ],
   "examples": [

@@ -5,6 +5,8 @@ export type ProcessStep = {
   title: string;
   description?: string;
   icon?: React.ReactNode;
+  /** Wide illustration or screenshot rendered under the copy. */
+  media?: React.ReactNode;
 };
 
 export type ProcessStepsProps = React.HTMLAttributes<HTMLOListElement> & {
@@ -53,6 +55,11 @@ export const ProcessSteps = React.forwardRef<HTMLOListElement, ProcessStepsProps
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
             )}
           </div>
+          {step.media && (
+            <div className={cn('mt-1 w-full overflow-hidden rounded-lg', '[&_img]:h-auto [&_img]:w-full')}>
+              {step.media}
+            </div>
+          )}
         </li>
       ))}
     </ol>

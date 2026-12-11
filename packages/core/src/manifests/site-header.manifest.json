@@ -173,6 +173,12 @@
       "type": "string | ((item: SiteNavLink, active: boolean) => string)",
       "required": false,
       "description": "Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments."
+    },
+    {
+      "name": "items[].icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional leading icon shown beside the nav label and in the mobile drawer."
     }
   ],
   "examples": [

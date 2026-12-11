@@ -30,6 +30,8 @@ export type UserMenuProps = LinkLikeProps & {
   name: string;
   /** Secondary line in the menu header (email, role). */
   email?: string;
+  /** Custom secondary line (plan, team, role); overrides `email` in the trigger and header. */
+  secondary?: React.ReactNode;
   /** Avatar image URL. Falls back to initials when absent. */
   avatarSrc?: string;
   /** Initials override; derived from `name` by default. */
@@ -65,6 +67,7 @@ function deriveInitials(name: string): string {
 export function UserMenu({
   name,
   email,
+  secondary,
   avatarSrc,
   initials,
   actions = [],
@@ -93,9 +96,9 @@ export function UserMenu({
         {showName && (
           <span className="hidden min-w-0 flex-col items-start pr-2 text-left sm:flex">
             <span className="max-w-[12rem] truncate text-sm font-medium leading-tight">{name}</span>
-            {email && (
+            {(secondary ?? email) && (
               <span className="max-w-[12rem] truncate text-xs leading-tight text-muted-foreground">
-                {email}
+                {secondary ?? email}
               </span>
             )}
           </span>
@@ -105,7 +108,9 @@ export function UserMenu({
         <MenuLabel>{menuLabel}</MenuLabel>
         <div className="px-2 pb-1">
           <p className="truncate text-sm font-medium">{name}</p>
-          {email && <p className="truncate text-xs text-muted-foreground">{email}</p>}
+          {(secondary ?? email) && (
+            <p className="truncate text-xs text-muted-foreground">{secondary ?? email}</p>
+          )}
         </div>
         {(actions.length > 0 || onSignOut) && <MenuSeparator />}
         {actions.map((action) => {

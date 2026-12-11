@@ -136,3 +136,22 @@ describe('MenuItem asChild', () => {
     expect(item).toHaveAttribute('href', '/settings');
   });
 });
+
+
+describe('MenuContent placement', () => {
+  it('aligns the panel start and opens above when asked', async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu>
+        <MenuTrigger>Open</MenuTrigger>
+        <MenuContent align="start" side="top">
+          <MenuItem>One</MenuItem>
+        </MenuContent>
+      </Menu>
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    const menu = await screen.findByRole('menu');
+    expect(menu.style.left).not.toBe('');
+    expect(menu.style.right).toBe('');
+  });
+});

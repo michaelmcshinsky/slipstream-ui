@@ -5,7 +5,8 @@ import { CoverImage, type CoverImageProps } from '../cover-image/CoverImage';
 import { linkDestination, type LinkLikeProps } from '../../utils/link';
 
 export type MediaCardChip = {
-  label: string;
+  /** Chip content - text, an icon plus text, or a small score. */
+  label: React.ReactNode;
   /** Badge variant; quiet outline tones fit status metadata best. */
   variant?: BadgeProps['variant'];
   /** Leading status dot. */
@@ -108,8 +109,13 @@ export const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(function 
       <div className={cn('flex min-w-0 flex-1 flex-col gap-2', row ? 'p-4' : 'p-5')}>
         {chips && chips.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            {chips.map((chip) => (
-              <Badge key={chip.label} variant={chip.variant ?? 'outline'} size="sm" dot={chip.dot}>
+            {chips.map((chip, index) => (
+              <Badge
+                key={typeof chip.label === 'string' ? chip.label : index}
+                variant={chip.variant ?? 'outline'}
+                size="sm"
+                dot={chip.dot}
+              >
                 {chip.label}
               </Badge>
             ))}

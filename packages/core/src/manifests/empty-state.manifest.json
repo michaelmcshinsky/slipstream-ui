@@ -100,6 +100,18 @@
         "to"
       ],
       "description": "Prop used to pass the destination to linkComponent."
+    },
+    {
+      "name": "titleClassName",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the title (display scale, ink colour)."
+    },
+    {
+      "name": "descriptionClassName",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the description."
     }
   ],
   "examples": [

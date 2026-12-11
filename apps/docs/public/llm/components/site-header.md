@@ -40,6 +40,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | desktopBreakpoint | `'md' | 'lg'` | `md` | no | Breakpoint where the horizontal navigation appears. |
 | navClassName | `string` | — | no | Extra classes for the inner nav row. |
 | linkClassName | `string | ((item: SiteNavLink, active: boolean) => string)` | — | no | Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments. |
+| items[].icon | `ReactNode` | — | no | Optional leading icon shown beside the nav label and in the mobile drawer. |
 
 ## Examples
 

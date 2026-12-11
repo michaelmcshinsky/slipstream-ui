@@ -25,6 +25,10 @@ export type EmptyStateProps = React.HTMLAttributes<HTMLDivElement> & LinkLikePro
   secondaryAction?: React.ReactNode;
   /** Heading level for the title. Defaults to a paragraph. */
   titleAs?: 'p' | 'h2' | 'h3' | 'h4';
+  /** Extra classes for the title (display scale, ink colour). */
+  titleClassName?: string;
+  /** Extra classes for the description. */
+  descriptionClassName?: string;
   /** Compact padding for use inside panels and table bodies. */
   size?: 'sm' | 'md';
   /** Horizontal alignment of content and actions. Default 'center'. */
@@ -84,6 +88,8 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(func
     actions,
     secondaryAction,
     titleAs: Title = 'p',
+    titleClassName,
+    descriptionClassName,
     size = 'md',
     align = 'center',
     tone = 'plain',
@@ -113,8 +119,20 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(func
       {...props}
     >
       {icon && <div className="text-muted-foreground [&_svg]:size-8">{icon}</div>}
-      <Title className={cn('font-semibold', size === 'md' ? 'text-base' : 'text-sm')}>{title}</Title>
-      {description && <p className={cn('max-w-sm text-sm text-muted-foreground', start && 'max-w-md')}>{description}</p>}
+      <Title className={cn('font-semibold', size === 'md' ? 'text-base' : 'text-sm', titleClassName)}>
+        {title}
+      </Title>
+      {description && (
+        <p
+          className={cn(
+            'max-w-sm text-sm text-muted-foreground',
+            start && 'max-w-md',
+            descriptionClassName
+          )}
+        >
+          {description}
+        </p>
+      )}
       {children}
       {(primaryAction || secondaryAction) && (
         <div className={cn('mt-1 flex flex-wrap items-center gap-2', start ? 'justify-start' : 'justify-center')}>

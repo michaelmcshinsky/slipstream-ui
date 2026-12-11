@@ -264,6 +264,8 @@ Accordion organizes content into expandable sections, reducing visual density on
 | variant | `'default' | 'borderless'` | `default` | no | 'default' = bordered card with dividers; 'borderless' = plain stacked sections. |
 | gap | `'none' | 'sm' | 'md' | 'lg' | 'xl' | number` | — | no | Token gap ('lg') or exact pixels (16) between items. |
 | items | `AccordionSection[]` | — | no | Declarative sections ({ id, title, content, disabled }); rendered as an AccordionItem per entry instead of children. |
+| headingLevel | `2 | 3 | 4` | — | no | Wrap each trigger in an h2/h3/h4 so the page outline keeps heading ranks. |
+| contentClassName | `string` | — | no | Classes for the padded AccordionContent block (padding, text size, ink colour). |
 
 ## Examples
 
@@ -492,6 +494,9 @@ Every dashboard hand-rolls the same shell: rail, header, scroll owner, and a mob
 | mobileBreakpoint | `'sm' | 'md' | 'lg'` | `md` | no | Breakpoint where the rail becomes a drawer (AppShell). |
 | openNavigationLabel | `string` | `Open navigation` | no | Accessible label for the mobile menu button. |
 | navigationTitle | `string` | `Navigation` | no | Title of the mobile navigation drawer. |
+| mainId | `string` | — | no | Id for the rendered main landmark, for skip links. |
+| mainClassName | `string` | — | no | Extra classes for the rendered main element. |
+| mainProps | `React.HTMLAttributes<HTMLElement>` | — | no | Extra attributes for the rendered main element (tabIndex for skip-link focus). |
 
 ## Examples
 
@@ -650,6 +655,8 @@ AreaChart renders magnitude-over-time or share-over-categories where the filled 
 | loading | `boolean` | — | no | Renders a skeleton instead of the chart. |
 | empty | `React.ReactNode` | — | no | Custom empty state; defaults to a 'No data to display' panel. |
 | className | `string` | — | no | Additional classes on the figure wrapper. |
+| label | `string` | — | no | Accessible name for the chart; unlike title it renders no visible caption. |
+| xFormatter | `(label: string) => string` | — | no | Format category-axis ticks only; the data table keeps the raw label. |
 
 ## Examples
 
@@ -1379,6 +1386,8 @@ BarChart renders quantitative comparisons across categories without a charting d
 | loading | `boolean` | — | no | Renders a skeleton instead of the chart. |
 | empty | `React.ReactNode` | — | no | Custom empty state; defaults to a 'No data to display' panel. |
 | className | `string` | — | no | Additional classes on the figure wrapper. |
+| label | `string` | — | no | Accessible name for the chart; unlike title it renders no visible caption. |
+| xFormatter | `(label: string) => string` | — | no | Format category-axis ticks only; the data table keeps the raw label. |
 
 ## Examples
 
@@ -3090,6 +3099,8 @@ Media cards need a cover that never looks broken: imageless entities still get a
 | fallback | `React.ReactNode` | — | no | Custom fallback content; defaults to the seed-derived token gradient. |
 | mark | `React.ReactNode` | — | no | Optional mark (icon, monogram) centered on the default gradient. |
 | className | `string` | — | no | Classes merged onto the aspect-ratio container. |
+| fallbackSrc | `string` | — | no | Second-chance URL before the seeded gradient, such as generated placeholder art. |
+| fit | `'cover' | 'contain'` | `cover` | no | How the image fits the frame; contain keeps transparent art letterboxed rather than cropped. |
 
 ## Examples
 
@@ -3161,13 +3172,16 @@ Every marketing page ends with the same call-to-action band, but teams rebuild t
 | Prop | Type | Default | Required | Description |
 |---|---|---|---|---|
 | title | `string` | — | yes | Headline for the call to action. |
-| description | `string` | — | no | Supporting copy under the headline. |
+| description | `ReactNode` | — | no | Supporting copy under the headline. |
 | eyebrow | `string` | — | no | Small overline above the headline. |
 | actions | `ReactNode` | — | no | Buttons or links. |
 | tone | `'default' | 'muted' | 'brand' | 'inverse'` | `inverse` | no | Surface treatment. |
 | align | `'left' | 'center'` | `center` | no | Copy alignment. |
 | size | `'sm' | 'md' | 'lg'` | `md` | no | Vertical space. |
 | width | `'sm' | 'md' | 'lg' | 'xl' | 'full'` | `lg` | no | Inner container width. |
+| container | `boolean` | `true` | no | Wrap the content in a centered Container; set false when the page already owns one. |
+| containerClassName | `string` | — | no | Extra classes for the inner container. |
+| children | `ReactNode` | — | no | Small print rendered under the actions. |
 
 ## Examples
 
@@ -3989,6 +4003,8 @@ Empty states are where users decide what to do next. A consistent icon/title/des
 | tone | `'plain' | 'panel'` | `plain` | no | Surface treatment. 'panel' is a tinted, solid-bordered surface for content pages; 'plain' keeps the dashed outline. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for action hrefs (Next Link, react-router Link). |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop used to pass the destination to linkComponent. |
+| titleClassName | `string` | — | no | Extra classes for the title (display scale, ink colour). |
+| descriptionClassName | `string` | — | no | Extra classes for the description. |
 
 ## Examples
 
@@ -6260,6 +6276,8 @@ LineChart renders trends over an ordered x-axis (typically time) without a chart
 | loading | `boolean` | — | no | Renders a skeleton instead of the chart. |
 | empty | `React.ReactNode` | — | no | Custom empty state; defaults to a 'No data to display' panel. |
 | className | `string` | — | no | Additional classes on the figure wrapper. |
+| label | `string` | — | no | Accessible name for the chart; unlike title it renders no visible caption. |
+| xFormatter | `(label: string) => string` | — | no | Format category-axis ticks only; the data table keeps the raw label. |
 
 ## Examples
 
@@ -6332,6 +6350,8 @@ Every codebase re-implements inline links with inconsistent variants and unsafe 
 | variant | `'default' | 'muted' | 'underline' | 'arrow' | 'external'` | `default` | no | Visual style. |
 | asChild | `boolean` | `false` | no | Render the child (router Link) with link styling. |
 | external | `boolean` | — | no | Force external handling; absolute http(s) URLs are auto-detected, mailto/tel never open a new tab. |
+| externalMarker | `boolean` | `true` | no | Show the arrow marker and screen-reader note on external links. |
+| externalLabel | `string` | `(opens in a new tab)` | no | Screen-reader note appended to external links. |
 
 ## Examples
 
@@ -6834,6 +6854,7 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 | leading | `ReactNode` | — | no | Leading column beside the cover in layout="row" (date tile, avatar, status rail). |
 | linkProps | `React.AnchorHTMLAttributes<HTMLAnchorElement>` | — | no | Extra attributes for the card link (rel="sponsored", target, data-*). Ignored when the card is not a link. |
+| chips[].label | `ReactNode` | — | yes | Chip content: text, an icon plus text, or a small score. Non-string labels are keyed by index. |
 
 ## Examples
 
@@ -7521,6 +7542,9 @@ Dashboards need one stable place for activity alerts. NotificationMenu standardi
 | label | `string` | `Notifications` | no | Accessible name for the trigger; the unread count is appended. |
 | title | `string` | `Notifications` | no | Panel heading. |
 | markAllLabel | `string` | `Mark all read` | no | Mark-all-read action label. |
+| onOpenChange | `(open: boolean) => void` | — | no | Called when the panel opens or closes, e.g. to mark notifications read on open. |
+| linkComponent | `React.ElementType` | — | no | Router link element for rows with an href. |
+| linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 
 ## Examples
 
@@ -8103,6 +8127,7 @@ Marketing pages explain a process as 01/02/03 cards. ProcessSteps uses an ordere
 | numbered | `boolean` | `true` | no | Show step numbers when no icon is provided. |
 | align | `'left' | 'center'` | `left` | no | Content alignment. |
 | headingLevel | `2 | 3 | 4` | `3` | no | Heading level for step titles (h2-h4); pick the level that continues the page outline without skipping a rank. |
+| steps[].media | `ReactNode` | — | no | Wide illustration or screenshot rendered under the step copy. |
 
 ## Examples
 
@@ -9800,6 +9825,7 @@ Marketing sites repeat brand/nav/actions/mobile-menu wiring with custom active m
 | desktopBreakpoint | `'md' | 'lg'` | `md` | no | Breakpoint where the horizontal navigation appears. |
 | navClassName | `string` | — | no | Extra classes for the inner nav row. |
 | linkClassName | `string | ((item: SiteNavLink, active: boolean) => string)` | — | no | Extra classes for each navigation link, or a function of the item and its active state, for brand pill or underline treatments. |
+| items[].icon | `ReactNode` | — | no | Optional leading icon shown beside the nav label and in the mobile drawer. |
 
 ## Examples
 
@@ -10227,6 +10253,7 @@ Proof sections repeat the same number/label cluster. StatBand standardizes the s
 | divided | `boolean` | `true` | no | Draw dividers between stats at sm and up. |
 | variant | `'plain' | 'panel'` | `plain` | no | Surface treatment. 'panel' is a bordered strip of hairline-separated cells with denser type for data pages; 'plain' is the marketing band. |
 | valueClassName | `string` | — | no | Extra classes for the value element, e.g. font-mono for tabular numerals. |
+| items[].tone | `'default' | 'info' | 'success' | 'warning' | 'destructive'` | — | no | Colour the value by meaning. |
 
 ## Examples
 
@@ -10864,6 +10891,7 @@ Blog and resource hubs filter by topic. TagFilter owns the chip toggle semantics
 | showClear | `boolean` | `true` | no | Shows a clear-all action while anything is selected. |
 | clearLabel | `string` | `Clear all` | no | Label for the clear-all action. |
 | size | `'sm' | 'md'` | `md` | no | Chip scale. |
+| options[].ariaLabel | `string` | — | no | Accessible name when the visible tag label is too terse. |
 
 ## Examples
 
@@ -11808,6 +11836,7 @@ Every product shell ends with the same identity control. UserMenu owns the avata
 | showName | `boolean` | `true` | no | Show the name and email beside the avatar from the sm breakpoint. |
 | linkComponent | `React.ElementType` | — | no | Custom link element for router-aware action links. |
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
+| secondary | `ReactNode` | — | no | Custom secondary line (plan, team, role); overrides email in the trigger and header. |
 
 ## Examples
 

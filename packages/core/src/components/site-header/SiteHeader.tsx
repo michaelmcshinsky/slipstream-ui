@@ -13,6 +13,8 @@ export type SiteNavLink = {
   external?: boolean;
   /** Optional second line shown in a desktop mega panel. */
   description?: string;
+  /** Optional leading icon shown beside the label. */
+  icon?: React.ReactNode;
 };
 
 /** One column inside a mega panel: a heading and its links. */
@@ -28,6 +30,8 @@ export type SiteNavItem =
       label: string;
       external?: boolean;
       description?: string;
+      /** Optional leading icon shown beside the trigger label. */
+      icon?: React.ReactNode;
       /**
        * Nested navigation. Present items render as a disclosure trigger with
        * a desktop panel and a mobile <details> group instead of a link.
@@ -229,7 +233,10 @@ export function SiteHeader({
             )}
           </>
         ) : (
-          item.label
+          <>
+            {item.icon && <span className="me-1.5 inline-flex shrink-0 [&_svg]:size-4">{item.icon}</span>}
+            {item.label}
+          </>
         )}
       </Link>
     );
@@ -347,6 +354,9 @@ export function SiteHeader({
                           : 'text-muted-foreground'
                       )}
                     >
+                      {item.icon && (
+                        <span className="me-1 inline-flex shrink-0 [&_svg]:size-4">{item.icon}</span>
+                      )}
                       {item.label}
                       <Caret />
                     </button>

@@ -9,6 +9,8 @@ type AccordionContextValue = {
   toggle: (id: string) => void;
   /** Whether only one item may be open at a time. */
   collapsible: boolean;
+  /** When set, each trigger is wrapped in a heading of this level. */
+  headingLevel?: 2 | 3 | 4;
 };
 
 const AccordionContext = React.createContext<AccordionContextValue>({
@@ -41,6 +43,8 @@ export type AccordionProps = {
   variant?: 'default' | 'borderless';
   /** Token gap ('lg') or exact pixels (16) between items. */
   gap?: GapValue;
+  /** Wrap each trigger in an h2/h3/h4 so the page outline keeps its heading ranks (ARIA APG). */
+  headingLevel?: 2 | 3 | 4;
   /**
    * Declarative sections. When provided, Accordion renders an
    * AccordionItem/AccordionTrigger/AccordionContent per entry instead of
@@ -65,6 +69,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
       collapsible = true,
       variant = 'default',
       gap,
+      headingLevel,
       items,
       className,
       style,
@@ -103,7 +108,9 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         )}
         style={{ ...gapResolved.style, ...style }}
       >
-        <AccordionContext.Provider value={{ openItems: new Set(current), toggle, collapsible }}>
+        <AccordionContext.Provider
+          value={{ openItems: new Set(current), toggle, collapsible, headingLevel }}
+        >
           {items
             ? items.map((item) => (
                 <AccordionItem key={item.id} id={item.id}>
@@ -147,12 +154,12 @@ export type AccordionTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement
 const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   ({ className, children, icon, ...props }, ref) => {
     const { id } = React.useContext(AccordionItemContext);
-    const { openItems, toggle } = React.useContext(AccordionContext);
+    const { openItems, toggle, headingLevel } = React.useContext(AccordionContext);
     const open = openItems.has(id);
     const panelId = `${id}-panel`;
     const triggerId = `${id}-trigger`;
 
-    return (
+    const button = (
       <button
         ref={ref}
         type="button"
@@ -185,15 +192,22 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
         )}
       </button>
     );
+
+    if (!headingLevel) return button;
+    const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+    return <Heading className="m-0 text-inherit">{button}</Heading>;
   }
 );
 AccordionTrigger.displayName = 'AccordionTrigger';
 
-export type AccordionContentProps = React.HTMLAttributes<HTMLDivElement>;
+export type AccordionContentProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Classes for the padded content block (padding, text size, ink colour). */
+  contentClassName?: string;
+};
 
 /** The collapsible panel; hidden from assistive tech when collapsed. */
 const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, contentClassName, children, ...props }, ref) => {
     const { id } = React.useContext(AccordionItemContext);
     const { openItems } = React.useContext(AccordionContext);
     const open = openItems.has(id);
@@ -260,7 +274,9 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
         {...props}
       >
         <div className="overflow-hidden">
-          <div className="px-4 pb-3 text-sm text-muted-foreground">{children}</div>
+          <div className={cn('px-4 pb-3 text-sm text-muted-foreground', contentClassName)}>
+            {children}
+          </div>
         </div>
       </div>
     );

@@ -169,3 +169,19 @@ describe('declarative items', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('Accordion outline and content styling', () => {
+  it('wraps triggers in the requested heading level and styles the content block', () => {
+    render(
+      <Accordion headingLevel={3} defaultValue={['a']}>
+        <AccordionItem id="a">
+          <AccordionTrigger>Question</AccordionTrigger>
+          <AccordionContent contentClassName="text-base">Answer</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    );
+    expect(screen.getByRole('heading', { level: 3, name: 'Question' })).toBeInTheDocument();
+    expect(screen.getByText('Answer')).toHaveClass('text-base');
+  });
+});

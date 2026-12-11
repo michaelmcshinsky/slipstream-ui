@@ -37,6 +37,9 @@ Every dashboard hand-rolls the same shell: rail, header, scroll owner, and a mob
 | mobileBreakpoint | `'sm' | 'md' | 'lg'` | `md` | no | Breakpoint where the rail becomes a drawer (AppShell). |
 | openNavigationLabel | `string` | `Open navigation` | no | Accessible label for the mobile menu button. |
 | navigationTitle | `string` | `Navigation` | no | Title of the mobile navigation drawer. |
+| mainId | `string` | — | no | Id for the rendered main landmark, for skip links. |
+| mainClassName | `string` | — | no | Extra classes for the rendered main element. |
+| mainProps | `React.HTMLAttributes<HTMLElement>` | — | no | Extra attributes for the rendered main element (tabIndex for skip-link focus). |
 
 ## Examples
 

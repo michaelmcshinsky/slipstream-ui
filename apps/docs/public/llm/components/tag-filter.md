@@ -27,6 +27,7 @@ Blog and resource hubs filter by topic. TagFilter owns the chip toggle semantics
 | showClear | `boolean` | `true` | no | Shows a clear-all action while anything is selected. |
 | clearLabel | `string` | `Clear all` | no | Label for the clear-all action. |
 | size | `'sm' | 'md'` | `md` | no | Chip scale. |
+| options[].ariaLabel | `string` | — | no | Accessible name when the visible tag label is too terse. |
 
 ## Examples
 

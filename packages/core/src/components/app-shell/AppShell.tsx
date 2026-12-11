@@ -13,6 +13,8 @@ export type SidebarItem = {
   badge?: React.ReactNode;
   /** Force the active state (otherwise activeHref is compared). */
   active?: boolean;
+  /** Match the active route exactly instead of by path prefix. Default 'prefix'. */
+  match?: 'prefix' | 'exact';
   /** Nested items — renders a collapsible group with aria-expanded. */
   children?: SidebarItem[];
 };
@@ -47,8 +49,13 @@ function containsActive(item: SidebarItem, activeHref: string | undefined): bool
   if (!activeHref) return false;
   if (item.href === activeHref) return true;
   // Prefix match on path boundaries so /app/body stays active on
-  // /app/body/strength, without matching /app/bodyx.
-  if (activeHref.startsWith(item.href.endsWith('/') ? item.href : `${item.href}/`)) return true;
+  // /app/body/strength, without matching /app/bodyx. `match="exact"` opts a
+  // section-root item out so "Overview" does not stay active on every child.
+  if (
+    item.match !== 'exact' &&
+    activeHref.startsWith(item.href.endsWith('/') ? item.href : `${item.href}/`)
+  )
+    return true;
   return (item.children ?? []).some((child) => containsActive(child, activeHref));
 }
 
@@ -196,6 +203,12 @@ export type AppShellProps = React.HTMLAttributes<HTMLDivElement> & {
   sidebarWidth?: string;
   /** Breakpoint at which the rail switches to the mobile drawer. Default 'md'. */
   mobileBreakpoint?: 'sm' | 'md' | 'lg';
+  /** Id for the rendered `<main>` landmark, for skip links. */
+  mainId?: string;
+  /** Extra classes for the rendered `<main>`. */
+  mainClassName?: string;
+  /** Extra attributes for the rendered `<main>` (tabIndex for skip-link focus). */
+  mainProps?: React.HTMLAttributes<HTMLElement>;
   /** Accessible label for the mobile menu button. Default 'Open navigation'. */
   openNavigationLabel?: string;
   /** Title of the mobile drawer. Default 'Navigation'. */
@@ -226,6 +239,9 @@ export function AppShell({
   hideMobileMenu = false,
   sidebarWidth = 'w-64',
   mobileBreakpoint = 'md',
+  mainId,
+  mainClassName,
+  mainProps,
   openNavigationLabel = 'Open navigation',
   navigationTitle = 'Navigation',
   className,
@@ -263,7 +279,9 @@ export function AppShell({
             <div className="min-w-0 flex-1">{header}</div>
           </header>
         )}
-        <main className="min-w-0 flex-1">{children}</main>
+        <main id={mainId} className={cn('min-w-0 flex-1', mainClassName)} {...mainProps}>
+          {children}
+        </main>
       </div>
       {sidebar && (
         <Drawer open={mobileOpen} onOpenChange={setMobileOpen} title={navigationTitle} side="left" size="sm" animate>

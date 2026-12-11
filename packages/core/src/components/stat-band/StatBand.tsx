@@ -8,6 +8,8 @@ export type StatItem = {
   label: string;
   /** Optional supporting line under the label. */
   hint?: string;
+  /** Colour the value by meaning (info, success, warning, destructive). */
+  tone?: 'default' | 'info' | 'success' | 'warning' | 'destructive';
 };
 
 export type StatBandProps = React.HTMLAttributes<HTMLDListElement> & {
@@ -110,6 +112,10 @@ export const StatBand = React.forwardRef<HTMLDListElement, StatBandProps>(functi
             className={cn(
               'order-1 m-0 font-semibold tracking-tight tabular-nums',
               panel ? panelValueClasses[size] : valueClasses[size],
+              item.tone === 'success' && 'text-success',
+              item.tone === 'warning' && 'text-warning-ink',
+              item.tone === 'info' && 'text-info-ink',
+              item.tone === 'destructive' && 'text-destructive',
               valueClassName
             )}
           >

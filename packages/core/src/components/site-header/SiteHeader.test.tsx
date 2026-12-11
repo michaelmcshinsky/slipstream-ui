@@ -286,3 +286,16 @@ describe('SiteHeader mega menu', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('SiteHeader item icons', () => {
+  it('renders a leading icon beside the nav label', () => {
+    render(
+      <SiteHeader
+        brand={<span>Acme</span>}
+        items={[{ href: '/docs', label: 'Docs', icon: <svg data-testid="docs-icon" /> }]}
+      />
+    );
+    expect(screen.getByTestId('docs-icon')).toBeInTheDocument();
+  });
+});

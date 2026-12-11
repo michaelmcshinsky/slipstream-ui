@@ -59,3 +59,18 @@ describe('Link', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('Link external handling', () => {
+  it('merges rel tokens instead of replacing them', () => {
+    render(<Link href="https://example.com" rel="sponsored">Out</Link>);
+    const link = screen.getByRole('link', { name: /Out/ });
+    expect(link.getAttribute('rel')).toContain('sponsored');
+    expect(link.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('can hide the external marker', () => {
+    render(<Link href="https://example.com" externalMarker={false}>Out</Link>);
+    expect(screen.queryByText('(opens in a new tab)')).not.toBeInTheDocument();
+  });
+});

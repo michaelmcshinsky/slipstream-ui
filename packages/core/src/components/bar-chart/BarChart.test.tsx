@@ -78,3 +78,20 @@ describe('BarChart', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('BarChart labelling', () => {
+  it('uses label for the accessible name and xFormatter for axis ticks only', () => {
+    render(
+      <BarChart
+        label="Allocation"
+        xFormatter={(value) => value.toUpperCase()}
+        data={[{ label: 'shoes', a: 4 }]}
+        series={[{ key: 'a', label: 'Value' }]}
+        width={400}
+      />
+    );
+    expect(screen.getByRole('img', { name: /Allocation/ })).toBeInTheDocument();
+    expect(screen.getByText('SHOES')).toBeInTheDocument();
+  });
+});

@@ -27,6 +27,10 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
      * are detected automatically; mailto:/tel: links never open a new tab.
      */
     external?: boolean;
+    /** Show the arrow marker and screen-reader note on external links. Default true. */
+    externalMarker?: boolean;
+    /** Screen-reader note appended to external links. Default '(opens in a new tab)'. */
+    externalLabel?: string;
   };
 
 const ABSOLUTE = /^https?:\/\//i;
@@ -39,13 +43,31 @@ const ABSOLUTE = /^https?:\/\//i;
  *
  * For client-side routing, wrap your router's link: `<Link asChild><RouterLink …/></Link>`.
  */
+/** Merge rel tokens without dropping a consumer's `sponsored`/`nofollow`. */
+function mergeRel(rel: string | undefined, extra: string): string {
+  const tokens = new Set([...(rel ?? '').split(/\s+/).filter(Boolean), ...extra.split(/\s+/)]);
+  return [...tokens].join(' ');
+}
+
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { className, variant, asChild = false, external, target, rel, children, ...props },
+  {
+    className,
+    variant,
+    asChild = false,
+    external,
+    externalMarker = true,
+    externalLabel = '(opens in a new tab)',
+    target,
+    rel,
+    children,
+    ...props
+  },
   ref
 ) {
   const isAbsolute = typeof props.href === 'string' && ABSOLUTE.test(props.href);
   const isExternal = external ?? isAbsolute;
   const Comp = asChild ? Slot : 'a';
+  const linkRel = isExternal ? mergeRel(rel, 'noopener noreferrer') : rel;
 
   if (asChild) {
     return (
@@ -53,7 +75,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link
         ref={ref}
         className={cn(linkVariants({ variant }), className)}
         target={isExternal ? target ?? '_blank' : target}
-        rel={isExternal ? rel ?? 'noopener noreferrer' : rel}
+        rel={linkRel}
         {...props}
       >
         {children}
@@ -66,16 +88,16 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link
       ref={ref}
       className={cn(linkVariants({ variant }), className)}
       target={isExternal ? target ?? '_blank' : target}
-      rel={isExternal ? rel ?? 'noopener noreferrer' : rel}
+      rel={linkRel}
       {...props}
     >
       {children}
-      {isExternal && variant !== 'muted' && (
+      {isExternal && externalMarker && variant !== 'muted' && (
         <>
           <span aria-hidden="true" className="text-[0.75em]">
             ↗
           </span>
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">{externalLabel}</span>
         </>
       )}
     </Comp>

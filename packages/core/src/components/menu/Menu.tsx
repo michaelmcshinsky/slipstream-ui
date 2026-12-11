@@ -112,18 +112,27 @@ const MenuTrigger = React.forwardRef<HTMLButtonElement, MenuTriggerProps>(
 );
 MenuTrigger.displayName = 'MenuTrigger';
 
-export type MenuContentProps = React.HTMLAttributes<HTMLDivElement>;
+export type MenuContentProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Align the panel's start (left) or end (right) edge to the trigger. Default 'end'. */
+  align?: 'start' | 'end';
+  /** Open below (default) or above the trigger. */
+  side?: 'top' | 'bottom';
+};
 
 /** The floating panel containing menu items. */
 const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, align = 'end', side = 'bottom', ...props }, ref) => {
     const { open, setOpen, activeIndex, setActiveIndex, wrapperRef, triggerRef } =
       React.useContext(MenuContext);
     const contentRef = React.useRef<HTMLDivElement | null>(null);
     // Viewport coordinates measured from the wrapper; the panel portals to
     // document.body with position:fixed so ancestor overflow (scrollable
     // demo frames, clipped containers) can never cut it off.
-    const [pos, setPos] = React.useState<{ top: number; right: number } | null>(null);
+    const [pos, setPos] = React.useState<{
+      top: number;
+      left?: number;
+      right?: number;
+    } | null>(null);
     const itemsRef = React.useRef<HTMLElement[]>([]);
 
     React.useLayoutEffect(() => {
@@ -135,7 +144,18 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
       const measure = () => {
         const rect = wrapperRef.current?.getBoundingClientRect();
         if (!rect) return;
-        setPos({ top: rect.bottom + GAP, right: Math.max(8, window.innerWidth - rect.right) });
+        const height = contentRef.current?.offsetHeight ?? 0;
+        const top =
+          side === 'top' ? Math.max(8, rect.top - GAP - height) : rect.bottom + GAP;
+        if (align === 'start') {
+          const width = contentRef.current?.offsetWidth ?? 0;
+          setPos({
+            top,
+            left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
+          });
+        } else {
+          setPos({ top, right: Math.max(8, window.innerWidth - rect.right) });
+        }
       };
       measure();
       // Close on any scroll (capture phase catches scrolling ancestors that
@@ -148,7 +168,7 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
         window.removeEventListener('scroll', onScroll, true);
         window.removeEventListener('resize', measure);
       };
-    }, [open, setOpen, wrapperRef]);
+    }, [open, setOpen, wrapperRef, align, side]);
 
     // Close on outside click.
     React.useEffect(() => {
@@ -235,7 +255,7 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
         role="menu"
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={{ position: 'fixed', top: pos.top, right: pos.right, zIndex: 50 }}
+        style={{ position: 'fixed', top: pos.top, left: pos.left, right: pos.right, zIndex: 50 }}
         className={cn(
           'min-w-[10rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md',
           className

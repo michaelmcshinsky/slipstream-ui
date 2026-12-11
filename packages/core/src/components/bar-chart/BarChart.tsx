@@ -37,6 +37,10 @@ export type BarChartProps = {
   /** Accessible name/summary prefix and optional visible caption. */
   title?: string;
   description?: string;
+  /** Accessible name for the chart; unlike `title` it renders no visible caption. */
+  label?: string;
+  /** Format category-axis ticks only; the data table keeps the raw label. */
+  xFormatter?: (label: string) => string;
   /** Label for the category column in the data table. Default 'Category'. */
   xLabel?: string;
   loading?: boolean;
@@ -57,6 +61,8 @@ function BarChart({
   valueFormatter = formatFull,
   title,
   description,
+  label,
+  xFormatter,
   xLabel = 'Category',
   loading,
   empty,
@@ -115,6 +121,7 @@ function BarChart({
     <ChartFrame
       title={title}
       description={description}
+      label={label}
       loading={loading}
       empty={empty}
       isEmpty={isEmpty}
@@ -191,7 +198,7 @@ function BarChart({
                   textAnchor="middle"
                   className="fill-muted-foreground text-[10px]"
                 >
-                  {String(rows[ri].label)}
+                  {xFormatter ? xFormatter(String(rows[ri].label)) : String(rows[ri].label)}
                 </text>
               ))}
               <line x1={0} x2={innerW} y1={zeroY} y2={zeroY} className="stroke-border" strokeWidth={1} />

@@ -66,3 +66,19 @@ describe('StatBand', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+
+describe('StatBand tones', () => {
+  it('colours values by item tone', () => {
+    render(
+      <StatBand
+        items={[
+          { value: '+12%', label: 'Growth', tone: 'success' },
+          { value: '-3%', label: 'Churn', tone: 'destructive' },
+        ]}
+      />
+    );
+    expect(screen.getByText('+12%').className).toContain('text-success');
+    expect(screen.getByText('-3%').className).toContain('text-destructive');
+  });
+});

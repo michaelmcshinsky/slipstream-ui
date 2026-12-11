@@ -31,6 +31,8 @@ LineChart renders trends over an ordered x-axis (typically time) without a chart
 | loading | `boolean` | — | no | Renders a skeleton instead of the chart. |
 | empty | `React.ReactNode` | — | no | Custom empty state; defaults to a 'No data to display' panel. |
 | className | `string` | — | no | Additional classes on the figure wrapper. |
+| label | `string` | — | no | Accessible name for the chart; unlike title it renders no visible caption. |
+| xFormatter | `(label: string) => string` | — | no | Format category-axis ticks only; the data table keeps the raw label. |
 
 ## Examples
 

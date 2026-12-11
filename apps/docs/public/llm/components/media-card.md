@@ -32,6 +32,7 @@ Every media surface rebuilds the same card: cover art, a title, a date or locati
 | linkHrefProp | `'href' | 'to'` | `href` | no | Prop name used to pass the destination to linkComponent. |
 | leading | `ReactNode` | — | no | Leading column beside the cover in layout="row" (date tile, avatar, status rail). |
 | linkProps | `React.AnchorHTMLAttributes<HTMLAnchorElement>` | — | no | Extra attributes for the card link (rel="sponsored", target, data-*). Ignored when the card is not a link. |
+| chips[].label | `ReactNode` | — | yes | Chip content: text, an icon plus text, or a small score. Non-string labels are keyed by index. |
 
 ## Examples
 

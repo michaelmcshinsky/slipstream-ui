@@ -208,6 +208,8 @@ export function useElementWidth<T extends HTMLElement>(ref: React.RefObject<T | 
 export type ChartFrameProps = {
   title?: string;
   description?: string;
+  /** Accessible name for the chart when a visible caption would duplicate the page heading. */
+  label?: string;
   loading?: boolean;
   /** Rendered instead of the chart when there is no data. */
   empty?: React.ReactNode;
@@ -228,6 +230,7 @@ export type ChartFrameProps = {
 export function ChartFrame({
   title,
   description,
+  label,
   loading,
   empty,
   isEmpty,
@@ -245,7 +248,11 @@ export function ChartFrame({
         </figcaption>
       ) : null}
       {loading ? (
-        <div className="space-y-2" role="status" aria-label={title ? `${title} loading` : 'Chart loading'}>
+        <div
+          className="space-y-2"
+          role="status"
+          aria-label={title || label ? `${title ?? label} loading` : 'Chart loading'}
+        >
           <Skeleton height="h-40" width="w-full" />
         </div>
       ) : isEmpty ? (
@@ -254,7 +261,11 @@ export function ChartFrame({
         )
       ) : (
         <>
-          <div className="min-w-0" role="img" aria-label={summary}>
+          <div
+            className="min-w-0"
+            role="img"
+            aria-label={label ? `${label}: ${summary}` : summary}
+          >
             {children}
           </div>
           {table ? (

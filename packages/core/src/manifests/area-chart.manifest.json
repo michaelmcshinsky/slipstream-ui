@@ -82,6 +82,18 @@
       "type": "string",
       "required": false,
       "description": "Additional classes on the figure wrapper."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the chart; unlike title it renders no visible caption."
+    },
+    {
+      "name": "xFormatter",
+      "type": "(label: string) => string",
+      "required": false,
+      "description": "Format category-axis ticks only; the data table keeps the raw label."
     }
   ],
   "examples": [
