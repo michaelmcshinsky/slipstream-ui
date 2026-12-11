@@ -68,14 +68,25 @@ export const recommendComponentsTool: McpTool = {
       });
     }
 
-    // Lexical fallback/augmentation: every goal term that appears in a
-    // component's name or description adds a small amount. This keeps an
-    // unlisted goal useful without pretending to be semantic search.
+    // Lexical fallback/augmentation: a goal term in the component name is a
+    // stronger signal than the same term in a description, so exact-name
+    // matches rank above components that only mention the concept.
     const terms = goal.split(/[^a-z0-9]+/).filter((term) => term.length > 2);
     for (const manifest of registry) {
-      const haystack = `${manifest.name} ${manifest.description}`.toLowerCase();
-      const hits = terms.filter((term) => haystack.includes(term)).length;
-      if (hits > 0) add(manifest.id, `Matches "${terms.find((term) => haystack.includes(term))}"`, hits * 5);
+      const name = String(manifest.name ?? '').toLowerCase();
+      const description = String(manifest.description ?? '').toLowerCase();
+      let score = 0;
+      let reason = '';
+      for (const term of terms) {
+        if (name.includes(term)) {
+          score += 10;
+          reason = `Name matches "${term}"`;
+        } else if (description.includes(term)) {
+          score += 4;
+          reason = reason || `Matches "${term}"`;
+        }
+      }
+      if (score > 0) add(manifest.id, reason, score);
     }
 
     const recommendations: Recommendation[] = [...scored.entries()]

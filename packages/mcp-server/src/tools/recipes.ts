@@ -147,7 +147,17 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    keywords: ['marketing', 'landing', 'homepage', 'hero', 'pricing'],
+    keywords: ['pricing', 'plans', 'tiers', 'subscription', 'billing', 'plan comparison'],
+    components: [
+      { id: 'pricing-table', reason: 'Tier cards with a monthly/annual toggle' },
+      { id: 'comparison-table', reason: 'Plan feature matrix' },
+      { id: 'accordion', reason: 'Pricing FAQ' },
+      { id: 'cta-section', reason: 'Conversion band' },
+      { id: 'site-footer', reason: 'Footer navigation' },
+    ],
+  },
+  {
+    keywords: ['marketing', 'landing', 'homepage', 'hero'],
     components: [
       { id: 'hero', reason: 'Landing hero' },
       { id: 'feature-grid', reason: 'Feature benefits' },

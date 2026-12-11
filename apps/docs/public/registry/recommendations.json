@@ -5,7 +5,7 @@
   "schemaVersion": 1,
   "manifestVersion": 1,
   "generatedFrom": "packages/mcp-server/src/tools/recipes.ts",
-  "count": 14,
+  "count": 15,
   "recipes": [
     {
       "keywords": [
@@ -467,11 +467,47 @@
     },
     {
       "keywords": [
+        "pricing",
+        "plans",
+        "tiers",
+        "subscription",
+        "billing",
+        "plan comparison"
+      ],
+      "components": [
+        {
+          "id": "pricing-table",
+          "reason": "Tier cards with a monthly/annual toggle",
+          "docs": "https://slipstreamui.com/docs/components/pricing-table"
+        },
+        {
+          "id": "comparison-table",
+          "reason": "Plan feature matrix",
+          "docs": "https://slipstreamui.com/docs/components/comparison-table"
+        },
+        {
+          "id": "accordion",
+          "reason": "Pricing FAQ",
+          "docs": "https://slipstreamui.com/docs/components/accordion"
+        },
+        {
+          "id": "cta-section",
+          "reason": "Conversion band",
+          "docs": "https://slipstreamui.com/docs/components/cta-section"
+        },
+        {
+          "id": "site-footer",
+          "reason": "Footer navigation",
+          "docs": "https://slipstreamui.com/docs/components/site-footer"
+        }
+      ]
+    },
+    {
+      "keywords": [
         "marketing",
         "landing",
         "homepage",
-        "hero",
-        "pricing"
+        "hero"
       ],
       "components": [
         {
