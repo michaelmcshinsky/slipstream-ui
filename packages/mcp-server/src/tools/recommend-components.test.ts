@@ -52,6 +52,19 @@ describe('recommend_components tool', () => {
     expect(ids).toContain('switch');
   });
 
+  it('recommends the pricing composition for a pricing page goal', async () => {
+    const payload = payloadOf(await recommendComponentsTool.handler({ goal: 'pricing page' }));
+    const ids = payload.recommendations.map((entry) => entry.id);
+    expect(ids[0]).toBe('pricing-table');
+    expect(ids).toContain('comparison-table');
+    expect(ids).not.toContain('hero');
+  });
+
+  it('ranks an exact component-name match above description mentions', async () => {
+    const payload = payloadOf(await recommendComponentsTool.handler({ goal: 'empty state' }));
+    expect(payload.recommendations[0]?.id).toBe('empty-state');
+  });
+
   it('honours the limit and the package filter', async () => {
     const limited = payloadOf(
       await recommendComponentsTool.handler({ goal: 'agent dashboard with tool calls', limit: 3 })
