@@ -130,7 +130,7 @@ export const zh: MarketingCopy = {
         mui: '否',
       },
       {
-        slipstream: '是: 6 个工具，含 validate_usage',
+        slipstream: '是: 9 个工具，含 validate_usage',
         shadcn: '部分: 浏览、搜索、安装',
         assistantUi: '否',
         mui: '部分: 代理技能',

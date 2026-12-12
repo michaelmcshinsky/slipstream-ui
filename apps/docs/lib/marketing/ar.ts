@@ -130,7 +130,7 @@ export const ar: MarketingCopy = {
         mui: 'لا',
       },
       {
-        slipstream: 'نعم: 6 أدوات منها validate_usage',
+        slipstream: 'نعم: 9 أدوات منها validate_usage',
         shadcn: 'جزئيًا: التصفح والبحث والتثبيت',
         assistantUi: 'لا',
         mui: 'جزئيًا: مهارات للوكلاء',
