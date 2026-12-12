@@ -152,6 +152,9 @@ jobs:
       - name: Validate manifests
         run: pnpm validate:manifests
 
+      - name: Validate benchmark ground truth
+        run: pnpm bench:check && pnpm bench:test
+
       - name: Manifest gap report
         run: pnpm report:manifests
 

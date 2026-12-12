@@ -58,7 +58,7 @@ describe('validator coverage on generated cases', () => {
     const unknown = await validateCode('accordion', '<Accordion defaultValue={[]} hallucinatedProp="true">x</Accordion>');
     expect(unknown.issues.some((issue) => issue.message.includes('Unknown prop "hallucinatedProp"'))).toBe(true);
 
-    const missing = await validateCode('app-shell', '<AppShell>Content</AppShell>');
+    const missing = await validateCode('area-chart', '<AreaChart series={[]} />');
     expect(missing.issues.some((issue) => issue.message.includes('Missing required prop'))).toBe(true);
 
     const badEnum = await validateCode('accordion', '<Accordion defaultValue={[]} variant="__invalid__">x</Accordion>');
@@ -82,7 +82,7 @@ describe('mock provider and repair loop', () => {
   });
 
   it('keeps A/B/C invalid and repairs under D for detectable defects', async () => {
-    const fixtureIds = ['valid-accordion', 'unknown-prop-accordion', 'missing-required-app-shell', 'invalid-enum-accordion'];
+    const fixtureIds = ['valid-accordion', 'unknown-prop-accordion', 'missing-required-area-chart', 'invalid-enum-accordion'];
     const fixtures = fixtureIds.map((id) => {
       const entry = cases.find((candidate) => candidate.id === id);
       if (!entry) throw new Error(`Missing fixture ${id}`);

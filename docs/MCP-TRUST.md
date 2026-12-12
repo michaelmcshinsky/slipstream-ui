@@ -103,12 +103,15 @@ one usage was found (`validate-usage.ts:370`).
   that the import resolves, or that the generated code is safe to execute.
   Passing `valid: true` means "consistent with the manifest text," nothing
   more.
-- **Whole-tree mode silently ignores unknown components** — a typo'd or
-  third-party PascalCase tag is skipped, not flagged.
-- **No coverage guarantee for compound components**: the tool description
-  mentions "missing compound roots," but the implementation checks props,
-  enums, required props, and the icon-name heuristic only — there is no
-  compound-root rule in `validateComponentUsage`.
+- **Unknown components are only caught when the name is close to a real
+  export.** Whole-tree mode suggests the nearest export for a tag within a
+  small edit distance (so `<Buton>` is reported as `<Button>`), but a
+  third-party PascalCase tag with no close match is still skipped, not flagged.
+- **No parent/child composition rule.** The validator checks props, enums,
+  required props and the icon-only name heuristic. A component-mode call does
+  error when the requested root is absent entirely, which is why the benchmark's
+  invalid-composition cases pass, but it does not parse a `<TabsPanel>` inside a
+  `<Tabs>` or model which parts belong to which root.
 
 The other tools are read-only lookups over the same manifest data:
 `list_components`, `search_components` (deterministic lexical matching with
