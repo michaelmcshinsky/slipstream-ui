@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.21.0
+
+### Patch Changes
+
+- [#329](https://github.com/michaelmcshinsky/slipstream-ui/pull/329) [`297058a`](https://github.com/michaelmcshinsky/slipstream-ui/commit/297058a7d333bc01b9801bd144a1063e5a083b5b) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Motion tokens are now a first-class part of the theme contract. `createTheme({ motion })` overrides individual durations, easing curves or the shared cadence, `--motion-beat` joins the emitted variables for coordinated telemetry, and Tailwind maps it to `duration-beat`. Button's loading spinner and MetricCard's skeleton now collapse under `prefers-reduced-motion`, and the new `check:motion` gate fails CI when an animation ships without a reduced-motion guard.
+
 ## 0.20.1
 
 ### Patch Changes

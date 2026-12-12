@@ -4,7 +4,7 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "sourceDir": "featured-post",
   "exportName": "FeaturedPost",
   "description": "Large hero tile for the top article or resource on a hub page.",

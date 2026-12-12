@@ -6,7 +6,7 @@ Keep-reading rail for article and resource pages — a headed grid of ArticleCar
 > Import: `import { RelatedPosts } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/related-posts
 > Registry: https://slipstreamui.com/registry/related-posts.json
-> Tier: organism · Package: @slipstream-ui/core@0.20.1
+> Tier: organism · Package: @slipstream-ui/core@0.21.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

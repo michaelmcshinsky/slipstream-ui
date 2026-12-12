@@ -1,6 +1,6 @@
 {
   "name": "slipstream-ui",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "releaseDate": "2026-12-11",
   "schemaVersion": 1,
   "generatedFrom": "packages/registry/src/page-recipes.ts",

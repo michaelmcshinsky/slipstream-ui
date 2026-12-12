@@ -110,6 +110,19 @@ export const ROADMAP: RoadmapEntry[] = [
     ],
   },
   {
+    version: '0.21',
+    window: 'Shipped — December 2026',
+    state: 'shipped',
+    focus: 'Motion discipline, a character theme and a live console',
+    items: [
+      'Motion contract: createTheme({ motion }) overrides durations, easing or the shared cadence; --motion-beat maps to duration-beat, and pnpm check:motion fails CI when an animation lacks a reduced-motion guard',
+      'Nine animation class lists gained motion-reduce guards (Button spinner, MetricCard skeleton, AppShell, Accordion, FilterPanel, Switch, Tabs, Reasoning), with tests for the spinner and skeleton',
+      'Console character theme: consoleTheme and consoleDarkTheme set sharp corners, compact density, a faster decisive motion set and an industrial monospace finish without forking component markup',
+      'Typography as a theme token: typography.sans/mono emit --font-sans-stack/--font-mono-stack, mapped to font-sans/font-mono in Tailwind 3 and 4; the live switcher applies radius, density, motion and type together',
+      'Agent run console demo at /demos/agent-run: a beat-driven trace, streamed draft, tool latency table and token sparkline in the Console dark theme, paused by default under reduced motion',
+    ],
+  },
+  {
     version: 'Next',
     window: 'In progress',
     state: 'next',

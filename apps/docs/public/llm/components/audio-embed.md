@@ -6,7 +6,7 @@ Audio player card with native controls, title and transcript slot
 > Import: `import { AudioEmbed } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/audio-embed
 > Registry: https://slipstreamui.com/registry/audio-embed.json
-> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+> Tier: molecule · Package: @slipstream-ui/core@0.21.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
