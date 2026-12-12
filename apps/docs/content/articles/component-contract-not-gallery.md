@@ -33,8 +33,9 @@ accessibility requirements and composition rules.
 `get_usage_examples`. The agent asks; it does not guess.
 
 **3. A validator.** After the agent writes JSX, `validate_usage` checks it
-against the manifest before it lands in the diff. Unknown props, invalid enum
-values, missing required props and missing compound roots fail.
+against the manifest before it lands in the diff. Unknown props and component
+names, invalid enum values, missing required props, and a call whose requested
+component root never appears all fail.
 
 The third part is the difference between documentation and enforcement.
 
@@ -70,7 +71,8 @@ into “the tool checked.”
 
 Our 100-case benchmark measured 65.7% recall before repair, with 100% precision
 and zero false positives on the valid cases. It caught every structural defect:
-unknown props, invalid enums, missing required props, missing compound roots.
+unknown props, invalid enums, missing required props and cases where the
+requested component root is absent.
 
 It did not catch missing accessible names, contradictory state, or broken
 streaming state. Those need a semantic layer the validator does not have yet.
@@ -78,10 +80,10 @@ Publishing that gap is more useful than claiming a perfect score.
 
 ## The practical setup
 
-- 80 components, each with a manifest.
-- Six MCP tools.
+- 150+ components, each with a manifest.
+- MCP tools for discovery, manifests, page recipes and validation.
 - A validator that runs before code ships.
-- 3.4 tested; Tailwind v4 theme compiles against the component sources.
+- Tailwind 3.4 and v4 theme contracts compile against the component sources.
 - Stateless components: bring Vercel AI SDK, LangGraph, or a raw stream.
 
 The agent still writes the UI. The contract makes sure it writes *your* UI.

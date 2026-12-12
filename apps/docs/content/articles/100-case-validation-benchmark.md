@@ -47,7 +47,7 @@ Coverage by class:
 | Unknown prop | **100%** |
 | Invalid enum | **100%** |
 | Missing required prop | **100%** |
-| Missing compound root | **100%** |
+| Missing component root | **100%** |
 | Accessibility | **40%** |
 | Unsupported state | **10%** |
 | Streaming state | **10%** |
@@ -56,8 +56,8 @@ Coverage by class:
 
 The validator is good at the failure mode that produces the most obvious broken
 UI: a prop that does not exist, a value outside an enum, a required prop omitted,
-or a `SelectItem` rendered without a `Select`. Those are exactly the errors a
-model makes when it guesses an API from training data.
+or a tabs usage whose `<Tabs>` root never appears. Those are exactly the errors
+a model makes when it guesses an API from training data.
 
 It is not a semantic reviewer. It does not know that an icon-only button needs an
 accessible name, that `isStreaming` and `error` contradict each other, or that

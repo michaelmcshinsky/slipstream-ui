@@ -241,6 +241,13 @@ test.describe('articles', () => {
     await expect(page.getByText('65.7%').first()).toBeVisible();
   });
 
+  test('renders the corrected missing-root example', async ({ page }) => {
+    await page.goto('/articles/seven-ways-ai-generated-ui-breaks');
+    await expect(page.getByRole('heading', { name: 'The missing component root', exact: false })).toBeVisible();
+    await expect(page.getByText('No <Dialog> usage found in the provided code.')).toBeVisible();
+    await expect(page.getByText('rendered without a <Dialog> root')).toHaveCount(0);
+  });
+
   test('lists article URLs in the sitemap', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('/articles');

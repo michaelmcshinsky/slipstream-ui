@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import metadata from '../content/articles.json';
 import { ARTICLE_CONTENT } from './article-content.generated';
 import { ARTICLES, articlePath, firstHeading, getArticle } from './articles';
+import { COMPONENT_COUNT } from './component-count';
 
 describe('article content', () => {
   it('ships the published article set with unique slugs and paths', () => {
@@ -19,6 +20,19 @@ describe('article content', () => {
   it('keeps metadata titles aligned with the markdown H1', () => {
     for (const article of ARTICLES) {
       expect(firstHeading(article.content)).toBe(article.title);
+    }
+  });
+
+  it('does not hardcode stale component or MCP tool counts', () => {
+    for (const article of ARTICLES) {
+      for (const match of article.content.matchAll(/\b(\d{2,4})\s+components\b/g)) {
+        expect(Number(match[1]), `${article.slug}: "${match[0]}" is stale`).toBe(COMPONENT_COUNT);
+      }
+      // The MCP tool count has no generated source yet, so articles describe
+      // the tools instead of counting them and drifting.
+      expect(article.content, article.slug).not.toMatch(
+        /\b(?:\d+|six|seven|eight|nine|ten)\s+MCP tools\b/i
+      );
     }
   });
 
