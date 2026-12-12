@@ -9,9 +9,20 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.20.1',
+    version: '0.21.0',
     date: 'December 11, 2026',
     tag: 'current',
+    highlights: [
+      'Motion contract (SLIP-329): createTheme({ motion }) overrides any duration, easing curve or the shared cadence; --motion-beat (500ms) joins the token set and maps to duration-beat in Tailwind 3 and 4; pnpm check:motion fails CI when a looping animation or moving transition lacks a reduced-motion guard, and the nine class lists it found (Button spinner, MetricCard skeleton, AppShell, Accordion, FilterPanel, Switch, Tabs, Reasoning) now collapse under prefers-reduced-motion',
+      'Console character theme (SLIP-330): consoleTheme and consoleDarkTheme set sharp corners, compact density, a faster decisive motion set, amber signal color, graphite surfaces and an industrial monospace finish while keeping every component structure and accessibility contract; typography is now a theme token (typography.sans/mono to --font-sans-stack/--font-mono-stack, mapped to font-sans/font-mono), and the live theme switcher applies radius, density, motion and type together',
+      'Agent run console demo: /demos/agent-run renders one simulated agent run with a beat-driven trace, a streamed draft, retry and cost metrics, a tool latency table and a token sparkline, scoped to the Console dark theme; reduced-motion visitors start paused, step changes are announced politely, and the route joins the accessibility audit and search index',
+      'Versioned packages: core/ai/themes 0.21.0 (minor), templates 0.1.2 (patch, dependency); mcp-server 0.6.2, i18n 0.7.0, cli 0.4.0 and registry 0.3.0 unchanged',
+    ],
+  },
+  {
+    version: '0.20.1',
+    date: 'December 11, 2026',
+    tag: 'previous',
     highlights: [
       'validate_usage on real files (SLIP-321): ignores JSX in comments, quoted strings and template literals, skips local components and non-Slipstream imports that share a library name, ignores generic type arguments, skips abbreviated ... samples, treats spreads as opaque for required-prop checks, and stops requiring secondary-export props (Sidebar on AppShell, Sources on Source, toast options on ToastProvider)',
       'Manifest completeness (SLIP-323): IconButton now documents the props it inherits from Button (variant, asChild, loading, loadingLabel), and the drift checker resolves Omit<XProps,...> and extends XProps against the other component manifest so inherited props cannot go missing',
