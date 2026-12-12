@@ -57,6 +57,9 @@ function applyThemeToElement(element: HTMLElement, theme: Theme) {
   [...MOTION_VARS, ...DENSITY_VARS, ...TYPOGRAPHY_VARS].forEach((name) => {
     element.style.removeProperty(name);
   });
+  // Native chrome (scrollbars, form controls) follows the preset, not the
+  // site: without this the Console preview keeps light-mode inputs.
+  element.style.colorScheme = theme.colorScheme ?? '';
 
   Object.entries(theme.colors).forEach(([key, value]) => {
     element.style.setProperty(`--${key}`, value ?? '');
@@ -126,21 +129,25 @@ export function ThemeShowcase() {
     const preset = PRESETS.find((entry) => entry.name === active);
     if (container && preset) {
       appliedVars(preset.light).forEach((name) => container.style.removeProperty(name));
+      container.style.colorScheme = '';
     }
     setActive('');
   }
 
   return (
-    <div ref={containerRef} className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm">
+    <div
+      ref={containerRef}
+      data-theme-demo=""
+      className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm"
+    >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">Try the shipped themes</h3>
-        <div role="tablist" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
+        <div role="group" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
           {PRESETS.map(({ name }) => (
             <button
               key={name}
               type="button"
-              role="tab"
-              aria-selected={active === name}
+              aria-pressed={active === name}
               onClick={() => setActive(name)}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                 active === name ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -151,8 +158,7 @@ export function ThemeShowcase() {
           ))}
           <button
             type="button"
-            role="tab"
-            aria-selected={active === ''}
+            aria-pressed={active === ''}
             onClick={resetTheme}
             className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
               active === '' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'

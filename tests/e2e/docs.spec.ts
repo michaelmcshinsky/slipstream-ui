@@ -395,3 +395,58 @@ test.describe('agent run console demo with reduced motion', () => {
     await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
   });
 });
+
+test.describe('theme switcher', () => {
+  test('applies a preset with pressed semantics and resets to the site theme', async ({ page }) => {
+    await page.goto('/docs/theming');
+
+    const group = page.getByRole('group', { name: 'Theme preset' });
+    const demo = page.locator('[data-theme-demo]');
+    const defaultButton = group.getByRole('button', { name: 'Default' });
+    const consoleButton = group.getByRole('button', { name: 'Console' });
+
+    await expect(defaultButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(group.getByRole('tab')).toHaveCount(0);
+
+    await consoleButton.click();
+    await expect(consoleButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(defaultButton).toHaveAttribute('aria-pressed', 'false');
+
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack')))
+      .toContain('monospace');
+    expect(await demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--radius').trim())).toBe(
+      '0.25rem'
+    );
+    expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('light');
+
+    const reset = group.getByRole('button', { name: 'Reset' });
+    await reset.click();
+    await expect(reset).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack').trim()))
+      .toBe('');
+
+    await consoleButton.focus();
+    await page.keyboard.press('Enter');
+    await expect(consoleButton).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('theme switcher on a dark site', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('follows the dark variant and applies the Console finish', async ({ page }) => {
+    await page.goto('/docs/theming');
+
+    const group = page.getByRole('group', { name: 'Theme preset' });
+    const demo = page.locator('[data-theme-demo]');
+    await group.getByRole('button', { name: 'Console' }).click();
+    await expect(group.getByRole('button', { name: 'Console' })).toHaveAttribute('aria-pressed', 'true');
+
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack')))
+      .toContain('monospace');
+    expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('dark');
+  });
+});
