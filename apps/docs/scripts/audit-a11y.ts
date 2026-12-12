@@ -42,6 +42,7 @@ const ROUTES = [
   '/docs/components/inbox-menu',
   '/docs/components',
   '/playground',
+  '/demos/agent-run',
   '/articles',
   '/articles/validation-benchmark-100-cases',
   '/articles/component-contract-not-gallery',

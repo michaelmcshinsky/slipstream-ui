@@ -357,3 +357,41 @@ test.describe('localization', () => {
     await expect(page.getByRole('heading', { name: 'Localization', level: 1 })).toBeVisible();
   });
 });
+
+test.describe('agent run console demo', () => {
+  test('shares one beat across the trace and pauses on demand', async ({ page }) => {
+    await page.goto('/demos/agent-run');
+    await expect(page.getByRole('heading', { name: 'Agent run console', level: 1 })).toBeVisible();
+    await expect(page.getByText('1. Plan the run')).toBeVisible();
+    await expect(page.getByText('5. Validate usage')).toBeVisible();
+
+    const beat = await page
+      .locator('main#main')
+      .evaluate((element) => getComputedStyle(element).getPropertyValue('--motion-beat').trim());
+    expect(beat).toBe('500ms');
+
+    const position = page.getByText(/Position \d+ of 30 beats/);
+    await expect(position).toBeVisible();
+
+    await page.getByRole('button', { name: 'Pause run' }).click();
+    await expect(page.getByRole('button', { name: 'Resume run' })).toBeVisible();
+    const paused = await position.textContent();
+    await page.waitForTimeout(900);
+    await expect(position).toHaveText(paused ?? '');
+
+    await page.getByRole('button', { name: 'Resume run' }).click();
+    await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
+    await expect(position).not.toHaveText(paused ?? '', { timeout: 4000 });
+  });
+});
+
+test.describe('agent run console demo with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('starts paused and can be resumed explicitly', async ({ page }) => {
+    await page.goto('/demos/agent-run');
+    await expect(page.getByRole('button', { name: 'Resume run' })).toBeVisible();
+    await page.getByRole('button', { name: 'Resume run' }).click();
+    await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
+  });
+});

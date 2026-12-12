@@ -92,6 +92,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/docs/guides/migrating-from-shadcn', label: 'Migrating from shadcn', labelKey: 'nav.items.migratingFromShadcn' },
       { href: '/docs/guides/seo', label: 'SEO & structured data' },
       { href: '/docs/recipes', label: 'Recipes' },
+      { href: '/demos/agent-run', label: 'Agent run console' },
     ],
   },
   {

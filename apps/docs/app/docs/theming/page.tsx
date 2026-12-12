@@ -328,6 +328,11 @@ const brandTheme = createTheme({
         <h2 id="next-steps" className="text-2xl font-semibold mt-8 mb-4">Next Steps</h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
+            <a href="/demos/agent-run" className="text-primary underline underline-offset-2">
+              See the Console theme in a live agent run console
+            </a>
+          </li>
+          <li>
             <a href="/docs/components" className="text-primary underline underline-offset-2">
               Explore components
             </a>
