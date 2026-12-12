@@ -120,7 +120,7 @@ export function Sidebar({
                 {item.icon && <span className="shrink-0 [&_svg]:size-4">{item.icon}</span>}
                 <span className={cn('min-w-0 flex-1 truncate text-left', collapsed && 'sr-only')}>{item.label}</span>
                 {!collapsed && (
-                  <span aria-hidden="true" className={cn('shrink-0 text-xs transition-transform', expanded && 'rotate-90')}>
+                  <span aria-hidden="true" className={cn('shrink-0 text-xs transition-transform motion-reduce:transition-none', expanded && 'rotate-90')}>
                     ›
                   </span>
                 )}
@@ -175,7 +175,7 @@ export function Sidebar({
           aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
           className={cn(itemClass, idleClass, 'justify-center')}
         >
-          <span aria-hidden="true" className={cn('transition-transform', collapsed && 'rotate-180')}>
+          <span aria-hidden="true" className={cn('transition-transform motion-reduce:transition-none', collapsed && 'rotate-180')}>
             «
           </span>
         </button>

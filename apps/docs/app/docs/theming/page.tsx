@@ -95,6 +95,90 @@ const customTheme = createTheme({
   /* ... and so on */
 }`} />
 
+        <h2 id="motion" className="text-2xl font-semibold mt-8 mb-4">Motion</h2>
+        <p className="text-muted-foreground mb-4">
+          Components read motion tokens instead of raw millisecond values, so one theme can slow
+          everything down without touching component code. The tokens ship with the CSS-variable
+          contract and are emitted by <code className="rounded bg-muted px-1 py-0.5 text-sm">createTheme()</code>.
+        </p>
+        <div className="overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="p-3 text-left font-medium">Token</th>
+                <th className="p-3 text-left font-medium">Default</th>
+                <th className="p-3 text-left font-medium">Use for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['--motion-fast', '150ms', 'Hover, focus and press feedback'],
+                ['--motion-normal', '250ms', 'Most transitions, dropdowns'],
+                ['--motion-slow', '400ms', 'Overlays, panels, large movement'],
+                ['--motion-beat', '500ms', 'Shared cadence for repeating telemetry'],
+                ['--motion-ease', 'cubic-bezier(0.4, 0, 0.2, 1)', 'Standard easing'],
+                ['--motion-ease-in', 'cubic-bezier(0, 0, 0.2, 1)', 'Entrances'],
+                ['--motion-ease-out', 'cubic-bezier(0.34, 1.56, 0.64, 1)', 'Emphasis only, never loops'],
+              ].map(([token, value, use]) => (
+                <tr key={token} className="border-t border-border">
+                  <td className="p-3 font-mono text-xs">{token}</td>
+                  <td className="p-3 font-mono text-xs">{value}</td>
+                  <td className="p-3 text-muted-foreground">{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 mb-4 text-muted-foreground">
+          Tailwind maps them to <code className="rounded bg-muted px-1 py-0.5 text-sm">duration-fast</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">duration-normal</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">duration-slow</code>,{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">duration-beat</code> and{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">ease-standard</code> /{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">ease-in</code> /{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">ease-out</code>. Override individual
+          tokens without rebuilding components:
+        </p>
+        <CodeBlock language="tsx" code={`const theme = createTheme({
+  motion: {
+    slow: '600ms',
+    beat: '750ms',
+  },
+})`} />
+        <h3 id="motion-rules" className="text-xl font-semibold mt-6 mb-3">Motion rules</h3>
+        <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+          <li>
+            Reduced motion is mandatory. Loop animations pair{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">animate-spin</code> /{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">animate-pulse</code> with{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">motion-reduce:animate-none</code>,
+            and moving transitions pair with{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">motion-reduce:transition-none</code>.
+            <code className="ml-1 rounded bg-muted px-1 py-0.5 text-sm">pnpm check:motion</code> fails CI
+            when a guard is missing.
+          </li>
+          <li>
+            JS-timed transitions read{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">window.matchMedia('(prefers-reduced-motion: reduce)')</code>{' '}
+            and commit the final state immediately, the way Accordion skips its collapse delay.
+          </li>
+          <li>
+            Never flash more than three times in any one-second period (WCAG 2.3.1). Alarms should
+            stay steady and change color or text instead of blinking, and telemetry updates belong in
+            a polite live region so they do not interrupt a screen reader mid-sentence.
+          </li>
+          <li>
+            Telemetry panels that repeat on a cadence read{' '}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">--motion-beat</code> instead of a
+            local interval, so a status wall stays in phase and a user who slows motion slows the
+            whole wall.
+          </li>
+          <li>
+            One easing family, three durations. Reach for a new curve only when the motion carries
+            meaning, and document why.
+          </li>
+        </ul>
+
         <h2 id="dark-mode" className="text-2xl font-semibold mt-8 mb-4">Dark Mode</h2>
         <p className="text-muted-foreground mb-4">
           To enable dark mode, update the <code className="bg-muted px-2 py-1 rounded">{'<meta name="color-scheme">'}</code> element in the document head. This controls the CSS <code className="bg-muted px-2 py-1 rounded">color-scheme</code> property, which affects <code className="bg-muted px-2 py-1 rounded">light-dark()</code>, system colors, and native UI. Map the meta tag to CSS using the <code className="bg-muted px-2 py-1 rounded">:has()</code> selector:

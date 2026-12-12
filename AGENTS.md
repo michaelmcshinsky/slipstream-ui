@@ -56,6 +56,7 @@ pnpm audit:stories   # axe over every built story -> reports/storybook-a11y.md
 pnpm test:storybook  # Storybook visual snapshots (light, dark, inverse)
 pnpm test:browsers   # cross-browser journeys (Chromium, Firefox, WebKit) against the built docs
 pnpm check:tokens    # no hardcoded palette colors in component source
+pnpm check:motion    # every animation has a reduced-motion guard
 pnpm check:release   # site release notes match packages + release.json
 ```
 
@@ -83,7 +84,8 @@ Note: app package names are unscoped (`slipstream-ui-docs`, `slipstream-app`), s
 - Dynamic class names are purged: use literal class maps or inline `style` (see `Grid`/`Drawer` size maps).
 - Status colors: `success`, `warning`, `info` (teal-cyan), `destructive`; ink/white foregrounds are pre-audited.
 - Layering: 10 docked · 30 sticky · 40 chrome · 50 overlays · **60 toasts**. Don't exceed the ladder.
-- Motion is opt-in (`animate` props) and must include `motion-reduce` safety.
+- Motion is opt-in (`animate` props) and must include `motion-reduce` safety; `pnpm check:motion` enforces it.
+- Motion tokens live in the theme (`--motion-fast|normal|slow|beat|ease|ease-in|ease-out`); use `duration-*`/`ease-*` classes instead of raw values.
 
 ## Accessibility
 

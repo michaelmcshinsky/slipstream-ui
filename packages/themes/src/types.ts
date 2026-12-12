@@ -81,20 +81,33 @@ export type Theme = {
     controlHeight: string;
   };
   /** Motion tokens for transitions and animations. */
-  motion?: {
-    /** Fast transition duration (default '150ms'). */
-    fast: string;
-    /** Normal transition duration (default '250ms'). */
-    normal: string;
-    /** Slow transition duration (default '400ms'). */
-    slow: string;
-    /** Standard easing curve (default 'cubic-bezier(0.4, 0, 0.2, 1)'). */
-    ease: string;
-    /** Entrance/exit easing curve (default 'cubic-bezier(0.0, 0, 0.2, 1)'). */
-    easeIn: string;
-    /** Spring-like easing for emphasis (default 'cubic-bezier(0.34, 1.56, 0.64, 1)'). */
-    easeOut: string;
-  };
+  motion?: ThemeMotion;
+};
+
+/**
+ * Motion tokens. Components and telemetry surfaces should read these instead
+ * of raw millisecond values so a theme can slow everything down or speed it
+ * up in one place.
+ */
+export type ThemeMotion = {
+  /** Fast transition duration (default '150ms'). */
+  fast: string;
+  /** Normal transition duration (default '250ms'). */
+  normal: string;
+  /** Slow transition duration (default '400ms'). */
+  slow: string;
+  /**
+   * Shared cadence for repeating telemetry such as status plates, meters and
+   * live tables (default '500ms'). Coordinated panels read the same beat so
+   * they stay in phase instead of drifting apart.
+   */
+  beat?: string;
+  /** Standard easing curve (default 'cubic-bezier(0.4, 0, 0.2, 1)'). */
+  ease: string;
+  /** Entrance/exit easing curve (default 'cubic-bezier(0.0, 0, 0.2, 1)'). */
+  easeIn: string;
+  /** Spring-like easing for emphasis (default 'cubic-bezier(0.34, 1.56, 0.64, 1)'). */
+  easeOut: string;
 };
 
 export type ThemeConfig = {
@@ -114,4 +127,9 @@ export type ThemeConfig = {
    * Spacing density: 'compact' | 'normal' | 'relaxed'
    */
   density?: 'compact' | 'normal' | 'relaxed';
+  /**
+   * Override individual motion tokens. Omitted tokens keep the house
+   * defaults, so `{ motion: { slow: '600ms' } }` changes one duration.
+   */
+  motion?: Partial<ThemeMotion>;
 };

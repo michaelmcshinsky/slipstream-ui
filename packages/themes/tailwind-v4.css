@@ -82,6 +82,7 @@
   --transition-duration-fast: var(--motion-fast);
   --transition-duration-normal: var(--motion-normal);
   --transition-duration-slow: var(--motion-slow);
+  --transition-duration-beat: var(--motion-beat);
 
   --ease-standard: var(--motion-ease);
   --ease-in: var(--motion-ease-in);
