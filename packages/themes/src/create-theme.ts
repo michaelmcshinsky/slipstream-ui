@@ -132,6 +132,7 @@ export function createTheme(config: ThemeConfig = {}): Theme {
       ...config.motion,
       beat: config.motion?.beat ?? DEFAULT_MOTION.beat,
     },
+    typography: config.typography,
   };
 }
 
@@ -229,6 +230,15 @@ export function themeToCssVariables(theme: Theme): string {
   vars.push(`--motion-ease: ${motion.ease};`);
   vars.push(`--motion-ease-in: ${motion.easeIn};`);
   vars.push(`--motion-ease-out: ${motion.easeOut};`);
+
+  // Typography tokens: only emitted when the theme supplies a stack, so the
+  // Tailwind fallbacks stay in charge for the house defaults.
+  if (theme.typography?.sans) {
+    vars.push(`--font-sans-stack: ${theme.typography.sans};`);
+  }
+  if (theme.typography?.mono) {
+    vars.push(`--font-mono-stack: ${theme.typography.mono};`);
+  }
 
   return vars.join('\n  ');
 }

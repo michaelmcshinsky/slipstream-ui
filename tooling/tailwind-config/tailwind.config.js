@@ -93,6 +93,14 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      fontFamily: {
+        sans: [
+          'var(--font-sans-stack, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif)',
+        ],
+        mono: [
+          'var(--font-mono-stack, ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace)',
+        ],
+      },
       transitionDuration: {
         fast: 'var(--motion-fast)',
         normal: 'var(--motion-normal)',

@@ -82,6 +82,20 @@ export type Theme = {
   };
   /** Motion tokens for transitions and animations. */
   motion?: ThemeMotion;
+  /**
+   * Font stacks for the type finish. Emitted as `--font-sans-stack` and
+   * `--font-mono-stack`; Tailwind maps them to `font-sans` / `font-mono`, so a
+   * theme can switch the type character without forking component markup.
+   */
+  typography?: ThemeTypography;
+};
+
+/** Font stacks that carry a theme's type character. */
+export type ThemeTypography = {
+  /** Body/UI stack (`--font-sans-stack`). */
+  sans?: string;
+  /** Code, data and monospace stack (`--font-mono-stack`). */
+  mono?: string;
 };
 
 /**
@@ -132,4 +146,9 @@ export type ThemeConfig = {
    * defaults, so `{ motion: { slow: '600ms' } }` changes one duration.
    */
   motion?: Partial<ThemeMotion>;
+  /**
+   * Replace the body or monospace stack. Components pick it up through the
+   * Tailwind `font-sans` / `font-mono` utilities.
+   */
+  typography?: ThemeTypography;
 };
