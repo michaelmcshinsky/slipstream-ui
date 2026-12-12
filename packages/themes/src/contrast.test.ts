@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createTheme } from './create-theme';
+import { createTheme, themeToCssVariables } from './create-theme';
+import { consoleDarkTheme, consoleTheme } from './presets/console';
 
 type Rgb = [number, number, number];
 
@@ -99,6 +100,64 @@ describe('semantic ink tokens', () => {
     expect(
       contrast(hslToRgb(theme.colors['primary-ink']), hslToRgb(theme.colors.card))
     ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('console keeps foreground, muted, status and control pairs at AA', () => {
+    for (const theme of [consoleTheme, consoleDarkTheme]) {
+      expect(contrast(hslToRgb(theme.colors.foreground), hslToRgb(theme.colors.background))).toBeGreaterThanOrEqual(7);
+      expect(
+        contrast(hslToRgb(theme.colors['muted-foreground']), hslToRgb(theme.colors.card))
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(hslToRgb(theme.colors['primary-foreground']), hslToRgb(theme.colors.primary))
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(hslToRgb(theme.colors['primary-ink']), hslToRgb(theme.colors.card))
+      ).toBeGreaterThanOrEqual(4.5);
+      for (const token of ['success-ink', 'warning-ink', 'info-ink'] as const) {
+        expect(contrast(hslToRgb(theme.colors[token]), hslToRgb(theme.colors.card))).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(
+        contrast(hslToRgb(theme.colors.destructive), hslToRgb(theme.colors.popover))
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(hslToRgb(theme.colors.input), hslToRgb(theme.colors.card))).toBeGreaterThanOrEqual(3);
+      expect(
+        contrast(hslToRgb(theme.colors['inverse-foreground']), hslToRgb(theme.colors.inverse))
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(
+          hslToRgb(theme.colors['inverse-muted-foreground']),
+          hslToRgb(theme.colors['inverse-card'])
+        )
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(
+          hslToRgb(theme.colors['inverse-primary-foreground']),
+          hslToRgb(theme.colors['inverse-primary'])
+        )
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('console changes type, density and motion without forking structure', () => {
+    for (const theme of [consoleTheme, consoleDarkTheme]) {
+      expect(theme.borderRadius).toBe('0.25rem');
+      expect(theme.density).toEqual({ space: '0.375rem', controlHeight: '2rem' });
+      expect(theme.motion?.fast).toBe('100ms');
+      expect(theme.motion?.beat).toBe('500ms');
+      expect(theme.motion?.ease).toBe('cubic-bezier(0.2, 0, 0, 1)');
+      expect(theme.typography?.sans).toContain('monospace');
+      expect(theme.typography?.sans).toBe(theme.typography?.mono);
+      expect(Object.keys(theme.colors).sort()).toEqual(Object.keys(createTheme().colors).sort());
+    }
+  });
+
+  it('emits the console type stacks and cadence as CSS variables', () => {
+    const css = themeToCssVariables(consoleDarkTheme);
+    expect(css).toContain('--font-sans-stack: ui-monospace');
+    expect(css).toContain('--font-mono-stack: ui-monospace');
+    expect(css).toContain('--motion-beat: 500ms;');
+    expect(css).toContain('--radius: 0.25rem;');
   });
 
   it('every theme colour parses as unitless HSL', () => {
