@@ -595,7 +595,7 @@ export const validateUsageTool: McpTool = {
   definition: {
     name: 'validate_usage',
     description:
-      'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props, invalid enum values, missing required props, missing compound roots, and icon-only controls without an accessible name, and returns a concrete fix for each issue. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
+      'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props and component names, invalid enum values, missing required props, and icon-only controls without an accessible name, and returns a concrete fix for each issue. Unknown component tags that closely match a real export are reported with the nearest name. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -631,9 +631,11 @@ export const validateUsageTool: McpTool = {
       let warnings = 0;
       let componentsChecked = 0;
       const skippedTags = new Set<string>();
+      const exportNames = [...byExportName.keys()];
 
       const files = sources.map((file) => {
         const results: ComponentValidation[] = [];
+        const fileIssues: UsageIssue[] = [];
         const localNames = findLocalComponentNames(file.code);
         const aliases = findLibraryAliases(file.code);
         const namespaces = findNamespaceImports(file.code);
@@ -645,6 +647,24 @@ export const validateUsageTool: McpTool = {
           }
           const manifest = byExportName.get(exportName);
           if (!manifest || localNames.has(tag)) {
+            // A tag that is not local and has no manifest is usually a
+            // hallucinated component. Only report it when the name is close
+            // to a real export, so genuinely custom globals stay quiet.
+            const [namespace, member] = tag.includes('.')
+              ? [tag.split('.')[0], tag.split('.').slice(1).join('.')]
+              : [undefined, tag];
+            const fromLocalNamespace = namespace ? !namespaces.has(namespace) : false;
+            if (!manifest && !localNames.has(tag) && !fromLocalNamespace) {
+              const suggestion = closestMatch(member, exportNames);
+              if (suggestion && suggestion !== member) {
+                fileIssues.push({
+                  severity: 'error',
+                  message: `Unknown component <${tag}>: no Slipstream manifest matches "${member}".`,
+                  fix: `Rename <${tag}> to <${tag.replace(member, suggestion)}>. The nearest export is ${suggestion}.`,
+                });
+                errors += 1;
+              }
+            }
             skippedTags.add(tag);
             continue;
           }
@@ -658,7 +678,8 @@ export const validateUsageTool: McpTool = {
         }
         return {
           path: file.path,
-          valid: results.every((result) => result.valid),
+          valid: results.every((result) => result.valid) && fileIssues.length === 0,
+          issues: fileIssues,
           components: results,
         };
       });

@@ -167,9 +167,12 @@ get_usage_examples(componentId="dialog")`} />
         <h3 id="validateusage" className="text-xl font-semibold mt-6 mb-3">validate_usage</h3>
         <p className="text-muted-foreground mb-4">
           Validate generated JSX against the component manifest before it ships. The validator
-          reports unknown (hallucinated) props, values outside a documented enum, missing
-          required props, missing compound roots, and icon-only controls without an accessible
-          name, and returns the manifest&apos;s anti-patterns so the agent can re-check intent.
+          reports unknown (hallucinated) props and component names, values outside a documented
+          enum, missing required props, and icon-only controls without an accessible name, and
+          returns the manifest&apos;s anti-patterns so the agent can re-check intent. A
+          hallucinated tag that closely matches a real export also gets the nearest name, so{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">&lt;Buton&gt;</code> comes back as{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">&lt;Button&gt;</code>.
           Every issue carries a <code className="rounded bg-muted px-1 py-0.5 text-sm">fix</code>{' '}
           string with the concrete next action, so the agent can correct the code without a second
           round trip. It does not type-check expressions or render the component.
@@ -285,7 +288,9 @@ get_page_template(recipe="landing")
           <code className="rounded bg-muted px-1 py-0.5 text-sm">Button as PrimaryButton</code> or{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">UI.Button</code>),
           ignores commented-out or quoted JSX and locally defined components with the same name,
-          and treats props owned by a secondary export as optional for the primary component.
+          treats props owned by a secondary export as optional for the primary component, and
+          reports a file-level error when an unknown tag is within a small edit distance of a real
+          export, with the nearest name in the fix.
         </p>
         <p className="text-muted-foreground mb-4">
           Manifests are documentation, not instructions. Tool results carry manifest text
