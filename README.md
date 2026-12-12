@@ -55,7 +55,7 @@ pnpm workspace + Turborepo monorepo:
 | `packages/registry` | `@slipstream-ui/registry` | Shared manifest-registry resolution for the CLI and MCP server |
 | `packages/i18n` | `@slipstream-ui/i18n` | Locale provider, message catalogs, Intl formatters and RTL support |
 | `packages/templates` | `@slipstream-ui/templates` | Typed page templates + CMS adapters (Sanity, Contentful, Storyblok, Payload, WordPress REST) |
-| `packages/mcp-server` | `@slipstream-ui/mcp-server` | MCP server exposing six tools to AI clients |
+| `packages/mcp-server` | `@slipstream-ui/mcp-server` | MCP server exposing the full tool set to AI clients |
 | `apps/docs` | — | Next.js 16 App Router documentation + marketing site (built with this library) |
 | `apps/app` | — | Reference dashboard (auth, billing, admin) built with this library |
 | `apps/playground` | — | Vite sandbox for component work |

@@ -457,3 +457,27 @@ test.describe('theme switcher on a dark site', () => {
     expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('dark');
   });
 });
+
+test.describe('agent integration guide', () => {
+  test('documents the full MCP tool set', async ({ page }) => {
+    await page.goto('/docs/guides/agent-integration');
+    await expect(
+      page.getByRole('heading', { name: 'Connect an AI agent to your component library', level: 1 })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The tools', level: 2 })).toBeVisible();
+
+    for (const tool of [
+      'recommend_components',
+      'list_components',
+      'search_components',
+      'get_component_manifest',
+      'get_usage_examples',
+      'validate_usage',
+      'list_blocks',
+      'get_page_template',
+      'validate_page',
+    ]) {
+      await expect(page.getByRole('cell', { name: tool, exact: true })).toBeVisible();
+    }
+  });
+});
