@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "sourceDir": "tag-filter",
   "exportName": "TagFilter",
   "description": "Selectable tag chips for filtering content-hub lists, with counts, single/multi modes and a clear-all action.",

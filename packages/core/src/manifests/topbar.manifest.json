@@ -4,7 +4,7 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "sourceDir": "topbar",
   "exportName": "Topbar",
   "description": "Horizontal application bar with leading control, breadcrumbs, search, actions and a user slot.",
