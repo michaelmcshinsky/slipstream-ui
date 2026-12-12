@@ -90,6 +90,8 @@ const brandConsole = createTheme({
   --foreground: 222 85% 7%;
   --primary: 224 89% 58%;
   --primary-foreground: 0 0% 100%;
+  --primary-ink: 224 89% 40%;   /* text-safe primary */
+  --primary-hover: 224 89% 52%;
   --secondary: 214 45% 96%;
   --secondary-foreground: 222 47% 11%;
   --muted: 214 40% 96%;
@@ -98,6 +100,8 @@ const brandConsole = createTheme({
   --accent-foreground: 222 47% 11%;
   --destructive: 348 68% 44%;
   --destructive-foreground: 0 0% 100%;
+  --success: 142 63% 32%;
+  --success-ink: 142 70% 26%;
   --border: 214 28% 89%;
   --input: 214 28% 89%;
   --ring: 224 89% 58%;
@@ -213,6 +217,15 @@ const brandConsole = createTheme({
           Stacks are only references, never downloads. Ship the font with your app (or a{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">next/font</code> variable) and name it
           first in the stack; the rest is fallback.
+        </p>
+
+        <p className="text-muted-foreground mt-4 mb-4">
+          A hand-written sheet must define every color token in both the light and dark blocks.
+          Missing one does not fail loudly: <code className="rounded bg-muted px-1 py-0.5 text-sm">hsl(var(--token))</code>{' '}
+          becomes invalid and the utility silently drops, so text such as{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">text-primary-ink</code> inherits its parent
+          color instead. <code className="rounded bg-muted px-1 py-0.5 text-sm">pnpm check:theme</code> compares
+          every token sheet against the theme and fails CI on drift.
         </p>
 
         <h2 id="dark-mode" className="text-2xl font-semibold mt-8 mb-4">Dark Mode</h2>

@@ -95,6 +95,18 @@ describe('semantic ink tokens', () => {
     expect(contrast(hslToRgb(theme.colors['primary-ink']), tint)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('primary hover keeps AA with the primary foreground', () => {
+    for (const mode of [false, true]) {
+      const theme = createTheme({ darkMode: mode });
+      expect(
+        contrast(
+          hslToRgb(theme.colors['primary-foreground']),
+          hslToRgb(theme.colors['primary-hover'] ?? theme.colors.primary)
+        )
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('dark-mode primary ink clears 4.5:1 on the dark card', () => {
     const theme = createTheme({ brandColor: '224 89% 58%', darkMode: true });
     expect(

@@ -57,6 +57,7 @@ pnpm test:storybook  # Storybook visual snapshots (light, dark, inverse)
 pnpm test:browsers   # cross-browser journeys (Chromium, Firefox, WebKit) against the built docs
 pnpm check:tokens    # no hardcoded palette colors in component source
 pnpm check:motion    # every animation has a reduced-motion guard
+pnpm check:theme     # token sheets and Tailwind mappings match createTheme()
 pnpm check:release   # site release notes match packages + release.json
 ```
 

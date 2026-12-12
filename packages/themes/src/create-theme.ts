@@ -59,6 +59,11 @@ export function createTheme(config: ThemeConfig = {}): Theme {
     // Text-safe primary: darker on light surfaces (4.5:1 on white and on a
     // primary/10 tint), the already-lightened primary on dark surfaces.
     'primary-ink': darkMode ? lightenForDark(baseColor) : darkenForInk(baseColor),
+    // Hover fill: darker on light surfaces, lighter on dark ones. Kept
+    // separate from `primary` so `hover:bg-primary-hover` is a real utility.
+    'primary-hover': darkMode
+      ? shiftLightness(lightenForDark(baseColor), 5)
+      : shiftLightness(baseColor, -6),
 
     // Secondary / muted / accent
     secondary: darkMode ? '220 5% 16%' : '214 45% 96%',
@@ -166,6 +171,14 @@ function darkenForInk(hsl: string): string {
   const parsed = parseHsl(hsl);
   if (!parsed) return '224 89% 40%';
   const light = Math.min(45, Math.max(30, parsed.l - 18));
+  return `${Math.round(parsed.h)} ${Math.round(parsed.s)}% ${Math.round(light)}%`;
+}
+
+/** Shift HSL lightness by `delta` points, clamped to 0-100. */
+function shiftLightness(hsl: string, delta: number): string {
+  const parsed = parseHsl(hsl);
+  if (!parsed) return hsl;
+  const light = Math.min(100, Math.max(0, parsed.l + delta));
   return `${Math.round(parsed.h)} ${Math.round(parsed.s)}% ${Math.round(light)}%`;
 }
 
