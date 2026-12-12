@@ -1,5 +1,11 @@
 # @slipstream-ui/mcp-server
 
+## 0.6.3
+
+### Patch Changes
+
+- [#336](https://github.com/michaelmcshinsky/slipstream-ui/pull/336) [`33a294e`](https://github.com/michaelmcshinsky/slipstream-ui/commit/33a294ed5deffab1e1e2cb754839c8c325b6ab92) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now reports a hallucinated component tag when its name is within a small edit distance of a real export, instead of silently skipping it: `<Buton>` comes back as an error whose fix renames it to `<Button>`, and namespace usage gets the same treatment (`<UI.Buton>` → `<UI.Button>`). The issue is reported at file level, counts toward `valid`, and leaves genuinely custom tags and local namespaces alone. The tool description and MCP docs now describe the checks that exist, and `docs/MCP-TRUST.md` documents the remaining limits: only close matches are caught, and there is still no parent/child composition rule.
+
 ## 0.6.2
 
 ### Patch Changes
