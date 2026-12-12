@@ -178,7 +178,7 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            className={cn('h-4 w-4 shrink-0 transition-transform duration-200', open && 'rotate-180')}
+            className={cn('h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none', open && 'rotate-180')}
           >
             <polyline points="6 9 12 15 18 9" />
           </svg>

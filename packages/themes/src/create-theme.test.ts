@@ -16,4 +16,33 @@ describe('themeToCssVariables', () => {
     expect(css).toContain('--background:');
     expect(css).toContain('--primary:');
   });
+
+  it('emits the motion contract including the shared beat', () => {
+    const css = themeToCssVariables(createTheme());
+    expect(css).toContain('--motion-fast: 150ms;');
+    expect(css).toContain('--motion-normal: 250ms;');
+    expect(css).toContain('--motion-slow: 400ms;');
+    expect(css).toContain('--motion-beat: 500ms;');
+    expect(css).toContain('--motion-ease: cubic-bezier(0.4, 0, 0.2, 1);');
+  });
+
+  it('overrides individual motion tokens and keeps the rest', () => {
+    const theme = createTheme({ motion: { slow: '600ms', beat: '750ms' } });
+    expect(theme.motion?.slow).toBe('600ms');
+    expect(theme.motion?.beat).toBe('750ms');
+    expect(theme.motion?.fast).toBe('150ms');
+    expect(theme.motion?.easeOut).toBe('cubic-bezier(0.34, 1.56, 0.64, 1)');
+
+    const css = themeToCssVariables(theme);
+    expect(css).toContain('--motion-slow: 600ms;');
+    expect(css).toContain('--motion-beat: 750ms;');
+    expect(css).toContain('--motion-fast: 150ms;');
+  });
+
+  it('falls back to the house beat when a theme omits it', () => {
+    const theme = createTheme();
+    expect(themeToCssVariables({ ...theme, motion: { ...theme.motion!, beat: undefined } })).toContain(
+      '--motion-beat: 500ms;'
+    );
+  });
 });

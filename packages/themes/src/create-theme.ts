@@ -1,4 +1,20 @@
-import type { Theme, ThemeConfig, ThemeColors } from './types';
+import type { Theme, ThemeConfig, ThemeColors, ThemeMotion } from './types';
+
+/**
+ * House motion defaults: two short durations for interaction feedback, a slow
+ * duration for overlays, and one 500ms cadence for repeating telemetry.
+ * `easeOut` is deliberately spring-like; use it only for emphasis, never for
+ * something that moves repeatedly.
+ */
+export const DEFAULT_MOTION: ThemeMotion = {
+  fast: '150ms',
+  normal: '250ms',
+  slow: '400ms',
+  beat: '500ms',
+  ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
+  easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+};
 
 /**
  * Creates a custom theme from brand colors and configuration.
@@ -112,12 +128,9 @@ export function createTheme(config: ThemeConfig = {}): Theme {
       controlHeight: config.density === 'compact' ? '2rem' : config.density === 'relaxed' ? '2.5rem' : '2.25rem',
     },
     motion: {
-      fast: '150ms',
-      normal: '250ms',
-      slow: '400ms',
-      ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
-      easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
-      easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      ...DEFAULT_MOTION,
+      ...config.motion,
+      beat: config.motion?.beat ?? DEFAULT_MOTION.beat,
     },
   };
 }
@@ -203,18 +216,16 @@ export function themeToCssVariables(theme: Theme): string {
   vars.push(`--density-space: ${density.space};`);
   vars.push(`--density-control-height: ${density.controlHeight};`);
 
-  // Motion tokens: durations and easing curves.
-  const motion = theme.motion ?? {
-    fast: '150ms',
-    normal: '250ms',
-    slow: '400ms',
-    ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
-    easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
-    easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+  // Motion tokens: durations, one shared cadence and easing curves.
+  const motion = {
+    ...DEFAULT_MOTION,
+    ...theme.motion,
+    beat: theme.motion?.beat ?? DEFAULT_MOTION.beat,
   };
   vars.push(`--motion-fast: ${motion.fast};`);
   vars.push(`--motion-normal: ${motion.normal};`);
   vars.push(`--motion-slow: ${motion.slow};`);
+  vars.push(`--motion-beat: ${motion.beat};`);
   vars.push(`--motion-ease: ${motion.ease};`);
   vars.push(`--motion-ease-in: ${motion.easeIn};`);
   vars.push(`--motion-ease-out: ${motion.easeOut};`);

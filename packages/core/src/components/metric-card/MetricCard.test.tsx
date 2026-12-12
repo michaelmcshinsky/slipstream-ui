@@ -56,5 +56,9 @@ describe('MetricCard tone and loading', () => {
     expect(container.firstChild).toHaveAttribute('aria-busy', 'true');
     expect(screen.queryByText('$1')).not.toBeInTheDocument();
     expect(screen.getByText('Loading')).toBeInTheDocument();
+    expect(container.querySelector('span[aria-hidden="true"]')).toHaveClass(
+      'animate-pulse',
+      'motion-reduce:animate-none'
+    );
   });
 });

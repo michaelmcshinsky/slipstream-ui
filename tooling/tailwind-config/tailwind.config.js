@@ -97,6 +97,7 @@ module.exports = {
         fast: 'var(--motion-fast)',
         normal: 'var(--motion-normal)',
         slow: 'var(--motion-slow)',
+        beat: 'var(--motion-beat)',
       },
       transitionTimingFunction: {
         'standard': 'var(--motion-ease)',

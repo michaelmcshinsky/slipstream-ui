@@ -115,7 +115,7 @@ export const FilterPanel = React.forwardRef<HTMLElement, FilterPanelProps>(funct
                     )}
                   </span>
                   {collapsible && (
-                    <span aria-hidden="true" className={cn('text-muted-foreground transition-transform', expanded && 'rotate-180')}>
+                    <span aria-hidden="true" className={cn('text-muted-foreground transition-transform motion-reduce:transition-none', expanded && 'rotate-180')}>
                       ⌄
                     </span>
                   )}
