@@ -30,6 +30,7 @@ module.exports = {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
           ink: 'hsl(var(--primary-ink))',
+          hover: 'hsl(var(--primary-hover, var(--primary)))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',

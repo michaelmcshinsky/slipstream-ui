@@ -16,6 +16,12 @@ export type ThemeColors = {
    * normal-size text on white.
    */
   'primary-ink': string;
+  /**
+   * Primary fill on hover: a touch darker on light surfaces, a touch lighter
+   * on dark ones. Optional for hand-built themes; Tailwind falls back to
+   * `--primary` when it is absent.
+   */
+  'primary-hover'?: string;
   secondary: string;
   'secondary-foreground': string;
   muted: string;

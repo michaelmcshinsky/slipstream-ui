@@ -27,6 +27,7 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-ink: hsl(var(--primary-ink));
+  --color-primary-hover: hsl(var(--primary-hover, var(--primary)));
 
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));

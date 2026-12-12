@@ -39,6 +39,16 @@ describe('themeToCssVariables', () => {
     expect(css).toContain('--motion-fast: 150ms;');
   });
 
+  it('emits a primary hover fill that differs from the base fill', () => {
+    const light = createTheme();
+    expect(light.colors['primary-hover']).toBe('224 89% 47%');
+    expect(themeToCssVariables(light)).toContain('--primary-hover: 224 89% 47%;');
+
+    const dark = createTheme({ darkMode: true });
+    expect(dark.colors['primary-hover']).toBe('224 89% 75%');
+    expect(themeToCssVariables(dark)).toContain('--primary-hover: 224 89% 75%;');
+  });
+
   it('falls back to the house beat when a theme omits it', () => {
     const theme = createTheme();
     expect(themeToCssVariables({ ...theme, motion: { ...theme.motion!, beat: undefined } })).toContain(
