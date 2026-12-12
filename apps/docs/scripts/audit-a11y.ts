@@ -41,6 +41,7 @@ const ROUTES = [
   '/docs/components/saved-search-menu',
   '/docs/components/inbox-menu',
   '/docs/components',
+  '/docs/theming',
   '/playground',
   '/demos/agent-run',
   '/articles',
