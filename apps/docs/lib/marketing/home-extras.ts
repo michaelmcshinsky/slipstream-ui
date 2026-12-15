@@ -34,27 +34,27 @@ export const HOME_EXTRAS: HomeExtras = {
     eyebrow: 'Start building',
     title: 'Start building in minutes',
     description:
-      'One command scaffolds the theme, component directory and registry config. Then take the path that fits your stack: package imports or owned source.',
+      'One CLI command scaffolds the theme, component directory and registry config. Using package imports instead? Skip the CLI and install the packages (the quickstart shows both).',
     steps: [
       {
-        title: 'Run the CLI',
-        body: 'npx @slipstream-ui/cli@latest init adds the theme, the component directory and the registry config.',
+        title: 'Run the CLI (or install packages)',
+        body: 'npx @slipstream-ui/cli@latest init writes the theme, component directory and registry config. Package path: pnpm add @slipstream-ui/core @slipstream-ui/ai @slipstream-ui/themes.',
       },
       {
         title: 'Pick components',
-        body: 'Browse the catalog, then add source with the CLI or the shadcn-compatible registry. You own the files.',
+        body: 'Browse the catalog, then add source with npx @slipstream-ui/cli@latest add <id> or the shadcn-compatible registry. You own the files.',
       },
       {
-        title: 'Install dependencies',
-        body: 'The CLI reports peer packages. Package imports need only react and react-dom.',
+        title: 'Install peers',
+        body: 'Copying source? The CLI reports which peer packages to install. Using package imports? Only react and react-dom are peers; the packages bring the rest.',
       },
       {
         title: 'Set your theme',
-        body: 'Edit the CSS variables or call createTheme() once; light, dark and presets use the same tokens.',
+        body: 'Call createTheme() once in your theme module (for example src/theme.ts) and apply the returned CSS variables to your root element, or edit the CSS variables directly.',
       },
       {
-        title: 'Verify with your agent',
-        body: 'Point Claude Code, Cursor, Copilot or Codex at the MCP server and run validate_usage before merging.',
+        title: 'Optional: connect your agent',
+        body: 'Only needed for MCP clients. Point Claude Code, Cursor, Copilot or Codex at the MCP server and run validate_usage before merging; everything above works without it.',
       },
     ],
     command: 'npx @slipstream-ui/cli@latest init',
@@ -70,7 +70,7 @@ export const HOME_EXTRAS: HomeExtras = {
       { label: 'Account required', value: 'No' },
     ],
     freeNote:
-      'If commercial support or hosted tooling is offered later, it will be announced separately and will not remove anything that is MIT today.',
+      'All of the above is MIT licensed today and stays MIT licensed; anything added later will be announced separately.',
     licenseLink: `${REPO}/blob/main/LICENSE`,
   },
   faq: {
@@ -95,7 +95,7 @@ export const HOME_EXTRAS: HomeExtras = {
       {
         question: 'What does validate_usage actually catch?',
         answer:
-          'Unknown props, missing required props, invalid enum values, documented composition violations, and icon-only controls without an accessible name. It is static: it does not prove runtime behaviour, visual correctness or WCAG conformance.',
+          'Unknown props, missing required props, invalid enum values, documented composition violations, and icon-only controls without an accessible name. It is static: it does not prove runtime behavior, visual correctness or WCAG conformance.',
       },
       {
         question: 'Do I need an MCP client?',
@@ -105,6 +105,6 @@ export const HOME_EXTRAS: HomeExtras = {
     ],
   },
   benchmarkNote:
-    'Measured on 100 reviewed cases: 65.7% structural recall, 100% precision, 0 false positives on valid usage.',
+    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 65.7% structural recall, 100% precision, 0 false positives on valid usage. Structural checks miss accessible-name and contradictory-state defects.',
   benchmarkHref: `${REPO}/blob/main/docs/benchmarks.md`,
 };

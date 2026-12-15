@@ -74,7 +74,7 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
           <p className="font-medium">No component matches that search.</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Try a broader term, or use the command palette{' '}
-            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">Ctrl K</kbd> to search
+            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">Ctrl/⌘ K</kbd> to search
             docs, guides and manifests together.
           </p>
         </div>

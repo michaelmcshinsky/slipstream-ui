@@ -5,14 +5,15 @@ import { COMPONENT_COUNT } from '@/lib/component-count';
 import { NAV_SECTIONS, navGroupLabel, type NavItem } from '@/lib/nav';
 import { JsonLd } from '@/components/site/json-ld';
 import { ComponentCatalog } from '@/components/component-catalog';
-import type { CatalogGroup } from '@/lib/component-catalog';
+import { countCatalog, type CatalogGroup } from '@/lib/component-catalog';
 import { componentCollectionSchema } from '@/lib/structured-data';
 import { withSeo } from '@/lib/seo';
 import { getServerI18n } from '@/lib/i18n-server';
 
 export const metadata: Metadata = withSeo('/docs/components', {
   title: 'Components',
-  description: `Browse all ${COMPONENT_COUNT} Slipstream UI components (core atoms and AI interaction molecules), with documentation, live demos, props, and accessibility notes.`,
+  description:
+    'Browse the Slipstream UI component catalog (core and AI): documentation, live demos, props, and accessibility notes for every component.',
 });
 
 type RegistryEntry = {
@@ -57,6 +58,12 @@ export default async function ComponentsOverviewPage() {
     }),
   }));
 
+  // Nav entries include two extra documented aliases (CheckboxGroup and
+  // Sources) that share manifests with Checkbox and Source. Count the catalog
+  // from the same list it renders so the filter chip, status line and header
+  // can never disagree with the cards below.
+  const catalogTotal = countCatalog(catalogGroups);
+
   return (
     <div>
       <JsonLd
@@ -66,9 +73,11 @@ export default async function ComponentsOverviewPage() {
       />
       <h1 className="text-4xl font-bold mb-3">Components</h1>
       <p className="text-lg text-muted-foreground mb-2">
-        All {COMPONENT_COUNT} components, grouped the same way as the sidebar. Pages pair a live
-        playground with props tables, anti-patterns pulled from the manifest, accessibility notes
-        and browser-support guidance where the manifest defines them.
+        All {catalogTotal} documented components, grouped the same way as the sidebar and backed by{' '}
+        {COMPONENT_COUNT} manifests (CheckboxGroup shares the Checkbox manifest; Sources is documented
+        under the Source manifest). Pages pair a live playground with props tables, anti-patterns
+        pulled from the manifest, accessibility notes and browser-support guidance where the
+        manifest defines them.
       </p>
       <p className="mb-8 text-sm text-muted-foreground">
         Wiring a form? The{' '}
@@ -100,7 +109,7 @@ export default async function ComponentsOverviewPage() {
         </div>
       )}
 
-      <ComponentCatalog groups={catalogGroups} total={COMPONENT_COUNT} />
+      <ComponentCatalog groups={catalogGroups} total={catalogTotal} />
     </div>
   );
 }

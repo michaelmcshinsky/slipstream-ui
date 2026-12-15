@@ -31,25 +31,43 @@ export function MobileNav() {
     label: navSectionLabel(section, t),
   }));
 
-  // The pills duplicate the docs sidebar, so they only make sense on
-  // docs-scoped routes. On marketing pages they were noise — show a single
-  // current-section label instead.
+  // The pills duplicate the docs sidebar, so only show them on docs-scoped
+  // routes. Marketing pages get a compact row of the top-level destinations.
   const docsScoped = pathname.startsWith('/docs') || pathname === '/playground';
-  const activeSection = sections.find((item) => item.hrefs.some((href) => hrefMatches(pathname, href)));
 
   if (!docsScoped) {
-    if (!activeSection) return null;
+    // Marketing pages: the desktop nav links are hidden below md, so expose
+    // the same top-level destinations as a compact horizontal pill row.
+    const marketingLinks = [
+      { href: '/docs', label: t('shell.docs') },
+      { href: '/docs/components', label: t('shell.components') },
+      { href: '/docs/templates', label: t('shell.templates') },
+      { href: '/changelog', label: t('shell.changelog') },
+    ];
     return (
-      <div className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/90 px-4 py-2 backdrop-blur lg:hidden">
-        <p className="text-xs font-medium text-muted-foreground">{activeSection.label}</p>
-      </div>
+      <nav
+        aria-label={t('site.mobileNavAria')}
+        className="sticky top-14 z-30 -mx-4 border-b border-border bg-background px-4 py-2 md:hidden"
+      >
+        <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {marketingLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-border px-3.5 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     );
   }
 
   return (
     <nav
       aria-label={t('site.mobileNavAria')}
-      className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/90 px-4 py-2 backdrop-blur lg:hidden"
+      className="sticky top-14 z-30 -mx-4 border-b border-border bg-background px-4 py-2 lg:hidden"
     >
       <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {sections.map((item) => {

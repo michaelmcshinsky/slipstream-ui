@@ -20,7 +20,7 @@ export const ko: MarketingCopy = {
     send: '보내기',
     agentStripLabel: '원활하게 연동',
     aiAssistantsNote: 'AI 어시스턴트용',
-    stats: ['컴포넌트', '기계 판독 명세', '에이전트용 MCP 도구', '유효한 사용의 오탐'],
+    stats: ['컴포넌트', 'UI + AI 컴포넌트', '에이전트용 MCP 도구', '유효한 사용의 오탐'],
     featuresHeading: '지금의 소프트웨어 개발 방식에 맞춰',
     featuresIntro:
       'UI의 절반은 모델이 작성합니다. Slipstream은 학습 데이터에서 긁어온 문서보다 나은 것을 제공합니다. 질의할 수 있는 명세와 스스로 검증할 수 있는 가드레일입니다.',
@@ -95,7 +95,7 @@ export const ko: MarketingCopy = {
       '라이선스',
     ],
     comparisonFootnote:
-      '2026년 11월 기준 각 프로젝트의 공개 문서와 공개 패키지를 반영 · ✅ 제공 · 🟡 부분 제공 또는 다른 모델 ·: 이 목적에는 미제공',
+      '2026년 12월 기준 각 프로젝트의 공개 문서와 공개 패키지를 반영 · ✅ 제공 · 🟡 부분 제공 또는 다른 모델 · ❌ 이 목적에는 미제공',
     comparisonCards: [
       {
         title: 'Slipstream 선택',

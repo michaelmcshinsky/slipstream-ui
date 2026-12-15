@@ -26,21 +26,35 @@ export function StreamingChatDemo() {
   ]);
   const [streamingId, setStreamingId] = useState<string | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const lastPrompt = useRef('Show me the streaming chat pattern');
+  const lastAssistantId = useRef<string | null>(null);
 
-  function handleSubmit(value: string) {
-    const userId = Date.now().toString();
-    setMessages((prev) => [...prev, { id: userId, role: 'user', content: value }]);
+  function handleSubmit(value: string, { regenerate = false } = {}) {
+    if (streamingId !== null) return;
+    if (!regenerate) lastPrompt.current = value;
+    if (!regenerate) {
+      const userId = Date.now().toString();
+      setMessages((prev) => [...prev, { id: userId, role: 'user', content: value }]);
+    }
 
     const replyId = `${Date.now()}-a`;
+    const previousAssistantId = lastAssistantId.current;
+    lastAssistantId.current = replyId;
     timers.current.push(
       setTimeout(() => {
-        setMessages((prev) => [...prev, { id: replyId, role: 'assistant', content: '' }]);
+        setMessages((prev) => [
+          ...(regenerate ? prev.filter((m) => m.id !== previousAssistantId) : prev),
+          { id: replyId, role: 'assistant', content: '' },
+        ]);
         setStreamingId(replyId);
 
         let cursor = 0;
         const tick = () => {
           cursor += 5;
           if (cursor >= DEMO_REPLY.length) {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === replyId ? { ...m, content: DEMO_REPLY } : m))
+            );
             setStreamingId(null);
             return;
           }
@@ -73,12 +87,12 @@ export function StreamingChatDemo() {
             <MessageActions
               content={messages.at(-1)!.content}
               onFeedback={(rating) => console.log('feedback', rating)}
-              onRegenerate={() => handleSubmit('Regenerate')}
+              onRegenerate={() => handleSubmit(lastPrompt.current, { regenerate: true })}
             />
           </div>
         )}
         <PromptInput
-          onSubmit={handleSubmit}
+          onSubmit={(value) => handleSubmit(value)}
           isLoading={streamingId !== null}
           onStop={() => {
             timers.current.forEach(clearTimeout);

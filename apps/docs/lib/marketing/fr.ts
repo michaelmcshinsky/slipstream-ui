@@ -20,7 +20,7 @@ export const fr: MarketingCopy = {
     send: 'Envoyer',
     agentStripLabel: 'Parle couramment à',
     aiAssistantsNote: 'Pour les assistants IA',
-    stats: ['composants', 'spécifications lisibles par machine', 'outils MCP pour les agents', 'faux positifs sur un usage valide'],
+    stats: ['composants', 'composants UI + IA', 'outils MCP pour les agents', 'faux positifs sur un usage valide'],
     featuresHeading: 'Conçu pour la façon dont on écrit le logiciel aujourd’hui',
     featuresIntro:
       'La moitié de votre interface est écrite par des modèles. Slipstream leur donne mieux que des docs aspirées des données d’entraînement : une spécification qu’ils peuvent interroger et un garde-fou auquel ils peuvent se confronter.',
@@ -102,7 +102,7 @@ export const fr: MarketingCopy = {
       'Licence',
     ],
     comparisonFootnote:
-      'Reflète la documentation publique et les paquets publiés de chaque projet en novembre 2026 · ? fourni · ?? partiel ou modèle différent · n/c non fourni pour cet usage',
+      'Reflète la documentation publique et les paquets publiés de chaque projet en décembre 2026 · ✅ fourni · 🟡 partiel ou modèle différent · ❌ non fourni pour cet usage',
     comparisonCards: [
       {
         title: 'Choisir Slipstream',

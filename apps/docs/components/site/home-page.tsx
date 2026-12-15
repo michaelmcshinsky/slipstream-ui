@@ -85,8 +85,8 @@ function demoReply(copy: HomeCopy['demo']): string {
 
 /**
  * Facts below reflect each project's public documentation and published
- * packages as checked in November 2026. Key: ✅ provided · 🟡 partial or a
- * different model · ⛔ not provided for this purpose.
+ * packages as checked in December 2026. Key: ✅ provided · 🟡 partial or a
+ * different model · ❌ not provided for this purpose.
  */
 const COMPARISON: {
   capability: string;
@@ -247,9 +247,6 @@ function InstallSection() {
               <Link href="/docs/installation" className="font-medium text-primary hover:underline">
                 Installation guide
               </Link>
-              <Link href="/docs/getting-started" className="font-medium text-primary hover:underline">
-                Five-minute quickstart
-              </Link>
               <Link href="/playground" className="font-medium text-primary hover:underline">
                 Try it in the browser
               </Link>
@@ -304,6 +301,7 @@ function FaqSection() {
 }
 
 const AGENTS = ['Claude Code', 'Cursor', 'Copilot', 'Codex'];
+const TEMPLATE_ANCHORS = ['streaming-chat', 'agent-dashboard', 'rag-citations'];
 
 export default function LandingPage({ copy }: { copy: HomeCopy }) {
   return (
@@ -345,6 +343,13 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
               {copy.heroTitleLead}{' '}
               <span className="text-primary">{copy.heroTitleHighlight}</span>
             </h1>
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground">
+              <span className="text-foreground">65.7% structural recall</span>
+              <span aria-hidden="true">·</span>
+              <span>0 false positives</span>
+              <span aria-hidden="true">·</span>
+              <span>100 reviewed benchmark cases</span>
+            </p>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">{copy.heroDescription}</p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <Link
@@ -393,7 +398,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
         <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
           {[
             { value: String(COMPONENT_COUNT), label: copy.stats[0] },
-            { value: String(COMPONENT_COUNT), label: copy.stats[1] },
+            { value: `${CORE_COMPONENT_COUNT} + ${AI_COMPONENT_COUNT}`, label: copy.stats[1] },
             { value: String(MCP_TOOL_COUNT), label: copy.stats[2] },
             { value: '0', label: copy.stats[3] },
           ].map((stat) => (
@@ -507,12 +512,6 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
             <p className="mt-3 text-xs text-muted-foreground">{copy.validatorCards[2].note}</p>
           </div>
         </div>
-        <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-muted-foreground">
-          {HOME_EXTRAS.benchmarkNote}{' '}
-          <a href={HOME_EXTRAS.benchmarkHref} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline"><span className="sr-only"> (opens in new tab)</span>
-            Read the methodology
-          </a>
-        </p>
       </section>
 
       {/* Theme showcase */}
@@ -530,12 +529,17 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
       <section className="container mx-auto px-4 py-20">
         <h2 className="text-center text-3xl font-bold tracking-tight">{copy.comparisonHeading}</h2>
         <p className="mx-auto mb-10 mt-3 max-w-2xl text-center text-muted-foreground">{copy.comparisonIntro}</p>
-        <div className="mx-auto max-w-5xl overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
+        <div
+          role="region"
+          aria-label={`${copy.comparisonHeading} table, scroll horizontally for more`}
+          tabIndex={0}
+          className="mx-auto max-w-5xl overflow-x-auto rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <table className="w-full min-w-[720px] text-sm">
             <caption className="sr-only">{copy.comparisonHeading}</caption>
             <thead className="bg-muted">
               <tr>
-                <th scope="col" className="p-3 text-left font-medium">{copy.comparisonCapability}</th>
+                <th scope="col" className="sticky left-0 bg-muted p-3 text-left font-medium">{copy.comparisonCapability}</th>
                 <th scope="col" className="p-3 text-center font-medium">Slipstream</th>
                 <th scope="col" className="p-3 text-center font-medium text-muted-foreground">shadcn/ui + AI Elements</th>
                 <th scope="col" className="p-3 text-center font-medium text-muted-foreground">assistant-ui</th>
@@ -547,7 +551,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
                 const values = copy.comparisonRows[index] ?? row;
                 return (
                   <tr key={row.capability} className="border-t border-border">
-                    <td className="p-3">{copy.comparisonCapabilities[index] ?? row.capability}</td>
+                    <td className="sticky left-0 bg-background p-3">{copy.comparisonCapabilities[index] ?? row.capability}</td>
                     <td className="p-3 text-center">{fillCounts(values.slipstream)}</td>
                     <td className="p-3 text-center text-muted-foreground">{fillCounts(values.shadcn)}</td>
                     <td className="p-3 text-center text-muted-foreground">{fillCounts(values.assistantUi)}</td>
@@ -594,10 +598,10 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {copy.templates.map((template) => (
+            {copy.templates.map((template, index) => (
               <Link
                 key={template.name}
-                href="/docs/templates"
+                href={`/docs/templates#${TEMPLATE_ANCHORS[index] ?? 'templates'}`}
                 className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/40 hover:shadow-md"
               >
                 <h3 className="mb-2 font-semibold group-hover:text-primary">{template.name}</h3>
@@ -634,7 +638,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
       <section className="container mx-auto px-4 py-24 text-center">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{copy.ctaHeading}</h2>
         <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-          {copy.ctaBody.replaceAll('{componentCount}', String(COMPONENT_COUNT))}
+          {fillCounts(copy.ctaBody)}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
@@ -643,7 +647,6 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
           >
             <Button size="lg">{copy.startBuilding}</Button>
           </Link>
-          <CopyInstallPill copy={copy} />
         </div>
       </section>
 

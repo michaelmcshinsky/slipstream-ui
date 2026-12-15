@@ -20,7 +20,7 @@ export const zh: MarketingCopy = {
     send: '发送',
     agentStripLabel: '流畅对话',
     aiAssistantsNote: '面向 AI 助手',
-    stats: ['个组件', '份机器可读规范', '个面向智能体的 MCP 工具', '有效用法误报'],
+    stats: ['个组件', 'UI + AI 组件', '个面向智能体的 MCP 工具', '有效用法误报'],
     featuresHeading: '为当下编写软件的方式而构建',
     featuresIntro:
       '你的一半界面由模型编写。Slipstream 给它们比从训练数据中抓取的文档更好的东西：可查询的规范，以及可自我检查的护栏。',
@@ -95,7 +95,7 @@ export const zh: MarketingCopy = {
       '许可证',
     ],
     comparisonFootnote:
-      '反映截至 2026 年 11 月各项目的公开文档和已发布包 · ✅ 提供 · 🟡 部分提供或采用不同模式 ·: 此用途未提供',
+      '反映截至 2026 年 12 月各项目的公开文档和已发布包 · ✅ 提供 · 🟡 部分提供或采用不同模式 · ❌ 此用途未提供',
     comparisonCards: [
       {
         title: '选择 Slipstream',

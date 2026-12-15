@@ -110,11 +110,11 @@ export const gettingStarted: DocsCopyByLocale = {
           ['TypeScript is recommended; every package ships types.'],
         ],
       },
-      { kind: 'h2', text: '2. Install' },
+      { kind: 'h2', text: '2. Install: choose one path' },
       {
         kind: 'p',
         parts: [
-          'The CLI is the shortest path: it detects Next.js or Vite, writes ',
+          'Pick the path that matches your app now; you can add the other later. Path A is the CLI: it detects Next.js or Vite, writes ',
           { code: 'slipstream.config.json' },
           ', creates the component directory, and injects the theme variables.',
         ],
@@ -123,14 +123,14 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'Prefer package imports or want to copy source into your repository? Both paths are supported and can coexist:',
+          'Path B is package imports, which skips the CLI and writes no config:',
         ],
       },
       packageCode,
       {
         kind: 'p',
         parts: [
-          'Use package imports for a quick client-side integration. Use registry or CLI copies when the host renders server components or needs editable source. The ',
+          'Use package imports (Path B) for a quick client-side integration. Use registry or CLI copies (Path A) when the host renders server components or needs editable source. The ',
           { link: { href: '/docs/installation', text: 'installation guide' } },
           ' has the full comparison, including the server-component boundary behavior.',
         ],
@@ -151,9 +151,13 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'To brand the components, pass your colors to ',
+          'To brand the components, call ',
           { code: 'createTheme()' },
-          ' and emit the CSS variables once. The ',
+          ' once in a theme module such as ',
+          { code: 'src/theme.ts' },
+          ', apply the returned CSS variables to your root element (or put them in :root in your global stylesheet), and import that module once from your entry file or root layout (for example ',
+          { code: 'app/layout.tsx' },
+          ' in Next.js). The ',
           { link: { href: '/docs/theming', text: 'theming guide' } },
           ' covers presets, dark mode, and radius.',
         ],
@@ -174,7 +178,7 @@ export const gettingStarted: DocsCopyByLocale = {
           ' for live previews. Every component page follows the same Preview / Code / Usage / Types structure.',
         ],
       },
-      { kind: 'h2', text: '5. Verify, then connect your agent' },
+      { kind: 'h2', text: '5. Verify (optional: connect your agent)' },
       {
         kind: 'p',
         parts: [
@@ -182,7 +186,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           ', ',
           { code: 'lint' },
-          ', and a production build. Then give your coding agent the same source of truth:',
+          ', and a production build. You are done here if you are not using an MCP client: the docs, registry, and package imports work without an agent. To give your coding agent the same source of truth, add the optional MCP server:',
         ],
       },
       mcpCode,
@@ -191,7 +195,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'The loop is ',
           { em: 'search, read the manifest, write JSX, validate' },
-          '. The validator catches hallucinated props, invalid enum values, and missing required props before the diff reaches your editor.',
+          '. The validator is static: it catches structural errors such as hallucinated props, invalid enum values, and missing required props before the diff reaches your editor, but it does not type-check expressions or prove runtime or WCAG conformance.',
         ],
       },
       loopCode,

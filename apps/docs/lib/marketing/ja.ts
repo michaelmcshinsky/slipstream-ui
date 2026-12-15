@@ -20,7 +20,7 @@ export const ja: MarketingCopy = {
     send: '送信',
     agentStripLabel: 'スムーズに連携',
     aiAssistantsNote: 'AI アシスタント向け',
-    stats: ['コンポーネント', '機械可読な仕様', 'エージェント向け MCP ツール', '正しい使用での誤検知'],
+    stats: ['コンポーネント', 'UI + AI コンポーネント', 'エージェント向け MCP ツール', '正しい使用での誤検知'],
     featuresHeading: 'いまのソフトウェア開発の進め方に合わせて',
     featuresIntro:
       'UI の半分はモデルが書きます。Slipstream は学習データから拾った文書より良いものを渡します。問い合わせできる仕様と、自己検証できるガードレールです。',
@@ -95,7 +95,7 @@ export const ja: MarketingCopy = {
       'ライセンス',
     ],
     comparisonFootnote:
-      '2026年11月時点の各プロジェクトの公開ドキュメントと公開パッケージを反映 · ✅ 対応 · 🟡 一部対応または別モデル ·: この目的では未対応',
+      '2026年12月時点の各プロジェクトの公開ドキュメントと公開パッケージを反映 · ✅ 対応 · 🟡 一部対応または別モデル · ❌ この目的では未対応',
     comparisonCards: [
       {
         title: 'Slipstream を選ぶ',

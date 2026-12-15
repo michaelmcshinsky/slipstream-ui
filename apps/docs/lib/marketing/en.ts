@@ -13,17 +13,17 @@ export const en: MarketingCopy = {
     starOnGithub: 'Star on GitHub',
     copy: 'copy',
     copied: 'copied',
-    liveDemoNote: 'live demo · built entirely from Slipstream UI',
+    liveDemoNote: 'Interactive demo · runs on Slipstream UI components',
     welcomeTitle: 'Ask about Slipstream',
     welcomeSuggestions: ['What makes it different?', 'How does the manifest work?'],
     promptPlaceholder: 'Try me…',
     send: 'Send',
     agentStripLabel: 'Speaks fluently to',
     aiAssistantsNote: 'For AI assistants',
-    stats: ['components', 'machine-readable specs', 'MCP tools for agents', 'false positives on valid usage'],
+    stats: ['components', 'UI + AI components', 'MCP tools for agents', 'false positives on valid usage'],
     featuresHeading: 'Built for the way software is written now',
     featuresIntro:
-      'Half your UI is written by models. Slipstream gives them something better than docs scraped from training data: a spec they can query, and a guardrail they can self-check against.',
+      'More and more UI is written by models. Slipstream gives them something better than docs scraped from training data: a spec they can query, and a guardrail they can self-check against.',
     features: [
       {
         title: 'Machine-readable manifests',
@@ -42,8 +42,8 @@ export const en: MarketingCopy = {
         body: 'No runtime lock-in. Bring any backend: Vercel AI SDK, LangGraph, or raw streams. Components render; you own state.',
       },
       {
-        title: 'Accessibility, tested',
-        body: 'jest-axe suites on every component, aria-busy streaming states, polite completion announcements, reduced-motion variants.',
+        title: 'Accessibility, automated checks',
+        body: 'jest-axe runs on every component, with aria-busy streaming states and reduced-motion variants. Automated checks cover only a subset of issues; validate_usage checks structure, not WCAG conformance, so test with assistive tech too.',
       },
       {
         title: 'Themeable to the token',
@@ -51,7 +51,7 @@ export const en: MarketingCopy = {
       },
     ],
     howHeading: 'How your AI uses it',
-    howIntro: 'Three steps, no fine-tuning, no prompt incantations.',
+    howIntro: 'Optional: three steps when you connect an MCP client. No fine-tuning, no prompt incantations.',
     steps: [
       {
         title: 'Connect',
@@ -83,7 +83,7 @@ export const en: MarketingCopy = {
     ],
     themesHeading: 'Themes that ship with the library',
     themesIntro:
-      'Default, Dark, Violet, and Zinc presets included. Switch below. This is live theming, not a screenshot.',
+      'Default, Dark, Violet, Zinc, and Console presets included. Pick a preset below to re-theme real components live (JavaScript required for the switcher).',
     comparisonHeading: 'How it compares',
     comparisonIntro: 'Other libraries document for humans. Slipstream documents for both of you.',
     comparisonCapability: 'Capability',
@@ -103,7 +103,7 @@ export const en: MarketingCopy = {
       'License',
     ],
     comparisonFootnote:
-      'Reflects each project public documentation and published packages as of November 2026 · ✅ provided · 🟡 partial or a different model ·: not provided for this purpose',
+      'Reflects public documentation and published packages for each project as of December 2026 · ✅ provided · 🟡 partial or a different model · ❌ not provided for this purpose',
     comparisonCards: [
       {
         title: 'Choose Slipstream',
@@ -199,7 +199,7 @@ export const en: MarketingCopy = {
       'Ship the production chat surface (streaming markdown, stop-generation, citations, approvals) with stateless components, jest-axe coverage, and your own backend.',
     ctaHeading: 'Ship AI interfaces faster',
     ctaBody:
-      '{componentCount} components · {componentCount} machine-readable specs · validate generated usage before it ships.',
+      '{componentCount} components ({coreComponentCount} UI + {aiComponentCount} AI), each with a manifest, and an MCP validator for agent-generated JSX.',
     startBuilding: 'Start building',
     demo: {
       you: 'You',

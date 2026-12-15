@@ -22,6 +22,13 @@ export function Navbar() {
   const { t } = useI18n();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const [shortcut, setShortcut] = useState('Ctrl+K');
+
+  // Show the platform's own modifier instead of hardcoding Ctrl+K for Mac users.
+  useEffect(() => {
+    const platform = navigator.platform || navigator.userAgent || '';
+    setShortcut(/Mac|iPhone|iPad|iPod/i.test(platform) ? '⌘K' : 'Ctrl+K');
+  }, []);
 
   // Sync with the `.dark` class set by the pre-paint script in the root layout.
   useEffect(() => {
@@ -73,7 +80,9 @@ export function Navbar() {
       {/* Outside <header>: backdrop-blur would trap the fixed overlay. Mounted
           on demand so the search index stays out of the initial bundle. */}
       {paletteOpen && <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {/* Opaque header: a translucent blur made long page content bleed through
+          as blurred text fragments behind the navigation. */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background shadow-sm">
         {/* Full-bleed header: no container cap so navigation spans the viewport. */}
         <nav aria-label="Primary" className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
@@ -125,13 +134,14 @@ export function Navbar() {
                 <path d="m10.5 10.5 3 3" strokeLinecap="round" />
               </svg>
               <span className="hidden sm:inline">{t('shell.search')}</span>
-              <kbd aria-hidden="true" className="hidden rounded border border-border bg-background px-1.5 font-mono text-[10px] sm:inline">Ctrl+K</kbd>
+              <kbd aria-hidden="true" className="hidden rounded border border-border bg-background px-1.5 font-mono text-[10px] sm:inline">{shortcut}</kbd>
             </button>
             <button
               type="button"
               onClick={toggleDark}
-              className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-sm hover:bg-muted sm:h-9 sm:w-9"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9 sm:w-9"
               aria-label={dark ? t('shell.switchLight') : t('shell.switchDark')}
+              title={dark ? t('shell.switchLight') : t('shell.switchDark')}
             >
               {/* Both glyphs render server-side; CSS picks the visible one so
                   the icon never flashes the wrong scheme before hydration. */}
