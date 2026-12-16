@@ -11,7 +11,7 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck && tsc --noEmit",
     "typecheck:scripts": "tsc --noEmit",
-    "lint": "turbo run lint",
+    "lint": "turbo run lint --concurrency=2",
     "test": "turbo run test --concurrency=2",
     "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-architecture.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
     "check:architecture": "tsx scripts/check-architecture.ts",

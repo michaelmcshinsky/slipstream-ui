@@ -1,5 +1,13 @@
 # @slipstream-ui/ai
 
+## 0.21.2
+
+### Patch Changes
+
+- e8d7edf: CodeBlock now announces a successful copy in a polite live region so screen-reader users get confirmation without moving focus. The InlineCitation tooltip is right-anchored and viewport-capped so it no longer causes horizontal page overflow near the end of a line.
+- Updated dependencies [94ad985]
+  - @slipstream-ui/core@0.21.2
+
 ## 0.21.0
 
 ### Patch Changes
