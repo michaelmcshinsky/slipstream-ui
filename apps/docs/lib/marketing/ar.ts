@@ -4,7 +4,7 @@ export const ar: MarketingCopy = {
   home: {
     whatsNew: 'الجديد ←',
     aiFirstBadge: 'الذكاء الاصطناعي أولاً · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: 'ذكاؤك الاصطناعي يعرف بالفعل',
     heroTitleHighlight: 'نظام التصميم لديك',
     heroDescription:
@@ -13,17 +13,17 @@ export const ar: MarketingCopy = {
     starOnGithub: 'أضف نجمة على GitHub',
     copy: 'نسخ',
     copied: 'تم النسخ',
-    liveDemoNote: 'عرض حي: مبني بالكامل بـ Slipstream UI',
+    liveDemoNote: 'عرض تفاعلي · يعمل بمكونات Slipstream UI',
     welcomeTitle: 'اسأل عن Slipstream',
     welcomeSuggestions: ['ما الذي يميزه؟', 'كيف يعمل البيان؟'],
     promptPlaceholder: 'جرّبني…',
     send: 'إرسال',
-    agentStripLabel: 'يتحدث بطلاقة مع',
+    agentStripLabel: 'يعمل مع',
     aiAssistantsNote: 'لمساعدي الذكاء الاصطناعي',
-    stats: ['مكونات', 'مكونات UI + AI', 'أدوات MCP للوكلاء', 'إيجابيات كاذبة في الاستخدام الصحيح'],
+    stats: ['مكونات', 'مكونات UI + AI', 'أدوات MCP للوكلاء', 'إيجابيات كاذبة في الاستخدام الصحيح (100 حالة مراجعة)'],
     featuresHeading: 'مبني لطريقة كتابة البرمجيات اليوم',
     featuresIntro:
-      'نصف واجهتك يكتبها النموذج. يمنحها Slipstream ما هو أفضل من وثائق مستخرجة من بيانات التدريب: مواصفة يمكنها الاستعلام عنها، وحاجز يمكنها التحقق منه ذاتيًا.',
+      'تزداد الواجهات التي تكتبها النماذج. يمنحها Slipstream ما هو أفضل من وثائق مستخرجة من بيانات التدريب: مواصفة يمكنها الاستعلام عنها، وحاجز يمكنها التحقق منه ذاتيًا.',
     features: [
       {
         title: 'بيانات وصفية مقروءة آليًا',
@@ -42,8 +42,8 @@ export const ar: MarketingCopy = {
         body: 'لا ارتباط ببيئة تشغيل. استخدم أي خادم خلفي: Vercel AI SDK أو LangGraph أو بث خام. المكونات تعرض؛ وأنت تملك الحالة.',
       },
       {
-        title: 'إمكانية وصول مختبَرة',
-        body: 'مجموعات jest-axe على كل مكوّن، وحالات بث aria-busy، وإعلانات إكمال مهذبة، وبدائل للحركة المخفضة.',
+        title: 'إمكانية الوصول: فحوص آلية',
+        body: 'يعمل jest-axe على كل مكوّن، مع حالات بث aria-busy وبدائل للحركة المخفضة. تغطي الفحوص الآلية جزءًا فقط من المشكلات؛ يتحقق validate_usage من البنية لا من مطابقة WCAG، لذا اختبر أيضًا مع التقنيات المساعدة.',
       },
       {
         title: 'قابل للتخصيص حتى الرمز',
@@ -51,7 +51,7 @@ export const ar: MarketingCopy = {
       },
     ],
     howHeading: 'كيف يستخدمه ذكاؤك الاصطناعي',
-    howIntro: 'ثلاث خطوات، بلا ضبط دقيق وبلا تعاويذ في الطلب.',
+    howIntro: 'اختياري: ثلاث خطوات عند توصيل عميل MCP. بلا ضبط دقيق وبلا تعاويذ في الطلب.',
     steps: [
       {
         title: 'اتصال',
@@ -75,7 +75,7 @@ export const ar: MarketingCopy = {
       { title: '3. استخدام صحيح', note: 'مُتحقق منه مقابل العقد نفسه الذي تقدمه وثائقك وخادم MCP والسجل.' },
     ],
     themesHeading: 'سمات تأتي مع المكتبة',
-    themesIntro: 'تتضمن إعدادات Default وViolet وZinc. بدّل أدناه: هذه سمة حية وليست لقطة شاشة.',
+    themesIntro: 'تتضمن إعدادات Default وDark وViolet وZinc وConsole. اختر إعدادًا أدناه لإعادة تنسيق مكونات حقيقية مباشرة (يتطلب JavaScript للمبدّل).',
     comparisonHeading: 'كيف يُقارن',
     comparisonIntro: 'مكتبات أخرى توثّق للبشر. Slipstream يوثّق لكليكما.',
     comparisonCapability: 'القدرة',
@@ -109,6 +109,10 @@ export const ar: MarketingCopy = {
         title: 'اختر assistant-ui',
         body: 'عندما تحتاج بيئة محادثة مجرّبة: بث وأدوات وواجهة توليدية كمنتج أساسي.',
       },
+      {
+        title: 'اختر MUI',
+        body: 'عندما تريد مكتبة Material Design واسعة مع سمة Emotion ومكونات واجهة راسخة، دون مكونات محادثة ذكاء اصطناعي.',
+      },
     ],
     comparisonRows: [
       {
@@ -131,7 +135,7 @@ export const ar: MarketingCopy = {
       },
       {
         slipstream: 'نعم: 9 أدوات منها validate_usage',
-        shadcn: 'جزئيًا: التصفح والبحث والتثبيت',
+        shadcn: 'لا خادم MCP أصلي؛ سطر أوامر السجل',
         assistantUi: 'لا',
         mui: 'جزئيًا: مهارات للوكلاء',
       },
@@ -191,7 +195,7 @@ export const ar: MarketingCopy = {
       'أطلق واجهة المحادثة الإنتاجية: markdown بالبث، وإيقاف التوليد، والاقتباسات، والموافقات: بمكونات بلا حالة وتغطية jest-axe وخادمك الخلفي.',
     ctaHeading: 'أطلق واجهات الذكاء الاصطناعي أسرع',
     ctaBody:
-      '{componentCount} مكونًا · {componentCount} مواصفة مقروءة آليًا · تحقق من الاستخدام المولّد قبل النشر.',
+      '{componentCount} مكونًا ({coreComponentCount} واجهة + {aiComponentCount} ذكاء اصطناعي)، لكل منها بيان ومدقق MCP لـ JSX المولّد من الوكلاء.',
     startBuilding: 'ابدأ البناء',
     demo: {
       you: 'أنت',

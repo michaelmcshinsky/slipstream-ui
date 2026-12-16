@@ -19,7 +19,7 @@ export default function InstallationPage() {
       </p>
       <p className="mb-8 leading-relaxed text-muted-foreground">
         Slipstream UI is <strong className="text-foreground">React-first</strong>: every component is
-        a React 18+ / TypeScript component. It runs in any React environment: Next.js, Vite,
+        a React 18–19 / TypeScript component (React 19 tested, React 18 expected). It runs in any React environment: Next.js, Vite,
         Remix, and Astro are all covered below. Framework-agnostic builds (Vue, Svelte, vanilla JS)
         are not on the roadmap yet; if your app renders React, you can use Slipstream.
       </p>
@@ -34,7 +34,35 @@ export default function InstallationPage() {
           </p>
         </div>
 
-        <h2 id="choose-an-installation-path" className="text-2xl font-semibold mt-8 mb-4">Choose an installation path</h2>
+        <h2 id="recommended-path" className="text-2xl font-semibold mt-8 mb-4">Which path should I use?</h2>
+        <div className="mb-8 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="p-3 text-left font-medium">Your situation</th>
+                <th className="p-3 text-left font-medium">Recommended path</th>
+                <th className="p-3 text-left font-medium">First command</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Existing Next.js App Router app with server components', 'CLI add or registry copy-in', 'npx @slipstream-ui/cli@latest add button'],
+                ['Existing Vite app, quickest integration', 'Package imports (or CLI add for editable source)', 'pnpm add @slipstream-ui/core @slipstream-ui/ai'],
+                ['Want to own and edit component source', 'CLI add', 'npx @slipstream-ui/cli@latest add message'],
+                ['Already use shadcn', 'Registry copy-in', 'npx shadcn@latest add https://slipstreamui.com/registry/button.json'],
+                ['Want the most minimal setup', 'Package imports (no init needed)', 'pnpm add @slipstream-ui/core @slipstream-ui/themes'],
+              ].map(([situation, path, command]) => (
+                <tr key={situation} className="border-t border-border">
+                  <td className="p-3 text-muted-foreground">{situation}</td>
+                  <td className="p-3 font-medium">{path}</td>
+                  <td className="p-3"><code className="whitespace-nowrap text-xs">{command}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="choose-an-installation-path" className="text-2xl font-semibold mt-8 mb-4">Compare the installation paths</h2>
         <div className="mb-6 overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">
             <thead className="bg-muted">
@@ -109,27 +137,48 @@ export default function InstallationPage() {
 
         <h2 id="prerequisites" className="text-2xl font-semibold mt-8 mb-4">Prerequisites</h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-          <li>Node.js 20.9 or higher</li>
+          <li>Node.js 20.9 or higher (CI runs Node 22)</li>
           <li>pnpm 8 or higher (recommended)</li>
-          <li>React 18 or 19</li>
-          <li>Tailwind CSS 3.4 or 4.x, or no Tailwind at all via the prebuilt stylesheets</li>
+          <li>React 19 (tested) or React 18 (expected, not fixture-tested; peer range ^18 || ^19)</li>
+          <li>Next.js 16 App Router (tested) or Next.js 14/15 (expected); Vite 8 is tested</li>
+          <li>Tailwind CSS 3.4 or 4.x (both tested), or no Tailwind at all via the prebuilt stylesheets</li>
           <li>TypeScript (recommended)</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          The <a href="/docs/compatibility" className="text-primary underline underline-offset-2">compatibility matrix</a> records
+          which versions are tested by CI.
+        </p>
 
         <h2 id="quick-start-with-cli" className="text-2xl font-semibold mt-8 mb-4">Quick Start with CLI</h2>
         <p className="text-muted-foreground mb-4">
-          The fastest way to get started is using the Slipstream UI CLI:
+          The CLI initializes configuration and theme wiring, then copies the components you choose:
         </p>
-        <CodeBlock language="bash" code={`npx @slipstream-ui/cli@latest init`} />
+        <CodeBlock language="bash" code={`npx @slipstream-ui/cli@latest init
+npx @slipstream-ui/cli@latest add message`} />
         <p className="text-muted-foreground mb-4">
-          This will:
+          <code>init</code> does <strong>not</strong> install npm packages or add components. It:
         </p>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-          <li>Install the required packages</li>
-          <li>Set up the configuration files</li>
-          <li>Add base components to your project</li>
-          <li>Configure your theme</li>
+          <li>Detects Next.js/Vite and whether Tailwind is present</li>
+          <li>Writes <code>slipstream.config.json</code> and creates <code>components/slipstream/</code></li>
+          <li>Wires your global stylesheet: Tailwind 4 theme import plus <code>@source</code> paths, Tailwind 3 CSS variables, or the prebuilt stylesheets when no Tailwind is found</li>
+          <li>Leaves your existing theme variables in place and appends only missing Slipstream tokens</li>
+          <li>Prints any packages you still need to install</li>
         </ul>
+        <p className="text-muted-foreground mb-4">
+          For package imports without the CLI, run{' '}
+          <code>pnpm add @slipstream-ui/core @slipstream-ui/ai @slipstream-ui/themes</code>.
+          For source copies, run <code>add &lt;id&gt;</code>: it copies the component and its local
+          dependencies, and the CLI reports any peer packages you still need to install. There is
+          no <code>init copy</code> variant; <code>add</code> is the copy step.
+        </p>
+        <p className="text-muted-foreground mb-8">
+          <strong>Running it again:</strong> <code>init</code> stops if <code>slipstream.config.json</code> already exists
+          unless you pass <code>--defaults</code>, which refreshes the config. Existing theme CSS and existing component
+          files are not overwritten by <code>init</code>; <code>add</code> skips existing files unless you pass{' '}
+          <code>--overwrite</code>. To undo initialization, delete <code>slipstream.config.json</code> and{' '}
+          <code>components/slipstream/</code>, and revert the stylesheet additions in your global CSS.
+        </p>
 
         <h2 id="manual-installation" className="text-2xl font-semibold mt-8 mb-4">Manual Installation</h2>
         <p className="text-muted-foreground mb-4">
@@ -465,6 +514,30 @@ import { Button } from '@slipstream-ui/core';
           @radix-ui/react-avatar, class-variance-authority, clsx, tailwind-merge, and
           tailwindcss-animate, all installed automatically.
         </p>
+
+        <h2 id="troubleshooting-unstyled" className="text-2xl font-semibold mt-8 mb-4">Troubleshooting: components render unstyled</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+          <li>
+            Confirm your global stylesheet is imported once by your app entry (for example{' '}
+            <code>app/layout.tsx</code> in Next.js or <code>src/main.tsx</code> in Vite) and contains the Slipstream
+            CSS variables or theme import.
+          </li>
+          <li>
+            With Tailwind, make sure your config scans the package output: the published preset plus{' '}
+            <code>./node_modules/@slipstream-ui/**/*.&#123;js,ts,tsx&#125;</code> for Tailwind 3, or{' '}
+            <code>@source</code> entries pointing at <code>@slipstream-ui/core/dist</code> and{' '}
+            <code>@slipstream-ui/ai/dist</code> for Tailwind 4. pnpm symlinks can make a literal node_modules glob
+            unreliable; resolve the package path with <code>require.resolve</code> instead.
+          </li>
+          <li>
+            Not using Tailwind? Import the prebuilt sheets: <code>@slipstream-ui/themes/styles.css</code> then{' '}
+            <code>@slipstream-ui/core/styles.css</code>.
+          </li>
+          <li>
+            Dark-mode classes are driven by the <code>.dark</code> class on <code>&lt;html&gt;</code>; verify your
+            pre-paint theme script toggles that class.
+          </li>
+        </ul>
 
         <h2 id="next-steps" className="text-2xl font-semibold mt-8 mb-4">Next Steps</h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">

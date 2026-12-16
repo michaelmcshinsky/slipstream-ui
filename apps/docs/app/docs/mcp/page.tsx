@@ -44,6 +44,26 @@ export default function MCPPage() {
 
         <h2 id="configuration" className="text-2xl font-semibold mt-8 mb-4">Configuration</h2>
 
+        <h3 id="claude-code" className="text-xl font-semibold mt-6 mb-3">Claude Code</h3>
+        <p className="text-muted-foreground mb-4">
+          Claude Code uses a project-scoped <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">.mcp.json</code>{' '}
+          at the repo root (commit it so teammates get the same tools). This is separate from Claude Desktop&apos;s
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono"> claude_desktop_config.json</code>:
+        </p>
+        <CodeBlock language="json" code={`// .mcp.json
+{
+  "mcpServers": {
+    "slipstream-ui": {
+      "command": "npx",
+      "args": ["-y", "@slipstream-ui/mcp-server"]
+    }
+  }
+}`} />
+        <p className="text-muted-foreground mb-4">
+          Run <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">/mcp</code> inside Claude Code to confirm
+          all nine tools are listed, then add the rules-file instruction below.
+        </p>
+
         <h3 id="claude-desktop" className="text-xl font-semibold mt-6 mb-3">Claude Desktop</h3>
         <p className="text-muted-foreground mb-4">
           Add the MCP server to your Claude Desktop configuration:
@@ -71,6 +91,26 @@ export default function MCPPage() {
     }
   }
 }`} />
+
+        <h3 id="vs-code-copilot" className="text-xl font-semibold mt-6 mb-3">VS Code / GitHub Copilot</h3>
+        <p className="text-muted-foreground mb-4">
+          VS Code uses a <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">servers</code> map in{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">.vscode/mcp.json</code>:
+        </p>
+        <CodeBlock language="json" code={`// .vscode/mcp.json
+{
+  "servers": {
+    "slipstream-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@slipstream-ui/mcp-server"]
+    }
+  }
+}`} />
+        <p className="text-muted-foreground mb-4">
+          Open Copilot Chat in agent mode and check the tool picker; if the server is listed but tools are
+          not called, enable the MCP tools for the workspace and add the rules-file instruction below.
+        </p>
 
         <h3 id="windsurf" className="text-xl font-semibold mt-6 mb-3">Windsurf</h3>
         <p className="text-muted-foreground mb-4">
@@ -104,6 +144,22 @@ export default function MCPPage() {
         <p className="text-muted-foreground mb-4">
           With the package installed in the project, point at the local binary instead to skip the
           download: <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">node node_modules/@slipstream-ui/mcp-server/dist/index.js</code>.
+        </p>
+
+        <h3 id="verify-the-server" className="text-xl font-semibold mt-6 mb-3">Verify the server starts</h3>
+        <p className="text-muted-foreground mb-4">
+          The server speaks stdio, so it prints nothing and waits for JSON-RPC input when launched directly.
+          Run it in a terminal, confirm it stays running, then press Ctrl+C:
+        </p>
+        <CodeBlock language="bash" code={`npx -y @slipstream-ui/mcp-server
+# No output and no exit means it is waiting for an MCP client.
+# If npx is blocked (corporate proxy or sandbox), use the local binary:
+node node_modules/@slipstream-ui/mcp-server/dist/index.js`} />
+        <p className="text-muted-foreground mb-4">
+          From an MCP client, verify with your client&apos;s server list (Claude Code <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">/mcp</code>,
+          Cursor Settings → MCP, Copilot tool picker) and by calling <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">list_components</code>.
+          See <a href="/docs/guides/ide-setup" className="text-primary underline underline-offset-2">IDE setup</a> for
+          per-client troubleshooting.
         </p>
 
         <h2 id="available-tools" className="text-2xl font-semibold mt-8 mb-4">Available Tools</h2>
@@ -274,6 +330,53 @@ get_page_template(recipe="landing")
   ]
 })`} />
 
+        <h2 id="what-validation-covers" className="text-2xl font-semibold mt-8 mb-4">What validation covers</h2>
+        <p className="text-muted-foreground mb-4">
+          A passing <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">validate_usage</code> result
+          is a structural check against the installed manifest, not a production-readiness certificate. The static
+          validator currently covers:
+        </p>
+        <div className="mb-4 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="p-3 text-left font-medium">Check</th>
+                <th className="p-3 text-left font-medium">validate_usage</th>
+                <th className="p-3 text-left font-medium">Needs another tool</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Structural props (names, required props, enum values)', 'Yes', 'TypeScript / runtime'],
+                ['Component roots, composition rules and anti-patterns', 'Yes (documented rules)', 'Rendering / tests'],
+                ['Icon-only controls without an accessible name', 'Yes', 'Manual screen-reader testing'],
+                ['TypeScript expression and prop types', 'No', 'tsc'],
+                ['Runtime behavior, data fetching and state invariants', 'No', 'Integration tests'],
+                ['Visual layout, responsive behavior and WCAG conformance', 'No', 'Playwright / axe / manual audit'],
+              ].map(([check, validator, other]) => (
+                <tr key={check} className="border-t border-border">
+                  <td className="p-3">{check}</td>
+                  <td className="p-3 text-muted-foreground">{validator}</td>
+                  <td className="p-3 text-muted-foreground">{other}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-muted-foreground mb-4">
+          On the published 100-case benchmark the validator reaches 65.7% structural recall with 100% precision
+          and 0 false positives on valid cases (30 valid, 70 defective; deterministic mock provider). It reliably
+          catches unknown props, invalid enums, missing required props and missing roots; accessible-name and
+          contradictory-state checks remain partial. See the{' '}
+          <a
+            className="text-primary underline underline-offset-4"
+            href="https://github.com/michaelmcshinsky/slipstream-ui/blob/main/docs/benchmarks.md"
+          >
+            benchmark methodology and limitations
+          </a>
+          .
+        </p>
+
         <h2 id="trust-and-safety" className="text-2xl font-semibold mt-8 mb-4">Trust and safety</h2>
         <p className="text-muted-foreground mb-4">
           <code className="rounded bg-muted px-1 py-0.5 text-sm">validate_usage</code> is a
@@ -341,11 +444,17 @@ get_page_template(recipe="landing")
           <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">AGENTS.md</code>:
         </p>
         <CodeBlock language="markdown" code={`# UI components
-This project uses Slipstream UI. Before writing any component JSX:
-1. search_components / get_component_manifest for the component you need.
-2. Follow its props exactly - never invent prop names.
-3. Run validate_usage on the generated JSX before finishing.
-4. Respect anti-patterns and composition rules from the manifest.`} />
+This project uses Slipstream UI. Use it before inventing custom UI.
+1. Search for an existing component first (search_components / recommend_components).
+2. Read the component manifest (get_component_manifest) before writing JSX.
+3. Use only documented props, defaults and enum values; never invent a prop.
+4. Respect composition requirements (compound roots, required children) and anti-patterns.
+5. Use theme tokens and semantic classes; never hardcode palette colors.
+6. Preserve accessibility requirements: labels, roles, keyboard behavior and focus.
+7. Run validate_usage on generated JSX and fix every reported issue before finishing.
+8. Prefer approved usage examples from get_usage_examples over ad-hoc markup.
+9. Avoid unnecessary custom components when a Slipstream component fits.
+10. Run the project typecheck, lint and tests after integrating the code.`} />
 
         <h2 id="no-mcp-client" className="text-2xl font-semibold mt-8 mb-4">No MCP client?</h2>
         <p className="text-muted-foreground mb-4">

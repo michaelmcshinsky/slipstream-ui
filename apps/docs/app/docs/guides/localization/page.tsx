@@ -6,7 +6,7 @@ import { withSeo } from '@/lib/seo';
 export const metadata: Metadata = withSeo('/docs/guides/localization', {
   title: 'Localization',
   description:
-    'French and RTL support for the marketing, filter, marketplace and form surfaces: component label props, the @slipstream-ui/i18n catalog, locale formatting and logical direction utilities.',
+    'Localization and RTL support across eight locales for marketing, filter, marketplace and form surfaces: component label props, the @slipstream-ui/i18n catalog, locale formatting, Arabic RTL, and logical direction utilities.',
 });
 
 export default function LocalizationGuide() {
@@ -15,10 +15,10 @@ export default function LocalizationGuide() {
       <header>
         <h1 className="text-4xl font-bold">Localization</h1>
         <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-          Components ship English defaults but every user-facing string on the new marketing,
-          filter, marketplace and form surfaces has a label prop. Pair those props with the
-          <code className="mx-1">@slipstream-ui/i18n</code> catalog to ship French and other
-          locales without a second runtime.
+          Components ship English defaults with label props on the marketing, filter,
+          marketplace and form surfaces. Pair those props with the
+          <code className="mx-1">@slipstream-ui/i18n</code> catalog to ship any of the eight
+          locales without a second runtime; Arabic switches the document to right-to-left.
         </p>
       </header>
 

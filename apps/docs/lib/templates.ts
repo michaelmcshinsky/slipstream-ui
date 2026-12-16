@@ -53,12 +53,13 @@ export function StreamingChat() {
     const previousAssistantId = lastAssistantIdRef.current;
     lastAssistantIdRef.current = assistantId;
 
-    setMessages((prev) => {
-      const base = regenerate
-        ? prev.filter((m) => m.id !== previousAssistantId)
-        : [...prev, { id: crypto.randomUUID(), role: 'user', content: text }];
-      return [...base, { id: assistantId, role: 'assistant', content: '' }];
-    });
+    const userMessage: MessageData = { id: crypto.randomUUID(), role: 'user', content: text };
+    const assistantMessage: MessageData = { id: assistantId, role: 'assistant', content: '' };
+    setMessages((prev) =>
+      regenerate
+        ? [...prev.filter((m) => m.id !== previousAssistantId), assistantMessage]
+        : [...prev, userMessage, assistantMessage]
+    );
     setStreamingId(assistantId);
 
     const decoder = new TextDecoder();
@@ -343,7 +344,8 @@ export function GroundedResponse({ result }: { result: GroundedAnswer }) {
       '        <Select',
       '          id="role"',
       '          value={role}',
-      '          onChange={setRole}',
+      '          onChange={(e) => setRole(e.target.value)}',
+
       '          options={[',
       "            { value: 'member', label: 'Member' },",
       "            { value: 'admin', label: 'Admin' },",

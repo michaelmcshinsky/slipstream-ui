@@ -97,7 +97,7 @@ const COMPARISON: {
 }[] = [  { capability: 'Distribution model', slipstream: 'npm packages (ESM + CJS)', shadcn: 'copy-in source via CLI', assistantUi: 'npm packages', mui: 'npm packages' },
   { capability: 'Components shipped', slipstream: `${COMPONENT_COUNT} (${CORE_COMPONENT_COUNT} UI + ${AI_COMPONENT_COUNT} AI)`, shadcn: 'UI primitives + AI Elements', assistantUi: 'Chat surface + primitives', mui: 'Broad UI set, no chat' },
   { capability: 'Per-component machine-readable spec', slipstream: 'Yes: props, a11y, anti-patterns', shadcn: 'Partial: registry.json (files, deps)', assistantUi: 'No', mui: 'No' },
-  { capability: 'MCP server', slipstream: `Yes: ${MCP_TOOL_COUNT} tools incl. validate_usage`, shadcn: 'Partial: browse/search/install', assistantUi: 'No', mui: 'Partial: agent skills' },
+  { capability: 'MCP server', slipstream: `Yes: ${MCP_TOOL_COUNT} tools incl. validate_usage`, shadcn: 'No native MCP server; registry CLI', assistantUi: 'No', mui: 'Partial: agent skills' },
   { capability: 'Validates generated JSX against the spec', slipstream: 'Yes: validate_usage', shadcn: 'No', assistantUi: 'No', mui: 'No' },
   { capability: 'llms.txt', slipstream: 'Yes', shadcn: 'Yes', assistantUi: 'Yes', mui: 'No' },
   { capability: 'Canonical markdown per component/page', slipstream: 'Yes: /llm/*.md', shadcn: 'Partial: MDX in repo', assistantUi: 'Yes: .md pages', mui: 'No' },
@@ -232,13 +232,13 @@ function InstallSection() {
           ))}
         </ol>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className="rounded-xl border border-border bg-card p-5">
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="min-w-0 rounded-xl border border-border bg-card p-5">
             <p className="text-sm font-medium">Recommended path</p>
             <button
               type="button"
               onClick={copyCommand}
-              className="mt-3 flex w-full items-center justify-between gap-3 rounded-lg border border-border bg-muted px-4 py-3 text-left font-mono text-sm transition-colors hover:bg-accent"
+              className="mt-3 flex w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-muted px-4 py-3 text-left font-mono text-sm transition-colors hover:bg-accent"
             >
               <span className="truncate">{install.command}</span>
               <span className="shrink-0 text-xs text-muted-foreground">{copied ? 'copied' : 'copy'}</span>
@@ -261,7 +261,7 @@ function InstallSection() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-5">
+          <div className="min-w-0 rounded-xl border border-border bg-card p-5">
             <h3 className="text-sm font-semibold">{install.freeTitle}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{install.freeBody}</p>
             <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
@@ -463,8 +463,8 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
           <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">validate_usage</code>{' '}
           {copy.validatorIntroAfter}
         </p>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          <div className="rounded-xl border border-destructive/30 bg-card p-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="min-w-0 rounded-xl border border-destructive/30 bg-card p-4">
             <p className="mb-3 text-sm font-semibold text-destructive">{copy.validatorCards[0].title}</p>
             <CodeBlock
               language="tsx"
@@ -476,7 +476,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
             />
             <p className="mt-3 text-xs text-muted-foreground">{copy.validatorCards[0].note}</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="min-w-0 rounded-xl border border-border bg-card p-4">
             <p className="mb-3 text-sm font-semibold">{copy.validatorCards[1].title}</p>
             <CodeBlock
               language="json"
@@ -499,7 +499,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
             />
             <p className="mt-3 text-xs text-muted-foreground">{copy.validatorCards[1].note}</p>
           </div>
-          <div className="rounded-xl border border-success/30 bg-card p-4">
+          <div className="min-w-0 rounded-xl border border-success/30 bg-card p-4">
             <p className="mb-3 text-sm font-semibold text-success">{copy.validatorCards[2].title}</p>
             <CodeBlock
               language="tsx"
@@ -529,11 +529,54 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
       <section className="container mx-auto px-4 py-20">
         <h2 className="text-center text-3xl font-bold tracking-tight">{copy.comparisonHeading}</h2>
         <p className="mx-auto mb-10 mt-3 max-w-2xl text-center text-muted-foreground">{copy.comparisonIntro}</p>
+        {/* Mobile: stacked comparison cards. A five-column table inside a
+            horizontal scroller overflowed the page on small screens in Chromium
+            and was hard to read at 343px, so the table only renders from md up. */}
+        <div className="mx-auto max-w-5xl space-y-3 md:hidden">
+          {COMPARISON.map((row, index) => {
+            const values = copy.comparisonRows[index] ?? row;
+            return (
+              <div key={row.capability} className="rounded-xl border border-border bg-card p-4">
+                <h3 className="text-sm font-semibold">{copy.comparisonCapabilities[index] ?? row.capability}</h3>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+                  <div>
+                    <dt className="font-medium text-primary">Slipstream</dt>
+                    <dd className="mt-0.5 text-foreground">{fillCounts(values.slipstream)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">
+                      <a href="https://ui.shadcn.com/docs" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        shadcn/ui + AI Elements<span className="sr-only"> (opens in new tab)</span>
+                      </a>
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{fillCounts(values.shadcn)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">
+                      <a href="https://www.assistant-ui.com/docs" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        assistant-ui<span className="sr-only"> (opens in new tab)</span>
+                      </a>
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{fillCounts(values.assistantUi)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">
+                      <a href="https://mui.com/material-ui/getting-started/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        MUI<span className="sr-only"> (opens in new tab)</span>
+                      </a>
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{fillCounts(values.mui)}</dd>
+                  </div>
+                </dl>
+              </div>
+            );
+          })}
+        </div>
         <div
           role="region"
           aria-label={`${copy.comparisonHeading} table, scroll horizontally for more`}
           tabIndex={0}
-          className="mx-auto max-w-5xl overflow-x-auto rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mx-auto hidden max-w-5xl overflow-x-auto rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:block"
         >
           <table className="w-full min-w-[720px] text-sm">
             <caption className="sr-only">{copy.comparisonHeading}</caption>
@@ -541,9 +584,21 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
               <tr>
                 <th scope="col" className="sticky left-0 bg-muted p-3 text-left font-medium">{copy.comparisonCapability}</th>
                 <th scope="col" className="p-3 text-center font-medium">Slipstream</th>
-                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">shadcn/ui + AI Elements</th>
-                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">assistant-ui</th>
-                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">MUI</th>
+                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">
+                  <a href="https://ui.shadcn.com/docs" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">
+                    shadcn/ui + AI Elements<span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                </th>
+                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">
+                  <a href="https://www.assistant-ui.com/docs" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">
+                    assistant-ui<span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                </th>
+                <th scope="col" className="p-3 text-center font-medium text-muted-foreground">
+                  <a href="https://mui.com/material-ui/getting-started/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">
+                    MUI<span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -565,7 +620,7 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
         <p className="mx-auto mt-4 max-w-3xl text-center text-xs text-muted-foreground">
           {copy.comparisonFootnote}
         </p>
-        <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-8 grid grid-cols-1 max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {copy.comparisonCards.map((card, index) => {
             const accent = index === 0;
             return (

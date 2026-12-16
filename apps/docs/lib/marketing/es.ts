@@ -4,7 +4,7 @@ export const es: MarketingCopy = {
   home: {
     whatsNew: 'novedades →',
     aiFirstBadge: 'IA primero · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: 'Tu IA ya conoce',
     heroTitleHighlight: 'tu sistema de diseño',
     heroDescription:
@@ -13,17 +13,17 @@ export const es: MarketingCopy = {
     starOnGithub: 'Dar estrella en GitHub',
     copy: 'copiar',
     copied: 'copiado',
-    liveDemoNote: 'demostración en vivo: creada solo con Slipstream UI',
+    liveDemoNote: 'Demostración interactiva · funciona con componentes de Slipstream UI',
     welcomeTitle: 'Pregunta sobre Slipstream',
     welcomeSuggestions: ['¿Qué lo hace diferente?', '¿Cómo funciona el manifiesto?'],
     promptPlaceholder: 'Pruébame…',
     send: 'Enviar',
-    agentStripLabel: 'Habla con fluidez con',
+    agentStripLabel: 'Funciona con',
     aiAssistantsNote: 'Para asistentes de IA',
-    stats: ['componentes', 'componentes UI + IA', 'herramientas MCP para agentes', 'falsos positivos en uso válido'],
+    stats: ['componentes', 'componentes UI + IA', 'herramientas MCP para agentes', 'falsos positivos en uso válido (100 casos revisados)'],
     featuresHeading: 'Creado para cómo se escribe el software hoy',
     featuresIntro:
-      'La mitad de tu interfaz la escriben modelos. Slipstream les da algo mejor que documentación extraída de los datos de entrenamiento: una especificación que pueden consultar y una guía con la que pueden autocorregirse.',
+      'Cada vez más interfaces las escriben modelos. Slipstream les da algo mejor que documentación extraída de los datos de entrenamiento: una especificación que pueden consultar y una guía con la que pueden autocorregirse.',
     features: [
       {
         title: 'Manifiestos legibles por máquina',
@@ -42,8 +42,8 @@ export const es: MarketingCopy = {
         body: 'Sin dependencia de runtime. Usa cualquier backend: Vercel AI SDK, LangGraph o streams directos. Los componentes renderizan; tú controlas el estado.',
       },
       {
-        title: 'Accesibilidad probada',
-        body: 'Suites jest-axe en cada componente, estados de streaming con aria-busy, anuncios de finalización corteses y variantes de movimiento reducido.',
+        title: 'Accesibilidad, controles automatizados',
+        body: 'jest-axe se ejecuta en cada componente, con estados de streaming aria-busy y variantes de movimiento reducido. Las comprobaciones automáticas cubren solo parte de los problemas; validate_usage valida la estructura, no la conformidad WCAG, así que prueba también con tecnología de asistencia.',
       },
       {
         title: 'Tematizable hasta el token',
@@ -51,7 +51,7 @@ export const es: MarketingCopy = {
       },
     ],
     howHeading: 'Cómo lo usa tu IA',
-    howIntro: 'Tres pasos, sin ajuste fino ni conjuros en el prompt.',
+    howIntro: 'Opcional: tres pasos si conectas un cliente MCP. Sin ajuste fino ni conjuros en el prompt.',
     steps: [
       {
         title: 'Conecta',
@@ -75,7 +75,7 @@ export const es: MarketingCopy = {
       { title: '3. Uso correcto', note: 'Validado con el mismo contrato que sirven tus docs, el servidor MCP y el registro.' },
     ],
     themesHeading: 'Temas incluidos en la biblioteca',
-    themesIntro: 'Incluye los preajustes Default, Violet y Zinc. Cambia abajo: es tematización en vivo, no una captura.',
+    themesIntro: 'Incluye los preajustes Default, Dark, Violet, Zinc y Console. Elige un preajuste abajo para cambiar el tema de componentes reales en vivo (se requiere JavaScript para el selector).',
     comparisonHeading: 'Cómo se compara',
     comparisonIntro: 'Otras bibliotecas documentan para humanos. Slipstream documenta para ambos.',
     comparisonCapability: 'Capacidad',
@@ -109,6 +109,10 @@ export const es: MarketingCopy = {
         title: 'Elige assistant-ui',
         body: 'Cuando necesitas un runtime de chat probado: streaming, herramientas e interfaz generativa como producto principal.',
       },
+      {
+        title: 'Elegir MUI',
+        body: 'Cuando quieres una amplia biblioteca de Material Design con theming de Emotion y componentes de interfaz consolidados, sin componentes de chat con IA.',
+      },
     ],
     comparisonRows: [
       {
@@ -131,7 +135,7 @@ export const es: MarketingCopy = {
       },
       {
         slipstream: 'Sí: 9 herramientas, incl. validate_usage',
-        shadcn: 'Parcial: explorar, buscar e instalar',
+        shadcn: 'Sin servidor MCP nativo; CLI del registro',
         assistantUi: 'No',
         mui: 'Parcial: skills para agentes',
       },
@@ -191,7 +195,7 @@ export const es: MarketingCopy = {
       'Publica la superficie de chat de producción —markdown en streaming, detener generación, citas, aprobaciones— con componentes sin estado, cobertura jest-axe y tu propio backend.',
     ctaHeading: 'Publica interfaces de IA más rápido',
     ctaBody:
-      '{componentCount} componentes · {componentCount} especificaciones legibles por máquina · valida el uso generado antes de publicar.',
+      '{componentCount} componentes ({coreComponentCount} UI + {aiComponentCount} IA), cada uno con un manifiesto y un validador MCP para el JSX generado por agentes.',
     startBuilding: 'Empezar a construir',
     demo: {
       you: 'Tú',

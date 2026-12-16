@@ -64,6 +64,7 @@ const COLUMNS: FooterColumn[] = [
       { labelKey: 'site.footer.helpTranslate', href: `${REPO_URL}/issues?q=label%3Ai18n`, external: true },
       { labelKey: 'site.footer.contact', href: '/contact' },
       { labelKey: 'site.footer.privacy', href: '/privacy' },
+      { labelKey: 'site.cookie.manageLink', href: '/privacy#preferences' },
       { labelKey: 'site.footer.terms', href: '/terms' },
     ],
   },

@@ -103,7 +103,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 or newer, and pnpm 8 or newer (npm and yarn also work).'],
-          ['React 18 or 19.'],
+          ['React 19 (tested) or React 18 (expected; peer range ^18 || ^19).'],
           [
             'Tailwind CSS 3.4 or 4.x, or the prebuilt stylesheets when the app does not run Tailwind.',
           ],
@@ -116,14 +116,16 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'Pick the path that matches your app now; you can add the other later. Path A is the CLI: it detects Next.js or Vite, writes ',
           { code: 'slipstream.config.json' },
-          ', creates the component directory, and injects the theme variables.',
+          ', creates the component directory, and wires the theme stylesheet. It does not install packages or copy components, so run the two commands below in order.',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          'Path B is package imports, which skips the CLI and writes no config:',
+          'Path B is package imports, which skips ',
+          { code: 'init' },
+          ' and writes no config. Install the packages, then import components directly:',
         ],
       },
       packageCode,
@@ -273,7 +275,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 o superior y pnpm 8 o superior (npm y yarn también funcionan).'],
-          ['React 18 o 19.'],
+          ['React 19 (probado) o React 18 (esperado; rango de peers ^18 || ^19).'],
           [
             'Tailwind CSS 3.4 o 4.x, o las hojas de estilo precompiladas cuando la aplicación no usa Tailwind.',
           ],
@@ -284,16 +286,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'La CLI es el camino más corto: detecta Next.js o Vite, escribe ',
+          'Elige el camino que encaje con tu app ahora; puedes añadir el otro después. La ruta A es la CLI: detecta Next.js o Vite, escribe ',
           { code: 'slipstream.config.json' },
-          ', crea el directorio de componentes e inyecta las variables de tema.',
+          ', crea el directorio de componentes y conecta la hoja de estilos del tema. No instala paquetes ni copia componentes, así que ejecuta los dos comandos de abajo en orden.',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          '¿Prefieres importar paquetes o quieres copiar el código fuente a tu repositorio? Ambos caminos están soportados y pueden convivir:',
+          'La ruta B son las importaciones de paquetes: omite init y no escribe configuración. Instala los paquetes y luego importa los componentes directamente:',
         ],
       },
       packageCode,
@@ -321,9 +323,9 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'Para dar identidad a los componentes, pasa tus colores a ',
+          'Para personalizar la marca, llama a ',
           { code: 'createTheme()' },
-          ' y emite las variables CSS una sola vez. La ',
+          ' una vez en un módulo de tema como src/theme.ts, aplica las variables CSS devueltas a tu elemento raíz (o ponlas en :root en tu hoja global) e importa ese módulo una vez desde tu entry o layout raíz (por ejemplo app/layout.tsx en Next.js). La ',
           { link: { href: '/docs/theming', text: 'guía de tematización' } },
           ' cubre presets, modo oscuro y radio.',
         ],
@@ -344,7 +346,7 @@ export const gettingStarted: DocsCopyByLocale = {
           ' para ver vistas previas en vivo. Cada página de componente sigue la misma estructura: Vista previa / Código / Uso / Tipos.',
         ],
       },
-      { kind: 'h2', text: '5. Verifica y conecta tu agente' },
+      { kind: 'h2', text: '5. Verifica (opcional: conecta tu agente)' },
       {
         kind: 'p',
         parts: [
@@ -352,7 +354,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           ', ',
           { code: 'lint' },
-          ' y una compilación de producción. Después da a tu agente de código la misma fuente de verdad:',
+          ' y una compilación de producción. Si no usas un cliente MCP, ya terminaste: la documentación, el registro y las importaciones de paquetes funcionan sin agente. Para dar a tu agente de código la misma fuente de verdad, añade el servidor MCP opcional:',
         ],
       },
       mcpCode,
@@ -361,7 +363,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'El bucle es ',
           { em: 'buscar, leer el manifiesto, escribir JSX, validar' },
-          '. El validador detecta props inventadas, valores de enum inválidos y props obligatorias ausentes antes de que el diff llegue a tu editor.',
+          '. El validador es estático: detecta errores estructurales como props inventadas, valores de enum inválidos y props obligatorias ausentes antes de que el diff llegue a tu editor, pero no comprueba tipos de expresiones ni demuestra comportamiento en tiempo de ejecución ni conformidad WCAG.',
         ],
       },
       loopCode,
@@ -439,7 +441,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 或更高版本，以及 pnpm 8 或更高版本（npm 和 yarn 也可用）。'],
-          ['React 18 或 19。'],
+          ['React 19（已测试）或 React 18（预期；peer 范围 ^18 || ^19）。'],
           [
             'Tailwind CSS 3.4 或 4.x；如果应用不使用 Tailwind，可使用预构建样式表。',
           ],
@@ -450,16 +452,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'CLI 是最短的路径：它会检测 Next.js 或 Vite，写入 ',
+          '选择适合当前应用的路径，之后可以再加另一种。路径 A 是 CLI：它检测 Next.js 或 Vite，写入 ',
           { code: 'slipstream.config.json' },
-          '，创建组件目录，并注入主题变量。',
+          '，创建组件目录并接入主题样式表。它不会安装依赖包，也不会复制组件，因此请按顺序运行下面两条命令。',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          '更喜欢包导入，还是想把源码复制到仓库？两种方式都受支持，并且可以共存：',
+          '路径 B 是包导入：跳过 init，不写入配置。安装依赖包后直接导入组件：',
         ],
       },
       packageCode,
@@ -487,9 +489,9 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          '要为组件打造品牌形象，把你的颜色传给 ',
+          '要定制品牌，请在主题模块（如 src/theme.ts）中调用一次 ',
           { code: 'createTheme()' },
-          ' 并一次性输出 CSS 变量。',
+          '，把返回的 CSS 变量应用到根元素（或写入全局样式表的 :root），并在入口文件或根布局（如 Next.js 的 app/layout.tsx）中导入该模块一次。',
           { link: { href: '/docs/theming', text: '主题指南' } },
           '涵盖预设、深色模式和圆角。',
         ],
@@ -510,7 +512,7 @@ export const gettingStarted: DocsCopyByLocale = {
           '了解实时预览。每个组件页面都遵循相同的预览 / 代码 / 用法 / 类型结构。',
         ],
       },
-      { kind: 'h2', text: '5. 验证，然后接入代理' },
+      { kind: 'h2', text: '5. 验证（可选：接入代理）' },
       {
         kind: 'p',
         parts: [
@@ -518,7 +520,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           '、',
           { code: 'lint' },
-          '和生产构建。然后给你的编码代理同样的真实来源：',
+          '和生产构建。如果不使用 MCP 客户端，到这里就完成了：文档、注册表和包导入无需代理即可工作。若要给编码代理同样的真实来源，可添加可选的 MCP 服务器：',
         ],
       },
       mcpCode,
@@ -527,7 +529,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           '循环是',
           { em: '搜索、阅读 manifest、编写 JSX、验证' },
-          '。校验器会在 diff 到达编辑器之前捕获幻觉 props、无效枚举值和缺失的必填 props。',
+          '。校验器是静态的：它会在 diff 到达编辑器之前捕获幻觉 props、无效枚举值和缺失必填 props 等结构错误，但不会对表达式做类型检查，也不能证明运行时行为或 WCAG 合规。',
         ],
       },
       loopCode,
@@ -605,7 +607,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 以降、pnpm 8 以降（npm と yarn も可）。'],
-          ['React 18 または 19。'],
+          ['React 19（テスト済み）または React 18（想定。peer 範囲 ^18 || ^19）。'],
           [
             'Tailwind CSS 3.4 または 4.x、または Tailwind を使わない場合はプリビルドのスタイルシート。',
           ],
@@ -616,16 +618,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          '最短は CLI です。Next.js か Vite を検出し、',
+          '今のアプリに合うパスを選んでください。後からもう一方を追加できます。パス A は CLI で、Next.js か Vite を検出し、',
           { code: 'slipstream.config.json' },
-          ' を書き込み、コンポーネントディレクトリを作成してテーマ変数を注入します。',
+          ' を書き込み、コンポーネントディレクトリを作成し、テーマのスタイルシートを接続します。パッケージのインストールやコンポーネントのコピーは行わないため、下の 2 つのコマンドを順に実行してください。',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          'パッケージ import を好む場合も、ソースをリポジトリにコピーしたい場合も、両方サポートされ共存できます。',
+          'パス B はパッケージ import で、init をスキップし設定ファイルも書きません。パッケージをインストールしてコンポーネントを直接 import します:',
         ],
       },
       packageCode,
@@ -653,11 +655,11 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'コンポーネントをブランド化するには、色を ',
+          'コンポーネントをブランド化するには、src/theme.ts のようなテーマモジュールで ',
           { code: 'createTheme()' },
-          ' に渡し、CSS 変数を一度出力します。',
+          ' を一度呼び出し、返された CSS 変数をルート要素に適用する（またはグローバルスタイルシートの :root に書く）か、そのモジュールをエントリーファイルやルートレイアウト（Next.js なら app/layout.tsx）から一度 import します。',
           { link: { href: '/docs/theming', text: 'テーマガイド' } },
-          'でプリセット、ダークモード、角丸を扱っています。',
+          ' ではプリセット、ダークモード、角丸を扱っています。',
         ],
       },
       { kind: 'h2', text: '4. 画面を組み立てる' },
@@ -676,7 +678,7 @@ export const gettingStarted: DocsCopyByLocale = {
           'をご覧ください。各コンポーネントページは同じプレビュー / コード / 使い方 / 型の構成です。',
         ],
       },
-      { kind: 'h2', text: '5. 検証してからエージェントを接続する' },
+      { kind: 'h2', text: '5. 検証（任意: エージェントを接続）' },
       {
         kind: 'p',
         parts: [
@@ -684,7 +686,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           '、',
           { code: 'lint' },
-          '、本番ビルド。その後、コーディングエージェントに同じ信頼できる情報源を渡します。',
+          '、本番ビルド。MCP クライアントを使わない場合はここで完了です。ドキュメント、レジストリ、パッケージ import はエージェントなしで動作します。コーディングエージェントに同じ信頼できる情報源を渡すには、任意の MCP サーバーを追加します:',
         ],
       },
       mcpCode,
@@ -693,7 +695,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'ループは ',
           { em: '検索、manifest を読む、JSX を書く、検証' },
-          ' です。バリデータは diff がエディタに届く前に、幻覚 props、無効な enum 値、必須 props の欠落を検出します。',
+          ' です。バリデータは静的で、diff がエディタに届く前に幻覚 props、無効な enum 値、必須 props の欠落などの構造エラーを検出しますが、式の型チェックや実行時・WCAG 準拠の証明は行いません。',
         ],
       },
       loopCode,
@@ -771,7 +773,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 이상, pnpm 8 이상(npm과 yarn도 동작).'],
-          ['React 18 또는 19.'],
+          ['React 19(테스트됨) 또는 React 18(예상; peer 범위 ^18 || ^19).'],
           [
             'Tailwind CSS 3.4 또는 4.x, 또는 Tailwind를 사용하지 않는 경우 미리 빌드된 스타일시트.',
           ],
@@ -782,16 +784,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          '가장 짧은 경로는 CLI입니다. Next.js 또는 Vite를 감지하고 ',
+          '지금 앱에 맞는 경로를 고르세요. 나중에 다른 경로를 추가할 수 있습니다. 경로 A는 CLI로, Next.js 또는 Vite를 감지하고 ',
           { code: 'slipstream.config.json' },
-          '을 작성하며 컴포넌트 디렉터리를 만들고 테마 변수를 주입합니다.',
+          '을 작성하며 컴포넌트 디렉터리를 만들고 테마 스타일시트를 연결합니다. 패키지 설치나 컴포넌트 복사는 하지 않으므로 아래 두 명령을 순서대로 실행하세요.',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          '패키지 import를 선호하거나 소스를 저장소로 복사하고 싶으신가요? 두 방식 모두 지원되며 함께 사용할 수 있습니다.',
+          '경로 B는 패키지 import로, init을 건너뛰고 설정 파일을 만들지 않습니다. 패키지를 설치한 뒤 컴포넌트를 직접 import하세요:',
         ],
       },
       packageCode,
@@ -819,9 +821,9 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          '컴포넌트에 브랜드를 입히려면 색상을 ',
+          '컴포넌트에 브랜드를 입히려면 src/theme.ts 같은 테마 모듈에서 ',
           { code: 'createTheme()' },
-          '에 전달하고 CSS 변수를 한 번 출력하세요. ',
+          '을 한 번 호출하고, 반환된 CSS 변수를 루트 요소에 적용하거나(또는 전역 스타일시트의 :root에 넣거나) 그 모듈을 엔트리 파일이나 루트 레이아웃(예: Next.js의 app/layout.tsx)에서 한 번 import하세요. ',
           { link: { href: '/docs/theming', text: '테마 가이드' } },
           '에서 프리셋, 다크 모드, 라운드를 다룹니다.',
         ],
@@ -842,7 +844,7 @@ export const gettingStarted: DocsCopyByLocale = {
           '를 보세요. 모든 컴포넌트 페이지는 미리보기 / 코드 / 사용법 / 타입 구조를 따릅니다.',
         ],
       },
-      { kind: 'h2', text: '5. 검증한 뒤 에이전트 연결' },
+      { kind: 'h2', text: '5. 검증(선택: 에이전트 연결)' },
       {
         kind: 'p',
         parts: [
@@ -850,7 +852,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           ', ',
           { code: 'lint' },
-          ', 프로덕션 빌드. 그다음 코딩 에이전트에게 같은 단일 진실 공급원을 제공하세요.',
+          ', 프로덕션 빌드. MCP 클라이언트를 사용하지 않는다면 여기서 끝입니다. 문서, 레지스트리, 패키지 import는 에이전트 없이 동작합니다. 코딩 에이전트에게 같은 단일 진실 공급원을 제공하려면 선택 사항인 MCP 서버를 추가하세요:',
         ],
       },
       mcpCode,
@@ -859,7 +861,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           '루프는 ',
           { em: '검색, 매니페스트 읽기, JSX 작성, 검증' },
-          '입니다. 검증기는 diff가 편집기에 도달하기 전에 환각 props, 잘못된 enum 값, 누락된 필수 props를 잡아냅니다.',
+          '입니다. 검증기는 정적이며 diff가 편집기에 도달하기 전에 환각 props, 잘못된 enum 값, 누락된 필수 props 같은 구조 오류를 잡아내지만, 표현식 타입 검사나 런타임·WCAG 준수를 보장하지는 않습니다.',
         ],
       },
       loopCode,
@@ -937,7 +939,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 или новее и pnpm 8 или новее (npm и yarn тоже работают).'],
-          ['React 18 или 19.'],
+          ['React 19 (протестирован) или React 18 (ожидается; диапазон peer ^18 || ^19).'],
           [
             'Tailwind CSS 3.4 или 4.x, либо готовые таблицы стилей, если приложение не использует Tailwind.',
           ],
@@ -948,16 +950,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'Самый короткий путь: CLI: он определяет Next.js или Vite, создаёт ',
+          'Выберите путь, подходящий вашему приложению сейчас; второй можно добавить позже. Путь A: CLI: он определяет Next.js или Vite, создаёт ',
           { code: 'slipstream.config.json' },
-          ', каталог компонентов и внедряет переменные темы.',
+          ', каталог компонентов и подключает таблицу стилей темы. Он не устанавливает пакеты и не копирует компоненты, поэтому выполните две команды ниже по порядку.',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          'Предпочитаете импорт пакетов или хотите скопировать исходники в свой репозиторий? Поддерживаются оба пути, и они могут сосуществовать:',
+          'Путь B: импорт пакетов: он пропускает init и не создаёт конфигурацию. Установите пакеты и импортируйте компоненты напрямую:',
         ],
       },
       packageCode,
@@ -985,9 +987,9 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'Чтобы брендировать компоненты, передайте цвета в ',
+          'Чтобы настроить бренд, вызовите ',
           { code: 'createTheme()' },
-          ' и один раз выведите CSS-переменные. ',
+          ' один раз в модуле темы, например src/theme.ts, примените полученные CSS-переменные к корневому элементу (или добавьте их в :root глобальной таблицы стилей) и импортируйте этот модуль один раз в точке входа или корневом layout (например app/layout.tsx в Next.js). ',
           { link: { href: '/docs/theming', text: 'Руководство по темам' } },
           ' описывает пресеты, тёмный режим и радиус.',
         ],
@@ -1008,7 +1010,7 @@ export const gettingStarted: DocsCopyByLocale = {
           '. Каждая страница компонента следует одной структуре: превью / код / использование / типы.',
         ],
       },
-      { kind: 'h2', text: '5. Проверьте и подключите агента' },
+      { kind: 'h2', text: '5. Проверьте (необязательно: подключите агента)' },
       {
         kind: 'p',
         parts: [
@@ -1016,7 +1018,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           ', ',
           { code: 'lint' },
-          ' и продакшен-сборку. Затем дайте своему агенту тот же источник истины:',
+          ' и продакшен-сборку. Если вы не используете MCP-клиент, на этом всё: документация, реестр и импорт пакетов работают без агента. Чтобы дать агенту тот же источник истины, добавьте необязательный MCP-сервер:',
         ],
       },
       mcpCode,
@@ -1025,7 +1027,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'Цикл: ',
           { em: 'поиск, чтение манифеста, написание JSX, проверка' },
-          '. Валидатор ловит выдуманные props, недопустимые значения enum и отсутствующие обязательные props до того, как диф попадёт в редактор.',
+          '. Валидатор статический: он ловит структурные ошибки вроде выдуманных props, недопустимых значений enum и отсутствующих обязательных props до того, как диф попадёт в редактор, но не проверяет типы выражений и не доказывает корректность во время выполнения или соответствие WCAG.',
         ],
       },
       loopCode,
@@ -1103,7 +1105,7 @@ export const gettingStarted: DocsCopyByLocale = {
         kind: 'ul',
         items: [
           ['Node.js 20.9 أو أحدث، وpnpm 8 أو أحدث (npm وyarn يعملان أيضًا).'],
-          ['React 18 أو 19.'],
+          ['React 19 (مختبَر) أو React 18 (متوقع؛ نطاق peer ^18 || ^19).'],
           [
             'Tailwind CSS 3.4 أو 4.x، أو أوراق الأنماط المبنية مسبقًا عندما لا يستخدم التطبيق Tailwind.',
           ],
@@ -1114,16 +1116,16 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'أقصر طريق هو CLI: يكتشف Next.js أو Vite، ويكتب ',
+          'اختر المسار المناسب لتطبيقك الآن، ويمكنك إضافة الآخر لاحقًا. المسار A هو CLI: يكتشف Next.js أو Vite، ويكتب ',
           { code: 'slipstream.config.json' },
-          '، وينشئ مجلد المكونات، ويحقن متغيرات السمة.',
+          '، وينشئ مجلد المكونات ويربط ورقة أنماط السمة. لا يثبّت الحزم ولا ينسخ المكوّنات، لذا نفّذ الأمرين أدناه بالترتيب.',
         ],
       },
       cliCode,
       {
         kind: 'p',
         parts: [
-          'تفضّل استيراد الحزم أم نسخ الشيفرة إلى مستودعك؟ المساران مدعومان ويمكن أن يتعايشا:',
+          'المسار B هو استيراد الحزم: يتجاوز init ولا يكتب أي إعدادات. ثبّت الحزم ثم استورد المكونات مباشرة:',
         ],
       },
       packageCode,
@@ -1151,9 +1153,9 @@ export const gettingStarted: DocsCopyByLocale = {
       {
         kind: 'p',
         parts: [
-          'لتطبيق هويتك على المكونات، مرّر ألوانك إلى ',
+          'لتخصيص الهوية، استدعِ ',
           { code: 'createTheme()' },
-          ' وأصدر متغيرات CSS مرة واحدة. يغطي ',
+          ' مرة واحدة في وحدة سمة مثل src/theme.ts، وطبّق متغيرات CSS الناتجة على العنصر الجذري (أو ضعها في :root داخل ورقة الأنماط العامة)، واستورد تلك الوحدة مرة واحدة من ملف الدخول أو التخطيط الجذري (مثل app/layout.tsx في Next.js). ',
           { link: { href: '/docs/theming', text: 'دليل السمات' } },
           ' الإعدادات المسبقة والوضع الداكن ونصف القطر.',
         ],
@@ -1174,7 +1176,7 @@ export const gettingStarted: DocsCopyByLocale = {
           ' للمعاينات الحية. كل صفحة مكوّن تتبع البنية نفسها: معاينة / شيفرة / استخدام / أنواع.',
         ],
       },
-      { kind: 'h2', text: '5. تحقّق ثم وصّل وكيلك' },
+      { kind: 'h2', text: '5. تحقّق (اختياري: وصّل وكيلك)' },
       {
         kind: 'p',
         parts: [
@@ -1182,7 +1184,7 @@ export const gettingStarted: DocsCopyByLocale = {
           { code: 'typecheck' },
           ' و',
           { code: 'lint' },
-          ' وبناء الإنتاج. ثم امنح وكيل البرمجة المصدر نفسه للحقيقة:',
+          ' وبناء الإنتاج. إذا لم تستخدم عميل MCP فقد انتهيت هنا: الوثائق والسجل واستيراد الحزم تعمل دون وكيل. لمنح وكيل البرمجة المصدر نفسه للحقيقة، أضف خادم MCP الاختياري:',
         ],
       },
       mcpCode,
@@ -1191,7 +1193,7 @@ export const gettingStarted: DocsCopyByLocale = {
         parts: [
           'الحلقة هي ',
           { em: 'البحث، وقراءة المواصفة، وكتابة JSX، والتحقق' },
-          '. يلتقط المدقق الخصائص المتوهمة وقيم enum غير الصالحة والخصائص المطلوبة الناقصة قبل أن يصل الفرق إلى محررك.',
+          '. المدقق ساكن: يلتقط الأخطاء البنيوية مثل الخصائص المتوهمة وقيم enum غير الصالحة والخصائص المطلوبة الناقصة قبل أن يصل الفرق إلى محررك، لكنه لا يفحص أنواع التعبيرات ولا يثبت سلوك التشغيل أو مطابقة WCAG.',
         ],
       },
       loopCode,

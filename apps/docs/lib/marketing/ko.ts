@@ -4,7 +4,7 @@ export const ko: MarketingCopy = {
   home: {
     whatsNew: '새 소식 →',
     aiFirstBadge: 'AI 우선 · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: '당신의 AI는 이미',
     heroTitleHighlight: '디자인 시스템을 알고 있습니다',
     heroDescription:
@@ -13,17 +13,17 @@ export const ko: MarketingCopy = {
     starOnGithub: 'GitHub에서 스타 주기',
     copy: '복사',
     copied: '복사됨',
-    liveDemoNote: '라이브 데모: 전부 Slipstream UI로 제작',
+    liveDemoNote: '대화형 데모 · Slipstream UI 컴포넌트로 동작',
     welcomeTitle: 'Slipstream에 대해 물어보기',
     welcomeSuggestions: ['무엇이 다른가요?', '매니페스트는 어떻게 동작하나요?'],
     promptPlaceholder: '직접 사용해 보세요…',
     send: '보내기',
-    agentStripLabel: '원활하게 연동',
+    agentStripLabel: '함께 작동',
     aiAssistantsNote: 'AI 어시스턴트용',
-    stats: ['컴포넌트', 'UI + AI 컴포넌트', '에이전트용 MCP 도구', '유효한 사용의 오탐'],
+    stats: ['컴포넌트', 'UI + AI 컴포넌트', '에이전트용 MCP 도구', '유효한 사용의 오탐(검토된 사례 100건)'],
     featuresHeading: '지금의 소프트웨어 개발 방식에 맞춰',
     featuresIntro:
-      'UI의 절반은 모델이 작성합니다. Slipstream은 학습 데이터에서 긁어온 문서보다 나은 것을 제공합니다. 질의할 수 있는 명세와 스스로 검증할 수 있는 가드레일입니다.',
+      '점점 더 많은 UI를 모델이 작성합니다. Slipstream은 학습 데이터에서 긁어온 문서보다 나은 것을 제공합니다. 질의할 수 있는 명세와 스스로 검증할 수 있는 가드레일입니다.',
     features: [
       {
         title: '기계 판독 매니페스트',
@@ -42,8 +42,8 @@ export const ko: MarketingCopy = {
         body: '런타임 종속이 없습니다. Vercel AI SDK, LangGraph 또는 원시 스트림 등 어떤 백엔드도 사용하세요. 컴포넌트는 렌더링하고 상태는 당신이 소유합니다.',
       },
       {
-        title: '테스트된 접근성',
-        body: '모든 컴포넌트에 jest-axe 스위트, aria-busy 스트리밍 상태, 정중한 완료 알림, 동작 감소 변형.',
+        title: '접근성, 자동 검사',
+        body: '모든 컴포넌트에 jest-axe가 실행되며 aria-busy 스트리밍 상태와 동작 감소 변형을 포함합니다. 자동 검사는 문제의 일부만 다루며, validate_usage는 WCAG 준수가 아닌 구조를 검사하므로 보조 기술로도 테스트하세요.',
       },
       {
         title: '토큰까지 테마 적용',
@@ -51,7 +51,7 @@ export const ko: MarketingCopy = {
       },
     ],
     howHeading: 'AI가 사용하는 방법',
-    howIntro: '세 단계, 파인튜닝도 프롬프트 주문도 없습니다.',
+    howIntro: '선택 사항: MCP 클라이언트를 연결할 때 세 단계입니다. 파인튜닝도 프롬프트 주문도 없습니다.',
     steps: [
       {
         title: '연결',
@@ -75,7 +75,7 @@ export const ko: MarketingCopy = {
       { title: '3. 올바른 사용법', note: '문서, MCP 서버, 레지스트리가 제공하는 동일한 계약으로 검증되었습니다.' },
     ],
     themesHeading: '라이브러리에 포함된 테마',
-    themesIntro: 'Default, Violet, Zinc 프리셋이 포함됩니다. 아래에서 전환하세요. 스크린샷이 아닌 실제 테마입니다.',
+    themesIntro: 'Default, Dark, Violet, Zinc, Console 프리셋이 포함됩니다. 아래에서 프리셋을 골라 실제 컴포넌트의 테마를 바로 바꿔 보세요(전환기에는 JavaScript가 필요합니다).',
     comparisonHeading: '비교',
     comparisonIntro: '다른 라이브러리는 사람을 위해 문서화합니다. Slipstream은 둘 모두를 위해 문서화합니다.',
     comparisonCapability: '기능',
@@ -109,6 +109,10 @@ export const ko: MarketingCopy = {
         title: 'assistant-ui 선택',
         body: '스트리밍, 도구, 생성 UI를 핵심 제품으로 하는 검증된 채팅 런타임이 필요할 때.',
       },
+      {
+        title: 'MUI 선택',
+        body: 'Emotion 테마와 검증된 UI 컴포넌트가 포함된 폭넓은 Material Design 라이브러리가 필요하지만 AI 채팅 컴포넌트는 필요 없을 때.',
+      },
     ],
     comparisonRows: [
       {
@@ -131,7 +135,7 @@ export const ko: MarketingCopy = {
       },
       {
         slipstream: '예: validate_usage를 포함한 도구 5개',
-        shadcn: '일부: 탐색, 검색, 설치',
+        shadcn: '기본 MCP 서버 없음; 레지스트리 CLI',
         assistantUi: '아니요',
         mui: '일부: 에이전트 스킬',
       },
@@ -191,7 +195,7 @@ export const ko: MarketingCopy = {
       '스트리밍 Markdown, 생성 중지, 인용, 승인을 갖춘 프로덕션 채팅 화면을 무상태 컴포넌트, jest-axe 커버리지, 자체 백엔드로 출시하세요.',
     ctaHeading: 'AI 인터페이스를 더 빠르게 출시',
     ctaBody:
-      '{componentCount}개 컴포넌트 · {componentCount}개 기계 판독 명세 · 출시 전에 생성된 사용법을 검증하세요.',
+      '{componentCount}개 컴포넌트({coreComponentCount} UI + {aiComponentCount} AI), 각각 매니페스트와 에이전트 생성 JSX용 MCP 검증기를 갖췄습니다.',
     startBuilding: '빌드 시작',
     demo: {
       you: '당신',

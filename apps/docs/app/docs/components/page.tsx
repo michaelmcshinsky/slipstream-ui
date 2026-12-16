@@ -5,7 +5,13 @@ import { COMPONENT_COUNT } from '@/lib/component-count';
 import { NAV_SECTIONS, navGroupLabel, type NavItem } from '@/lib/nav';
 import { JsonLd } from '@/components/site/json-ld';
 import { ComponentCatalog } from '@/components/component-catalog';
-import { countCatalog, type CatalogGroup } from '@/lib/component-catalog';
+import {
+  CATALOG_KEYWORDS,
+  countCatalog,
+  type CatalogGroup,
+  type CatalogRuntime,
+} from '@/lib/component-catalog';
+import { RUNTIME_COMPATIBILITY } from '@/lib/runtime-compatibility.generated';
 import { componentCollectionSchema } from '@/lib/structured-data';
 import { withSeo } from '@/lib/seo';
 import { getServerI18n } from '@/lib/i18n-server';
@@ -18,6 +24,7 @@ export const metadata: Metadata = withSeo('/docs/components', {
 
 type RegistryEntry = {
   tier?: string;
+  package?: string;
   description?: string;
 };
 
@@ -30,12 +37,22 @@ type RegistryEntry = {
 const REGISTRY_INDEX: Record<string, RegistryEntry> = Object.fromEntries(
   (registryJson.components ?? []).map((component) => [
     component.id,
-    { tier: component.tier, description: component.description },
+    { tier: component.tier, package: component.package, description: component.description },
   ])
 );
 
 function idFromHref(href: string): string {
   return href.slice(href.lastIndexOf('/') + 1);
+}
+
+const RUNTIME_BY_ID = new Map(RUNTIME_COMPATIBILITY.map((row) => [row.id, row]));
+/** Alias pages share a manifest (and runtime) with their canonical component. */
+const MANIFEST_ALIASES: Record<string, string> = { 'checkbox-group': 'checkbox', sources: 'source' };
+
+function runtimeFor(id: string): CatalogRuntime | undefined {
+  const row = RUNTIME_BY_ID.get(MANIFEST_ALIASES[id] ?? id);
+  if (!row) return undefined;
+  return row.clientOnly ? 'client' : 'rsc-safe';
 }
 
 export default async function ComponentsOverviewPage() {
@@ -48,12 +65,16 @@ export default async function ComponentsOverviewPage() {
   const catalogGroups: CatalogGroup[] = groups.map((group) => ({
     title: navGroupLabel(group, t),
     items: group.items.map((item) => {
-      const entry = registry[idFromHref(item.href)];
+      const id = idFromHref(item.href);
+      const entry = registry[id];
       return {
         label: item.label,
         href: item.href,
         tier: entry?.tier,
+        package: entry?.package,
+        runtime: runtimeFor(id),
         description: entry?.description,
+        keywords: CATALOG_KEYWORDS[id],
       };
     }),
   }));

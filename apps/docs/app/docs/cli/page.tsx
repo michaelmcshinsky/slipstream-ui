@@ -14,7 +14,7 @@ const COMMANDS = [
     name: 'init',
     synopsis: 'npx @slipstream-ui/cli@latest init [options]',
     description:
-      'Initialize Slipstream UI in your project. Detects your framework (Next.js, Vite) and Tailwind setup, writes slipstream.config.json, creates the component directory, and injects theme CSS variables into your global stylesheet when it can find one.',
+      'Initialize Slipstream UI in your project. Detects your framework (Next.js, Vite) and Tailwind setup, writes slipstream.config.json, creates the component directory, and wires theme CSS into your global stylesheet when it can find one. It does not install npm packages or copy components; run pnpm add for package imports or add <id> for source copies. Re-running without --defaults stops when the config exists, and existing theme CSS is kept.',
     options: [
       { flag: '-d, --defaults', effect: 'Skip the interactive flow and use default configuration. Also allows re-running init when slipstream.config.json already exists.' },
     ],
@@ -71,6 +71,12 @@ const FILES_WRITTEN = [
   { file: 'components/slipstream/<id>/', when: 'add', purpose: 'Component source files you now own and can edit.' },
   { file: 'components/slipstream/manifests/<id>.manifest.json', when: 'add', purpose: 'The COMPONENT_MANIFEST: prop schema, anti-patterns, a11y rules.' },
   { file: 'Global stylesheet (CSS variables)', when: 'init', purpose: 'Theme variables appended to globals.css / index.css. An existing brand theme is extended with only the missing tokens.' },
+];
+
+const UNDO = [
+  'Delete slipstream.config.json and the components/slipstream/ directory (or only the components you added).',
+  'Revert the stylesheet lines init added to your global CSS: the Slipstream theme block, @import lines, @source lines, or prebuilt stylesheet imports.',
+  'Remove any npm packages you installed for package imports (@slipstream-ui/core, @slipstream-ui/ai, @slipstream-ui/themes).',
 ];
 
 const TROUBLESHOOTING = [
@@ -156,6 +162,13 @@ npx @slipstream-ui/cli@latest diff`} />
           </section>
         ))}
       </div>
+
+      <h2 id="undo-init" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">How to undo init</h2>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+        {UNDO.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
 
       <h2 id="files-written" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">Files written</h2>
       <div className="mt-4 overflow-x-auto rounded-xl border border-border">

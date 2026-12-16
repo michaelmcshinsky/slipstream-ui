@@ -1,9 +1,18 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Input } from '@slipstream-ui/core';
-import { countCatalog, filterCatalog, type CatalogGroup } from '@/lib/component-catalog';
+import {
+  EMPTY_SEARCH_SUGGESTIONS,
+  buildCatalogSearch,
+  countCatalog,
+  filterCatalog,
+  packageLabel,
+  parseCatalogParams,
+  runtimeLabel,
+  type CatalogGroup,
+} from '@/lib/component-catalog';
 
 /**
  * Search-first component catalog. Everything is filtered in the browser from
@@ -13,9 +22,42 @@ import { countCatalog, filterCatalog, type CatalogGroup } from '@/lib/component-
 export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; total: number }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
+  const [ready, setReady] = useState(false);
+
+  // Restore search + category from the URL and keep browser back/forward working.
+  // Do not overwrite state with empty defaults on mount: a fast visitor (or
+  // autofill) can type before hydration finishes, and that input must survive.
+  useEffect(() => {
+    const apply = () => {
+      const next = parseCatalogParams(window.location.search, groups);
+      setQuery(next.query);
+      setCategory(next.category);
+    };
+    const initial = parseCatalogParams(window.location.search, groups);
+    if (initial.query || initial.category !== 'all') {
+      setQuery(initial.query);
+      setCategory(initial.category);
+    }
+    setReady(true);
+    window.addEventListener('popstate', apply);
+    return () => window.removeEventListener('popstate', apply);
+  }, [groups]);
+
+  // Reflect catalog state in the URL without adding history entries per keystroke.
+  useEffect(() => {
+    if (!ready) return;
+    const next = `${window.location.pathname}${buildCatalogSearch(query, category)}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== current) window.history.replaceState(window.history.state, '', next);
+  }, [ready, query, category]);
 
   const filtered = useMemo(() => filterCatalog(groups, query, category), [category, groups, query]);
   const count = countCatalog(filtered);
+
+  function clearSearch(nextQuery = '') {
+    setQuery(nextQuery);
+    setCategory('all');
+  }
 
   return (
     <div>
@@ -77,6 +119,26 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
             <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">Ctrl/⌘ K</kbd> to search
             docs, guides and manifests together.
           </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-xs text-muted-foreground">Try:</span>
+            {EMPTY_SEARCH_SUGGESTIONS.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => clearSearch(suggestion)}
+                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {suggestion}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => clearSearch()}
+              className="rounded-full border border-border px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+            >
+              Clear search
+            </button>
+          </div>
         </div>
       ) : (
         <div className="space-y-10">
@@ -93,13 +155,32 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
                     href={item.href}
                     className="block rounded-lg border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-start justify-between gap-2">
                       <h3 className="font-semibold">{item.label}</h3>
-                      {item.tier && (
-                        <span className="shrink-0 rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                          {item.tier}
-                        </span>
-                      )}
+                      <span className="flex shrink-0 flex-wrap justify-end gap-1.5">
+                        {packageLabel(item.package) && (
+                          <span className="rounded border border-primary/30 bg-primary/5 px-2 py-0.5 text-[11px] font-medium text-primary">
+                            {packageLabel(item.package)}
+                          </span>
+                        )}
+                        {item.tier && (
+                          <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                            {item.tier}
+                          </span>
+                        )}
+                        {runtimeLabel(item.runtime) && (
+                          <span
+                            className="rounded border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+                            title={
+                              item.runtime === 'rsc-safe'
+                                ? 'No client directive: renders in React Server Components'
+                                : 'Carries a client directive: import from a client boundary'
+                            }
+                          >
+                            {runtimeLabel(item.runtime)}
+                          </span>
+                        )}
+                      </span>
                     </div>
                     {item.description && <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>}
                   </Link>

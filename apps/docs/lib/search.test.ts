@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NAV_SECTIONS } from './nav';
 import { SEARCH_INDEX } from './search-index';
 import { filterSearch } from './search';
 
@@ -31,5 +32,15 @@ describe('filterSearch', () => {
 
   it('respects the result limit', () => {
     expect(filterSearch(SEARCH_INDEX, 'component', 3).length).toBeLessThanOrEqual(3);
+  });
+
+  it('indexes every component page in the navigation', () => {
+    const components = NAV_SECTIONS.find((section) => section.title === 'Components');
+    const navHrefs = [
+      ...(components?.items ?? []).map((item) => item.href),
+      ...(components?.groups ?? []).flatMap((group) => group.items.map((item) => item.href)),
+    ];
+    const indexed = new Set(SEARCH_INDEX.map((entry) => entry.href));
+    expect(navHrefs.filter((href) => !indexed.has(href))).toEqual([]);
   });
 });

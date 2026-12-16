@@ -38,7 +38,7 @@ export const HOME_EXTRAS: HomeExtras = {
     steps: [
       {
         title: 'Run the CLI (or install packages)',
-        body: 'npx @slipstream-ui/cli@latest init writes the theme, component directory and registry config. Package path: pnpm add @slipstream-ui/core @slipstream-ui/ai @slipstream-ui/themes.',
+        body: 'npx @slipstream-ui/cli@latest init writes slipstream.config.json, creates components/slipstream/ and wires theme CSS (it does not install packages or copy components). Package path: pnpm add @slipstream-ui/core @slipstream-ui/ai @slipstream-ui/themes.',
       },
       {
         title: 'Pick components',
@@ -90,7 +90,7 @@ export const HOME_EXTRAS: HomeExtras = {
       {
         question: 'Does it work with my stack?',
         answer:
-          'React 18 or 19 with Next.js App Router, Next.js Pages Router, Vite, Remix or Astro. Tailwind CSS 3.4, Tailwind 4, or the prebuilt stylesheets. The compatibility page records what is tested.',
+          'React 19 (tested) or React 18 (expected, not fixture-tested) with Next.js 16 App Router (tested), Next.js 14/15, Vite, Remix or Astro. Tailwind CSS 3.4 and 4.x are tested; the prebuilt stylesheets work without Tailwind. The compatibility page records exactly what CI tests.',
       },
       {
         question: 'What does validate_usage actually catch?',

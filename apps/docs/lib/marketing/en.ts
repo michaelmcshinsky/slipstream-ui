@@ -4,7 +4,7 @@ export const en: MarketingCopy = {
   home: {
     whatsNew: "what's new →",
     aiFirstBadge: 'AI-first · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: 'Catches hallucinated props',
     heroTitleHighlight: 'before they ship',
     heroDescription:
@@ -18,9 +18,9 @@ export const en: MarketingCopy = {
     welcomeSuggestions: ['What makes it different?', 'How does the manifest work?'],
     promptPlaceholder: 'Try me…',
     send: 'Send',
-    agentStripLabel: 'Speaks fluently to',
+    agentStripLabel: 'Works with',
     aiAssistantsNote: 'For AI assistants',
-    stats: ['components', 'UI + AI components', 'MCP tools for agents', 'false positives on valid usage'],
+    stats: ['components', 'UI + AI components', 'MCP tools for agents', 'false positives on valid usage (100 reviewed cases)'],
     featuresHeading: 'Built for the way software is written now',
     featuresIntro:
       'More and more UI is written by models. Slipstream gives them something better than docs scraped from training data: a spec they can query, and a guardrail they can self-check against.',
@@ -103,7 +103,7 @@ export const en: MarketingCopy = {
       'License',
     ],
     comparisonFootnote:
-      'Reflects public documentation and published packages for each project as of December 2026 · ✅ provided · 🟡 partial or a different model · ❌ not provided for this purpose',
+      'Reflects each linked project documentation and published packages as of December 2026; column headers link to the competing project docs · ✅ provided · 🟡 partial or a different model · ❌ not provided for this purpose',
     comparisonCards: [
       {
         title: 'Choose Slipstream',
@@ -116,6 +116,10 @@ export const en: MarketingCopy = {
       {
         title: 'Choose assistant-ui',
         body: 'When you need a battle-tested chat runtime: streaming, tools, and generative UI as the core product.',
+      },
+      {
+        title: 'Choose MUI',
+        body: 'When you want a broad Material Design library with Emotion theming and established interface components, without built-in AI chat components.',
       },
     ],
     comparisonRows: [
@@ -139,7 +143,7 @@ export const en: MarketingCopy = {
       },
       {
         slipstream: 'Yes: 9 tools incl. validate_usage',
-        shadcn: 'Partial: browse/search/install',
+        shadcn: 'No native MCP server; registry CLI',
         assistantUi: 'No',
         mui: 'Partial: agent skills',
       },
@@ -328,7 +332,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
             items: [
               '**Agents are first-class users.** A contract an agent can query is as important as a prop table a human can read.',
               '**Stateless by design.** Components render; you own state, transport, and data. No runtime lock-in, no hidden providers.',
-              '**Accessibility is not a variant.** Keyboard behaviour, ARIA wiring, and reduced-motion paths are part of the component contract and are covered by jest-axe suites.',
+              '**Accessibility is not a variant.** Keyboard behavior, ARIA wiring, and reduced-motion paths are part of the component contract and are covered by jest-axe suites.',
               '**You own the code.** Install through npm packages or the shadcn-compatible registry and keep the source in your repository.',
             ],
           },
@@ -413,8 +417,8 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
             type: 'ul',
             items: [
               '**jest-axe suites** on every component, run in CI on each pull request.',
-              '**Keyboard behaviour** implemented as part of the component contract (roving tabindex in composite widgets, Escape/arrow handling, visible focus rings).',
-              '**Reduced motion** honoured by streaming indicators, drawers, dialogs, and scroll behaviours.',
+              '**Keyboard behavior** implemented as part of the component contract (roving tabindex in composite widgets, Escape/arrow handling, visible focus rings).',
+              '**Reduced motion** honored by streaming indicators, drawers, dialogs, and scroll behaviors.',
               '**ARIA contracts** documented in each COMPONENT_MANIFEST and enforced by the same rules agents see over MCP.',
             ],
           },
@@ -470,7 +474,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
             items: [
               'A full manual screen-reader audit (NVDA on Windows, VoiceOver on macOS/iOS) is not yet complete. Automated coverage is not a substitute.',
               'Third-party content linked from the docs (GitHub, external standards pages) is outside our control.',
-              'Some interactive demos simulate streaming and agent behaviour with timers; they are illustrative and keyboard-operable, but not production transports.',
+              'Some interactive demos simulate streaming and agent behavior with timers; they are illustrative and keyboard-operable, but not production transports.',
             ],
           },
         ],
@@ -511,7 +515,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
         blocks: [
           {
             type: 'p',
-            text: 'Analytics is **off by default**. If you choose “Accept all”, we load Google Analytics 4 (measurement ID `G-QDQXNJV9MD`). It sets first-party `_ga` cookies and records page views, the referring page, and coarse device/browser information. GA4 does not log or store IP addresses, and we disable Google Signals and ad-personalisation signals so the property only produces aggregate reporting. Google processes this data for us as a processor and may store it outside your country.',
+            text: 'Analytics is **off by default**. If you choose “Accept all”, we load Google Analytics 4 (measurement ID `G-QDQXNJV9MD`) and the cookieless Cloudflare Web Analytics beacon (aggregate Core Web Vitals and performance data). GA4 sets first-party `_ga` cookies and records page views, the referring page, and coarse device/browser information. GA4 does not log or store IP addresses, and we disable Google Signals and ad-personalization signals so the property only produces aggregate reporting. Google and Cloudflare process this data for us as processors and may store it outside your country.',
           },
           {
             type: 'p',
@@ -533,11 +537,11 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
         blocks: [
           {
             type: 'p',
-            text: 'Apart from the Google Analytics tag described above, which loads only after you accept analytics, the site makes no third-party requests on your behalf. Links to GitHub and npm (the "Star on GitHub" button, package names, repository links) are ordinary hyperlinks: they open those sites in a new tab, and those services receive your IP address and user agent under their own privacy policies, like any website you visit.',
+            text: 'Apart from the Google Analytics tag and Cloudflare Web Analytics beacon described above, which load only after you accept analytics, the site makes no third-party requests on your behalf. Links to GitHub and npm (the "Star on GitHub" button, package names, repository links) are ordinary hyperlinks: they open those sites in a new tab, and those services receive your IP address and user agent under their own privacy policies, like any website you visit.',
           },
           {
             type: 'p',
-            text: 'Processors and their purpose: our hosting provider (request logs) and Google (analytics, only with consent). GitHub and npm are not processors — they only see your visit if you choose to follow a link to them.',
+            text: 'Processors and their purpose: our hosting provider (request logs), Cloudflare (hosting/CDN and cookieless Web Analytics, analytics only with consent) and Google (analytics, only with consent). GitHub and npm are not processors — they only see your visit if you choose to follow a link to them.',
           },
         ],
       },
@@ -620,7 +624,7 @@ Your agent queries the same manifests over MCP, reads the prop schema and anti-p
           {
             type: 'ul',
             items: [
-              '`validate_usage` checks the props, required props and documented composition rules in a component manifest. It does not prove runtime behaviour, visual correctness, security or functional completeness.',
+              '`validate_usage` checks the props, required props and documented composition rules in a component manifest. It does not prove runtime behavior, visual correctness, security or functional completeness.',
               'Automated accessibility checks are evidence of coverage, not a WCAG conformance certification. Manual testing in your own product remains your responsibility.',
               'You are responsible for reviewing, testing and securing any code you or an agent generate, including code generated with Slipstream UI manifests or MCP tools.',
             ],

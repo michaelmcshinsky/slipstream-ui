@@ -85,7 +85,7 @@ export default function VersioningPage() {
         <h2 id="deprecation" className="mb-3 text-2xl font-semibold">Deprecation and codemods</h2>
         <ol className="list-decimal space-y-2 pl-5 text-muted-foreground">
           <li>A deprecation is announced in the changeset and the docs page, with the replacement and a removal release.</li>
-          <li>Runtime deprecations warn once in development, never in production, and never change behaviour in the release that introduces them.</li>
+          <li>Runtime deprecations warn once in development, never in production, and never change behavior in the release that introduces them.</li>
           <li>The deprecated surface stays for at least one minor release and is removed only in the next major.</li>
           <li>When the change is mechanical, the release ships a codemod (for example an export rename) or an upgrade guide with exact find/replace pairs. Codemods are additive; they never rewrite code you did not opt into.</li>
         </ol>

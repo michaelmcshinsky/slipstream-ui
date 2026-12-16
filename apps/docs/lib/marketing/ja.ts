@@ -4,7 +4,7 @@ export const ja: MarketingCopy = {
   home: {
     whatsNew: '新着情報 →',
     aiFirstBadge: 'AI ファースト · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: 'あなたの AI はすでに',
     heroTitleHighlight: 'デザインシステムを知っています',
     heroDescription:
@@ -13,17 +13,17 @@ export const ja: MarketingCopy = {
     starOnGithub: 'GitHub でスター',
     copy: 'コピー',
     copied: 'コピーしました',
-    liveDemoNote: 'ライブデモ: すべて Slipstream UI で構築',
+    liveDemoNote: 'インタラクティブデモ · Slipstream UI コンポーネントで動作',
     welcomeTitle: 'Slipstream について質問',
     welcomeSuggestions: ['何が違うの？', 'マニフェストはどう動く？'],
     promptPlaceholder: '試してみる…',
     send: '送信',
-    agentStripLabel: 'スムーズに連携',
+    agentStripLabel: '対応クライアント',
     aiAssistantsNote: 'AI アシスタント向け',
-    stats: ['コンポーネント', 'UI + AI コンポーネント', 'エージェント向け MCP ツール', '正しい使用での誤検知'],
+    stats: ['コンポーネント', 'UI + AI コンポーネント', 'エージェント向け MCP ツール', '正しい使用での誤検知（レビュー済み 100 ケース）'],
     featuresHeading: 'いまのソフトウェア開発の進め方に合わせて',
     featuresIntro:
-      'UI の半分はモデルが書きます。Slipstream は学習データから拾った文書より良いものを渡します。問い合わせできる仕様と、自己検証できるガードレールです。',
+      'モデルが書く UI はますます増えています。Slipstream は学習データから拾った文書より良いものを渡します。問い合わせできる仕様と、自己検証できるガードレールです。',
     features: [
       {
         title: '機械可読なマニフェスト',
@@ -42,8 +42,8 @@ export const ja: MarketingCopy = {
         body: 'ランタイム依存はありません。Vercel AI SDK、LangGraph、生のストリームなど任意のバックエンドを利用できます。描画はコンポーネント、状態はあなたのものです。',
       },
       {
-        title: 'テスト済みのアクセシビリティ',
-        body: 'すべてのコンポーネントに jest-axe スイート、aria-busy のストリーミング状態、丁寧な完了通知、モーション低減のバリエーション。',
+        title: 'アクセシビリティ: 自動チェック',
+        body: 'すべてのコンポーネントで jest-axe を実行し、aria-busy のストリーミング状態とモーション低減のバリエーションを備えます。自動チェックは問題の一部のみを対象とし、validate_usage は WCAG 準拠ではなく構造を検証するため、支援技術でもテストしてください。',
       },
       {
         title: 'トークン単位でテーマ化',
@@ -51,7 +51,7 @@ export const ja: MarketingCopy = {
       },
     ],
     howHeading: 'AI が使う流れ',
-    howIntro: '3 ステップ。ファインチューニングもプロンプトの呪文も不要。',
+    howIntro: '任意: MCP クライアントを接続する場合の 3 ステップ。ファインチューニングもプロンプトの呪文も不要。',
     steps: [
       {
         title: '接続',
@@ -75,7 +75,7 @@ export const ja: MarketingCopy = {
       { title: '3. 正しい使用法', note: 'ドキュメント、MCP サーバー、レジストリが配信する同じ契約で検証済みです。' },
     ],
     themesHeading: 'ライブラリに同梱のテーマ',
-    themesIntro: 'Default、Violet、Zinc のプリセット付き。下で切り替えられます。スクリーンショットではなくライブのテーマです。',
+    themesIntro: 'Default、Dark、Violet、Zinc、Console のプリセット付き。下でプリセットを選ぶと実際のコンポーネントのテーマがライブで切り替わります（切り替えには JavaScript が必要です）。',
     comparisonHeading: '比較',
     comparisonIntro: '他のライブラリは人間のために文書化します。Slipstream は両方のために文書化します。',
     comparisonCapability: '機能',
@@ -109,6 +109,10 @@ export const ja: MarketingCopy = {
         title: 'assistant-ui を選ぶ',
         body: '実績あるチャットランタイム（ストリーミング、ツール、生成 UI）を製品の中心に据えたいとき。',
       },
+      {
+        title: 'MUI を選ぶ',
+        body: 'Emotion テーマと成熟した UI コンポーネントを備えた幅広い Material Design ライブラリが欲しく、AI チャットコンポーネントは不要な場合。',
+      },
     ],
     comparisonRows: [
       {
@@ -131,7 +135,7 @@ export const ja: MarketingCopy = {
       },
       {
         slipstream: 'はい: 6 つのツール（validate_usage を含む）',
-        shadcn: '一部: 閲覧・検索・インストール',
+        shadcn: 'ネイティブ MCP サーバーなし。レジストリ CLI',
         assistantUi: 'いいえ',
         mui: '一部: エージェントスキル',
       },
@@ -191,7 +195,7 @@ export const ja: MarketingCopy = {
       '本番のチャット面（ストリーミング Markdown、生成停止、引用、承認）を、ステートレスなコンポーネントと jest-axe カバレッジ、自前のバックエンドで出荷できます。',
     ctaHeading: 'AI インターフェースをより速く出荷',
     ctaBody:
-      '{componentCount} コンポーネント · {componentCount} の機械可読仕様 · 出荷前に生成された使用法を検証。',
+      '{componentCount} コンポーネント（{coreComponentCount} UI + {aiComponentCount} AI）。それぞれにマニフェストと、エージェント生成 JSX 用の MCP バリデータがあります。',
     startBuilding: '構築を始める',
     demo: {
       you: 'あなた',
