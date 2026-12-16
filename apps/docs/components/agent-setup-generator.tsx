@@ -108,7 +108,7 @@ export function AgentSetupGenerator() {
   const client = CLIENTS.find((entry) => entry.id === clientId) ?? CLIENTS[0];
 
   return (
-    <div data-agent-setup className="overflow-hidden rounded-xl border border-border bg-card">
+    <div data-agent-setup className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       <div className="border-b border-border bg-muted/50 px-4 py-3">
         <p className="text-sm font-semibold">Generate your agent setup</p>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -124,7 +124,7 @@ export function AgentSetupGenerator() {
             id="agent-client"
             value={clientId}
             onChange={(event) => setClientId(event.target.value as ClientId)}
-            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="w-full min-w-0 max-w-full truncate rounded-md border border-border bg-background px-3 py-2 text-sm"
           >
             {CLIENTS.map((entry) => (
               <option key={entry.id} value={entry.id}>
@@ -136,15 +136,21 @@ export function AgentSetupGenerator() {
 
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="min-w-0">
-            <p className="mb-2 text-xs font-medium text-muted-foreground">
-              Config file: <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">{client.configFile}</code>
+            <p className="mb-2 break-words text-xs font-medium text-muted-foreground">
+              Config file:{' '}
+              <code className="break-all rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                {client.configFile}
+              </code>
             </p>
             <CodeBlock language="json" code={client.config} />
             <p className="mt-2 text-xs text-muted-foreground">{client.verify}</p>
           </div>
           <div className="min-w-0">
-            <p className="mb-2 text-xs font-medium text-muted-foreground">
-              Rules file: <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">{client.rulesFile}</code>
+            <p className="mb-2 break-words text-xs font-medium text-muted-foreground">
+              Rules file:{' '}
+              <code className="break-all rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                {client.rulesFile}
+              </code>
             </p>
             <CodeBlock language="markdown" code={RULES} />
           </div>

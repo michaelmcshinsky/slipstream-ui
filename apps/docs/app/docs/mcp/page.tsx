@@ -138,7 +138,7 @@ export default function MCPPage() {
 
         <h3 id="windsurf" className="text-xl font-semibold mt-6 mb-3">Windsurf</h3>
         <p className="text-muted-foreground mb-4">
-          Add to <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">~/.codeium/windsurf/mcp_config.json</code>:
+          Add to <code className="break-all bg-muted px-1.5 py-0.5 rounded text-sm font-mono">~/.codeium/windsurf/mcp_config.json</code>:
         </p>
         <CodeBlock language="json" code={`{
   "mcpServers": {
@@ -167,7 +167,7 @@ export default function MCPPage() {
 }`} />
         <p className="text-muted-foreground mb-4">
           With the package installed in the project, point at the local binary instead to skip the
-          download: <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">node node_modules/@slipstream-ui/mcp-server/dist/index.js</code>.
+          download: <code className="break-all bg-muted px-1.5 py-0.5 rounded text-sm font-mono">node node_modules/@slipstream-ui/mcp-server/dist/index.js</code>.
         </p>
 
         <h3 id="verify-the-server" className="text-xl font-semibold mt-6 mb-3">Verify the server starts</h3>

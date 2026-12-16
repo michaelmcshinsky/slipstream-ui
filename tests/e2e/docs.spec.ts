@@ -673,7 +673,7 @@ test.describe('consent flow', () => {
 });
 
 test.describe('responsive reflow', () => {
-  test('key pages stay inside 320, 768 and 1024px viewports', async ({ page }) => {
+  test('key pages stay inside 305, 320, 768 and 1024px viewports', async ({ page }) => {
     const routes = [
       '/',
       '/docs/installation',
@@ -682,7 +682,9 @@ test.describe('responsive reflow', () => {
       '/docs/templates',
       '/docs/components',
     ];
-    for (const width of [320, 768, 1024]) {
+    // 305px mirrors a 320px viewport with a classic 15px Linux scrollbar
+    // (the CI runner), so inline code overflow fails locally on Windows too.
+    for (const width of [305, 320, 768, 1024]) {
       await page.setViewportSize({ width, height: 800 });
       for (const route of routes) {
         await page.goto(route);
