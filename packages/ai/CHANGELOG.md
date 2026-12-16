@@ -1,5 +1,11 @@
 # @slipstream-ui/ai
 
+## 0.21.2
+
+### Patch Changes
+
+- [`e8d7edf`](https://github.com/michaelmcshinsky/slipstream-ui/commit/e8d7edfb47957687b8eeed2355fb21c7957d4633) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - CodeBlock now announces a successful copy in a polite live region so screen-reader users get confirmation without moving focus. The InlineCitation tooltip is right-anchored and viewport-capped so it no longer causes horizontal page overflow near the end of a line.
+
 ## 0.21.0
 
 ### Patch Changes
