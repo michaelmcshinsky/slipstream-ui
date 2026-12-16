@@ -46,7 +46,7 @@ export function StickyCta() {
           className="min-h-11 min-w-0 flex-1 truncate rounded-md border border-border bg-muted/50 px-3 py-2 text-left font-mono text-xs"
           aria-label={t('site.stickyCta.copyAria', { command })}
         >
-          {copied ? t('site.stickyCta.copied') : command}
+          <span aria-live="polite">{copied ? t('site.stickyCta.copied') : command}</span>
         </button>
         <Link
           href="/docs/installation"

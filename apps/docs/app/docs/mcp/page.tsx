@@ -19,6 +19,29 @@ export default function MCPPage() {
 
       <div className="mb-10">
         <McpPlayground />
+        <details className="mt-3 rounded-xl border border-border bg-card">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
+            Copy a starter MCP configuration
+          </summary>
+          <div className="border-t border-border p-3">
+            <CodeBlock
+              language="json"
+              code={`{
+  "mcpServers": {
+    "slipstream-ui": {
+      "command": "npx",
+      "args": ["-y", "@slipstream-ui/mcp-server"]
+    }
+  }
+}`}
+            />
+            <p className="mt-2 text-xs text-muted-foreground">
+              Use this in <code className="rounded bg-muted px-1 py-0.5 font-mono">.mcp.json</code> (Claude Code) or your
+              client&apos;s MCP settings; VS Code uses the <code className="rounded bg-muted px-1 py-0.5 font-mono">servers</code>{' '}
+              map shown below.
+            </p>
+          </div>
+        </details>
       </div>
 
 

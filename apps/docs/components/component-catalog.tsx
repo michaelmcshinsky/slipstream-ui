@@ -155,9 +155,9 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
                     href={item.href}
                     className="block rounded-lg border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="font-semibold">{item.label}</h3>
-                      <span className="flex shrink-0 flex-wrap justify-end gap-1.5">
+                      <span className="flex flex-wrap items-center gap-1.5">
                         {packageLabel(item.package) && (
                           <span className="rounded border border-primary/30 bg-primary/5 px-2 py-0.5 text-[11px] font-medium text-primary">
                             {packageLabel(item.package)}

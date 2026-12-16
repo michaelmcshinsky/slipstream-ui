@@ -57,6 +57,17 @@ describe('CodeBlock', () => {
     expect(await screen.findByText('Copied!')).toBeInTheDocument();
   });
 
+  it('announces successful copy in a polite live region', async () => {
+    const user = userEvent.setup();
+    mockClipboard(() => Promise.resolve());
+    render(<CodeBlock code="const x = 1;" />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('');
+    await user.click(screen.getByRole('button', { name: 'Copy code' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Copied to clipboard');
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+  });
+
   it('hides the copy button when showCopyButton is false', () => {
     render(<CodeBlock code="x" showCopyButton={false} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();

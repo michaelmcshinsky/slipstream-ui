@@ -195,7 +195,7 @@ function CopyInstallPill({ copy }: { copy: HomeCopy }) {
       className="inline-flex items-center gap-3 rounded-lg border border-border bg-muted px-4 py-2.5 font-mono text-sm transition-colors hover:bg-accent"
     >
       <span>npx @slipstream-ui/cli@latest init</span>
-      <span className="text-xs text-muted-foreground">{copied ? copy.copied : copy.copy}</span>
+      <span aria-live="polite" className="text-xs text-muted-foreground">{copied ? copy.copied : copy.copy}</span>
     </button>
   );
 }
@@ -241,7 +241,7 @@ function InstallSection() {
               className="mt-3 flex w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-muted px-4 py-3 text-left font-mono text-sm transition-colors hover:bg-accent"
             >
               <span className="truncate">{install.command}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">{copied ? 'copied' : 'copy'}</span>
+              <span aria-live="polite" className="shrink-0 text-xs text-muted-foreground">{copied ? 'copied' : 'copy'}</span>
             </button>
             <div className="mt-4 flex flex-wrap gap-3 text-xs">
               <Link href="/docs/installation" className="font-medium text-primary hover:underline">

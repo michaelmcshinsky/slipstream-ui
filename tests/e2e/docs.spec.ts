@@ -615,4 +615,64 @@ test.describe('Arabic RTL locale', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
+
+  test('the language selector switches locale, direction and reloads translated chrome', async ({ page }) => {
+    await page.goto('/');
+    const select = page.getByRole('combobox', { name: 'Language' });
+    await select.selectOption('ar');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+});
+
+test.describe('consent flow', () => {
+  test('loads no analytics before a choice and gives decline equal visual weight', async ({ page }) => {
+    const analyticsRequests: string[] = [];
+    page.on('request', (request) => {
+      if (/google-analytics|googletagmanager|cloudflareinsights/.test(request.url())) {
+        analyticsRequests.push(request.url());
+      }
+    });
+    await page.goto('/');
+    const banner = page.locator('[data-cookie-banner]');
+    await expect(banner).toBeVisible();
+    const decline = banner.getByRole('button', { name: 'Decline' });
+    const accept = banner.getByRole('button', { name: 'Accept all' });
+    await expect(decline).toBeVisible();
+    await expect(accept).toBeVisible();
+    expect(await decline.getAttribute('class')).toBe(await accept.getAttribute('class'));
+    await page.waitForTimeout(400);
+    expect(analyticsRequests).toEqual([]);
+
+    await decline.focus();
+    await page.keyboard.press('Enter');
+    await expect(banner).toHaveCount(0);
+    await page.waitForTimeout(400);
+    expect(analyticsRequests).toEqual([]);
+  });
+});
+
+test.describe('responsive reflow', () => {
+  test('key pages stay inside 320, 768 and 1024px viewports', async ({ page }) => {
+    const routes = [
+      '/',
+      '/docs/installation',
+      '/docs/getting-started',
+      '/docs/mcp',
+      '/docs/templates',
+      '/docs/components',
+    ];
+    for (const width of [320, 768, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const route of routes) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+        await expect(page.locator('main#main, main').first()).toBeVisible();
+      }
+    }
+  });
 });

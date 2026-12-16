@@ -150,7 +150,9 @@ npx @slipstream-ui/cli@latest diff`} />
                 <h4 className="mt-5 text-sm font-semibold">What it writes</h4>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                   {command.creates.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className="break-words">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </>
@@ -166,7 +168,9 @@ npx @slipstream-ui/cli@latest diff`} />
       <h2 id="undo-init" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">How to undo init</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
         {UNDO.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="break-words">
+            {item}
+          </li>
         ))}
       </ul>
 

@@ -55,7 +55,7 @@ export default function InstallationPage() {
                 <tr key={situation} className="border-t border-border">
                   <td className="p-3 text-muted-foreground">{situation}</td>
                   <td className="p-3 font-medium">{path}</td>
-                  <td className="p-3"><code className="whitespace-nowrap text-xs">{command}</code></td>
+                  <td className="p-3"><code className="break-words text-xs">{command}</code></td>
                 </tr>
               ))}
             </tbody>
@@ -464,6 +464,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Components use <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">&apos;use client&apos;</code> internally,
           so they work as client components within server layouts. No additional configuration is needed.
         </p>
+        <p className="text-muted-foreground mb-4">
+          Presentational components can also render directly in a Server Component when imported from their
+          subpaths (their files carry no client directive):
+        </p>
+        <CodeBlock language="tsx" code={`// app/page.tsx - a React Server Component (no "use client" needed)
+import { Card, CardContent, CardHeader, CardTitle } from '@slipstream-ui/core/card';
+import { Section } from '@slipstream-ui/core/section';
+
+export default function Page() {
+  return (
+    <Section>
+      <Card>
+        <CardHeader>
+          <CardTitle>Deployments</CardTitle>
+        </CardHeader>
+        <CardContent>Rendered on the server with no client boundary.</CardContent>
+      </Card>
+    </Section>
+  );
+}`} />
 
         <h3 id="vite-react" className="text-xl font-semibold mt-6 mb-3">Vite + React</h3>
         <p className="text-muted-foreground mb-4">
@@ -505,6 +525,14 @@ import { Button } from '@slipstream-ui/core';
 ---
 <Button client:load>Click me</Button>`} />
 
+        <h3 id="no-tailwind" className="text-xl font-semibold mt-6 mb-3">No Tailwind CSS</h3>
+        <p className="text-muted-foreground mb-4">
+          Slipstream ships prebuilt stylesheets. Import them once from your entry file or root layout, in
+          this order (themes first, then components):
+        </p>
+        <CodeBlock language="tsx" code={`import '@slipstream-ui/themes/styles.css';
+import '@slipstream-ui/core/styles.css';`} />
+
         <h3 id="any-other-react-setup" className="text-xl font-semibold mt-6 mb-3">Any other React setup</h3>
         <p className="text-muted-foreground mb-4">
           As long as you have React 18 or 19 and either Tailwind CSS 3.4+/4.x or the
@@ -513,6 +541,21 @@ import { Button } from '@slipstream-ui/core';
           React; runtime dependencies are @radix-ui/react-slot,
           @radix-ui/react-avatar, class-variance-authority, clsx, tailwind-merge, and
           tailwindcss-animate, all installed automatically.
+        </p>
+
+        <h2 id="verify-install" className="text-2xl font-semibold mt-8 mb-4">Verify the install</h2>
+        <p className="text-muted-foreground mb-4">
+          Render one component in a page and start your dev server. You should see a themed button, which
+          confirms the package resolves and the stylesheet is loaded:
+        </p>
+        <CodeBlock language="tsx" code={`import { Button } from '@slipstream-ui/core';
+
+export default function Page() {
+  return <Button>Slipstream is installed</Button>;
+}`} />
+        <p className="text-muted-foreground mb-8">
+          If TypeScript cannot resolve the package, confirm it is in your <code>package.json</code> and rerun
+          your package manager&apos;s install. If the button renders unstyled, work through the next section.
         </p>
 
         <h2 id="troubleshooting-unstyled" className="text-2xl font-semibold mt-8 mb-4">Troubleshooting: components render unstyled</h2>

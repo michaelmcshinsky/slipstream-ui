@@ -40,7 +40,7 @@ const InlineCitation = React.forwardRef<HTMLSpanElement, InlineCitationProps>(
         <span
           id={cardId}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 w-64 rounded-md border border-border bg-popover p-2.5 text-xs text-popover-foreground shadow-md opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity"
+          className="pointer-events-none absolute bottom-full right-0 z-10 mb-1 w-64 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-2.5 text-xs text-popover-foreground shadow-md opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity"
         >
           <span className="block font-medium text-foreground truncate">{source.title}</span>
           {source.snippet && (
