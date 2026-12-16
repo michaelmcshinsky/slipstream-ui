@@ -24,7 +24,17 @@ const packages = [
 const nativeMarkup = /<(a|button|input|select|textarea|details|summary|form|table|nav|dialog|label)\b/;
 const portalMarkup = /createPortal|role="(dialog|menu|listbox|tooltip)"/;
 
-function readSource(componentDir) {
+type CompatRow = {
+  id: string;
+  name: string;
+  package: string;
+  sourceDir: string;
+  rscSafe: boolean;
+  clientOnly: boolean;
+  noJsFallback: 'static' | 'partial' | 'requires-js';
+};
+
+function readSource(componentDir: string): string {
   if (!fs.existsSync(componentDir)) return '';
   return fs
     .readdirSync(componentDir, { withFileTypes: true })
@@ -39,7 +49,7 @@ function readSource(componentDir) {
     .join('\n');
 }
 
-const rows = [];
+const rows: CompatRow[] = [];
 for (const pkg of packages) {
   const manifestDir = path.join(pkg.dir, 'src', 'manifests');
   if (!fs.existsSync(manifestDir)) continue;

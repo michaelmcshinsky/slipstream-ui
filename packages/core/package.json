@@ -24,7 +24,8 @@
       "types": "./dist/src/components/*/index.d.ts",
       "import": "./dist/src/components/*/index.mjs",
       "require": "./dist/src/components/*/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

@@ -22,7 +22,8 @@
       "types": "./dist/content.d.ts",
       "import": "./dist/content.mjs",
       "require": "./dist/content.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

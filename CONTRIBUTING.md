@@ -18,7 +18,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 pnpm validate:manifests
 ```
 
-CI runs the same gate (typecheck → lint → test → build → manifest validation → registry/LLM generation). Green CI is required before review.
+CI runs the same gate (typecheck for packages and root scripts, lint, test, build, architecture and manifest validation, registry/LLM generation). Green CI is required before review.
 
 ## Adding or changing a component
 
@@ -80,7 +80,7 @@ Use semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`…), li
 
 ## Releases
 
-Use Changesets. Any change to a published package (`core`, `ai`, `themes`, `cli`, `registry`, `mcp-server`) needs a changeset:
+Use Changesets. Any change to a published package (`core`, `ai`, `themes`, `i18n`, `templates`, `cli`, `registry`, `mcp-server`) needs a changeset:
 
 ```bash
 pnpm changeset

@@ -19,10 +19,11 @@ const browsersJson = path.join(playwrightRoot, 'browsers.json');
 const playwrightPkg = path.join(playwrightRoot, 'package.json');
 const out = path.join(root, 'apps', 'docs', 'lib', 'browser-support.generated.ts');
 
-const { browsers } = JSON.parse(fs.readFileSync(browsersJson, 'utf8'));
-const { version: playwright } = JSON.parse(fs.readFileSync(playwrightPkg, 'utf8'));
+type BrowserEntry = { name: string; browserVersion: string };
+const { browsers } = JSON.parse(fs.readFileSync(browsersJson, 'utf8')) as { browsers: BrowserEntry[] };
+const { version: playwright } = JSON.parse(fs.readFileSync(playwrightPkg, 'utf8')) as { version: string };
 
-const pick = (name) => {
+const pick = (name: string) => {
   const entry = browsers.find((browser) => browser.name === name);
   if (!entry) throw new Error(`Playwright browsers.json has no ${name} entry`);
   return entry.browserVersion;

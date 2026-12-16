@@ -8,7 +8,8 @@ Run from the repository root before tagging or publishing.
 - [ ] `pnpm lint`
 - [ ] `pnpm typecheck`
 - [ ] `pnpm test`
-- [ ] `pnpm validate:manifests` (schema, drift, versions, counts, tokens, release notes)
+- [ ] `pnpm validate:manifests` (schema, drift, versions, counts, architecture, tokens, release notes)
+- [ ] `pnpm check:architecture` (package metadata, exports, layer boundaries, component barrels)
 - [ ] `pnpm check:llm`
 - [ ] `pnpm check:components`
 - [ ] `pnpm check:tokens`
@@ -25,14 +26,14 @@ Run from the repository root before tagging or publishing.
 
 - [ ] `pnpm --filter slipstream-ui-docs build`
 - [ ] `pnpm --filter slipstream-ui-docs start -- -p 3111`
-- [ ] `pnpm --filter slipstream-ui-docs audit:a11y http://localhost:3111` (58 page runs)
-- [ ] `pnpm --filter slipstream-ui-docs smoke:routes http://localhost:3111` (135 routes)
-- [ ] `pnpm --filter slipstream-ui-docs audit:perf http://localhost:3111` (98–100 performance)
-- [ ] `E2E_BASE_URL=http://localhost:3111 pnpm test:e2e` (16 journeys)
+- [ ] `pnpm --filter slipstream-ui-docs audit:a11y -- http://localhost:3111` (all audited routes, light + dark)
+- [ ] `pnpm --filter slipstream-ui-docs smoke:routes -- http://localhost:3111` (178 routes)
+- [ ] `pnpm --filter slipstream-ui-docs audit:perf http://localhost:3111` (98-100 performance)
+- [ ] `E2E_BASE_URL=http://localhost:3111 pnpm test:e2e` (37 journeys)
 
 ## Packaging
 
-- [ ] A changeset exists for every published package (`core`, `ai`, `themes`, `cli`, `registry`, `mcp-server`)
+- [ ] A changeset exists for every published package that changed (`core`, `ai`, `themes`, `i18n`, `templates`, `cli`, `registry`, `mcp-server`)
 - [ ] Add the release entry to `apps/docs/lib/releases.ts` and bump `release.json` before `version-packages` (the version PR may be opened by CI; edit that branch and rerun `pnpm validate:manifests` — `version-packages` only warns, CI blocks the merge)
 - [ ] `packages/mcp-server/server.json` version matches `packages/mcp-server/package.json`
 - [ ] `pnpm generate:registry` and `pnpm generate:llm-docs` output is committed

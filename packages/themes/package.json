@@ -20,7 +20,8 @@
     },
     "./tailwind-v4.css": "./tailwind-v4.css",
     "./tailwind-preset": "./tailwind-preset.cjs",
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

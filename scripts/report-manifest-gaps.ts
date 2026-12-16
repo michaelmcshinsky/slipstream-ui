@@ -21,7 +21,6 @@ import {
   INHERITED_HTML_PROPS,
   extractAllTsProps,
   extractDestructuredParams,
-  findPropsInterface,
   loadManifests,
 } from './check-manifest-sync';
 
@@ -99,7 +98,6 @@ function buildReports(): ComponentReport[] {
       if (sourceFiles.length === 0) continue;
 
       const source = sourceFiles.map((entry) => fs.readFileSync(path.join(componentDir, entry), 'utf8')).join('\n');
-      const interfaceName = findPropsInterface(source, exportName) ?? exportName;
       const tsProps = extractAllTsProps(source);
       const destructured = extractDestructuredParams(source);
       const defaults = extractDestructuredDefaults(source);
