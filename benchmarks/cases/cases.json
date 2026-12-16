@@ -133,6 +133,16 @@
       "expectedIssue": "No defect."
     },
     {
+      "id": "valid-avatar-group",
+      "componentId": "avatar-group",
+      "prompt": "Create a correct AvatarGroup usage. An overlapping avatar row that collapses the overflow into a counted +N bubble.",
+      "candidateCode": "<AvatarGroup>Content</AvatarGroup>",
+      "fixedCode": "<AvatarGroup>Content</AvatarGroup>",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
       "id": "valid-badge",
       "componentId": "badge",
       "prompt": "Create a correct Badge usage. A small status indicator component for displaying tags, counts, or status information",
@@ -288,16 +298,6 @@
       "prompt": "Create a correct ConfirmDialog usage. Accessible confirmation dialog with async pending state, destructive variant and cancellable actions, built on Dialog.",
       "candidateCode": "<ConfirmDialog open={true} onOpenChange={true} title=\"example\" onConfirm={() => {}} />",
       "fixedCode": "<ConfirmDialog open={true} onOpenChange={true} title=\"example\" onConfirm={() => {}} />",
-      "expectedValid": true,
-      "defectClass": "none",
-      "expectedIssue": "No defect."
-    },
-    {
-      "id": "valid-confirmation",
-      "componentId": "confirmation",
-      "prompt": "Create a correct Confirmation usage. Human-in-the-loop approval gate for agent actions. Pauses execution until the user approves or rejects.",
-      "candidateCode": "<Confirmation title=\"example\" />",
-      "fixedCode": "<Confirmation title=\"example\" />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
