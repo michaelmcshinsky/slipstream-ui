@@ -602,6 +602,25 @@ test.describe('installation and MCP reference audit fixes', () => {
     await expect(page.getByRole('heading', { name: 'What validation covers', exact: true })).toBeVisible();
     await expect(page.getByText(/65\.7% structural recall/).first()).toBeVisible();
   });
+
+  test('agent setup generator swaps config and rules files per client', async ({ page }) => {
+    await page.goto('/docs/mcp');
+    const generator = page.locator('[data-agent-setup]');
+    const select = page.getByLabel('MCP client');
+    await expect(generator.getByText('.mcp.json (repo root)')).toBeVisible();
+    await expect(generator.getByText('CLAUDE.md', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"mcpServers"/).first()).toBeVisible();
+
+    await select.selectOption('vscode');
+    await expect(generator.getByText('.vscode/mcp.json')).toBeVisible();
+    await expect(generator.getByText('.github/copilot-instructions.md', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"servers"/).first()).toBeVisible();
+    await expect(generator.getByText(/"type": "stdio"/).first()).toBeVisible();
+
+    await select.selectOption('opencode');
+    await expect(generator.getByText('opencode.json', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"enabled": true/).first()).toBeVisible();
+  });
 });
 
 test.describe('Arabic RTL locale', () => {

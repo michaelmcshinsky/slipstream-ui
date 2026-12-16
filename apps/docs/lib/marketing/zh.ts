@@ -486,7 +486,7 @@ export const zh: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '分析**默认关闭**。如果你选择“全部接受”，我们会加载 Google Analytics 4（衡量 ID `G-QDQXNJV9MD`）。它会设置第一方 `_ga` cookie，并记录页面浏览、来源页面以及粗略的设备/浏览器信息。GA4 不会记录或存储 IP 地址，我们也关闭了 Google 信号和广告个性化信号，因此该媒体资源只生成汇总报告。Google 作为处理者代表我们处理这些数据，并可能将其存储在你所在国家/地区之外。',
+            text: '分析**默认关闭**。如果你选择“全部接受”，我们会加载 Google Analytics 4（衡量 ID `G-QDQXNJV9MD`）以及不使用 Cookie 的 Cloudflare Web Analytics 信标（汇总的 Core Web Vitals 和性能数据）。GA4 会设置第一方 `_ga` cookie，并记录页面浏览、来源页面以及粗略的设备/浏览器信息。GA4 不会记录或存储 IP 地址，我们也关闭了 Google 信号和广告个性化信号，因此该媒体资源只生成汇总报告。Google 和 Cloudflare 作为处理者代表我们处理这些数据，并可能将其存储在你所在国家/地区之外。',
           },
           {
             type: 'p',
@@ -508,7 +508,7 @@ export const zh: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '除了上文所述、仅在你接受分析后才会加载的 Google Analytics 标签外，本网站不会代表你向第三方发起请求。指向 GitHub 和 npm 的链接（“在 GitHub 上加星”按钮、包名、仓库链接）是普通超链接：它们在新标签页中打开这些网站，你的 IP 地址和用户代理会依据这些网站自身的隐私政策被接收，与访问任何网站一样。',
+            text: '除了上文所述、仅在你接受分析后才会加载的 Google Analytics 标签和 Cloudflare Web Analytics 信标外，本网站不会代表你向第三方发起请求。指向 GitHub 和 npm 的链接（“在 GitHub 上加星”按钮、包名、仓库链接）是普通超链接：它们在新标签页中打开这些网站，你的 IP 地址和用户代理会依据这些网站自身的隐私政策被接收，与访问任何网站一样。处理者与用途：我们的托管服务商（请求日志）、Cloudflare（托管/CDN 及不使用 Cookie 的 Web Analytics，仅在同意后用于分析）和 Google（仅在同意后用于分析）。',
           },
         ],
       },

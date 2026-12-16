@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CodeBlock } from '@slipstream-ui/ai';
 import { McpPlayground } from '@/components/mcp-playground';
+import { AgentSetupGenerator } from '@/components/agent-setup-generator';
 import { withSeo } from '@/lib/seo';
 
 export const metadata: Metadata = withSeo('/docs/mcp', {
@@ -184,6 +185,15 @@ node node_modules/@slipstream-ui/mcp-server/dist/index.js`} />
           See <a href="/docs/guides/ide-setup" className="text-primary underline underline-offset-2">IDE setup</a> for
           per-client troubleshooting.
         </p>
+
+        <h2 id="agent-setup-generator" className="text-2xl font-semibold mt-8 mb-4">Generate your agent setup</h2>
+        <p className="text-muted-foreground mb-4">
+          Copy the right config and rules files for your client. The rules file is what makes an agent
+          actually call the tools instead of guessing props.
+        </p>
+        <div className="mb-8">
+          <AgentSetupGenerator />
+        </div>
 
         <h2 id="available-tools" className="text-2xl font-semibold mt-8 mb-4">Available Tools</h2>
 

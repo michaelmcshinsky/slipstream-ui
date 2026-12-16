@@ -514,7 +514,7 @@ Votre agent interroge les mêmes manifestes via MCP, lit le schéma des props et
         blocks: [
           {
             type: 'p',
-            text: 'La mesure d’audience est **désactivée par défaut**. Si vous choisissez « Tout accepter », nous chargeons Google Analytics 4 (identifiant `G-QDQXNJV9MD`). Il dépose des cookies `_ga` first-party et enregistre les pages vues, la page de provenance et des informations grossières sur l’appareil et le navigateur. GA4 ne journalise ni ne stocke les adresses IP, et nous désactivons Google Signals et les signaux de personnalisation publicitaire afin que la propriété ne produise que des rapports agrégés. Google traite ces données pour nous en tant que sous-traitant et peut les stocker hors de votre pays.',
+            text: 'La mesure d’audience est **désactivée par défaut**. Si vous choisissez « Tout accepter », nous chargeons Google Analytics 4 (identifiant `G-QDQXNJV9MD`) et le beacon Cloudflare Web Analytics sans cookies (données agrégées Core Web Vitals et performances). GA4 dépose des cookies `_ga` first-party et enregistre les pages vues, la page de provenance et des informations grossières sur l’appareil et le navigateur. GA4 ne journalise ni ne stocke les adresses IP, et nous désactivons Google Signals et les signaux de personnalisation publicitaire afin que la propriété ne produise que des rapports agrégés. Google et Cloudflare traitent ces données pour nous en tant que sous-traitants et peuvent les stocker hors de votre pays.',
           },
           {
             type: 'p',
@@ -536,11 +536,11 @@ Votre agent interroge les mêmes manifestes via MCP, lit le schéma des props et
         blocks: [
           {
             type: 'p',
-            text: 'Hormis le tag Google Analytics décrit ci-dessus, qui ne se charge qu’après acceptation de la mesure d’audience, le site n’effectue aucune requête tierce en votre nom. Les liens vers GitHub et npm (le bouton « Étoile sur GitHub », les noms de paquets, les liens du dépôt) sont des hyperliens ordinaires : ils ouvrent ces sites dans un nouvel onglet, et ces services reçoivent votre adresse IP et votre user agent selon leurs propres politiques, comme tout site que vous visitez.',
+            text: 'Hormis le tag Google Analytics et le beacon Cloudflare Web Analytics décrits ci-dessus, qui ne se chargent qu’après acceptation de la mesure d’audience, le site n’effectue aucune requête tierce en votre nom. Les liens vers GitHub et npm (le bouton « Étoile sur GitHub », les noms de paquets, les liens du dépôt) sont des hyperliens ordinaires : ils ouvrent ces sites dans un nouvel onglet, et ces services reçoivent votre adresse IP et votre user agent selon leurs propres politiques, comme tout site que vous visitez.',
           },
           {
             type: 'p',
-            text: 'Sous-traitants et finalité : notre hébergeur (journaux de requêtes) et Google (mesure d’audience, uniquement avec consentement). GitHub et npm ne sont pas des sous-traitants : ils ne voient votre visite que si vous choisissez de suivre un lien vers eux.',
+            text: 'Sous-traitants et finalité : notre hébergeur (journaux de requêtes), Cloudflare (hébergement/CDN et Web Analytics sans cookies, mesure d’audience uniquement avec consentement) et Google (mesure d’audience, uniquement avec consentement). GitHub et npm ne sont pas des sous-traitants : ils ne voient votre visite que si vous choisissez de suivre un lien vers eux.',
           },
         ],
       },

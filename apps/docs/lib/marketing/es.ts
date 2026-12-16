@@ -491,7 +491,7 @@ Tu agente consulta los mismos manifiestos por MCP, lee el esquema de props y los
         blocks: [
           {
             type: 'p',
-            text: 'La analítica está **desactivada por defecto**. Si eliges «Aceptar todo», cargamos Google Analytics 4 (ID de medición `G-QDQXNJV9MD`). Establece cookies propias `_ga` y registra visitas de página, la página de referencia e información aproximada de dispositivo y navegador. GA4 no registra ni almacena direcciones IP, y desactivamos Google Signals y las señales de personalización publicitaria para que la propiedad solo genere informes agregados. Google trata estos datos por nuestra cuenta como encargado y puede almacenarlos fuera de tu país.',
+            text: 'La analítica está **desactivada por defecto**. Si eliges «Aceptar todo», cargamos Google Analytics 4 (ID de medición `G-QDQXNJV9MD`) y el beacon sin cookies de Cloudflare Web Analytics (datos agregados de Core Web Vitals y rendimiento). GA4 establece cookies propias `_ga` y registra visitas de página, la página de referencia e información aproximada de dispositivo y navegador. GA4 no registra ni almacena direcciones IP, y desactivamos Google Signals y las señales de personalización publicitaria para que la propiedad solo genere informes agregados. Google y Cloudflare tratan estos datos por nuestra cuenta como encargados y pueden almacenarlos fuera de tu país.',
           },
           {
             type: 'p',
@@ -513,7 +513,7 @@ Tu agente consulta los mismos manifiestos por MCP, lee el esquema de props y los
         blocks: [
           {
             type: 'p',
-            text: 'Además de la etiqueta de Google Analytics descrita arriba, que solo se carga cuando aceptas la analítica, el sitio no realiza solicitudes a terceros en tu nombre. Los enlaces a GitHub y npm (el botón "Dar estrella en GitHub", los nombres de paquete y los enlaces al repositorio) son hipervínculos normales: abren esos sitios en una pestaña nueva, y esos servicios reciben tu dirección IP y agente de usuario según sus propias políticas de privacidad, como cualquier sitio web que visitas.',
+            text: 'Además de la etiqueta de Google Analytics y el beacon de Cloudflare Web Analytics descritos arriba, que solo se cargan cuando aceptas la analítica, el sitio no realiza solicitudes a terceros en tu nombre. Los enlaces a GitHub y npm (el botón "Dar estrella en GitHub", los nombres de paquete y los enlaces al repositorio) son hipervínculos normales: abren esos sitios en una pestaña nueva, y esos servicios reciben tu dirección IP y agente de usuario según sus propias políticas de privacidad, como cualquier sitio web que visitas. Encargados: nuestro proveedor de alojamiento (registros de solicitudes), Cloudflare (alojamiento/CDN y Web Analytics sin cookies, analítica solo con consentimiento) y Google (analítica, solo con consentimiento).',
           },
         ],
       },
