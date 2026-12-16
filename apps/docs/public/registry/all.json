@@ -4,9 +4,9 @@
   "manifestVersion": 1,
   "version": "0.21.2",
   "releaseDate": "2026-12-15",
-  "count": 152,
+  "count": 153,
   "counts": {
-    "core": 135,
+    "core": 136,
     "ai": 17
   },
   "install": "npx shadcn@latest add https://slipstreamui.com/registry/<id>.json",
@@ -129,6 +129,15 @@
       "description": "A user profile image component with fallback support and accessible image loading",
       "docs": "https://slipstreamui.com/docs/components/avatar",
       "registry": "/registry/avatar.json"
+    },
+    {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "description": "An overlapping avatar row that collapses the overflow into a counted +N bubble.",
+      "docs": "https://slipstreamui.com/docs/components/avatar-group",
+      "registry": "/registry/avatar-group.json"
     },
     {
       "id": "badge",

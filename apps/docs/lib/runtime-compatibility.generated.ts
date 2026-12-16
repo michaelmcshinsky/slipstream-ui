@@ -273,6 +273,15 @@ export const RUNTIME_COMPATIBILITY: RuntimeCompatibility[] = [
     "noJsFallback": "static"
   },
   {
+    "id": "avatar-group",
+    "name": "AvatarGroup",
+    "package": "@slipstream-ui/core",
+    "sourceDir": "avatar-group",
+    "rscSafe": true,
+    "clientOnly": false,
+    "noJsFallback": "static"
+  },
+  {
     "id": "badge",
     "name": "Badge",
     "package": "@slipstream-ui/core",
@@ -1382,10 +1391,10 @@ export const RUNTIME_COMPATIBILITY: RuntimeCompatibility[] = [
 ];
 
 export const RUNTIME_COMPATIBILITY_COUNTS = {
-  "total": 152,
-  "rscSafe": 78,
+  "total": 153,
+  "rscSafe": 79,
   "clientOnly": 74,
-  "static": 78,
+  "static": 79,
   "partial": 44,
   "requiresJs": 30
 } as const;

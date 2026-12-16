@@ -27,6 +27,7 @@ const ROUTES = [
   '/docs/ai-manifests',
   '/docs/components/button',
   '/docs/components/conversation',
+  '/docs/components/avatar-group',
   '/docs/components/hero',
   '/docs/components/stepper',
   '/docs/components/range-slider',
