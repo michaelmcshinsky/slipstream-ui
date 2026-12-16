@@ -148,16 +148,16 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
               <p className="mb-4 text-sm text-muted-foreground">
                 {group.items.length} component{group.items.length === 1 ? '' : 's'}
               </p>
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {group.items.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block rounded-lg border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm"
+                    className="block min-w-0 rounded-lg border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h3 className="font-semibold">{item.label}</h3>
-                      <span className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+                      <h3 className="min-w-0 break-words font-semibold">{item.label}</h3>
+                      <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                         {packageLabel(item.package) && (
                           <span className="rounded border border-primary/30 bg-primary/5 px-2 py-0.5 text-[11px] font-medium text-primary">
                             {packageLabel(item.package)}
@@ -182,7 +182,9 @@ export function ComponentCatalog({ groups, total }: { groups: CatalogGroup[]; to
                         )}
                       </span>
                     </div>
-                    {item.description && <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>}
+                    {item.description && (
+                      <p className="mt-1 break-words text-sm text-muted-foreground">{item.description}</p>
+                    )}
                   </Link>
                 ))}
               </div>
