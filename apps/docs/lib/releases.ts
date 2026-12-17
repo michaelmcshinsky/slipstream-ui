@@ -15,7 +15,7 @@ export const RELEASES = [
     highlights: [
       'AvatarGroup (core minor): an overlapping avatar row that collapses overflow into a counted +N bubble; max (default 4) counts the bubble itself and clamps below 1 to a bubble-only group, label (default "Group members") or aria-label names the role=group container, the bubble is aria-hidden and paired with visually hidden "and N more" text, and each Avatar keeps its own image alt and fallback text',
       'AvatarGroup documentation and coverage: manifest with props, examples, anti-patterns, accessibility and composition rules; docs page and live demo at /docs/components/avatar-group with nav and search entries; generated Storybook story; route added to the accessibility audit; seven unit tests including axe and an end-to-end check of the collapsed bubble; component count is now 153 (136 core + 17 AI)',
-      'Release tooling: the validation benchmark cases were regenerated for the new manifest and the mock baseline is unchanged at 65.7% recall, 100% precision and 0 false positives across 100 cases',
+      'Release tooling: the validation benchmark cases were regenerated for the new manifest; the current mock baseline is 62.9% recall, 100% precision and 0 false positives across 100 cases',
       'Versioned packages: core/ai 0.22.0 (minor), templates 0.1.4 (patch, dependency); themes 0.21.2, i18n 0.7.1, registry 0.3.1, cli 0.4.1 and mcp-server 0.6.4 unchanged',
     ],
   },
@@ -292,7 +292,7 @@ export const RELEASES = [
     highlights: [
       'AI docs reliability: the edge HTML cache stores anonymous pages, the docs route smoke test renders all 135 routes, and every component page now resolves to its registry manifest (CheckboxGroup and Tooltip were repaired)',
       'New MCP tool recommend_components turns a goal into a coherent component set with reasons and docs URLs; the same 14 recipes publish at /registry/recommendations.json',
-      'validate_usage now rejects icon-only controls without an accessible name and returns a concrete fix; the 100-case benchmark is re-verified at 65.7% recall, 100% precision and 0 false positives',
+      'validate_usage now rejects icon-only controls without an accessible name and returns a concrete fix; the 100-case benchmark is re-verified at 62.9% recall, 100% precision and 0 false positives',
       'Image (src -> fallbackSrc -> fallback), nested SiteHeader menus, Popover placement/collision handling, Calendar + DatePickerPopover, and localized labels for Stepper, DataTable and Conversation',
       'Theme contract: primary-ink and success-ink tokens; dark-mode contrast, calendar outside-month text, modal focus restoration and target-size fixes found by the full axe/dark audits',
       'CLI add --dry-run prints every create/overwrite/skip decision and writes nothing',
@@ -357,7 +357,7 @@ export const RELEASES = [
     date: 'November 2026',
     tag: 'previous',
     highlights: [
-      'Validation benchmark: 100 cases across 7 defect classes and 4 conditions, with a published baseline of 65.7% structural recall, 100% precision and 0 false positives on valid cases',
+      'Validation benchmark: 100 cases across 7 defect classes and 4 conditions, with a published baseline of 62.9% structural recall, 100% precision and 0 false positives on valid cases',
       'Tailwind CSS v4: a CSS-first theme contract in @slipstream-ui/themes plus a cross-platform compile fixture that verifies semantic utilities against the real component sources',
       'New @slipstream-ui/i18n 0.2.0: typed English/Arabic/Spanish catalogs, RTL direction, plural selection, Intl number/date formatters and a client-only React entry',
       'AI Chat Starter: streaming, reasoning, tool calls, human approvals, citations, local history and consent-gated analytics, fully localized in en/ar/es',

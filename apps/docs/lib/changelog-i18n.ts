@@ -20,7 +20,7 @@ const en: ChangelogUi = {
   installHeading: 'Install',
   date05: 'November 2026',
   release05: [
-    'Validation benchmark: 100 cases across 7 defect classes and 4 conditions, with a published baseline of 65.7% structural recall, 100% precision and 0 false positives on valid cases',
+    'Validation benchmark: 100 cases across 7 defect classes and 4 conditions, with a published baseline of 62.9% structural recall, 100% precision and 0 false positives on valid cases',
     'Tailwind CSS v4: a CSS-first theme contract in @slipstream-ui/themes plus a cross-platform compile fixture that verifies semantic utilities against the real component sources',
     'New @slipstream-ui/i18n 0.3.0: typed English/Arabic/Spanish/Korean/Japanese/Russian/Chinese catalogs, RTL direction, plural selection, Intl number/date formatters and a client-only React entry',
     'AI Chat Starter: streaming, reasoning, tool calls, human approvals, citations, local history and consent-gated analytics, fully localized in seven languages',
@@ -44,7 +44,7 @@ export const CHANGELOG_UI: Partial<Record<Locale, ChangelogUi>> = {
     installHeading: 'التثبيت',
     date05: 'نوفمبر 2026',
     release05: [
-      'مقياس التحقق: 100 حالة عبر 7 فئات أخطاء و4 شروط، مع خط أساس منشور بدقة استدعاء هيكلية 65.7% ودقة 100% و0 إيجابيات كاذبة في الحالات الصحيحة',
+      'مقياس التحقق: 100 حالة عبر 7 فئات أخطاء و4 شروط، مع خط أساس منشور بدقة استدعاء هيكلية 62.9% ودقة 100% و0 إيجابيات كاذبة في الحالات الصحيحة',
       'Tailwind CSS v4: عقد سمة CSS-first في @slipstream-ui/themes مع أداة تحقق متعددة المنصات تتحقق من الأدوات الدلالية مقابل مصادر المكوّنات الفعلية',
       'حزمة @slipstream-ui/i18n 0.3.0 الجديدة: قوائم إنجليزية/عربية/إسبانية/كورية/يابانية/روسية/صينية، اتجاه RTL، صيغ الجمع، منسّقات Intl للأرقام والتواريخ، ونقطة دخول React للعميل فقط',
       'AI Chat Starter: بث، استدلال، استدعاءات أدوات، موافقات بشرية، اقتباسات، سجل محلي وتحليلات بموافقة، مترجم بالكامل إلى سبع لغات',
@@ -86,7 +86,7 @@ export const CHANGELOG_UI: Partial<Record<Locale, ChangelogUi>> = {
     installHeading: '설치',
     date05: '2026년 11월',
     release05: [
-      '검증 벤치마크: 7개 결함 클래스와 4개 조건에 걸친 100개 사례, 구조적 재현율 65.7%, 정밀도 100%, 유효 사례 오탐 0의 공개 기준선',
+      '검증 벤치마크: 7개 결함 클래스와 4개 조건에 걸친 100개 사례, 구조적 재현율 62.9%, 정밀도 100%, 유효 사례 오탐 0의 공개 기준선',
       'Tailwind CSS v4: @slipstream-ui/themes의 CSS 우선 테마 계약과 실제 컴포넌트 소스에 대해 의미 유틸리티를 검증하는 크로스 플랫폼 컴파일 픽스처',
       '새 @slipstream-ui/i18n 0.3.0: 영어/아랍어/스페인어/한국어/일본어/러시아어/중국어 타입 카탈로그, RTL 방향, 복수형, Intl 숫자/날짜 포맷터, 클라이언트 전용 React 진입점',
       'AI Chat Starter: 스트리밍, 추론, 도구 호출, 인간 승인, 인용, 로컬 기록, 동의 기반 분석을 7개 언어로 완전히 현지화',
@@ -107,7 +107,7 @@ export const CHANGELOG_UI: Partial<Record<Locale, ChangelogUi>> = {
     installHeading: 'インストール',
     date05: '2026年11月',
     release05: [
-      '検証ベンチマーク: 7つの欠陥クラスと4つの条件にわたる100ケース。構造的再現率65.7%、適合率100%、有効ケースの誤検出0という公開ベースライン',
+      '検証ベンチマーク: 7つの欠陥クラスと4つの条件にわたる100ケース。構造的再現率62.9%、適合率100%、有効ケースの誤検出0という公開ベースライン',
       'Tailwind CSS v4: @slipstream-ui/themes のCSSファーストテーマ契約と、実際のコンポーネントソースに対してセマンティックユーティリティを検証するクロスプラットフォームコンパイルフィクスチャ',
       '新しい @slipstream-ui/i18n 0.3.0: 英語/アラビア語/スペイン語/韓国語/日本語/ロシア語/中国語の型付きカタログ、RTL、複数形、Intl数値/日付フォーマッター、クライアント専用Reactエントリー',
       'AI Chat Starter: ストリーミング、推論、ツール呼び出し、人間の承認、引用、ローカル履歴、同意ベースの分析を7言語に完全ローカライズ',
@@ -149,7 +149,7 @@ export const CHANGELOG_UI: Partial<Record<Locale, ChangelogUi>> = {
     installHeading: '安装',
     date05: '2026年11月',
     release05: [
-      '验证基准：覆盖 7 类缺陷和 4 种条件的 100 个用例，公布基线为结构召回率 65.7%、精确率 100%、有效用例 0 误报',
+      '验证基准：覆盖 7 类缺陷和 4 种条件的 100 个用例，公布基线为结构召回率 62.9%、精确率 100%、有效用例 0 误报',
       'Tailwind CSS v4：@slipstream-ui/themes 中的 CSS-first 主题契约，以及针对真实组件源码验证语义工具类的跨平台编译夹具',
       '全新 @slipstream-ui/i18n 0.3.0：英/阿/西/韩/日/俄/中类型化词典、RTL 方向、复数、Intl 数字/日期格式化器以及仅客户端 React 入口',
       'AI Chat Starter：流式传输、推理、工具调用、人工审批、引用、本地历史和同意式分析，已完整本地化为 7 种语言',

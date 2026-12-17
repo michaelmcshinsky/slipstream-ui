@@ -63,10 +63,10 @@ Compact size for dense interfaces
 
 ### Icon button
 
-Square button for icon-only actions
+Square button for icon-only actions; always give it an aria-label
 
 ```tsx
-<Button size="icon"><Icon /></Button>
+<Button size="icon" aria-label="Add item"><Icon /></Button>
 ```
 
 ### As link

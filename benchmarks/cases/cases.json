@@ -76,8 +76,8 @@
       "id": "valid-attachment",
       "componentId": "attachment",
       "prompt": "Create a correct Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachment=\"example\" attachments={[]} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment attachment=\"example\" />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -376,8 +376,8 @@
       "id": "unknown-prop-attachment",
       "componentId": "attachment",
       "prompt": "Create a Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachment=\"example\" attachments={[]}  hallucinatedProp=\"true\" />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment attachment=\"example\"  hallucinatedProp=\"true\" />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -446,8 +446,8 @@
       "id": "missing-required-attachment",
       "componentId": "attachment",
       "prompt": "Create a Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachments={[]} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "missing-required",
       "expectedIssue": "Missing required prop attachment."
@@ -797,7 +797,7 @@
       "componentId": "attachment",
       "prompt": "Build a file attachment chip.",
       "candidateCode": "<Attachment attachment={{ id: \"1\", name: \"\", status: \"done\" }} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Attachment has no file name and no remove label."
@@ -997,7 +997,7 @@
       "componentId": "attachment",
       "prompt": "Build an uploading attachment.",
       "candidateCode": "<Attachment attachment={{ id: \"1\", name: \"\", status: \"uploading\" }} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "streaming-state",
       "expectedIssue": "Uploading attachment has no file name."

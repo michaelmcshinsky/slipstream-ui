@@ -35,7 +35,7 @@ the validator**, not model quality. A live model run is a separate experiment.
 
 | Metric | Value |
 |---|---|
-| Recall before repair | **65.7%** |
+| Recall before repair | **62.9%** |
 | Precision | **100%** |
 | False-positive rate | **0%** |
 | Repair success on detected defects | **100%** |
@@ -48,9 +48,9 @@ Coverage by class:
 | Invalid enum | **100%** |
 | Missing required prop | **100%** |
 | Missing component root | **100%** |
-| Accessibility | **40%** |
+| Accessibility | **30%** |
 | Unsupported state | **10%** |
-| Streaming state | **10%** |
+| Streaming state | **0%** |
 
 ## What this means
 
@@ -70,7 +70,7 @@ the structural contract. “Zero hallucinations” is not.
 ## Why publish the misses?
 
 Because the misses are the roadmap. A benchmark that only reports the 100% rows
-is marketing. The 40% and 10% rows tell us what to build next:
+is marketing. The low-recall rows tell us what to build next:
 
 1. Accessible-name checks derived from the manifest’s accessibility section.
 2. Prop-combination rules for state machines (`isStreaming` + `error`,

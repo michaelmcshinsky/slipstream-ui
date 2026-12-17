@@ -105,6 +105,6 @@ export const HOME_EXTRAS: HomeExtras = {
     ],
   },
   benchmarkNote:
-    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 65.7% structural recall, 100% precision, 0 false positives on valid usage. Structural checks miss accessible-name and contradictory-state defects.',
+    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 62.9% structural recall, 100% precision, 0 false positives on valid usage. Structural checks miss accessible-name and contradictory-state defects.',
   benchmarkHref: `${REPO}/blob/main/docs/benchmarks.md`,
 };
