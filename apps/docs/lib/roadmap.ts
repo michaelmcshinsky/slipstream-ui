@@ -123,6 +123,18 @@ export const ROADMAP: RoadmapEntry[] = [
     ],
   },
   {
+    version: '0.22',
+    window: 'Shipped — December 2026',
+    state: 'shipped',
+    focus: 'Compact people lists and release hygiene',
+    items: [
+      'AvatarGroup: overlapping avatars with a counted +N bubble, named role=group with label/aria-label, visually hidden "and N more" count and per-avatar names preserved',
+      'AvatarGroup manifest, docs page and demo, nav and search entries, generated Storybook story and a11y audit route; seven unit tests including axe and an e2e check of the collapsed bubble',
+      'Component count is now 153 (136 core + 17 AI); registry, graph, LLM docs and compatibility artifacts regenerated',
+      'Benchmark ground truth regenerated for the new manifest; mock baseline unchanged at 65.7% recall, 100% precision and 0 false positives',
+    ],
+  },
+  {
     version: 'Next',
     window: 'In progress',
     state: 'next',
