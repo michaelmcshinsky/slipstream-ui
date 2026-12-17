@@ -37,3 +37,9 @@ Attribute individual claims inside a response to their source without leaving th
 - **Keyboard access**: Trigger is a focusable button; card opens on focus-within.
 - **Tooltip semantics**: Card has role=tooltip linked via aria-describedby.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: InlineCitation source is missing an id or title — Provide a source with non-empty id and title.
+

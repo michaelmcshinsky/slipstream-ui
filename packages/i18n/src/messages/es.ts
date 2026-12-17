@@ -207,6 +207,9 @@ export const es = {
       markdownTitle: "Referencia markdown canónica en {href}",
       antiPatterns: "Antipatrones",
       antiPatternsDescription: "es la herramienta MCP que rechaza estos errores: la misma lista que ven los agentes por MCP y en el markdown canónico.",
+      validationRules: 'Reglas de validación',
+      validationRulesDescription:
+        'validate_usage aplica estas reglas del manifiesto a los literales JSX estáticos; las expresiones dinámicas se omiten.',
       accessibility: "Accesibilidad",
       composition: "Composición",
       composeWith: "Combina con {component}",

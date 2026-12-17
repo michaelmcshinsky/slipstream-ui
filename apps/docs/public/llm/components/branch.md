@@ -40,3 +40,9 @@ Let users compare alternative AI responses without leaving the transcript flow.
 - **Boundary disabling**: Arrows disable at ends instead of wrapping silently.
 - **Position announcement**: N/M indicator uses aria-live=polite.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: Branch renders nothing when count is below 2 — Render Branch only when there are at least two variants.
+

@@ -52,6 +52,12 @@ Progress through a finite set of steps
 - **Progressbar semantics**: role="progressbar" with aria-valuenow/min/max
 - **Exact values**: aria-valuenow reflects the clamped value
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Progress has no accessible label — Add label="Task name" so screen readers announce what is progressing.
+
 ## Composition
 
 - Compose with **Skeleton** — Use Skeleton for unknown-length content, Progress for known-length tasks

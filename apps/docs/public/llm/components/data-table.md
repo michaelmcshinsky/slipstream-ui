@@ -112,6 +112,12 @@ Below md (or the breakpoint you pass) each row becomes a card listing every colu
 - **Card layout**: Each row renders as a list item containing a definition list (dt labels from column headers, dd values); the table is display:none below the breakpoint so assistive tech sees only one layout at a time
 - **Pagination feedback**: The result count line is aria-live=polite and pagination reuses the Pagination nav (aria-current=page)
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: DataTable pageSize must be at least 1 — Use a positive pageSize (the default is 10).
+
 ## Composition
 
 - Compose with **Pagination** — Used internally when pageSize is set — you never need to wire it yourself

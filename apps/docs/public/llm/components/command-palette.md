@@ -68,6 +68,12 @@ useEffect(() => {
 - **Keyboard navigation**: Arrow keys cycle options, Enter selects, Escape closes; focus never leaves the input.
 - **Option semantics**: Each result is role=option with aria-selected marking the active item.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Command palette has an empty accessible label — Pass non-empty dialogLabel and listLabel values, or omit them to use the defaults.
+
 ## Composition
 
 - Compose with **PromptInput** — CommandPalette switches modes/actions; PromptInput captures free-form chat text.

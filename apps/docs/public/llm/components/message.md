@@ -107,6 +107,13 @@ Message with avatar hidden for more compact display
 - **Color contrast**: User and assistant messages have distinct background colors with proper contrast
 - **Semantic structure**: Message is rendered as a div with proper ARIA attributes for role identification
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Message cannot be streaming and show an error at the same time — Clear isStreaming when error is set, or clear error while streaming.
+- **requiresWhen**: Streaming message has no content — Provide the partial content in message.content while streaming, or omit isStreaming until content is available.
+
 ## Composition
 
 - Compose with **Conversation** — Messages are typically rendered within a Conversation component that manages the message list

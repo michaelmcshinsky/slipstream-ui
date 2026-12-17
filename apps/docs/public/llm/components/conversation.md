@@ -108,6 +108,12 @@ More compact conversation without avatars
 - **Keyboard navigation**: Container is scrollable with keyboard. Focus management depends on parent component
 - **Loading announcement**: Loading state is visually indicated but not announced to screen readers by default
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Conversation streams a message id while messages is empty — Pass the messages that include streamingMessageId, or omit streamingMessageId.
+
 ## Composition
 
 - Compose with **Message** — Conversation renders multiple Message components internally

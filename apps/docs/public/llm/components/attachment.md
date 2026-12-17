@@ -45,3 +45,9 @@ Show what files are part of a conversation turn (name, size, type, thumbnail, up
 - **Upload status**: Uploading state is announced via role=status.
 - **Decorative thumbnails**: Preview images are aria-hidden; the file name carries the meaning.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Attachment has no file name — Give the attachment a non-empty name, even while uploading.
+

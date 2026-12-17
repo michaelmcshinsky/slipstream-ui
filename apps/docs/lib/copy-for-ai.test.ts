@@ -20,6 +20,13 @@ const manifest = {
   antiPatterns: [{ title: 'Nested buttons', explanation: 'Do not nest interactive controls', example: '<Button><Button /></Button>' }],
   accessibility: [{ feature: 'Keyboard', implementation: 'Enter and Space activate the button' }],
   compositionRules: [{ component: 'ButtonGroup', relationship: 'Groups related actions' }],
+  validationRules: [
+    {
+      kind: 'accessibleName',
+      message: 'Button icon-only usage has no accessible name',
+      fix: 'Add aria-label or visible text.',
+    },
+  ],
   relatedComponents: ['ButtonGroup'],
 };
 
@@ -52,6 +59,13 @@ describe('buildAiInstruction', () => {
     expect(text).toContain('Enter and Space activate the button');
     expect(text).toContain('## Composition');
     expect(text).toContain('ButtonGroup');
+  });
+
+  it('lists manifest validation rules with fixes and the static-literal scope', () => {
+    expect(text).toContain('## Validation rules');
+    expect(text).toContain('[accessibleName] Button icon-only usage has no accessible name');
+    expect(text).toContain('Fix: Add aria-label or visible text.');
+    expect(text).toContain('dynamic expressions are skipped');
   });
 
   it('states the limits of static validation', () => {

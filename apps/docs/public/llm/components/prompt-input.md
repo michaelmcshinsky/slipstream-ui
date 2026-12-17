@@ -129,6 +129,12 @@ Shows loading state and disables while AI is responding
 - **Form validation**: Button is disabled when input is empty, preventing invalid submissions
 - **Auto-resize**: Textarea automatically grows with content up to max-height
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: PromptInput cannot be loading and in an error state at the same time — Clear hasError when isLoading is set, or clear isLoading before showing an error.
+
 ## Composition
 
 - Compose with **Conversation** — PromptInput is typically used below a Conversation component to add new messages

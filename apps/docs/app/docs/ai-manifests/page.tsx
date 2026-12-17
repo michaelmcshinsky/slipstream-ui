@@ -144,7 +144,7 @@ export default function AIManifestsPage() {
           find the TypeScript declaration that this manifest must match.
         </p>
 
-        <h3 id="required-sections" className="text-xl font-semibold mt-6 mb-3">Required sections</h3>
+        <h3 id="required-sections" className="text-xl font-semibold mt-6 mb-3">Manifest sections</h3>
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">
             <thead className="bg-muted">
@@ -164,6 +164,7 @@ export default function AIManifestsPage() {
                 ['accessibility', 'Feature, implementation, user requirements', 'Keep generated UI accessible.'],
                 ['contentGuidelines', 'Tone, length, good/bad examples', 'Generate appropriate copy, not lorem ipsum.'],
                 ['compositionRules', 'Related components and example wiring', 'Compose instead of duplicating.'],
+                ['validationRules', 'Accessible names, non-empty labels, conflicting state, conditional payloads, minimum counts', 'Avoid contract violations `validate_usage` rejects for static JSX literals.'],
                 ['relatedComponents', 'Adjacent component ids', 'Walk to the next component in the flow.'],
               ].map(([section, carries, why]) => (
                 <tr key={section} className="border-t border-border">
@@ -235,6 +236,47 @@ export default function AIManifestsPage() {
           <li>Example compositions</li>
           <li>Patterns to follow</li>
         </ul>
+
+        <h3 id="validation-rules" className="text-xl font-semibold mt-6 mb-3">Validation rules</h3>
+        <p className="text-muted-foreground mb-4">
+          Manifests can declare an optional <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">validationRules</code> array
+          that <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">validate_usage</code> evaluates generically. The rule kinds
+          are <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">accessibleName</code>,{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">nonEmpty</code>,{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">conflict</code>,{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">requiresWhen</code>,{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">minimum</code> and{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">nonEmptyChildren</code>. They evaluate static JSX literal
+          values; dynamic expressions are skipped conservatively.
+        </p>
+        <CodeBlock code={`"validationRules": [
+  {
+    "kind": "accessibleName",
+    "allowId": true,
+    "message": "Input has no accessible name; placeholder text is not a label",
+    "fix": "Pair with <Label htmlFor=\\"id\\"> and an id, or add aria-label/aria-labelledby."
+  },
+  {
+    "kind": "requiresWhen",
+    "when": { "prop": "isStreaming", "truthy": true },
+    "require": { "prop": "message.content", "nonEmpty": true },
+    "message": "Streaming message has no content",
+    "fix": "Provide the partial content in message.content while streaming, or omit isStreaming."
+  }
+]`} language="json" />
+        <p className="mt-3 text-sm text-muted-foreground">
+          Machine-readable schema for both source manifests and registry payloads:{' '}
+          <a
+            href="/schemas/manifest-v1.json"
+            className="text-primary underline underline-offset-2"
+          >
+            https://slipstreamui.com/schemas/manifest-v1.json
+          </a>
+          . Every <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">/registry/&lt;id&gt;.json</code> payload references it via{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">$schema</code>, and{' '}
+          <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">pnpm check:schema</code> validates every manifest and payload
+          against it in CI.
+        </p>
 
         <h2 id="for-ai-agents" className="text-2xl font-semibold mt-8 mb-4">For AI Agents</h2>
         <p className="text-muted-foreground mb-4">
@@ -338,7 +380,8 @@ packages/ai/src/manifests/conversation.manifest.json`} language="text" />
             </thead>
             <tbody>
               {[
-                ['pnpm validate:manifests', 'Schema errors, TypeScript ↔ manifest prop drift, version and component-count mismatches.'],
+                ['pnpm validate:manifests', 'Schema errors, TypeScript ↔ manifest prop drift, JSON Schema conformance, version and component-count mismatches.'],
+                ['pnpm check:schema', 'Validates every manifest and registry payload against /schemas/manifest-v1.json, including validationRules.'],
                 ['pnpm generate:registry', 'Regenerates /registry; a diff means the published contract is stale.'],
                 ['pnpm generate:llm-docs', 'Regenerates /llm, llms.txt, llms-full.txt, and README stats from manifests.'],
                 ['pnpm check:llm', 'Fails when generated markdown no longer matches the manifests.'],
@@ -353,7 +396,8 @@ packages/ai/src/manifests/conversation.manifest.json`} language="text" />
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           The validator is a contract check, not a compiler. It reports unknown props, invalid enum
-          values, and missing required props. Pair it with <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">tsc</code>{' '}
+          values, missing required props and the accessibility or state rules each manifest declares, for
+          static JSX literals. Pair it with <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">tsc</code>{' '}
           and your test suite for everything else.
         </p>
 
