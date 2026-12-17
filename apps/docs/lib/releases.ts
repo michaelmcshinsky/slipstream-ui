@@ -9,9 +9,20 @@ export type Release = {
 
 export const RELEASES = [
   {
+    version: '0.22.1',
+    date: 'December 17, 2026',
+    tag: 'current',
+    highlights: [
+      'Manifest example validity: every root-rendering manifest example now passes validate_usage against its own spec. Button\'s icon-only example carries the aria-label its accessibility guidance requires, and AttachmentList\'s props are declared as a secondary export so <Attachment attachment={...} /> no longer reports a false missing required attachments prop',
+      'Regression coverage: a new MCP server test validates every manifest example that renders its manifest root, skipping hook-only, secondary-export and placeholder samples by design; registry payloads and LLM docs were regenerated for Button and Attachment',
+      'Benchmark rebaseline: regenerating benchmark ground truth for the corrected manifest removed two false missing-required detections, so the mock baseline is 62.9% recall (44 of 70 defects), 100% precision and 0 false positives on valid cases; every public claim surface was updated',
+      'Versioned packages: core/ai 0.22.1 (patch), templates 0.1.5 (patch, dependency); themes 0.21.2, i18n 0.7.1, registry 0.3.1, cli 0.4.1 and mcp-server 0.6.4 unchanged',
+    ],
+  },
+  {
     version: '0.22.0',
     date: 'December 16, 2026',
-    tag: 'current',
+    tag: 'previous',
     highlights: [
       'AvatarGroup (core minor): an overlapping avatar row that collapses overflow into a counted +N bubble; max (default 4) counts the bubble itself and clamps below 1 to a bubble-only group, label (default "Group members") or aria-label names the role=group container, the bubble is aria-hidden and paired with visually hidden "and N more" text, and each Avatar keeps its own image alt and fallback text',
       'AvatarGroup documentation and coverage: manifest with props, examples, anti-patterns, accessibility and composition rules; docs page and live demo at /docs/components/avatar-group with nav and search entries; generated Storybook story; route added to the accessibility audit; seven unit tests including axe and an end-to-end check of the collapsed bubble; component count is now 153 (136 core + 17 AI)',
