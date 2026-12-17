@@ -141,5 +141,23 @@
   "exportName": "Confirmation",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.1"
+  "version": "0.22.1",
+  "validationRules": [
+    {
+      "kind": "conflict",
+      "when": {
+        "prop": "status",
+        "in": [
+          "approved",
+          "rejected"
+        ]
+      },
+      "other": {
+        "prop": "showActions",
+        "truthy": true
+      },
+      "message": "Confirmation shows pending actions after a decision",
+      "fix": "Remove showActions once status is approved or rejected; actions only render while pending."
+    }
+  ]
 }

@@ -13,4 +13,6 @@ export type {
   PageRecipe,
   PageSpec,
   PageValidation,
+  ValidationPredicate,
+  ValidationRule,
 } from '@slipstream-ui/registry';

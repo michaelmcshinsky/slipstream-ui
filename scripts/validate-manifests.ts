@@ -190,9 +190,142 @@ function checkCompositionRules(value: unknown, errors: ErrorList): void {
   });
 }
 
+const VALIDATION_RULE_KINDS = new Set([
+  'accessibleName',
+  'nonEmpty',
+  'conflict',
+  'requiresWhen',
+  'minimum',
+  'nonEmptyChildren',
+]);
+
+const VALIDATION_PREDICATE_KEYS = new Set([
+  'prop',
+  'equals',
+  'in',
+  'present',
+  'truthy',
+  'falsy',
+  'nonEmpty',
+  'empty',
+  'type',
+]);
+
+const VALIDATION_VALUE_TYPES = new Set(['string', 'number', 'boolean', 'array', 'object', 'null']);
+
+function isValidationLiteral(value: unknown): boolean {
+  return (
+    value === null ||
+    typeof value === 'string' ||
+    typeof value === 'number' ||
+    typeof value === 'boolean'
+  );
+}
+
+function checkValidationPredicate(
+  value: unknown,
+  field: string,
+  errors: ErrorList,
+): void {
+  if (!isRecord(value)) {
+    errors.push(`${field} must be an object`);
+    return;
+  }
+  for (const key of Object.keys(value)) {
+    if (!VALIDATION_PREDICATE_KEYS.has(key)) errors.push(`${field}.${key} is not a supported predicate operator`);
+  }
+  if (!isNonEmptyString(value.prop)) errors.push(`${field}.prop must be a non-empty string`);
+  let operators = 0;
+  if (value.equals !== undefined) {
+    operators += 1;
+    if (!isValidationLiteral(value.equals)) errors.push(`${field}.equals must be a string, number, boolean or null`);
+  }
+  if (value.in !== undefined) {
+    operators += 1;
+    if (!Array.isArray(value.in) || value.in.length === 0 || !value.in.every(isValidationLiteral)) {
+      errors.push(`${field}.in must be a non-empty array of literals`);
+    }
+  }
+  for (const key of ['present', 'truthy', 'falsy', 'nonEmpty', 'empty'] as const) {
+    if (value[key] !== undefined) {
+      operators += 1;
+      if (typeof value[key] !== 'boolean') errors.push(`${field}.${key} must be a boolean`);
+    }
+  }
+  if (value.type !== undefined) {
+    operators += 1;
+    if (typeof value.type !== 'string' || !VALIDATION_VALUE_TYPES.has(value.type)) {
+      errors.push(`${field}.type must be one of: ${[...VALIDATION_VALUE_TYPES].join(', ')}`);
+    }
+  }
+  if (operators === 0) errors.push(`${field} must define at least one predicate operator`);
+}
+
+function checkValidationRules(value: unknown, errors: ErrorList): void {
+  if (value === undefined) return;
+  if (!Array.isArray(value)) {
+    errors.push('validationRules must be an array');
+    return;
+  }
+  value.forEach((entry, index) => {
+    const field = `validationRules[${index}]`;
+    if (!isRecord(entry)) {
+      errors.push(`${field} must be an object`);
+      return;
+    }
+    if (!isNonEmptyString(entry.kind) || !VALIDATION_RULE_KINDS.has(entry.kind)) {
+      errors.push(`${field}.kind must be one of: ${[...VALIDATION_RULE_KINDS].join(', ')}`);
+      return;
+    }
+    if (!isNonEmptyString(entry.message)) errors.push(`${field}.message must be a non-empty string`);
+    if (!isNonEmptyString(entry.fix)) errors.push(`${field}.fix must be a non-empty string`);
+    switch (entry.kind) {
+      case 'accessibleName': {
+        if (entry.props !== undefined && !isStringArray(entry.props)) {
+          errors.push(`${field}.props must be an array of non-empty strings when present`);
+        }
+        if (entry.descendants !== undefined && !isStringArray(entry.descendants)) {
+          errors.push(`${field}.descendants must be an array of non-empty strings when present`);
+        }
+        for (const key of ['allowId', 'allowChildren'] as const) {
+          if (entry[key] !== undefined && typeof entry[key] !== 'boolean') {
+            errors.push(`${field}.${key} must be a boolean when present`);
+          }
+        }
+        break;
+      }
+      case 'nonEmpty': {
+        if (!isStringArray(entry.props) || entry.props.length === 0) {
+          errors.push(`${field}.props must be a non-empty array of prop paths`);
+        }
+        break;
+      }
+      case 'conflict': {
+        checkValidationPredicate(entry.when, `${field}.when`, errors);
+        checkValidationPredicate(entry.other, `${field}.other`, errors);
+        break;
+      }
+      case 'requiresWhen': {
+        checkValidationPredicate(entry.when, `${field}.when`, errors);
+        checkValidationPredicate(entry.require, `${field}.require`, errors);
+        break;
+      }
+      case 'minimum': {
+        if (!isNonEmptyString(entry.prop)) errors.push(`${field}.prop must be a non-empty string`);
+        if (typeof entry.min !== 'number' || !Number.isFinite(entry.min)) {
+          errors.push(`${field}.min must be a finite number`);
+        }
+        break;
+      }
+      default:
+        break;
+    }
+  });
+}
+
 /**
  * A component's source directory is installable when it exists under
- * src/components/ and ships at least one non-test TypeScript source file —
+ * src/components/ and ships at least one non-test TypeScript source file -
  * the same criterion the registry generator uses to emit registry payloads.
  */
 function checkSourceDirectory(
@@ -284,6 +417,7 @@ function validateManifest(manifest: unknown, filePath: string, packageDir: strin
   }
   checkContentGuidelines(manifest.contentGuidelines, errors);
   checkCompositionRules(manifest.compositionRules, errors);
+  checkValidationRules(manifest.validationRules, errors);
   if (manifest.relatedComponents !== undefined && !isStringArray(manifest.relatedComponents)) {
     errors.push('relatedComponents must be an array of non-empty strings');
   }

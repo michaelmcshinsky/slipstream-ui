@@ -111,5 +111,15 @@
   "importPath": "@slipstream-ui/core",
   "version": "0.22.1",
   "sourceDir": "progress",
-  "exportName": "Progress"
+  "exportName": "Progress",
+  "validationRules": [
+    {
+      "kind": "accessibleName",
+      "props": [
+        "label"
+      ],
+      "message": "Progress has no accessible label",
+      "fix": "Add label=\"Task name\" so screen readers announce what is progressing."
+    }
+  ]
 }

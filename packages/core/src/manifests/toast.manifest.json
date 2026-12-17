@@ -175,5 +175,15 @@
         "duration"
       ]
     }
+  ],
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "label"
+      ],
+      "message": "Toast live region label is empty",
+      "fix": "Pass a non-empty label such as \"Notifications\", or omit it for the default."
+    }
   ]
 }

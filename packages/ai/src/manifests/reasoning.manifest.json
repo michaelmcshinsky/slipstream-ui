@@ -191,5 +191,33 @@
   "importPath": "@slipstream-ui/ai",
   "version": "0.22.1",
   "sourceDir": "reasoning",
-  "exportName": "Reasoning"
+  "exportName": "Reasoning",
+  "validationRules": [
+    {
+      "kind": "conflict",
+      "when": {
+        "prop": "isStreaming",
+        "truthy": true
+      },
+      "other": {
+        "prop": "duration",
+        "present": true
+      },
+      "message": "Reasoning cannot report a duration while streaming",
+      "fix": "Clear duration until streaming completes."
+    },
+    {
+      "kind": "requiresWhen",
+      "when": {
+        "prop": "isStreaming",
+        "truthy": true
+      },
+      "require": {
+        "prop": "steps",
+        "nonEmpty": true
+      },
+      "message": "Streaming reasoning has no steps",
+      "fix": "Provide at least one reasoning step while streaming, or omit isStreaming."
+    }
+  ]
 }

@@ -88,6 +88,83 @@ export type CompositionRule = {
   example?: string;
 };
 
+/** Static literal a validation predicate can compare against. */
+export type ValidationLiteral = string | number | boolean | null;
+
+export type ValidationValueType = 'string' | 'number' | 'boolean' | 'array' | 'object' | 'null';
+
+/**
+ * A predicate over a component prop (dot paths read nested object literals,
+ * such as `toolCall.status`). Multiple operators on one predicate are ANDed.
+ * Dynamic expressions are unknown and never trigger a violation unless a rule
+ * explicitly requires presence.
+ */
+export type ValidationPredicate = {
+  prop: string;
+  equals?: ValidationLiteral;
+  in?: ValidationLiteral[];
+  present?: boolean;
+  truthy?: boolean;
+  falsy?: boolean;
+  nonEmpty?: boolean;
+  empty?: boolean;
+  type?: ValidationValueType;
+};
+
+/**
+ * Declarative static validation rules shipped in a manifest. They cover
+ * invariants the type system and prop schema cannot express: accessible names,
+ * empty text, contradictory state props and minimum counts. The validator
+ * evaluates only static JSX literals; dynamic expressions are skipped.
+ */
+export type ValidationRule =
+  | {
+      kind: 'accessibleName';
+      /** Props that supply an accessible name, e.g. title or label. */
+      props?: string[];
+      /** An id may reference a label rendered outside the snippet. */
+      allowId?: boolean;
+      /** Visible text, alt text or an expression child names the control. */
+      allowChildren?: boolean;
+      /** Descendant component tags that supply the name, e.g. DialogTitle. */
+      descendants?: string[];
+      message: string;
+      fix: string;
+    }
+  | {
+      kind: 'nonEmpty';
+      /** Root or nested prop paths that must not be empty/whitespace when present. */
+      props: string[];
+      message: string;
+      fix: string;
+    }
+  | {
+      kind: 'conflict';
+      when: ValidationPredicate;
+      other: ValidationPredicate;
+      message: string;
+      fix: string;
+    }
+  | {
+      kind: 'requiresWhen';
+      when: ValidationPredicate;
+      require: ValidationPredicate;
+      message: string;
+      fix: string;
+    }
+  | {
+      kind: 'minimum';
+      prop: string;
+      min: number;
+      message: string;
+      fix: string;
+    }
+  | {
+      kind: 'nonEmptyChildren';
+      message: string;
+      fix: string;
+    };
+
 export type ComponentManifest = {
   /** Unique component identifier (kebab-case) */
   id: string;
@@ -111,6 +188,8 @@ export type ComponentManifest = {
   contentGuidelines?: ContentGuideline[];
   /** Composition rules with other components */
   compositionRules?: CompositionRule[];
+  /** Static state and accessibility invariants evaluated by validate_usage */
+  validationRules?: ValidationRule[];
   /** Related components */
   relatedComponents?: string[];
   /** Package this component belongs to */

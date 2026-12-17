@@ -1,6 +1,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+export type ValidationLiteral = string | number | boolean | null;
+
+export type ValidationPredicate = {
+  prop: string;
+  equals?: ValidationLiteral;
+  in?: ValidationLiteral[];
+  present?: boolean;
+  truthy?: boolean;
+  falsy?: boolean;
+  nonEmpty?: boolean;
+  empty?: boolean;
+  type?: 'string' | 'number' | 'boolean' | 'array' | 'object' | 'null';
+};
+
+export type ValidationRule =
+  | {
+      kind: 'accessibleName';
+      props?: string[];
+      allowId?: boolean;
+      allowChildren?: boolean;
+      descendants?: string[];
+      message: string;
+      fix: string;
+    }
+  | { kind: 'nonEmpty'; props: string[]; message: string; fix: string }
+  | { kind: 'conflict'; when: ValidationPredicate; other: ValidationPredicate; message: string; fix: string }
+  | { kind: 'requiresWhen'; when: ValidationPredicate; require: ValidationPredicate; message: string; fix: string }
+  | { kind: 'minimum'; prop: string; min: number; message: string; fix: string }
+  | { kind: 'nonEmptyChildren'; message: string; fix: string };
+
 export type RegistryManifest = {
   id: string;
   name: string;
@@ -24,6 +54,8 @@ export type RegistryManifest = {
   }[];
   /** Anti-patterns read by validation and docs tools. */
   antiPatterns?: { title: string; explanation: string; example?: string }[];
+  /** Manifest-declared static state and accessibility invariants. */
+  validationRules?: ValidationRule[];
   /**
    * Extra components exported from the same directory. Their props are
    * documented in this manifest for drift checks, but required-prop checks

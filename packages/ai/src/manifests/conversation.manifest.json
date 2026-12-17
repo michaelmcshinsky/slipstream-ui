@@ -330,5 +330,20 @@
   "importPath": "@slipstream-ui/ai",
   "version": "0.22.1",
   "sourceDir": "conversation",
-  "exportName": "Conversation"
+  "exportName": "Conversation",
+  "validationRules": [
+    {
+      "kind": "requiresWhen",
+      "when": {
+        "prop": "streamingMessageId",
+        "present": true
+      },
+      "require": {
+        "prop": "messages",
+        "nonEmpty": true
+      },
+      "message": "Conversation streams a message id while messages is empty",
+      "fix": "Pass the messages that include streamingMessageId, or omit streamingMessageId."
+    }
+  ]
 }

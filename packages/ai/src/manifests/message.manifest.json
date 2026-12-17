@@ -269,5 +269,33 @@
   "importPath": "@slipstream-ui/ai",
   "version": "0.22.1",
   "sourceDir": "message",
-  "exportName": "Message"
+  "exportName": "Message",
+  "validationRules": [
+    {
+      "kind": "conflict",
+      "when": {
+        "prop": "isStreaming",
+        "truthy": true
+      },
+      "other": {
+        "prop": "error",
+        "nonEmpty": true
+      },
+      "message": "Message cannot be streaming and show an error at the same time",
+      "fix": "Clear isStreaming when error is set, or clear error while streaming."
+    },
+    {
+      "kind": "requiresWhen",
+      "when": {
+        "prop": "isStreaming",
+        "truthy": true
+      },
+      "require": {
+        "prop": "message.content",
+        "nonEmpty": true
+      },
+      "message": "Streaming message has no content",
+      "fix": "Provide the partial content in message.content while streaming, or omit isStreaming until content is available."
+    }
+  ]
 }
