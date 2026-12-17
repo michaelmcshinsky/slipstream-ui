@@ -600,7 +600,7 @@ test.describe('installation and MCP reference audit fixes', () => {
     await expect(page.getByRole('heading', { name: 'VS Code / GitHub Copilot', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Verify the server starts', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What validation covers', exact: true })).toBeVisible();
-    await expect(page.getByText(/65\.7% structural recall/).first()).toBeVisible();
+    await expect(page.getByText(/62\.9% structural recall/).first()).toBeVisible();
   });
 
   test('agent setup generator swaps config and rules files per client', async ({ page }) => {
