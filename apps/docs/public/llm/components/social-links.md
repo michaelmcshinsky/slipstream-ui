@@ -6,7 +6,7 @@ Accessible row of outbound social and profile links
 > Import: `import { SocialLinks } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/social-links
 > Registry: https://slipstreamui.com/registry/social-links.json
-> Tier: molecule · Package: @slipstream-ui/core@0.21.2
+> Tier: molecule · Package: @slipstream-ui/core@0.22.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
