@@ -54,6 +54,15 @@
       "implementation": "Preview images are aria-hidden; the file name carries the meaning."
     }
   ],
+  "secondaryExports": [
+    {
+      "exportName": "AttachmentList",
+      "props": [
+        "attachments",
+        "onRemove"
+      ]
+    }
+  ],
   "sourceDir": "attachment",
   "exportName": "Attachment",
   "package": "@slipstream-ui/ai",
