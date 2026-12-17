@@ -9,9 +9,20 @@ export type Release = {
 
 export const RELEASES = [
   {
-    version: '0.22.1',
+    version: '0.23.0',
     date: 'December 17, 2026',
     tag: 'current',
+    highlights: [
+      'Manifest validation rules: components can declare an optional validationRules array with six generic kinds (accessibleName, nonEmpty, conflict, requiresWhen, minimum, nonEmptyChildren); validate-manifests checks rule shape, and validate_usage parses static JSX literals (strings, numbers, booleans, arrays, object literals) to evaluate rules without component-specific branches. Dynamic expressions stay unknown and are skipped conservatively',
+      '21 core and AI manifests declare rules: accessible names and labels for Input, Select, Switch, Progress, Dialog, FormField, ToastProvider, CommandPalette and Attachment; non-empty names for Source, InlineCitation and StreamingIndicator; contradictory state pairs for Message, Reasoning, PromptInput, Confirmation and Select; conditional payloads for completed/failed ToolCall calls, streaming Message content, Reasoning steps and Conversation message lists; minimum counts for Branch and DataTable pageSize; and empty children for Response. Input examples show Label + id and the failed ToolCall example carries the error alert payload',
+      'Benchmark: 100% recall, 100% precision, 0 false positives and 100% repair success (70 attempted) across all seven classes on the 100 reviewed static fixtures. Curated fixtures were corrected to real component prop contracts, and public docs state that validation rules evaluate static literals only and do not prove runtime, visual or WCAG correctness',
+      'Versioned packages: core/ai 0.23.0 (minor), mcp-server 0.7.0 (minor), registry 0.3.2 (patch), templates 0.1.6 (patch, dependency); themes 0.21.2, i18n 0.7.1 and cli 0.4.1 unchanged',
+    ],
+  },
+  {
+    version: '0.22.1',
+    date: 'December 17, 2026',
+    tag: 'previous',
     highlights: [
       'Manifest example validity: every root-rendering manifest example now passes validate_usage against its own spec. Button\'s icon-only example carries the aria-label its accessibility guidance requires, and AttachmentList\'s props are declared as a secondary export so <Attachment attachment={...} /> no longer reports a false missing required attachments prop',
       'Regression coverage: a new MCP server test validates every manifest example that renders its manifest root, skipping hook-only, secondary-export and placeholder samples by design; registry payloads and LLM docs were regenerated for Button and Attachment',

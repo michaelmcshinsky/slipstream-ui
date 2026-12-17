@@ -1,5 +1,12 @@
 # @slipstream-ui/templates
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [[`1de6841`](https://github.com/michaelmcshinsky/slipstream-ui/commit/1de6841d19f33e85b5f55ba5b85809e87bafcc19)]:
+  - @slipstream-ui/core@0.23.0
+
 ## 0.1.5
 
 ### Patch Changes
