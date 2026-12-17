@@ -60,15 +60,7 @@ Tool call currently in progress
 Tool call that failed with error message
 
 ```tsx
-<ToolCall 
-  toolCall={{
-    id: '3',
-    name: 'api_request',
-    arguments: { endpoint: '/users' },
-    status: 'failed',
-    result: { error: 'Timeout' }
-  }}
-/>
+<ToolCall toolCall={{ id: '3', name: 'api_request', arguments: { endpoint: '/users' }, status: 'failed', error: 'Request timed out' }} />
 ```
 
 ### Without result

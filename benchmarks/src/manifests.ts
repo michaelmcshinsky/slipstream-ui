@@ -21,6 +21,12 @@ export type Manifest = {
   secondaryExports?: { exportName: string; props?: string[] }[];
   examples?: { title: string; code: string }[];
   antiPatterns?: { title: string; explanation: string }[];
+  validationRules?: {
+    kind: string;
+    prop?: string;
+    props?: string[];
+    min?: number;
+  }[];
 };
 
 function findRoot(start: string = process.cwd()): string {

@@ -206,5 +206,15 @@
   "importPath": "@slipstream-ui/core",
   "version": "0.22.1",
   "sourceDir": "form-field",
-  "exportName": "FormField"
+  "exportName": "FormField",
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "label"
+      ],
+      "message": "FormField label is empty",
+      "fix": "Provide a non-empty label; use labelHidden to hide it visually while keeping its accessible name."
+    }
+  ]
 }

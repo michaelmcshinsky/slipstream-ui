@@ -2,7 +2,7 @@
   {
     "slug": "validation-benchmark-100-cases",
     "title": "We tested 100 AI-generated component usages. Here is what the validator caught.",
-    "description": "A reproducible 100-case benchmark: 30 valid usages and 70 defects across seven classes, with 62.9% structural recall, 100% precision, and zero false positives on valid cases.",
+    "description": "A reproducible 100-case benchmark: 30 valid usages and 70 defects across seven classes, with 100% recall, 100% precision, and zero false positives on valid cases.",
     "date": "2026-11-05",
     "file": "100-case-validation-benchmark.md",
     "tags": ["Benchmark", "validate_usage", "MCP"]

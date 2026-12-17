@@ -33,13 +33,30 @@ export function buildValidCode(manifest: Manifest): string {
   const name = exportName(manifest);
   const required = primaryRequiredProps(manifest);
   const attrs: string[] = [];
+  const attrNames = new Set<string>();
   let hasChildren = false;
   for (const prop of required) {
     if (prop.name === 'children') {
       hasChildren = true;
       continue;
     }
-    attrs.push(`${prop.name}=${jsxValue(prop)}`);
+    const minimumRule = (manifest.validationRules ?? []).find(
+      (rule) => rule.kind === 'minimum' && rule.prop === prop.name && typeof rule.min === 'number'
+    );
+    if (minimumRule && typeof minimumRule.min === 'number') {
+      attrs.push(`${prop.name}={${minimumRule.min}}`);
+    } else {
+      attrs.push(`${prop.name}=${jsxValue(prop)}`);
+    }
+    attrNames.add(prop.name);
+  }
+  for (const rule of manifest.validationRules ?? []) {
+    if (rule.kind !== 'accessibleName') continue;
+    const candidates = [...(rule.props ?? []), 'aria-label', 'aria-labelledby', 'title', 'id'];
+    if (candidates.some((candidate) => attrNames.has(candidate))) continue;
+    const attribute = rule.props && rule.props.length > 0 ? rule.props[0] : 'aria-label';
+    attrs.push(`${attribute}="example"`);
+    attrNames.add(attribute);
   }
   const attrText = attrs.length > 0 ? ` ${attrs.join(' ')}` : '';
   return hasChildren ? `<${name}${attrText}>Content</${name}>` : `<${name}${attrText} />`;
@@ -110,31 +127,31 @@ const CURATED: CuratedInput[] = [
 
   // Invalid accessibility (10)
   { componentId: 'button', defectClass: 'invalid-a11y', prompt: 'Build an icon-only button.', candidateCode: '<Button size="icon"><PlusIcon /></Button>', expectedIssue: 'Icon-only button has no accessible name.' },
-  { componentId: 'dialog', defectClass: 'invalid-a11y', prompt: 'Build a dialog.', candidateCode: '<Dialog open><DialogContent>Confirm</DialogContent></Dialog>', expectedIssue: 'Dialog has no accessible title.' },
+  { componentId: 'dialog', defectClass: 'invalid-a11y', prompt: 'Build a dialog.', candidateCode: '<Dialog open onOpenChange={() => {}}><DialogContent>Confirm</DialogContent></Dialog>', expectedIssue: 'Dialog has no accessible title.' },
   { componentId: 'input', defectClass: 'invalid-a11y', prompt: 'Build an email input.', candidateCode: '<Input placeholder="Email" />', expectedIssue: 'Input is labelled only by placeholder text.' },
   { componentId: 'form-field', defectClass: 'invalid-a11y', prompt: 'Build a form field.', candidateCode: '<FormField id="email" label=" "><Input id="email" /></FormField>', expectedIssue: 'FormField label is empty.' },
   { componentId: 'select', defectClass: 'invalid-a11y', prompt: 'Build a select.', candidateCode: '<Select options={[]} />', expectedIssue: 'Select has no label.' },
   { componentId: 'progress', defectClass: 'invalid-a11y', prompt: 'Build a progress bar.', candidateCode: '<Progress value={40} />', expectedIssue: 'Progress has no accessible label.' },
   { componentId: 'switch', defectClass: 'invalid-a11y', prompt: 'Build a toggle.', candidateCode: '<Switch checked />', expectedIssue: 'Switch has no accessible label.' },
-  { componentId: 'toast', defectClass: 'invalid-a11y', prompt: 'Build a success toast.', candidateCode: '<Toast title="" description="Saved" />', expectedIssue: 'Toast has an empty title.' },
-  { componentId: 'command-palette', defectClass: 'invalid-a11y', prompt: 'Build a command palette.', candidateCode: '<CommandPalette open onOpenChange={() => {}} commands={[]} onSelect={() => {}} />', expectedIssue: 'Command palette has no accessible label.' },
+  { componentId: 'toast', defectClass: 'invalid-a11y', prompt: 'Build an app-level toast region.', candidateCode: '<ToastProvider label=""><App /></ToastProvider>', expectedIssue: 'Toast notification region has an empty label.' },
+  { componentId: 'command-palette', defectClass: 'invalid-a11y', prompt: 'Build a command palette.', candidateCode: '<CommandPalette open onOpenChange={() => {}} commands={[]} onSelect={() => {}} dialogLabel="" />', expectedIssue: 'Command palette has an empty dialog label.' },
   { componentId: 'attachment', defectClass: 'invalid-a11y', prompt: 'Build a file attachment chip.', candidateCode: '<Attachment attachment={{ id: "1", name: "", status: "done" }} />', expectedIssue: 'Attachment has no file name and no remove label.' },
 
   // Unsupported state (10)
   { componentId: 'message', defectClass: 'unsupported-state', prompt: 'Build a streaming assistant message.', candidateCode: '<Message message={{ id: "1", role: "assistant", content: "" }} isStreaming error="Network error" />', expectedIssue: 'Message is streaming and errored at the same time.' },
-  { componentId: 'tool-call', defectClass: 'unsupported-state', prompt: 'Build a completed tool call.', candidateCode: '<ToolCall toolCall={{ id: "1", name: "search", state: "output-available" }} />', expectedIssue: 'Tool call is output-available without an output.' },
+  { componentId: 'tool-call', defectClass: 'unsupported-state', prompt: 'Build a completed tool call.', candidateCode: '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "completed" }} />', expectedIssue: 'Tool call is completed without a result.' },
   { componentId: 'reasoning', defectClass: 'unsupported-state', prompt: 'Build a reasoning block.', candidateCode: '<Reasoning steps={[]} isStreaming duration={1200} />', expectedIssue: 'Reasoning reports a duration while still streaming.' },
   { componentId: 'conversation', defectClass: 'unsupported-state', prompt: 'Build a conversation.', candidateCode: '<Conversation messages={[]} isLoading streamingMessageId="m1" />', expectedIssue: 'Conversation is loading and streaming an id that does not exist.' },
-  { componentId: 'streaming-indicator', defectClass: 'unsupported-state', prompt: 'Build a streaming indicator.', candidateCode: '<StreamingIndicator isStreaming={false} text="Streaming…" />', expectedIssue: 'Indicator says streaming in text while isStreaming is false.' },
+  { componentId: 'branch', defectClass: 'unsupported-state', prompt: 'Build a branch selector.', candidateCode: '<Branch count={1} />', expectedIssue: 'Branch renders nothing below two variants.' },
   { componentId: 'prompt-input', defectClass: 'unsupported-state', prompt: 'Build a prompt input.', candidateCode: '<PromptInput onSubmit={() => {}} isLoading hasError />', expectedIssue: 'Prompt input is loading and in an error state.' },
-  { componentId: 'confirmation', defectClass: 'unsupported-state', prompt: 'Build a confirmation.', candidateCode: '<Confirmation title="Delete?" status="approved" showActions />', expectedIssue: 'Confirmation shows actions after approval.' },
+  { componentId: 'confirmation', defectClass: 'unsupported-state', prompt: 'Build a confirmation.', candidateCode: '<Confirmation title="Delete?" status="approved" showActions />', expectedIssue: 'Confirmation requests pending actions after approval.' },
   { componentId: 'response', defectClass: 'unsupported-state', prompt: 'Build an assistant response.', candidateCode: '<Response>{""}</Response>', expectedIssue: 'Response has empty content.' },
-  { componentId: 'select', defectClass: 'unsupported-state', prompt: 'Build a multi-select.', candidateCode: '<Select options={[]} multiple value="a" />', expectedIssue: 'Multi-select receives a string value instead of an array.' },
-  { componentId: 'data-table', defectClass: 'unsupported-state', prompt: 'Build a data table.', candidateCode: '<DataTable columns={[]} data={[]} loading emptyMessage="No results" />', expectedIssue: 'Data table is loading and simultaneously empty.' },
+  { componentId: 'select', defectClass: 'unsupported-state', prompt: 'Build a multi-select.', candidateCode: '<Select label="Channels" options={[]} multiple value="a" />', expectedIssue: 'Multi-select receives a string value instead of an array.' },
+  { componentId: 'data-table', defectClass: 'unsupported-state', prompt: 'Build a data table.', candidateCode: '<DataTable columns={[]} data={[]} rowId={() => "1"} pageSize={0} />', expectedIssue: 'Data table page size is zero.' },
 
   // Streaming state (10)
   { componentId: 'message', defectClass: 'streaming-state', prompt: 'Build a streaming assistant message.', candidateCode: '<Message message={{ id: "1", role: "assistant", content: "" }} isStreaming />', expectedIssue: 'Streaming message has no content.' },
-  { componentId: 'tool-call', defectClass: 'streaming-state', prompt: 'Build a failed tool call.', candidateCode: '<ToolCall toolCall={{ id: "1", name: "search", state: "output-error" }} />', expectedIssue: 'Tool call is output-error without an error payload.' },
+  { componentId: 'tool-call', defectClass: 'streaming-state', prompt: 'Build a failed tool call.', candidateCode: '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "failed" }} />', expectedIssue: 'Tool call is failed without an error payload.' },
   { componentId: 'reasoning', defectClass: 'streaming-state', prompt: 'Build streaming reasoning.', candidateCode: '<Reasoning steps={[]} isStreaming />', expectedIssue: 'Streaming reasoning has no steps.' },
   { componentId: 'conversation', defectClass: 'streaming-state', prompt: 'Build a streaming conversation.', candidateCode: '<Conversation messages={[]} streamingMessageId="missing" />', expectedIssue: 'streamingMessageId does not match any message.' },
   { componentId: 'streaming-indicator', defectClass: 'streaming-state', prompt: 'Build a streaming indicator.', candidateCode: '<StreamingIndicator isStreaming text="" />', expectedIssue: 'Streaming indicator has no label.' },

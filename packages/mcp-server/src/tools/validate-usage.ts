@@ -1,4 +1,10 @@
-import { getManifest, loadRegistry, type RegistryManifest } from '../registry';
+import {
+  getManifest,
+  loadRegistry,
+  type RegistryManifest,
+  type ValidationPredicate,
+  type ValidationRule,
+} from '../registry';
 import type { McpTool } from './types';
 
 type UsageIssue = {
@@ -8,9 +14,18 @@ type UsageIssue = {
   fix?: string;
 };
 
+type StaticObject = { [key: string]: StaticValue };
+type StaticValue = string | number | boolean | null | StaticValue[] | StaticObject | typeof UNKNOWN_VALUE;
+type ParsedValue = { known: true; value: StaticValue } | { known: false };
+
+const UNKNOWN_VALUE = Symbol('unknown-static-value');
+
 type ComponentAttribute = {
   name: string;
+  /** Quoted string value, when the attribute used string syntax. */
   value?: string;
+  /** Static literal parsed from the attribute value; dynamic expressions are unknown. */
+  literal: ParsedValue;
 };
 
 type ComponentUsage = {
@@ -194,6 +209,189 @@ function isGenericTypeArgument(code: string, index: number): boolean {
   return /[A-Za-z0-9_$]/.test(previous);
 }
 
+/**
+ * Tiny recursive-descent parser for static JS literals in JSX attributes:
+ * strings, numbers, booleans, null, arrays and objects. Anything dynamic
+ * (identifiers, calls, arrows, spreads, template interpolation) is UNKNOWN so
+ * manifest rules never guess at runtime values.
+ */
+class StaticLiteralParser {
+  private position = 0;
+
+  constructor(private readonly source: string) {}
+
+  parse(): ParsedValue {
+    this.skipTrivia();
+    const value = this.parseValue();
+    this.skipTrivia();
+    if (value === UNKNOWN_VALUE || this.position !== this.source.length) {
+      return { known: false };
+    }
+    return { known: true, value };
+  }
+
+  private skipTrivia(): void {
+    while (this.position < this.source.length) {
+      const char = this.source[this.position];
+      if (/\s/.test(char)) {
+        this.position += 1;
+      } else if (char === '/' && this.source[this.position + 1] === '/') {
+        const newline = this.source.indexOf('\n', this.position);
+        this.position = newline === -1 ? this.source.length : newline + 1;
+      } else if (char === '/' && this.source[this.position + 1] === '*') {
+        const close = this.source.indexOf('*/', this.position + 2);
+        this.position = close === -1 ? this.source.length : close + 2;
+      } else {
+        break;
+      }
+    }
+  }
+
+  private parseValue(): StaticValue {
+    this.skipTrivia();
+    const char = this.source[this.position];
+    if (char === undefined) return UNKNOWN_VALUE;
+    if (char === '"' || char === "'" || char === '`') return this.parseString(char);
+    if (char === '[') return this.parseArray();
+    if (char === '{') return this.parseObject();
+
+    const rest = this.source.slice(this.position);
+    const numberMatch = /^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest);
+    if (numberMatch) {
+      const next = rest[numberMatch[0].length];
+      if (next && /[A-Za-z0-9_$]/.test(next)) return UNKNOWN_VALUE;
+      this.position += numberMatch[0].length;
+      const parsed = Number(numberMatch[0]);
+      return Number.isFinite(parsed) ? parsed : UNKNOWN_VALUE;
+    }
+
+    const identifierMatch = /^[A-Za-z_$][A-Za-z0-9_$]*/.exec(rest);
+    if (identifierMatch) {
+      const identifier = identifierMatch[0];
+      this.position += identifier.length;
+      if (identifier === 'true') return true;
+      if (identifier === 'false') return false;
+      if (identifier === 'null' || identifier === 'undefined') return null;
+    }
+    return UNKNOWN_VALUE;
+  }
+
+  private parseString(quote: string): StaticValue {
+    let result = '';
+    this.position += 1;
+    while (this.position < this.source.length) {
+      const char = this.source[this.position];
+      this.position += 1;
+      if (char === '\\') {
+        const escaped = this.source[this.position];
+        this.position += 1;
+        if (escaped === undefined) return UNKNOWN_VALUE;
+        if (escaped === 'n') result += '\n';
+        else if (escaped === 't') result += '\t';
+        else if (escaped === 'r') result += '\r';
+        else result += escaped;
+        continue;
+      }
+      if (quote === '`' && char === '$' && this.source[this.position] === '{') {
+        return UNKNOWN_VALUE;
+      }
+      if (char === quote) return result;
+      result += char;
+    }
+    return UNKNOWN_VALUE;
+  }
+
+  private parseArray(): StaticValue {
+    this.position += 1;
+    const items: StaticValue[] = [];
+    this.skipTrivia();
+    if (this.source[this.position] === ']') {
+      this.position += 1;
+      return items;
+    }
+    while (this.position < this.source.length) {
+      this.skipTrivia();
+      if (this.source.startsWith('...', this.position)) return UNKNOWN_VALUE;
+      items.push(this.parseValue());
+      this.skipTrivia();
+      const char = this.source[this.position];
+      if (char === ',') {
+        this.position += 1;
+        this.skipTrivia();
+        if (this.source[this.position] === ']') {
+          this.position += 1;
+          return items;
+        }
+        continue;
+      }
+      if (char === ']') {
+        this.position += 1;
+        return items;
+      }
+      return UNKNOWN_VALUE;
+    }
+    return UNKNOWN_VALUE;
+  }
+
+  private parseObject(): StaticValue {
+    this.position += 1;
+    const result: StaticObject = {};
+    this.skipTrivia();
+    if (this.source[this.position] === '}') {
+      this.position += 1;
+      return result;
+    }
+    while (this.position < this.source.length) {
+      this.skipTrivia();
+      if (this.source.startsWith('...', this.position)) return UNKNOWN_VALUE;
+      const char = this.source[this.position];
+      let key: string;
+      if (char === '"' || char === "'") {
+        const parsedKey = this.parseString(char);
+        if (typeof parsedKey !== 'string') return UNKNOWN_VALUE;
+        key = parsedKey;
+      } else {
+        const keyMatch = /^(?:[A-Za-z_$][A-Za-z0-9_$]*|\d+)/.exec(this.source.slice(this.position));
+        if (!keyMatch) return UNKNOWN_VALUE;
+        key = keyMatch[0];
+        this.position += key.length;
+      }
+      this.skipTrivia();
+      const separator = this.source[this.position];
+      if (separator === ':') {
+        this.position += 1;
+        result[key] = this.parseValue();
+      } else if (separator === ',' || separator === '}') {
+        // Shorthand property: the value is a runtime variable.
+        result[key] = UNKNOWN_VALUE;
+      } else {
+        return UNKNOWN_VALUE;
+      }
+      this.skipTrivia();
+      const next = this.source[this.position];
+      if (next === ',') {
+        this.position += 1;
+        this.skipTrivia();
+        if (this.source[this.position] === '}') {
+          this.position += 1;
+          return result;
+        }
+        continue;
+      }
+      if (next === '}') {
+        this.position += 1;
+        return result;
+      }
+      return UNKNOWN_VALUE;
+    }
+    return UNKNOWN_VALUE;
+  }
+}
+
+function parseStaticLiteral(expression: string): ParsedValue {
+  return new StaticLiteralParser(expression).parse();
+}
+
 function parseAttributes(raw: string): ComponentAttribute[] {
   const attributes: ComponentAttribute[] = [];
   let index = 0;
@@ -218,7 +416,7 @@ function parseAttributes(raw: string): ComponentAttribute[] {
     }
     if (raw[index] === '{') {
       // Spread props cannot be validated.
-      attributes.push({ name: '...' });
+      attributes.push({ name: '...', literal: { known: false } });
       index = readBalanced(raw, index) + 1;
       continue;
     }
@@ -233,6 +431,7 @@ function parseAttributes(raw: string): ComponentAttribute[] {
 
     while (index < raw.length && /\s/.test(raw[index])) index += 1;
     let value: string | undefined;
+    let literal: ParsedValue = { known: true, value: true };
     if (raw[index] === '=') {
       index += 1;
       while (index < raw.length && /\s/.test(raw[index])) index += 1;
@@ -242,13 +441,19 @@ function parseAttributes(raw: string): ComponentAttribute[] {
         const valueStart = index;
         while (index < raw.length && raw[index] !== quote) index += 1;
         value = raw.slice(valueStart, index);
+        literal = { known: true, value };
         index += 1;
       } else if (raw[index] === '{') {
-        index = readBalanced(raw, index) + 1;
+        const expressionStart = index + 1;
+        const expressionEnd = readBalanced(raw, index);
+        literal = parseStaticLiteral(raw.slice(expressionStart, expressionEnd));
+        index = expressionEnd + 1;
+      } else {
+        literal = { known: false };
       }
     }
 
-    attributes.push({ name, value });
+    attributes.push({ name, value, literal });
   }
 
   return attributes;
@@ -376,6 +581,272 @@ function isIconSize(usage: ComponentUsage): boolean {
   return usage.attributes.some((attribute) => attribute.name === 'size' && attribute.value === 'icon');
 }
 
+type StaticPathResolution =
+  | { state: 'missing' }
+  | { state: 'unknown' }
+  | { state: 'value'; value: StaticValue };
+
+type PredicateOutcome = boolean | 'unknown';
+
+/**
+ * Resolve a manifest prop path against static JSX literals. A missing root or
+ * nested property is 'missing'; a dynamic parent or expression is 'unknown'.
+ */
+function resolveStaticPath(usage: ComponentUsage, propPath: string): StaticPathResolution {
+  const [root, ...rest] = propPath.split('.');
+  const attribute = usage.attributes.find((entry) => entry.name === root);
+  if (!attribute) return { state: 'missing' };
+
+  let current: StaticValue = attribute.literal.known ? attribute.literal.value : UNKNOWN_VALUE;
+  for (const segment of rest) {
+    if (current === UNKNOWN_VALUE) return { state: 'unknown' };
+    if (current === null || Array.isArray(current) || typeof current !== 'object') {
+      return { state: 'unknown' };
+    }
+    if (!Object.prototype.hasOwnProperty.call(current, segment)) return { state: 'missing' };
+    current = current[segment];
+  }
+  return { state: 'value', value: current };
+}
+
+/** true/false for statically known emptiness; undefined when the value is dynamic. */
+function staticNonEmpty(value: StaticValue): boolean | undefined {
+  if (value === UNKNOWN_VALUE) return undefined;
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value === null) return false;
+  if (typeof value === 'object') return Object.keys(value).length > 0;
+  return true;
+}
+
+function valueHasType(value: StaticValue, type: NonNullable<ValidationPredicate['type']>): boolean | undefined {
+  if (value === UNKNOWN_VALUE) return undefined;
+  if (type === 'null') return value === null;
+  if (type === 'array') return Array.isArray(value);
+  if (type === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value);
+  return typeof value === type;
+}
+
+function combineOutcomes(outcomes: PredicateOutcome[]): PredicateOutcome {
+  if (outcomes.some((outcome) => outcome === false)) return false;
+  return outcomes.some((outcome) => outcome === 'unknown') ? 'unknown' : true;
+}
+
+/** Evaluate one manifest predicate against a JSX usage. */
+function evaluatePredicate(usage: ComponentUsage, predicate: ValidationPredicate): PredicateOutcome {
+  const resolution = resolveStaticPath(usage, predicate.prop);
+  const outcomes: PredicateOutcome[] = [];
+  const hasValue = resolution.state === 'value';
+  const knownValue = hasValue ? resolution.value : undefined;
+  const primitive =
+    knownValue !== undefined && knownValue !== null && typeof knownValue !== 'object'
+      ? knownValue
+      : undefined;
+
+  if (predicate.present !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(!predicate.present);
+    else if (resolution.state === 'unknown') outcomes.push('unknown');
+    else outcomes.push(predicate.present);
+  }
+  if (predicate.equals !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(false);
+    else if (!hasValue || primitive === undefined || primitive === UNKNOWN_VALUE) outcomes.push('unknown');
+    else outcomes.push(primitive === predicate.equals);
+  }
+  if (predicate.in !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(false);
+    else if (!hasValue || primitive === undefined || primitive === UNKNOWN_VALUE) outcomes.push('unknown');
+    else outcomes.push(predicate.in.includes(primitive));
+  }
+  if (predicate.truthy !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(!predicate.truthy);
+    else if (!hasValue || knownValue === UNKNOWN_VALUE) outcomes.push('unknown');
+    else outcomes.push(Boolean(knownValue) === predicate.truthy);
+  }
+  if (predicate.falsy !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(predicate.falsy);
+    else if (!hasValue || knownValue === UNKNOWN_VALUE) outcomes.push('unknown');
+    else outcomes.push(!knownValue === predicate.falsy);
+  }
+  for (const [key, flag] of [['nonEmpty', predicate.nonEmpty], ['empty', predicate.empty]] as const) {
+    if (flag === undefined) continue;
+    if (resolution.state === 'missing') {
+      outcomes.push(key === 'nonEmpty' ? !flag : flag);
+      continue;
+    }
+    if (resolution.state !== 'value') {
+      outcomes.push('unknown');
+      continue;
+    }
+    const nonEmpty = staticNonEmpty(resolution.value);
+    if (nonEmpty === undefined) outcomes.push('unknown');
+    else outcomes.push(key === 'nonEmpty' ? nonEmpty === flag : !nonEmpty === flag);
+  }
+  if (predicate.type !== undefined) {
+    if (resolution.state === 'missing') outcomes.push(false);
+    else if (resolution.state !== 'value') outcomes.push('unknown');
+    else {
+      const matches = valueHasType(resolution.value, predicate.type);
+      outcomes.push(matches === undefined ? 'unknown' : matches);
+    }
+  }
+
+  return outcomes.length > 0 ? combineOutcomes(outcomes) : 'unknown';
+}
+
+function attributeHasStaticName(attribute: ComponentAttribute): boolean {
+  if (!attribute.literal.known) return true;
+  return staticNonEmpty(attribute.literal.value) !== false;
+}
+
+function accessibleNameRuleSatisfied(
+  usage: ComponentUsage,
+  rule: Extract<ValidationRule, { kind: 'accessibleName' }>
+): boolean {
+  if (usage.attributes.some((attribute) => attribute.name === '...')) return true;
+  const nameProps = new Set(['aria-label', 'aria-labelledby', 'title', ...(rule.props ?? [])]);
+  if (
+    usage.attributes.some(
+      (attribute) => nameProps.has(attribute.name) && attributeHasStaticName(attribute)
+    )
+  ) {
+    return true;
+  }
+  if (
+    rule.allowId &&
+    usage.attributes.some((attribute) => attribute.name === 'id' && attributeHasStaticName(attribute))
+  ) {
+    return true;
+  }
+  if (rule.allowChildren && hasAccessibleName(usage)) return true;
+  for (const tag of rule.descendants ?? []) {
+    if (new RegExp(`<${escapeRegExp(tag)}(?=[\\s/>])`).test(usage.childrenCode)) return true;
+  }
+  return false;
+}
+
+function childrenStaticallyEmpty(usage: ComponentUsage): boolean {
+  const childrenAttribute = usage.attributes.find((attribute) => attribute.name === 'children');
+  if (childrenAttribute) {
+    if (!childrenAttribute.literal.known) return false;
+    return staticNonEmpty(childrenAttribute.literal.value) === false;
+  }
+  const children = usage.childrenCode.trim();
+  if (children.length === 0) return true;
+  if (children.startsWith('{')) {
+    const end = readBalanced(children, 0);
+    if (end === children.length - 1) {
+      const parsed = parseStaticLiteral(children.slice(1, end));
+      if (parsed.known) return staticNonEmpty(parsed.value) === false;
+    }
+  }
+  return false;
+}
+
+function formatRuleMessage(template: string, where: string, failing: string[] = []): string {
+  const text = template.replace(/\{props\}/g, failing.join(', ')).replace(/\.$/, '');
+  return `${text} (${where}).`;
+}
+
+/** Evaluate manifest-declared state and accessibility invariants for one usage. */
+function evaluateValidationRules(
+  manifest: RegistryManifest,
+  usage: ComponentUsage,
+  where: string
+): UsageIssue[] {
+  const issues: UsageIssue[] = [];
+  for (const rule of manifest.validationRules ?? []) {
+    switch (rule.kind) {
+      case 'accessibleName': {
+        if (accessibleNameRuleSatisfied(usage, rule)) break;
+        issues.push({
+          severity: 'error',
+          message: formatRuleMessage(rule.message, where),
+          fix: rule.fix,
+        });
+        break;
+      }
+      case 'nonEmpty': {
+        const failing: string[] = [];
+        for (const propPath of rule.props) {
+          const resolution = resolveStaticPath(usage, propPath);
+          if (resolution.state === 'unknown') continue;
+          if (resolution.state === 'missing') {
+            // A missing root prop is covered by required-prop checks; a
+            // missing nested field inside a static object literal is empty.
+            if (propPath.includes('.')) failing.push(propPath);
+            continue;
+          }
+          if (staticNonEmpty(resolution.value) === false) failing.push(propPath);
+        }
+        if (failing.length > 0) {
+          issues.push({
+            severity: 'error',
+            message: formatRuleMessage(rule.message, where, failing),
+            fix: rule.fix,
+          });
+        }
+        break;
+      }
+      case 'conflict': {
+        if (
+          evaluatePredicate(usage, rule.when) === true &&
+          evaluatePredicate(usage, rule.other) === true
+        ) {
+          issues.push({
+            severity: 'error',
+            message: formatRuleMessage(rule.message, where),
+            fix: rule.fix,
+          });
+        }
+        break;
+      }
+      case 'requiresWhen': {
+        if (evaluatePredicate(usage, rule.when) !== true) break;
+        // Unknown required values are assumed satisfied to avoid false positives.
+        if (evaluatePredicate(usage, rule.require) === false) {
+          issues.push({
+            severity: 'error',
+            message: formatRuleMessage(rule.message, where),
+            fix: rule.fix,
+          });
+        }
+        break;
+      }
+      case 'minimum': {
+        const resolution = resolveStaticPath(usage, rule.prop);
+        if (
+          resolution.state === 'value' &&
+          typeof resolution.value === 'number' &&
+          resolution.value < rule.min
+        ) {
+          issues.push({
+            severity: 'error',
+            message: formatRuleMessage(rule.message, where),
+            fix: rule.fix,
+          });
+        }
+        break;
+      }
+      case 'nonEmptyChildren': {
+        if (!childrenStaticallyEmpty(usage)) break;
+        issues.push({
+          severity: 'error',
+          message: formatRuleMessage(rule.message, where),
+          fix: rule.fix,
+        });
+        break;
+      }
+      default: {
+        // Exhaustive check: a new rule kind must be handled here.
+        const exhaustive: never = rule;
+        throw new Error(`Unhandled validation rule: ${JSON.stringify(exhaustive)}`);
+      }
+    }
+  }
+  return issues;
+}
+
 /** Validate every usage of one component in a single source string. */
 function validateComponentUsage(
   manifest: RegistryManifest,
@@ -478,6 +949,8 @@ function validateComponentUsage(
         fix: `Add aria-label="Describe the action" (or visible text) to <${tagName}>. A tooltip does not replace the accessible name.`,
       });
     }
+
+    issues.push(...evaluateValidationRules(manifest, usage, where));
   }
 
   return {
@@ -595,7 +1068,7 @@ export const validateUsageTool: McpTool = {
   definition: {
     name: 'validate_usage',
     description:
-      'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props and component names, invalid enum values, missing required props, and icon-only controls without an accessible name, and returns a concrete fix for each issue. Unknown component tags that closely match a real export are reported with the nearest name. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
+      'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props and component names, invalid enum values, missing required props, icon-only controls without an accessible name, and manifest-declared state and accessibility invariants (missing accessible labels, empty text, contradictory state props, impossible counts) for static literal values, returning a concrete fix for each issue. Dynamic expressions are left unjudged. Unknown component tags that closely match a real export are reported with the nearest name. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
     inputSchema: {
       type: 'object',
       properties: {

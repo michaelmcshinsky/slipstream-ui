@@ -354,5 +354,20 @@
   "importPath": "@slipstream-ui/ai",
   "version": "0.22.1",
   "sourceDir": "prompt-input",
-  "exportName": "PromptInput"
+  "exportName": "PromptInput",
+  "validationRules": [
+    {
+      "kind": "conflict",
+      "when": {
+        "prop": "isLoading",
+        "truthy": true
+      },
+      "other": {
+        "prop": "hasError",
+        "truthy": true
+      },
+      "message": "PromptInput cannot be loading and in an error state at the same time",
+      "fix": "Clear hasError when isLoading is set, or clear isLoading before showing an error."
+    }
+  ]
 }

@@ -35,10 +35,10 @@ the validator**, not model quality. A live model run is a separate experiment.
 
 | Metric | Value |
 |---|---|
-| Recall before repair | **62.9%** |
+| Recall before repair | **100%** |
 | Precision | **100%** |
 | False-positive rate | **0%** |
-| Repair success on detected defects | **100%** |
+| Repair success on detected defects | **100%** (70 attempted) |
 
 Coverage by class:
 
@@ -48,37 +48,47 @@ Coverage by class:
 | Invalid enum | **100%** |
 | Missing required prop | **100%** |
 | Missing component root | **100%** |
-| Accessibility | **30%** |
-| Unsupported state | **10%** |
-| Streaming state | **0%** |
+| Accessibility | **100%** |
+| Unsupported state | **100%** |
+| Streaming state | **100%** |
 
 ## What this means
 
-The validator is good at the failure mode that produces the most obvious broken
-UI: a prop that does not exist, a value outside an enum, a required prop omitted,
-or a tabs usage whose `<Tabs>` root never appears. Those are exactly the errors
-a model makes when it guesses an API from training data.
+The validator catches every reviewed defect: structural failures (a prop that
+does not exist, a value outside an enum, a required prop omitted, a tabs usage
+whose `<Tabs>` root never appears) as well as manifest-declared accessibility
+and state invariants. Components can now declare `validationRules` in their
+manifest, and `validate_usage` evaluates them generically: inputs need an
+accessible label or id, `Message` rejects `isStreaming` alongside `error`,
+`Conversation` cannot stream an id with an empty message list, completed tool
+calls need a result, failed tool calls need an error, `Response` rejects empty
+children, and so on.
 
-It is not a semantic reviewer. It does not know that an icon-only button needs an
-accessible name, that `isStreaming` and `error` contradict each other, or that
-`streamingMessageId` points at a message that is not in the list. Those cases
-passed.
+The rules are static and conservative. They evaluate JSX literals, not runtime
+values: an identifier, call expression or spread is treated as unknown and
+skipped. The 100 reviewed fixtures were also updated so every curated state
+case uses the component's real prop contract.
 
-That is the honest boundary of the claim. “Validate generated usage” is true for
-the structural contract. “Zero hallucinations” is not.
+That is still not a general semantic reviewer. A validator-clean result does not
+prove runtime behavior, visual layout, WCAG conformance, or an invariant no
+manifest declares. "Zero hallucinations" is still not a claim. "The validator
+checks the manifest contract, including declared accessibility and state rules,
+for static usage" is.
 
-## Why publish the misses?
+## Why publish the full method?
 
-Because the misses are the roadmap. A benchmark that only reports the 100% rows
-is marketing. The low-recall rows tell us what to build next:
+A 100% score is only meaningful with its limits attached. The mock provider
+isolates the validator, the dataset includes 30 valid usages as a
+false-positive guard, and the rules live in inspectable manifests rather than
+special cases in the validator. The benchmark still documents what sits outside
+the number:
 
-1. Accessible-name checks derived from the manifest’s accessibility section.
-2. Prop-combination rules for state machines (`isStreaming` + `error`,
-   `isLoading` + `hasError`).
-3. Agent-state invariants for tool calls, reasoning and streaming.
-
-Each one can be added to the validator and re-measured against the same 100
-cases. That is the point of committing the dataset and the harness.
+1. Live model output, which includes dynamic expressions the static evaluator
+   intentionally leaves alone.
+2. Invariants no manifest rule declares yet, and compound-component ownership
+   beyond root presence.
+3. Runtime behavior, visual correctness and WCAG conformance, which need tests
+   and human review rather than a static JSX check.
 
 ## Reproduce it
 

@@ -54,6 +54,17 @@ describe('validator coverage on generated cases', () => {
     }
   });
 
+  it('rejects every expected-invalid case and accepts every repair target', async () => {
+    const invalid = cases.filter((entry) => !entry.expectedValid);
+    expect(invalid).toHaveLength(70);
+    for (const entry of invalid) {
+      const result = await validateCode(entry.componentId, entry.candidateCode);
+      expect(result.valid, `${entry.id} should be rejected: ${result.issues.map((issue) => issue.message).join(' | ')}`).toBe(false);
+      const repaired = await validateCode(entry.componentId, entry.fixedCode);
+      expect(repaired.valid, `${entry.id} repair should be valid: ${repaired.issues.map((issue) => issue.message).join(' | ')}`).toBe(true);
+    }
+  });
+
   it('reports the specific defect for representative cases', async () => {
     const unknown = await validateCode('accordion', '<Accordion defaultValue={[]} hallucinatedProp="true">x</Accordion>');
     expect(unknown.issues.some((issue) => issue.message.includes('Unknown prop "hallucinatedProp"'))).toBe(true);

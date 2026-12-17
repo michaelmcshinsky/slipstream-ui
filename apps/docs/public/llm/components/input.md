@@ -34,7 +34,8 @@ The Input component provides a styled text input that follows the design system.
 Simple text input with placeholder
 
 ```tsx
-<Input placeholder="Enter your name" />
+<Label htmlFor="name">Your name</Label>
+<Input id="name" placeholder="Enter your name" />
 ```
 
 ### Email input
@@ -42,7 +43,8 @@ Simple text input with placeholder
 Input optimized for email addresses
 
 ```tsx
-<Input type="email" placeholder="user@example.com" />
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" placeholder="user@example.com" />
 ```
 
 ### Password input
@@ -50,7 +52,8 @@ Input optimized for email addresses
 Input that obscures text for passwords
 
 ```tsx
-<Input type="password" placeholder="Enter password" />
+<Label htmlFor="password">Password</Label>
+<Input id="password" type="password" placeholder="Enter password" />
 ```
 
 ### Controlled input
@@ -58,7 +61,9 @@ Input that obscures text for passwords
 Input with controlled state
 
 ```tsx
-<Input 
+<Label htmlFor="search">Search</Label>
+<Input
+  id="search"
   value={value}
   onChange={(e) => setValue(e.target.value)}
   placeholder="Controlled input"
@@ -70,7 +75,8 @@ Input with controlled state
 Input that cannot be interacted with
 
 ```tsx
-<Input disabled placeholder="Disabled input" />
+<Label htmlFor="disabled">Disabled field</Label>
+<Input id="disabled" disabled placeholder="Disabled input" />
 ```
 
 ### File input
@@ -78,7 +84,8 @@ Input that cannot be interacted with
 Input for file uploads with styled file button
 
 ```tsx
-<Input type="file" />
+<Label htmlFor="file">Upload file</Label>
+<Input id="file" type="file" />
 ```
 
 ## Anti-patterns

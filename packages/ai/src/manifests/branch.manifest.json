@@ -63,5 +63,14 @@
   "exportName": "Branch",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.1"
+  "version": "0.22.1",
+  "validationRules": [
+    {
+      "kind": "minimum",
+      "prop": "count",
+      "min": 2,
+      "message": "Branch renders nothing when count is below 2",
+      "fix": "Render Branch only when there are at least two variants."
+    }
+  ]
 }
