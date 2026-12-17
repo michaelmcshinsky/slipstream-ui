@@ -1,0 +1,17 @@
+chore(lint): migrate Next apps to ESLint 9 flat config
+
+eslint-config-next 16 is a flat config and requires ESLint >= 9; loading it
+through the legacy .eslintrc shim on ESLint 8 crashes config validation.
+
+- apps/app, apps/docs and apps/starters/ai-chat use ESLint 9 with local
+  eslint.config.mjs built on eslint-config-next/core-web-vitals; the legacy
+  .eslintrc.js files are removed and lint runs without --ext.
+- Preserve the shared rules (no-explicit-any warn, no-unused-vars with ^_
+  args, react/prop-types off, no-unescaped-entities off) and keep the two
+  compiler-era react-hooks rules off where existing hydration effects and
+  server-render Date reads are intentional and covered by behavior tests.
+- Convert the two internal root links the Next plugin flags to next/link, and
+  drop three stale eslint-disable directives.
+- Declare eslint ^8.57.1 explicitly in @slipstream-ui/newsletter and
+  @slipstream-ui/registry so their legacy configs no longer pick up the
+  hoisted ESLint 9 binary now that apps depend on it.

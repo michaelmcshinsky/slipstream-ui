@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { prisma } from '@slipstream-ui/db';
@@ -36,9 +37,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
       {impersonating && <ImpersonationBanner />}
       <header className="border-b border-border bg-background px-4 py-3">
         <div className="container mx-auto flex items-center justify-between">
-          <a href="/" className="text-lg font-bold tracking-tight">
+          <Link href="/" className="text-lg font-bold tracking-tight">
             Slipstream<span className="text-primary">UI</span>
-          </a>
+          </Link>
           <span className="text-sm text-muted-foreground">{user.email}</span>
           <LocaleSwitcher className="flex items-center" />
         </div>

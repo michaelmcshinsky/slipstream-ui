@@ -124,7 +124,6 @@ export function McpPlayground() {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool, manifestId]);
 
   const listOutput = useMemo(() => {

@@ -29,7 +29,6 @@ function useScrollable<T extends HTMLElement>() {
     observer.observe(element);
     return () => observer.disconnect();
     // Content is static per mounted article section; route changes remount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return { ref, scrollable };
