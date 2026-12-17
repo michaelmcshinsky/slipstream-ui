@@ -3,7 +3,7 @@
 *Published 2026-11-18 · Slipstream UI*
 
 Our [100-case validation benchmark](/articles/validation-benchmark-100-cases)
-reported the numbers: 65.7% recall, 100% precision, zero false positives. The
+reported the numbers: 62.9% recall, 100% precision, zero false positives. The
 numbers are easy to quote and hard to picture. This article walks through the
 actual cases: the broken JSX an agent produces, what the validator reports, and
 what a repair looks like.
@@ -117,7 +117,7 @@ Input is labelled only by placeholder text.
 
 This one is in the benchmark's honest-miss column. The validator does not yet
 catch accessible-name violations derived from the manifest's accessibility
-section: recall on that class is 40%. We publish the miss because it is the
+section: recall on that class is 30%. We publish the miss because it is the
 roadmap: accessible-name checks are next, and the same 100 cases will measure
 whether they work.
 
@@ -159,9 +159,9 @@ failure only appears mid-conversation.
 | Missing required prop | 100% |
 | Invalid enum | 100% |
 | Missing component root | 100% |
-| Accessibility | 40% |
+| Accessibility | 30% |
 | Unsupported state | 10% |
-| Streaming state | 10% |
+| Streaming state | 0% |
 
 The pattern is consistent: the validator is strong exactly where the failure is
 structural and the manifest is unambiguous, and weak exactly where judgment is

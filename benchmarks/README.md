@@ -73,16 +73,16 @@ the tool from the value of the context.
 A validator-clean output is not proof of semantic correctness. Classes the
 validator does not model can pass while remaining defective.
 
-## Current baseline (mock, 2026-11-05)
+## Current baseline (mock, re-verified 2026-12-17)
 
 100 cases × 4 conditions = 400 runs.
 
 | Metric | Value |
 |---|---|
-| Recall (pre-repair) | 65.7% |
+| Recall (pre-repair) | 62.9% |
 | Precision | 100% |
 | False-positive rate | 0% |
-| Repair success | 100% (46 attempted) |
+| Repair success | 100% (44 attempted) |
 
 | Defect class | Recall |
 |---|---|
@@ -90,9 +90,9 @@ validator does not model can pass while remaining defective.
 | invalid-enum | 100% |
 | missing-required | 100% |
 | invalid-composition | 100% |
-| invalid-a11y | 40% |
+| invalid-a11y | 30% |
 | unsupported-state | 10% |
-| streaming-state | 10% |
+| streaming-state | 0% |
 
 The structural classes are covered. Accessibility and agent-state semantics are
 not. That is the product gap, stated as a number instead of a claim.

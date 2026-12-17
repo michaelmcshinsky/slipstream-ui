@@ -1,7 +1,7 @@
 # Validation benchmark
 
 **Published:** 2026-11-05
-**Re-verified:** 2026-11-17 (mock baseline)
+**Re-verified:** 2026-12-17 (mock baseline)
 **Dataset:** [`benchmarks/cases/cases.json`](../benchmarks/cases/cases.json)
 **Harness:** [`benchmarks/`](../benchmarks/)
 **Baseline provider:** `mock` (deterministic; measures the validator, not a model)
@@ -46,10 +46,10 @@ pnpm bench -- --provider mock
 
 | Metric | Value |
 |---|---|
-| Recall before repair | **65.7%** |
+| Recall before repair | **62.9%** |
 | Precision | **100%** |
 | False-positive rate | **0%** |
-| Repair success | **100%** (46 attempted) |
+| Repair success | **100%** (44 attempted) |
 
 ### Coverage by defect class
 
@@ -59,23 +59,23 @@ pnpm bench -- --provider mock
 | Invalid enum | 10 | 10 | **100%** |
 | Missing required prop | 10 | 10 | **100%** |
 | Invalid composition (missing root) | 10 | 10 | **100%** |
-| Invalid accessibility | 10 | 4 | **40%** |
+| Invalid accessibility | 10 | 3 | **30%** |
 | Unsupported state | 10 | 1 | **10%** |
-| Invalid streaming state | 10 | 1 | **10%** |
+| Invalid streaming state | 10 | 0 | **0%** |
 
 ### Condition comparison
 
 | Condition | Recall | Validator-flagged after repair |
 |---|---|---|
-| A — docs only | 65.7% | 46% |
-| B — TypeScript source | 65.7% | 46% |
-| C — manifest only | 65.7% | 46% |
-| D — manifest + validator + repair | 65.7% | 0% |
+| A — docs only | 62.9% | 44% |
+| B — TypeScript source | 62.9% | 44% |
+| C — manifest only | 62.9% | 44% |
+| D — manifest + validator + repair | 62.9% | 0% |
 
 The mock provider returns the same output for A–C and the fixed output for D, so
 the identical recall is expected. The meaningful result is that the validator
-detects 65.7% of the defects and every detected defect is repaired; the remaining
-34.3% are classes the validator does not model.
+detects 62.9% of the defects and every detected defect is repaired; the remaining
+37.1% are classes the validator does not model.
 
 ## Interpretation
 

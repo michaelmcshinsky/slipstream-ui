@@ -69,7 +69,7 @@ into “the tool checked.”
 
 ## What it catches, and what it does not
 
-Our 100-case benchmark measured 65.7% recall before repair, with 100% precision
+Our 100-case benchmark measured 62.9% recall before repair, with 100% precision
 and zero false positives on the valid cases. It caught every structural defect:
 unknown props, invalid enums, missing required props and cases where the
 requested component root is absent.
