@@ -48,6 +48,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     content: `core atom component ${name.toLowerCase()}`,
     group: 'Components',
   })),
+  { title: 'AvatarGroup', href: '/docs/components/avatar-group', content: 'avatar group overlapping faces overflow count +N people team members reviewers roster', group: 'Components', aliases: ['overlapping avatars', 'avatar stack', 'team members'] },
   { title: 'Select', href: '/docs/components/select', content: 'dropdown native select options label controlled uncontrolled filter', group: 'Components' },
   { title: 'Toast', href: '/docs/components/toast', content: 'notification snackbar live region auto-dismiss undo action feedback', group: 'Components' },
   { title: 'Dialog', href: '/docs/components/dialog', content: 'modal confirmation focus trap escape aria-modal destructive', group: 'Components' },

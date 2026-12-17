@@ -697,3 +697,13 @@ test.describe('responsive reflow', () => {
     }
   });
 });
+
+test.describe('avatar group', () => {
+  test('shows the page and collapses the overflow', async ({ page }) => {
+    await page.goto('/docs/components/avatar-group');
+    await expect(page.getByRole('heading', { name: 'AvatarGroup', level: 1 })).toBeVisible();
+    await expect(page.getByText('+3').first()).toBeVisible();
+    await expect(page.getByText('and 3 more').first()).toHaveClass('sr-only');
+    await expect(page.getByRole('group', { name: 'Project members' })).toBeVisible();
+  });
+});

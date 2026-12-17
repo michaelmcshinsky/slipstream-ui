@@ -5,7 +5,7 @@
 
 <!-- generated:release:start -->
 > Version: 0.21.2 (2026-12-15) · manifest schema v1 · manifest v1
-> 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
@@ -56,7 +56,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 <!-- generated:articles:end -->
 
 <!-- generated:core:start -->
-## Core components (@slipstream-ui/core) — 135
+## Core components (@slipstream-ui/core) — 136
 
 - Accordion — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - Alert — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -70,6 +70,7 @@ pnpm add @slipstream-ui/core @slipstream-ui/ai
 - AuthorCard — Author byline card with avatar, role, bio and social links for article pages.
 - Autocomplete — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - Avatar — A user profile image component with fallback support and accessible image loading
+- AvatarGroup — An overlapping avatar row that collapses the overflow into a counted +N bubble.
 - Badge — A small status indicator component for displaying tags, counts, or status information
 - BarChart — Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.
 - Block — Semantic container (div by default, swappable element) — the structural counterpart to Text (p).
