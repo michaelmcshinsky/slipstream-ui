@@ -207,6 +207,9 @@ export const ja = {
       markdownTitle: "{href} の正規 markdown リファレンス",
       antiPatterns: "アンチパターン",
       antiPatternsDescription: "は、これらの誤りを拒否する MCP ツールです。エージェントが MCP と正規 markdown で目にするのと同じリストです。",
+      validationRules: '検証ルール',
+      validationRulesDescription:
+        'validate_usage はこれらのマニフェストルールを静的な JSX リテラル値に適用します。動的な式はスキップされます。',
       accessibility: "アクセシビリティ",
       composition: "コンポジション",
       composeWith: "{component} と組み合わせる",

@@ -37,3 +37,9 @@ Give users immediate feedback while generated content is arriving.
 
 - **Status text**: The state includes human-readable text in addition to animation.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: StreamingIndicator has an empty label — Pass a non-empty text label, or omit text to use the default "Generating...".
+

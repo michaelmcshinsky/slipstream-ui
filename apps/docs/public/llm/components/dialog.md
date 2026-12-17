@@ -62,6 +62,12 @@ const [open, setOpen] = useState(false);
 - **Focus management**: Initial focus moves into the dialog; Tab wraps between focusable elements; focus returns to the opener on close.
 - **Escape dismissal**: Escape closes the dialog via the onOpenChange callback.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Dialog has no accessible title — Add title="..." (or ariaLabel, or a DialogTitle inside header) so the dialog is announced.
+
 ## Composition
 
 - Compose with **Button** — Dialog footers use Button for primary/secondary actions.

@@ -799,6 +799,12 @@ Show what files are part of a conversation turn (name, size, type, thumbnail, up
 - **Upload status**: Uploading state is announced via role=status.
 - **Decorative thumbnails**: Preview images are aria-hidden; the file name carries the meaning.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Attachment has no file name — Give the attachment a non-empty name, even while uploading.
+
 ---
 
 # AudioEmbed
@@ -1696,6 +1702,12 @@ Let users compare alternative AI responses without leaving the transcript flow.
 - **Boundary disabling**: Arrows disable at ends instead of wrapping silently.
 - **Position announcement**: N/M indicator uses aria-live=polite.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: Branch renders nothing when count is below 2 — Render Branch only when there are at least two variants.
+
 ---
 
 # Breadcrumb
@@ -2380,6 +2392,12 @@ useEffect(() => {
 - **Keyboard navigation**: Arrow keys cycle options, Enter selects, Escape closes; focus never leaves the input.
 - **Option semantics**: Each result is role=option with aria-selected marking the active item.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Command palette has an empty accessible label — Pass non-empty dialogLabel and listLabel values, or omit them to use the defaults.
+
 ## Composition
 
 - Compose with **PromptInput** — CommandPalette switches modes/actions; PromptInput captures free-form chat text.
@@ -2567,6 +2585,12 @@ Make destructive or consequential tool calls require explicit user consent.
 
 - **Dialog semantics**: Pending state renders role=alertdialog labeled by the title.
 - **Outcome announcement**: Status chip text announces Approved/Rejected.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Confirmation shows pending actions after a decision — Remove showActions once status is approved or rejected; actions only render while pending.
 
 ---
 
@@ -3132,6 +3156,12 @@ More compact conversation without avatars
 - **Keyboard navigation**: Container is scrollable with keyboard. Focus management depends on parent component
 - **Loading announcement**: Loading state is visually indicated but not announced to screen readers by default
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Conversation streams a message id while messages is empty — Pass the messages that include streamingMessageId, or omit streamingMessageId.
+
 ## Composition
 
 - Compose with **Message** — Conversation renders multiple Message components internally
@@ -3490,6 +3520,12 @@ Below md (or the breakpoint you pass) each row becomes a card listing every colu
 - **Row interaction**: With onRowClick rows are tabIndex=0 and activate on Enter/Space with a visible ring
 - **Card layout**: Each row renders as a list item containing a definition list (dt labels from column headers, dd values); the table is display:none below the breakpoint so assistive tech sees only one layout at a time
 - **Pagination feedback**: The result count line is aria-live=polite and pagination reuses the Pagination nav (aria-current=page)
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: DataTable pageSize must be at least 1 — Use a positive pageSize (the default is 10).
 
 ## Composition
 
@@ -3866,6 +3902,12 @@ const [open, setOpen] = useState(false);
 - **Modal semantics**: role=dialog with aria-modal=true, aria-labelledby from the title, and aria-describedby when a description is provided.
 - **Focus management**: Initial focus moves into the dialog; Tab wraps between focusable elements; focus returns to the opener on close.
 - **Escape dismissal**: Escape closes the dialog via the onOpenChange callback.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Dialog has no accessible title — Add title="..." (or ariaLabel, or a DialogTitle inside header) so the dialog is announced.
 
 ## Composition
 
@@ -5087,6 +5129,12 @@ Error replaces the hint, flips aria-invalid on the control, and announces via ro
 - **Invalid state**: Sets aria-invalid on the cloned control when error is present
 - **Required marker**: The asterisk is aria-hidden; native required semantics come from the control's own required attribute
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: FormField label is empty — Provide a non-empty label; use labelHidden to hide it visually while keeping its accessible name.
+
 ## Composition
 
 - Compose with **Input / Textarea / Select / Search / Autocomplete** — Wrap exactly one control — id/aria wiring is cloned onto it automatically
@@ -5965,6 +6013,12 @@ Attribute individual claims inside a response to their source without leaving th
 - **Keyboard access**: Trigger is a focusable button; card opens on focus-within.
 - **Tooltip semantics**: Card has role=tooltip linked via aria-describedby.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: InlineCitation source is missing an id or title — Provide a source with non-empty id and title.
+
 ---
 
 # Input
@@ -6069,6 +6123,12 @@ Input for file uploads with styled file button
 - **Screen reader support**: Input type and placeholder are announced. Use aria-label or aria-labelledby for additional context
 - **Form validation**: Supports HTML5 validation attributes (required, pattern, min, max)
 - **Disabled state**: Disabled inputs are not focusable and screen readers announce as disabled
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Input has no accessible name; placeholder text is not a label — Pair with <Label htmlFor="id"> and an id, or add aria-label/aria-labelledby.
 
 ## Composition
 
@@ -7171,6 +7231,13 @@ Message with avatar hidden for more compact display
 - **Color contrast**: User and assistant messages have distinct background colors with proper contrast
 - **Semantic structure**: Message is rendered as a div with proper ARIA attributes for role identification
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Message cannot be streaming and show an error at the same time — Clear isStreaming when error is set, or clear error while streaming.
+- **requiresWhen**: Streaming message has no content — Provide the partial content in message.content while streaming, or omit isStreaming until content is available.
+
 ## Composition
 
 - Compose with **Conversation** — Messages are typically rendered within a Conversation component that manages the message list
@@ -8255,6 +8322,12 @@ Progress through a finite set of steps
 - **Progressbar semantics**: role="progressbar" with aria-valuenow/min/max
 - **Exact values**: aria-valuenow reflects the clamped value
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Progress has no accessible label — Add label="Task name" so screen readers announce what is progressing.
+
 ## Composition
 
 - Compose with **Skeleton** — Use Skeleton for unknown-length content, Progress for known-length tasks
@@ -8463,6 +8536,12 @@ Shows loading state and disables while AI is responding
 - **Screen reader support**: Textarea has proper label and placeholder. Button state is announced
 - **Form validation**: Button is disabled when input is empty, preventing invalid submissions
 - **Auto-resize**: Textarea automatically grows with content up to max-height
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: PromptInput cannot be loading and in an error state at the same time — Clear hasError when isLoading is set, or clear isLoading before showing an error.
 
 ## Composition
 
@@ -8778,6 +8857,13 @@ Reasoning steps with timing information
 - **Keyboard navigation**: Collapsible button is keyboard accessible with Enter/Space to toggle
 - **Visual hierarchy**: Steps are numbered and visually distinct with clear hierarchy
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Reasoning cannot report a duration while streaming — Clear duration until streaming completes.
+- **requiresWhen**: Streaming reasoning has no steps — Provide at least one reasoning step while streaming, or omit isStreaming.
+
 ## Composition
 
 - Compose with **Message** — Reasoning is typically displayed before or within an assistant's message to show thought process
@@ -8911,6 +8997,12 @@ Render AI output as rich content without flicker or broken partial syntax while 
 
 - **Semantic HTML**: Headings, lists and tables are real elements announced correctly.
 - **Code blocks**: Routed through CodeBlock with accessible copy button.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmptyChildren**: Response has empty content — Provide non-empty children while rendering, or omit Response until content exists.
 
 ---
 
@@ -9493,6 +9585,13 @@ When the option list is already JSX (dynamic labels, optgroups from data), pass 
 
 - **Label association**: A visible label is connected with htmlFor/id; without one, aria-label is forwarded to the native select.
 - **Platform keyboard and screen-reader support**: Built on the native select element, inheriting its full support matrix.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Select has no accessible label — Add label="..." or pair an id with <Label htmlFor>, or add aria-label.
+- **conflict**: Select with multiple cannot take a single string value — Pass value as string[] when multiple is set, or remove multiple.
 
 ## Composition
 
@@ -10109,6 +10208,12 @@ Make generated answers transparent by showing where information came from.
 - **Link semantics**: References use native links with rel=noopener when URLs are provided.
 - **Decorative markers**: [n] citation markers are aria-hidden; titles are read as link text.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Source is missing an id or title — Provide a source with non-empty id and title.
+
 ---
 
 # Sparkline
@@ -10469,6 +10574,12 @@ Give users immediate feedback while generated content is arriving.
 
 - **Status text**: The state includes human-readable text in addition to animation.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: StreamingIndicator has an empty label — Pass a non-empty text label, or omit text to use the default "Generating...".
+
 ---
 
 # Suggestions
@@ -10564,6 +10675,12 @@ Switch driven by parent state
 
 - **Switch semantics**: role="switch" with aria-checked announces on/off state
 - **Keyboard toggle**: Space and Enter toggle the switch
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Switch has no accessible label — Pair with <Label htmlFor="id"> and an id, or add aria-label.
 
 ## Composition
 
@@ -11472,6 +11589,12 @@ toast({ title: 'Saved' });
 - **Dismiss control**: Every toast has a labelled dismiss button (Dismiss <title>)
 - **Auto-dismiss timing**: 5s default; duration 0 keeps sticky toasts
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Toast live region label is empty — Pass a non-empty label such as "Notifications", or omit it for the default.
+
 ## Composition
 
 - Compose with **Toaster** — Mount once near the app root next to your router; keep it outside transforms so fixed positioning is not affected
@@ -11637,6 +11760,13 @@ Tool call with result hidden
 - **Status indication**: Status is shown with both color and text label for clarity
 - **Code readability**: Arguments and results are displayed in pre/code blocks with proper formatting
 - **Structure**: Tool call information is organized in clear sections (header, arguments, result)
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Completed tool call has no result — Set toolCall.result when status is completed, or keep status running/pending until a result exists.
+- **requiresWhen**: Failed tool call has no error payload — Set toolCall.error when status is failed so the failure reason renders.
 
 ## Composition
 

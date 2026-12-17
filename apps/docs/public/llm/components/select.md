@@ -100,6 +100,13 @@ When the option list is already JSX (dynamic labels, optgroups from data), pass 
 - **Label association**: A visible label is connected with htmlFor/id; without one, aria-label is forwarded to the native select.
 - **Platform keyboard and screen-reader support**: Built on the native select element, inheriting its full support matrix.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Select has no accessible label — Add label="..." or pair an id with <Label htmlFor>, or add aria-label.
+- **conflict**: Select with multiple cannot take a single string value — Pass value as string[] when multiple is set, or remove multiple.
+
 ## Composition
 
 - Compose with **Button** — Pair Select with Button in filter toolbars; Button submits, Select filters.

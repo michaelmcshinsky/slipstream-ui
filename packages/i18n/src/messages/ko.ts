@@ -207,6 +207,9 @@ export const ko = {
       markdownTitle: "{href}의 표준 markdown 참조",
       antiPatterns: "안티패턴",
       antiPatternsDescription: "는 이러한 실수를 거부하는 MCP 도구입니다. 에이전트가 MCP와 표준 markdown에서 보는 것과 같은 목록입니다.",
+      validationRules: '검증 규칙',
+      validationRulesDescription:
+        'validate_usage는 정적 JSX 리터럴 값에 대해 이러한 매니페스트 규칙을 적용합니다. 동적 표현식은 건너뜁니다.',
       accessibility: "접근성",
       composition: "구성",
       composeWith: "{component}와 함께 구성",

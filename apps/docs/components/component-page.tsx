@@ -78,6 +78,7 @@ export async function ComponentPage({
   const antiPatterns = manifest?.antiPatterns ?? [];
   const compositionRules = manifest?.compositionRules ?? [];
   const contentGuidelines = manifest?.contentGuidelines ?? [];
+  const validationRules = manifest?.validationRules ?? [];
   const designIntent = manifest?.designIntent;
   const related = (manifest?.relatedComponents ?? []).filter((name) =>
     COMPONENT_HREFS.has(`/docs/components/${toComponentId(name)}`)
@@ -187,6 +188,32 @@ export async function ComponentPage({
                     <CodeBlock language="tsx" code={pattern.example} />
                   </div>
                 )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {validationRules.length > 0 && (
+        <section className="mt-10">
+          <h2 id="validation-rules" className="mb-2 text-xl font-semibold">
+            {t('site.page.validationRules')}
+          </h2>
+          <p className="mb-4 text-sm text-muted-foreground">
+            {t('site.page.validationRulesDescription')}
+          </p>
+          <ul className="space-y-3">
+            {validationRules.map((rule, i) => (
+              <li key={`${rule.kind ?? 'rule'}-${i}`} className="rounded-xl border border-border bg-card p-4">
+                <p className="text-sm font-medium">
+                  {rule.message}
+                  {rule.kind && (
+                    <code className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] font-normal text-muted-foreground">
+                      {rule.kind}
+                    </code>
+                  )}
+                </p>
+                {rule.fix && <p className="mt-1 text-sm text-muted-foreground">{rule.fix}</p>}
               </li>
             ))}
           </ul>

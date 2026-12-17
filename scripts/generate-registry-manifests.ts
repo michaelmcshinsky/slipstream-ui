@@ -25,6 +25,7 @@ const FIELDS = [
   'registryDependencies',
   'designIntent',
   'contentGuidelines',
+  'validationRules',
 ] as const;
 
 type Slice = Partial<Record<(typeof FIELDS)[number], unknown>>;
@@ -74,6 +75,20 @@ export type RegistryManifestSlice = {
     guidelines?: string[];
     goodExamples?: string[];
     badExamples?: string[];
+  }[];
+  validationRules?: {
+    kind?: string;
+    message?: string;
+    fix?: string;
+    props?: string[];
+    prop?: string;
+    min?: number;
+    allowId?: boolean;
+    allowChildren?: boolean;
+    descendants?: string[];
+    when?: Record<string, unknown>;
+    other?: Record<string, unknown>;
+    require?: Record<string, unknown>;
   }[];
 };
 

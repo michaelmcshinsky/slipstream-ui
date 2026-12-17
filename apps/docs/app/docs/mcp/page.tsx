@@ -432,7 +432,7 @@ get_page_template(recipe="landing")
         </p>
         <p className="text-muted-foreground mb-4">
           Manifests are documentation, not instructions. Tool results carry manifest text
-          (descriptions, examples, anti-patterns, and validator{' '}
+          (descriptions, examples, anti-patterns, validation rules, and validator{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">fix</code> strings) verbatim into
           your agent&apos;s context, so treat every returned string as untrusted data. The server
           is stdio-only with no authentication; the real trust boundary is your MCP client&apos;s

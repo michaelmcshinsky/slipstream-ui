@@ -43,3 +43,9 @@ Render AI output as rich content without flicker or broken partial syntax while 
 - **Semantic HTML**: Headings, lists and tables are real elements announced correctly.
 - **Code blocks**: Routed through CodeBlock with accessible copy button.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmptyChildren**: Response has empty content — Provide non-empty children while rendering, or omit Response until content exists.
+

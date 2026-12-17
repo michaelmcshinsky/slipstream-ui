@@ -101,6 +101,12 @@ Input for file uploads with styled file button
 - **Form validation**: Supports HTML5 validation attributes (required, pattern, min, max)
 - **Disabled state**: Disabled inputs are not focusable and screen readers announce as disabled
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Input has no accessible name; placeholder text is not a label — Pair with <Label htmlFor="id"> and an id, or add aria-label/aria-labelledby.
+
 ## Composition
 
 - Compose with **Label** — Inputs should always have associated labels for accessibility

@@ -46,3 +46,9 @@ Make destructive or consequential tool calls require explicit user consent.
 - **Dialog semantics**: Pending state renders role=alertdialog labeled by the title.
 - **Outcome announcement**: Status chip text announces Approved/Rejected.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Confirmation shows pending actions after a decision — Remove showActions once status is approved or rejected; actions only render while pending.
+

@@ -70,6 +70,12 @@ Error replaces the hint, flips aria-invalid on the control, and announces via ro
 - **Invalid state**: Sets aria-invalid on the cloned control when error is present
 - **Required marker**: The asterisk is aria-hidden; native required semantics come from the control's own required attribute
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: FormField label is empty — Provide a non-empty label; use labelHidden to hide it visually while keeping its accessible name.
+
 ## Composition
 
 - Compose with **Input / Textarea / Select / Search / Autocomplete** — Wrap exactly one control — id/aria wiring is cloned onto it automatically

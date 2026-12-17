@@ -86,6 +86,13 @@ Tool call with result hidden
 - **Code readability**: Arguments and results are displayed in pre/code blocks with proper formatting
 - **Structure**: Tool call information is organized in clear sections (header, arguments, result)
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Completed tool call has no result — Set toolCall.result when status is completed, or keep status running/pending until a result exists.
+- **requiresWhen**: Failed tool call has no error payload — Set toolCall.error when status is failed so the failure reason renders.
+
 ## Composition
 
 - Compose with **Message** — ToolCall components are typically displayed within assistant messages to show tool usage

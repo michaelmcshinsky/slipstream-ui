@@ -46,3 +46,9 @@ Make generated answers transparent by showing where information came from.
 - **Link semantics**: References use native links with rel=noopener when URLs are provided.
 - **Decorative markers**: [n] citation markers are aria-hidden; titles are read as link text.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Source is missing an id or title — Provide a source with non-empty id and title.
+

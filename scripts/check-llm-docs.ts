@@ -5,7 +5,7 @@
  * - no orphan component markdown exists
  * - `public/llm/index.md` links every component
  * - `public/llms.txt` mentions every component name
- * - every component page has a heading
+ * - every component page has a heading and renders every declared validation rule
  *
  * Runs in CI after `pnpm generate:llm-docs`.
  */
@@ -20,7 +20,11 @@ const COMPONENT_DIR = path.join(PUBLIC, 'llm', 'components');
 const INDEX = path.join(PUBLIC, 'llm', 'index.md');
 const LLMS = path.join(PUBLIC, 'llms.txt');
 
-type Manifest = { id: string; name: string };
+type Manifest = {
+  id: string;
+  name: string;
+  validationRules?: { kind: string; message: string; fix: string }[];
+};
 
 function loadManifests(): Manifest[] {
   const manifests: Manifest[] = [];
@@ -29,7 +33,11 @@ function loadManifests(): Manifest[] {
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir).filter((entry) => entry.endsWith('.manifest.json'))) {
       const manifest = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Manifest;
-      manifests.push({ id: manifest.id, name: manifest.name });
+      manifests.push({
+        id: manifest.id,
+        name: manifest.name,
+        validationRules: manifest.validationRules,
+      });
     }
   }
   return manifests.sort((a, b) => a.id.localeCompare(b.id));
@@ -52,9 +60,22 @@ function main(): void {
     for (const id of publishedIds) {
       if (!ids.has(id)) failures.push(`Orphan markdown for unknown component "${id}"`);
     }
-    for (const file of files) {
-      const content = fs.readFileSync(path.join(COMPONENT_DIR, file), 'utf8');
+    for (const manifest of manifests) {
+      const file = `${manifest.id}.md`;
+      const filePath = path.join(COMPONENT_DIR, file);
+      if (!fs.existsSync(filePath)) continue;
+      const content = fs.readFileSync(filePath, 'utf8');
       if (!/^#\s+\S/m.test(content)) failures.push(`No heading in ${file}`);
+      const rules = manifest.validationRules ?? [];
+      if (rules.length === 0) continue;
+      if (!content.includes('## Validation rules')) {
+        failures.push(`${file} is missing the Validation rules section`);
+      }
+      for (const rule of rules) {
+        if (!content.includes(rule.message)) {
+          failures.push(`${file} is missing validation rule "${rule.message}"`);
+        }
+      }
     }
   }
 

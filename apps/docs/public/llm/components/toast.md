@@ -66,6 +66,12 @@ toast({ title: 'Saved' });
 - **Dismiss control**: Every toast has a labelled dismiss button (Dismiss <title>)
 - **Auto-dismiss timing**: 5s default; duration 0 keeps sticky toasts
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Toast live region label is empty — Pass a non-empty label such as "Notifications", or omit it for the default.
+
 ## Composition
 
 - Compose with **Toaster** — Mount once near the app root next to your router; keep it outside transforms so fixed positioning is not affected

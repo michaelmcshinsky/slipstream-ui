@@ -90,6 +90,13 @@ Reasoning steps with timing information
 - **Keyboard navigation**: Collapsible button is keyboard accessible with Enter/Space to toggle
 - **Visual hierarchy**: Steps are numbered and visually distinct with clear hierarchy
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Reasoning cannot report a duration while streaming — Clear duration until streaming completes.
+- **requiresWhen**: Streaming reasoning has no steps — Provide at least one reasoning step while streaming, or omit isStreaming.
+
 ## Composition
 
 - Compose with **Message** — Reasoning is typically displayed before or within an assistant's message to show thought process

@@ -207,6 +207,9 @@ export const zh = {
       markdownTitle: "位于 {href} 的标准 markdown 参考",
       antiPatterns: "反模式",
       antiPatternsDescription: "是拒绝这些错误的 MCP 工具 —— 与智能体通过 MCP 和标准 markdown 看到的列表一致。",
+      validationRules: '校验规则',
+      validationRulesDescription:
+        'validate_usage 对静态 JSX 字面量值执行这些清单规则；动态表达式会被跳过。',
       accessibility: "无障碍",
       composition: "组合",
       composeWith: "与 {component} 组合",
