@@ -69,14 +69,17 @@ into “the tool checked.”
 
 ## What it catches, and what it does not
 
-Our 100-case benchmark measured 62.9% recall before repair, with 100% precision
-and zero false positives on the valid cases. It caught every structural defect:
-unknown props, invalid enums, missing required props and cases where the
-requested component root is absent.
+Our 100-case benchmark measured 100% recall before repair, with 100% precision
+and zero false positives on the valid cases. It caught every structural defect
+(unknown props, invalid enums, missing required props and absent component
+roots) and every manifest-declared accessibility and state invariant: missing
+labels, empty names, contradictory props, missing tool-call results or errors,
+empty streaming content and impossible counts.
 
-It did not catch missing accessible names, contradictory state, or broken
-streaming state. Those need a semantic layer the validator does not have yet.
-Publishing that gap is more useful than claiming a perfect score.
+Those rules are static and conservative. `validate_usage` evaluates JSX literal
+values and skips dynamic expressions, and a clean result is not proof of runtime
+behavior, visual correctness or WCAG conformance. The full method and its limits
+are published in `docs/benchmarks.md`.
 
 ## The practical setup
 

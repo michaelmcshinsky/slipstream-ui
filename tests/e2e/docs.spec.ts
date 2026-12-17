@@ -7,7 +7,7 @@ test.describe('homepage conversion surface', () => {
     await expect(page.getByRole('heading', { name: 'Start building in minutes' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What is free' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Questions developers ask first' })).toBeVisible();
-    await expect(page.getByText('62.9% structural recall').first()).toBeVisible();
+    await expect(page.getByText('100% benchmark recall').first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Benchmark methodology' }).first()).toBeVisible();
     await expect(page.getByRole('cell', { name: /tools incl\. validate_usage/ })).toBeVisible();
 
@@ -228,7 +228,7 @@ test.describe('articles', () => {
   test('server-renders the article body, table and Article JSON-LD', async ({ page, request }) => {
     const raw = await (await request.get('/articles/validation-benchmark-100-cases')).text();
     // No JavaScript: the benchmark numbers and table must be in the HTML.
-    expect(raw).toContain('62.9%');
+    expect(raw).toContain('100%');
     expect(raw).toContain('False-positive rate');
     expect(raw).toContain('<table');
     expect(raw).toContain('Article');
@@ -238,7 +238,7 @@ test.describe('articles', () => {
       page.getByRole('heading', { name: /We tested 100 AI-generated component usages/ })
     ).toBeVisible();
     await expect(page.getByRole('cell', { name: 'Recall before repair' })).toBeVisible();
-    await expect(page.getByText('62.9%').first()).toBeVisible();
+    await expect(page.getByText('100%').first()).toBeVisible();
   });
 
   test('renders the corrected missing-root example', async ({ page }) => {
@@ -487,7 +487,7 @@ test.describe('homepage audit regressions', () => {
     await page.goto('/');
     const hero = page.locator('main#main section').first();
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(hero.getByText('62.9% structural recall').first()).toBeVisible();
+    await expect(hero.getByText('100% benchmark recall').first()).toBeVisible();
     await expect(hero.getByText('100 reviewed benchmark cases').first()).toBeVisible();
 
     const legend = page.locator('p', { hasText: 'not provided for this purpose' });
@@ -600,7 +600,7 @@ test.describe('installation and MCP reference audit fixes', () => {
     await expect(page.getByRole('heading', { name: 'VS Code / GitHub Copilot', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Verify the server starts', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What validation covers', exact: true })).toBeVisible();
-    await expect(page.getByText(/62\.9% structural recall/).first()).toBeVisible();
+    await expect(page.getByText(/100% recall/).first()).toBeVisible();
   });
 
   test('agent setup generator swaps config and rules files per client', async ({ page }) => {

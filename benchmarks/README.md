@@ -70,8 +70,9 @@ the tool from the value of the context.
 - **Validator-flagged rate (post-repair)** — outputs the validator still rejects.
 - **Repair success** — repairs that end validator-clean.
 
-A validator-clean output is not proof of semantic correctness. Classes the
-validator does not model can pass while remaining defective.
+A validator-clean output is not proof of semantic correctness. Dynamic
+expressions and invariants no manifest rule declares can pass while remaining
+defective.
 
 ## Current baseline (mock, re-verified 2026-12-17)
 
@@ -79,10 +80,10 @@ validator does not model can pass while remaining defective.
 
 | Metric | Value |
 |---|---|
-| Recall (pre-repair) | 62.9% |
+| Recall (pre-repair) | 100% |
 | Precision | 100% |
 | False-positive rate | 0% |
-| Repair success | 100% (44 attempted) |
+| Repair success | 100% (70 attempted) |
 
 | Defect class | Recall |
 |---|---|
@@ -90,12 +91,13 @@ validator does not model can pass while remaining defective.
 | invalid-enum | 100% |
 | missing-required | 100% |
 | invalid-composition | 100% |
-| invalid-a11y | 30% |
-| unsupported-state | 10% |
-| streaming-state | 0% |
+| invalid-a11y | 100% |
+| unsupported-state | 100% |
+| streaming-state | 100% |
 
-The structural classes are covered. Accessibility and agent-state semantics are
-not. That is the product gap, stated as a number instead of a claim.
+Structural, accessibility and state classes are covered for static literal
+usages via manifest `validationRules`. Dynamic expressions are skipped
+conservatively.
 
 ## Adding cases
 

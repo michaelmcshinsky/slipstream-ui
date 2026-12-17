@@ -3,7 +3,7 @@
 *Published 2026-11-18 · Slipstream UI*
 
 Our [100-case validation benchmark](/articles/validation-benchmark-100-cases)
-reported the numbers: 62.9% recall, 100% precision, zero false positives. The
+reported the numbers: 100% recall, 100% precision, zero false positives. The
 numbers are easy to quote and hard to picture. This article walks through the
 actual cases: the broken JSX an agent produces, what the validator reports, and
 what a repair looks like.
@@ -111,15 +111,14 @@ points at the real problem.
 // candidate
 <Input placeholder="Email" />
 
-// expected issue
-Input is labelled only by placeholder text.
+// validate_usage
+Input has no accessible name; placeholder text is not a label (usage).
 ```
 
-This one is in the benchmark's honest-miss column. The validator does not yet
-catch accessible-name violations derived from the manifest's accessibility
-section: recall on that class is 30%. We publish the miss because it is the
-roadmap: accessible-name checks are next, and the same 100 cases will measure
-whether they work.
+The Input manifest declares an accessible-name rule: an `id` paired with a
+`Label`, `aria-label` or `aria-labelledby` satisfies it, and placeholder text
+does not. The same manifest-driven check covers `Select`, `Switch`, `Progress`
+and `Dialog` (`title`, `ariaLabel`, `header` or a `DialogTitle` descendant).
 
 ## 6. The contradictory state pair
 
@@ -127,29 +126,31 @@ whether they work.
 // candidate
 <Reasoning steps={[]} isStreaming duration={1200} />
 
-// expected issue
-Reasoning reports a duration while still streaming.
+// validate_usage
+Reasoning cannot report a duration while streaming (usage).
+Streaming reasoning has no steps (usage).
 ```
 
-State-machine invariants (`isStreaming` alongside `duration`, `isLoading`
-alongside `hasError`) are semantic, not structural. Current recall on these
-classes is 10%. They need prop-combination rules in the manifest, not just prop
-lists. Same story: measured, published, queued.
+State invariants are declared as `validationRules` in the manifest:
+`isStreaming` conflicts with `duration` and requires non-empty `steps`;
+`Message` rejects `isStreaming` alongside `error`; `PromptInput` rejects
+`isLoading` alongside `hasError`; a multi-select rejects a single string value.
 
 ## 7. The streaming claim with nothing streaming
 
 ```tsx
 // candidate
-<ToolCall toolCall={{ id: "1", name: "search", state: "output-error" }} />
+<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "failed" }} />
 
-// expected issue
-Tool call is output-error without an error payload.
+// validate_usage
+Failed tool call has no error payload (usage).
 ```
 
-Agent-state coherence (a tool call marked `output-error` with no error object, a
-streaming message with empty content) is the newest defect class and the least
-covered. It is also the one most likely to ship broken UI to a user, because the
-failure only appears mid-conversation.
+Agent-state coherence is checked against the real component contract: completed
+tool calls need a `result`, failed tool calls need `error`, a streaming message
+needs content, a streaming conversation cannot point at an empty message list,
+and empty `Response` children are rejected. These rules evaluate static JSX
+literals; dynamic expressions are treated as unknown and skipped.
 
 ## What this adds up to
 
@@ -159,14 +160,16 @@ failure only appears mid-conversation.
 | Missing required prop | 100% |
 | Invalid enum | 100% |
 | Missing component root | 100% |
-| Accessibility | 30% |
-| Unsupported state | 10% |
-| Streaming state | 0% |
+| Accessibility | 100% |
+| Unsupported state | 100% |
+| Streaming state | 100% |
 
-The pattern is consistent: the validator is strong exactly where the failure is
-structural and the manifest is unambiguous, and weak exactly where judgment is
-required. That is the correct shape for a first version: precise, honest about
-its boundary, and improvable against a fixed dataset.
+The validator now checks both structural contract violations and the
+accessibility and state invariants each manifest declares. That is still a
+bounded claim: the 100 reviewed fixtures are static literals run through the
+mock provider, dynamic expressions are not evaluated, and runtime, visual and
+WCAG correctness remain outside a static JSX validator. The full method and
+limits are in the benchmark report.
 
 ## Try it yourself
 
