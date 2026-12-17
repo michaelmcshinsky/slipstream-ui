@@ -131,7 +131,7 @@ export const ROADMAP: RoadmapEntry[] = [
       'AvatarGroup: overlapping avatars with a counted +N bubble, named role=group with label/aria-label, visually hidden "and N more" count and per-avatar names preserved',
       'AvatarGroup manifest, docs page and demo, nav and search entries, generated Storybook story and a11y audit route; seven unit tests including axe and an e2e check of the collapsed bubble',
       'Component count is now 153 (136 core + 17 AI); registry, graph, LLM docs and compatibility artifacts regenerated',
-      'Benchmark ground truth regenerated for the new manifest; current mock baseline is 62.9% recall, 100% precision and 0 false positives after Attachment\'s manifest fix removed two false detections',
+      '0.22.1 manifest validity: every root-rendering manifest example passes validate_usage (Button icon aria-label, AttachmentList secondary export), guarded by a sweep test; benchmark re-baselined to 62.9% recall, 100% precision and 0 false positives after removing two false detections',
     ],
   },
   {

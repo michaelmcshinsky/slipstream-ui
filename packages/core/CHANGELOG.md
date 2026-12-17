@@ -1,5 +1,11 @@
 # @slipstream-ui/core
 
+## 0.22.1
+
+### Patch Changes
+
+- [#357](https://github.com/michaelmcshinsky/slipstream-ui/pull/357) [`b82a45f`](https://github.com/michaelmcshinsky/slipstream-ui/commit/b82a45ff853b38a097d5991ecffafb9dfd83a06e) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Fix manifest examples that failed `validate_usage` against their own specs: Button's icon-only example now carries an `aria-label`, matching its accessibility guidance, and AttachmentList's props are declared as a secondary export so `<Attachment attachment={...} />` no longer reports a missing required `attachments` prop. A new test validates every manifest example that renders its root component through `validate_usage`.
+
 ## 0.22.0
 
 ### Minor Changes
