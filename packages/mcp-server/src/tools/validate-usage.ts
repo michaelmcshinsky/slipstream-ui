@@ -1083,7 +1083,11 @@ export const validateUsageTool: McpTool = {
   definition: {
     name: 'validate_usage',
     description:
+<<<<<<< HEAD
       'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props and component names, invalid enum values, missing required props, icon-only controls without an accessible name, and manifest-declared state and accessibility invariants (missing accessible labels, empty text, contradictory state props, impossible counts) for static literal values, returning a concrete fix for each issue. Dynamic expressions are left unjudged. Unknown component tags that closely match a real export are reported with the nearest name. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
+=======
+      'Validate generated JSX against Slipstream UI manifests before emitting it. Detects unknown (hallucinated) props and component names, invalid enum values, missing required props, and icon-only controls without an accessible name, and returns a concrete fix for each issue. Unknown component tags that closely match a real export are reported with the nearest name. Pass componentId + code for one component, or files to validate a whole tree and infer every Slipstream component used in each file.',
+>>>>>>> fix/validator-benchmark-truth
     inputSchema: {
       type: 'object',
       properties: {
@@ -1124,6 +1128,9 @@ export const validateUsageTool: McpTool = {
       const files = sources.map((file) => {
         const results: ComponentValidation[] = [];
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fix/validator-benchmark-truth
         const fileIssues: UsageIssue[] = [];
         const localNames = findLocalComponentNames(file.code);
         const aliases = findLibraryAliases(file.code);
@@ -1170,12 +1177,15 @@ export const validateUsageTool: McpTool = {
                 errors += 1;
               }
             }
+<<<<<<< HEAD
 =======
         const localNames = findLocalComponentNames(file.code);
         for (const tag of findJsxTagNames(file.code)) {
           const manifest = byExportName.get(tag);
           if (!manifest || localNames.has(tag)) {
 >>>>>>> fix/validate-usage-real-files
+=======
+>>>>>>> fix/validator-benchmark-truth
             skippedTags.add(tag);
             continue;
           }

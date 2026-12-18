@@ -107,6 +107,7 @@ detects 62.9% of the defects and every detected defect is repaired; the remainin
 
 ## Interpretation
 
+<<<<<<< HEAD
 **What is proven:** the validator catches all 70 reviewed defects - structural
 errors (unknown props, invalid enums, missing required primary props, absent
 component roots), manifest-declared accessibility invariants (accessible names,
@@ -118,6 +119,14 @@ evaluates them generically without component-specific branches. Generated
 missing-required cases ignore props owned by a secondary export, so the ground
 truth matches the primary component's API, and curated state fixtures use the
 components' real prop contracts.
+=======
+**What is proven:** the validator reliably catches the structural errors that
+cause most "this prop does not exist" failures - unknown props, invalid enums,
+missing required primary props, and cases where the requested component root is
+absent entirely. It does so with no false positives on the 30 valid cases.
+Generated missing-required cases ignore props owned by a secondary export, so
+the ground truth matches the primary component's API.
+>>>>>>> fix/validator-benchmark-truth
 
 **What is not proven:** dynamic expressions are opaque to the validator, and a
 100% score on this dataset is not a claim of general semantic correctness. The
@@ -139,9 +148,16 @@ correctness, WCAG conformance, or zero hallucinations on arbitrary code.
   static literals only; identifiers, calls, spreads and template interpolation
   are treated as unknown and skipped.
 - The ground truth is the authored case, not a human review of model output.
+<<<<<<< HEAD
 - Manifest rules cover only the invariants declared in manifests. Compound
   component ownership beyond root presence, arbitrary accessibility semantics
   and unstated state machines are not modeled.
+=======
+- The validator checks props, required primary props, enums, root presence and
+  icon-only accessible names. It does not model most accessibility rules,
+  state-machine contradictions, streaming semantics, or which parts belong to
+  which compound root.
+>>>>>>> fix/validator-benchmark-truth
 - Scores are comparable only within the same dataset version, provider and model.
 
 ## Next steps

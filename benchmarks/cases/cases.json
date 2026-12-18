@@ -93,6 +93,16 @@
       "expectedIssue": "No defect."
     },
     {
+      "id": "valid-audio-embed",
+      "componentId": "audio-embed",
+      "prompt": "Create a correct AudioEmbed usage. Audio player card with native controls, title and transcript slot",
+      "candidateCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "fixedCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
       "id": "valid-auth-layout",
       "componentId": "auth-layout",
       "prompt": "Create a correct AuthLayout usage. Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.",
@@ -303,6 +313,19 @@
       "expectedIssue": "No defect."
     },
     {
+<<<<<<< HEAD
+=======
+      "id": "valid-confirmation",
+      "componentId": "confirmation",
+      "prompt": "Create a correct Confirmation usage. Human-in-the-loop approval gate for agent actions. Pauses execution until the user approves or rejects.",
+      "candidateCode": "<Confirmation title=\"example\" />",
+      "fixedCode": "<Confirmation title=\"example\" />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
+>>>>>>> fix/validator-benchmark-truth
       "id": "unknown-prop-accordion",
       "componentId": "accordion",
       "prompt": "Create a Accordion usage. Collapsible content sections with ARIA accordion semantics and keyboard navigation",
@@ -378,6 +401,16 @@
       "prompt": "Create a Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
       "candidateCode": "<Attachment attachment=\"example\"  hallucinatedProp=\"true\" />",
       "fixedCode": "<Attachment attachment=\"example\" />",
+      "expectedValid": false,
+      "defectClass": "unknown-prop",
+      "expectedIssue": "Unknown prop hallucinatedProp."
+    },
+    {
+      "id": "unknown-prop-audio-embed",
+      "componentId": "audio-embed",
+      "prompt": "Create a AudioEmbed usage. Audio player card with native controls, title and transcript slot",
+      "candidateCode": "<AudioEmbed src=\"example\" title=\"example\"  hallucinatedProp=\"true\" />",
+      "fixedCode": "<AudioEmbed src=\"example\" title=\"example\" />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -775,8 +808,13 @@
     {
       "id": "curated-invalid-a11y-toast",
       "componentId": "toast",
+<<<<<<< HEAD
       "prompt": "Build an app-level toast region.",
       "candidateCode": "<ToastProvider label=\"\"><App /></ToastProvider>",
+=======
+      "prompt": "Build a success toast.",
+      "candidateCode": "<Toast title=\"\" description=\"Saved\" />",
+>>>>>>> fix/validator-benchmark-truth
       "fixedCode": "<ToastProvider />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",

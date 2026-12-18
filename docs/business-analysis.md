@@ -179,6 +179,7 @@ class transformation does not solve.
 
 The 100-case benchmark in [`docs/benchmarks.md`](./benchmarks.md) measured the
 <<<<<<< HEAD
+<<<<<<< HEAD
 current validator before repair: **100% recall, 100% precision, 0% false
 positives** on the reviewed static fixtures. It checks unknown props, invalid
 enums, missing required primary props and absent component roots, plus
@@ -191,6 +192,11 @@ manifest-declared invariants**, not general semantic or runtime proof.
 current validator before repair: **62.9% recall, 100% precision, 0% false
 positives**. It catches unknown props, invalid enums, missing required primary
 props and absent component roots reliably, but only 30% of accessibility defects
+=======
+current validator before repair: **65.7% recall, 100% precision, 0% false
+positives**. It catches unknown props, invalid enums, missing required primary
+props and absent component roots reliably, but only 40% of accessibility defects
+>>>>>>> fix/validator-benchmark-truth
 and 10% of state/streaming defects. The "validation" wedge is therefore **structural, not
 semantic** today. Closing that gap is the product work that would justify the
 stronger claim.
