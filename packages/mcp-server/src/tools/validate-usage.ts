@@ -1016,6 +1016,9 @@ function findLocalComponentNames(code: string): Set<string> {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/validate-usage-namespaces
 /** Escape a tag name for use inside a RegExp (namespace tags contain dots). */
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1032,8 +1035,11 @@ function findNamespaceImports(code: string): Set<string> {
   return namespaces;
 }
 
+<<<<<<< HEAD
 =======
 >>>>>>> feat/validate-usage-aliases
+=======
+>>>>>>> feat/validate-usage-namespaces
 /**
  * Named imports from Slipstream packages, keyed by the local name. An alias
  * such as `import { Button as PrimaryButton }` makes `<PrimaryButton>` a
@@ -1115,6 +1121,7 @@ export const validateUsageTool: McpTool = {
         const localNames = findLocalComponentNames(file.code);
         const aliases = findLibraryAliases(file.code);
 <<<<<<< HEAD
+<<<<<<< HEAD
         const namespaces = findNamespaceImports(file.code);
         for (const tag of findJsxTagNames(file.code)) {
           let exportName = aliases.get(tag) ?? tag;
@@ -1127,6 +1134,16 @@ export const validateUsageTool: McpTool = {
         for (const tag of findJsxTagNames(file.code)) {
           const manifest = byExportName.get(aliases.get(tag) ?? tag);
 >>>>>>> feat/validate-usage-aliases
+=======
+        const namespaces = findNamespaceImports(file.code);
+        for (const tag of findJsxTagNames(file.code)) {
+          let exportName = aliases.get(tag) ?? tag;
+          if (exportName.includes('.')) {
+            const [namespace, member] = exportName.split('.');
+            if (namespaces.has(namespace)) exportName = member;
+          }
+          const manifest = byExportName.get(exportName);
+>>>>>>> feat/validate-usage-namespaces
           if (!manifest || localNames.has(tag)) {
             // A tag that is not local and has no manifest is usually a
             // hallucinated component. Only report it when the name is close
