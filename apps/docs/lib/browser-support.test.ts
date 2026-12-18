@@ -1,16 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+<<<<<<< HEAD
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
+=======
+import { join } from 'node:path';
+>>>>>>> feat/storybook-catalog
 import { BROWSER_SUPPORT } from './browser-support';
 import { PLAYWRIGHT_VERSION, TESTED_BROWSER_VERSIONS } from './browser-support.generated';
 
 type PlaywrightBrowser = { name: string; browserVersion?: string };
 
+<<<<<<< HEAD
 // Resolve through the docs package: pnpm does not guarantee a hoisted copy at
 // the repo root, and CI runs a different pnpm version than local dev.
 const requireFromDocs = createRequire(join(__dirname, '..', 'package.json'));
 const playwrightRoot = dirname(requireFromDocs.resolve('playwright-core'));
+=======
+const playwrightRoot = join(__dirname, '..', '..', '..', 'node_modules', 'playwright-core');
+>>>>>>> feat/storybook-catalog
 
 describe('browser support matrix', () => {
   it('quotes the Playwright version actually installed', () => {

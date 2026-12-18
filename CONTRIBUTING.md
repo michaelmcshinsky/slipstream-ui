@@ -57,12 +57,20 @@ Snapshots are per platform. Windows baselines are produced by `pnpm test:storybo
 
 ```bash
 # POSIX (CI, macOS with Docker): mount at an identical path.
+<<<<<<< HEAD
 docker run --rm -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.66.0-noble \
+=======
+docker run --rm -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.65.2-noble \
+>>>>>>> feat/storybook-catalog
   node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts --update-snapshots
 
 # Docker Desktop on Windows: pnpm symlinks are absolute host paths, so alias the
 # mounted copy inside the container first (adjust the drive/path).
+<<<<<<< HEAD
 docker run --rm -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.66.0-noble \
+=======
+docker run --rm -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.65.2-noble \
+>>>>>>> feat/storybook-catalog
   bash -lc "mkdir -p /mnt/host/d/Projects && ln -sfn /work /mnt/host/d/Projects/slipstream-ui && node node_modules/@playwright/test/cli.js test --config playwright.storybook.config.ts --update-snapshots"
 ```
 

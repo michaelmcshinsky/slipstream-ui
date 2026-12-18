@@ -37,6 +37,10 @@
     "@opennextjs/cloudflare": "^1.20.16",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/react-vite": "^11.0.3",
+<<<<<<< HEAD
+=======
+    "@slipstream-ui/eslint-config": "workspace:*",
+>>>>>>> feat/storybook-catalog
     "@slipstream-ui/tailwind-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
     "@vitejs/plugin-react": "^6.3.1",
@@ -51,6 +55,7 @@
 <<<<<<< HEAD
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.1.0",
+<<<<<<< HEAD
 =======
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
@@ -64,6 +69,13 @@
     "lighthouse": "^13.8.0",
     "playwright-core": "^1.66.0",
     "postcss": "^8.5.35",
+=======
+    "jsdom": "^31.0.1",
+    "storybook": "^11.0.3",
+    "lighthouse": "^13.7.0",
+    "playwright-core": "^1.65.2",
+    "postcss": "^8.5.34",
+>>>>>>> feat/storybook-catalog
     "tailwindcss": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.23.15",

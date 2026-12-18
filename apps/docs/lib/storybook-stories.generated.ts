@@ -12,7 +12,10 @@ export const STORYBOOK_STORY_IDS: Record<string, string> = {
   "auth-layout": "components-organism-authlayout--default",
   "author-card": "components-molecule-authorcard--default",
   "autocomplete": "components-molecule-autocomplete--default",
+<<<<<<< HEAD
   "avatar-group": "components-molecule-avatargroup--default",
+=======
+>>>>>>> feat/storybook-catalog
   "avatar": "components-atom-avatar--default",
   "badge": "components-atom-badge--default",
   "bar-chart": "components-molecule-barchart--default",

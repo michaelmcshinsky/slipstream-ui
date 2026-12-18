@@ -8,6 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+<<<<<<< HEAD
 import { createRequire } from 'node:module';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -26,11 +27,22 @@ const { version: playwright } = JSON.parse(fs.readFileSync(playwrightPkg, 'utf8'
 
 const pick = (name: string) => {
 =======
+=======
+
+const root = path.resolve(import.meta.dirname, '..');
+const browsersJson = path.join(root, 'node_modules', 'playwright-core', 'browsers.json');
+const playwrightPkg = path.join(root, 'node_modules', 'playwright-core', 'package.json');
+const out = path.join(root, 'apps', 'docs', 'lib', 'browser-support.generated.ts');
+
+>>>>>>> feat/storybook-catalog
 const { browsers } = JSON.parse(fs.readFileSync(browsersJson, 'utf8'));
 const { version: playwright } = JSON.parse(fs.readFileSync(playwrightPkg, 'utf8'));
 
 const pick = (name) => {
+<<<<<<< HEAD
 >>>>>>> feat/accessibility-conformance
+=======
+>>>>>>> feat/storybook-catalog
   const entry = browsers.find((browser) => browser.name === name);
   if (!entry) throw new Error(`Playwright browsers.json has no ${name} entry`);
   return entry.browserVersion;
