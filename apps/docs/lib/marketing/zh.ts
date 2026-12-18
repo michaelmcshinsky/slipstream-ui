@@ -4,7 +4,7 @@ export const zh: MarketingCopy = {
   home: {
     whatsNew: '最新动态 →',
     aiFirstBadge: 'AI 优先 · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: '你的 AI 已经了解',
     heroTitleHighlight: '你的设计系统',
     heroDescription:
@@ -13,17 +13,17 @@ export const zh: MarketingCopy = {
     starOnGithub: '在 GitHub 上加星',
     copy: '复制',
     copied: '已复制',
-    liveDemoNote: '实时演示 —— 完全由 Slipstream UI 构建',
+    liveDemoNote: '交互式演示 · 完全由 Slipstream UI 组件驱动',
     welcomeTitle: '询问关于 Slipstream',
     welcomeSuggestions: ['它有什么不同？', '清单是如何工作的？'],
     promptPlaceholder: '试一试…',
     send: '发送',
-    agentStripLabel: '流畅对话',
+    agentStripLabel: '兼容客户端',
     aiAssistantsNote: '面向 AI 助手',
-    stats: ['个组件', '份机器可读规范', '个面向智能体的 MCP 工具', '有效用法误报'],
+    stats: ['个组件', 'UI + AI 组件', '个面向智能体的 MCP 工具', '有效用法误报（100 个已审核用例）'],
     featuresHeading: '为当下编写软件的方式而构建',
     featuresIntro:
-      '你的一半界面由模型编写。Slipstream 给它们比从训练数据中抓取的文档更好的东西：可查询的规范，以及可自我检查的护栏。',
+      '越来越多的界面由模型编写。Slipstream 给它们比从训练数据中抓取的文档更好的东西：可查询的规范，以及可自我检查的护栏。',
     features: [
       {
         title: '机器可读清单',
@@ -42,8 +42,8 @@ export const zh: MarketingCopy = {
         body: '没有运行时锁定。可接入任何后端 —— Vercel AI SDK、LangGraph 或原始流。组件负责渲染；状态由你掌控。',
       },
       {
-        title: '经过测试的无障碍',
-        body: '每个组件都有 jest-axe 测试套件、aria-busy 流式状态、礼貌的完成播报以及减少动效变体。',
+        title: '无障碍：自动化检查',
+        body: '每个组件都会运行 jest-axe，并包含 aria-busy 流式状态和减少动效变体。自动化检查只覆盖部分问题；validate_usage 校验的是结构而非 WCAG 合规，因此还需使用辅助技术进行测试。',
       },
       {
         title: '可细化到令牌的主题',
@@ -51,7 +51,7 @@ export const zh: MarketingCopy = {
       },
     ],
     howHeading: 'AI 如何使用它',
-    howIntro: '三个步骤，无需微调，无需提示词咒语。',
+    howIntro: '可选：连接 MCP 客户端时的三个步骤。无需微调，无需提示词咒语。',
     steps: [
       {
         title: '连接',
@@ -75,7 +75,7 @@ export const zh: MarketingCopy = {
       { title: '3. 正确用法', note: '依据文档、MCP 服务器和注册表提供的同一契约完成校验。' },
     ],
     themesHeading: '库自带主题',
-    themesIntro: '包含 Default、Violet 和 Zinc 预设。在下方切换 —— 这是实时主题，不是截图。',
+    themesIntro: '包含 Default、Dark、Violet、Zinc 和 Console 预设。在下方选择预设即可实时切换真实组件的主题（切换器需要 JavaScript）。',
     comparisonHeading: '对比',
     comparisonIntro: '其他库为人类编写文档。Slipstream 为双方编写文档。',
     comparisonCapability: '能力',
@@ -95,7 +95,7 @@ export const zh: MarketingCopy = {
       '许可证',
     ],
     comparisonFootnote:
-      '反映截至 2026 年 11 月各项目的公开文档和已发布包 · ✅ 提供 · 🟡 部分提供或采用不同模式 ·: 此用途未提供',
+      '反映截至 2026 年 12 月各项目的公开文档和已发布包 · ✅ 提供 · 🟡 部分提供或采用不同模式 · ❌ 此用途未提供',
     comparisonCards: [
       {
         title: '选择 Slipstream',
@@ -108,6 +108,10 @@ export const zh: MarketingCopy = {
       {
         title: '选择 assistant-ui',
         body: '当你需要经过实战检验的聊天运行时：流式传输、工具和生成式 UI 作为核心产品。',
+      },
+      {
+        title: '选择 MUI',
+        body: '当你需要带 Emotion 主题和成熟 UI 组件的广泛 Material Design 组件库，但不需要 AI 聊天组件时。',
       },
     ],
     comparisonRows: [
@@ -131,7 +135,7 @@ export const zh: MarketingCopy = {
       },
       {
         slipstream: '是: 9 个工具，含 validate_usage',
-        shadcn: '部分: 浏览、搜索、安装',
+        shadcn: '无原生 MCP 服务器；注册表 CLI',
         assistantUi: '否',
         mui: '部分: 代理技能',
       },
@@ -190,7 +194,7 @@ export const zh: MarketingCopy = {
     productPathBody:
       '用无状态组件、jest-axe 覆盖和你自己的后端，发布生产级聊天界面 —— 流式 markdown、停止生成、引用和审批。',
     ctaHeading: '更快发布 AI 界面',
-    ctaBody: '{componentCount} 个组件 · {componentCount} 份机器可读规范 · 发布前校验生成的用法。',
+    ctaBody: '{componentCount} 个组件（{coreComponentCount} UI + {aiComponentCount} AI），每个都有清单和面向智能体生成 JSX 的 MCP 校验器。',
     startBuilding: '开始构建',
     demo: {
       you: '你',
@@ -482,7 +486,7 @@ export const zh: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '分析**默认关闭**。如果你选择“全部接受”，我们会加载 Google Analytics 4（衡量 ID `G-QDQXNJV9MD`）。它会设置第一方 `_ga` cookie，并记录页面浏览、来源页面以及粗略的设备/浏览器信息。GA4 不会记录或存储 IP 地址，我们也关闭了 Google 信号和广告个性化信号，因此该媒体资源只生成汇总报告。Google 作为处理者代表我们处理这些数据，并可能将其存储在你所在国家/地区之外。',
+            text: '分析**默认关闭**。如果你选择“全部接受”，我们会加载 Google Analytics 4（衡量 ID `G-QDQXNJV9MD`）以及不使用 Cookie 的 Cloudflare Web Analytics 信标（汇总的 Core Web Vitals 和性能数据）。GA4 会设置第一方 `_ga` cookie，并记录页面浏览、来源页面以及粗略的设备/浏览器信息。GA4 不会记录或存储 IP 地址，我们也关闭了 Google 信号和广告个性化信号，因此该媒体资源只生成汇总报告。Google 和 Cloudflare 作为处理者代表我们处理这些数据，并可能将其存储在你所在国家/地区之外。',
           },
           {
             type: 'p',
@@ -504,7 +508,7 @@ export const zh: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '除了上文所述、仅在你接受分析后才会加载的 Google Analytics 标签外，本网站不会代表你向第三方发起请求。指向 GitHub 和 npm 的链接（“在 GitHub 上加星”按钮、包名、仓库链接）是普通超链接：它们在新标签页中打开这些网站，你的 IP 地址和用户代理会依据这些网站自身的隐私政策被接收，与访问任何网站一样。',
+            text: '除了上文所述、仅在你接受分析后才会加载的 Google Analytics 标签和 Cloudflare Web Analytics 信标外，本网站不会代表你向第三方发起请求。指向 GitHub 和 npm 的链接（“在 GitHub 上加星”按钮、包名、仓库链接）是普通超链接：它们在新标签页中打开这些网站，你的 IP 地址和用户代理会依据这些网站自身的隐私政策被接收，与访问任何网站一样。处理者与用途：我们的托管服务商（请求日志）、Cloudflare（托管/CDN 及不使用 Cookie 的 Web Analytics，仅在同意后用于分析）和 Google（仅在同意后用于分析）。',
           },
         ],
       },

@@ -5,18 +5,26 @@ import { COMPONENT_COUNT } from '@/lib/component-count';
 import { NAV_SECTIONS, navGroupLabel, type NavItem } from '@/lib/nav';
 import { JsonLd } from '@/components/site/json-ld';
 import { ComponentCatalog } from '@/components/component-catalog';
-import type { CatalogGroup } from '@/lib/component-catalog';
+import {
+  CATALOG_KEYWORDS,
+  countCatalog,
+  type CatalogGroup,
+  type CatalogRuntime,
+} from '@/lib/component-catalog';
+import { RUNTIME_COMPATIBILITY } from '@/lib/runtime-compatibility.generated';
 import { componentCollectionSchema } from '@/lib/structured-data';
 import { withSeo } from '@/lib/seo';
 import { getServerI18n } from '@/lib/i18n-server';
 
 export const metadata: Metadata = withSeo('/docs/components', {
   title: 'Components',
-  description: `Browse all ${COMPONENT_COUNT} Slipstream UI components (core atoms and AI interaction molecules), with documentation, live demos, props, and accessibility notes.`,
+  description:
+    'Browse the Slipstream UI component catalog (core and AI): documentation, live demos, props, and accessibility notes for every component.',
 });
 
 type RegistryEntry = {
   tier?: string;
+  package?: string;
   description?: string;
 };
 
@@ -29,12 +37,22 @@ type RegistryEntry = {
 const REGISTRY_INDEX: Record<string, RegistryEntry> = Object.fromEntries(
   (registryJson.components ?? []).map((component) => [
     component.id,
-    { tier: component.tier, description: component.description },
+    { tier: component.tier, package: component.package, description: component.description },
   ])
 );
 
 function idFromHref(href: string): string {
   return href.slice(href.lastIndexOf('/') + 1);
+}
+
+const RUNTIME_BY_ID = new Map(RUNTIME_COMPATIBILITY.map((row) => [row.id, row]));
+/** Alias pages share a manifest (and runtime) with their canonical component. */
+const MANIFEST_ALIASES: Record<string, string> = { 'checkbox-group': 'checkbox', sources: 'source' };
+
+function runtimeFor(id: string): CatalogRuntime | undefined {
+  const row = RUNTIME_BY_ID.get(MANIFEST_ALIASES[id] ?? id);
+  if (!row) return undefined;
+  return row.clientOnly ? 'client' : 'rsc-safe';
 }
 
 export default async function ComponentsOverviewPage() {
@@ -47,15 +65,25 @@ export default async function ComponentsOverviewPage() {
   const catalogGroups: CatalogGroup[] = groups.map((group) => ({
     title: navGroupLabel(group, t),
     items: group.items.map((item) => {
-      const entry = registry[idFromHref(item.href)];
+      const id = idFromHref(item.href);
+      const entry = registry[id];
       return {
         label: item.label,
         href: item.href,
         tier: entry?.tier,
+        package: entry?.package,
+        runtime: runtimeFor(id),
         description: entry?.description,
+        keywords: CATALOG_KEYWORDS[id],
       };
     }),
   }));
+
+  // Nav entries include two extra documented aliases (CheckboxGroup and
+  // Sources) that share manifests with Checkbox and Source. Count the catalog
+  // from the same list it renders so the filter chip, status line and header
+  // can never disagree with the cards below.
+  const catalogTotal = countCatalog(catalogGroups);
 
   return (
     <div>
@@ -66,9 +94,11 @@ export default async function ComponentsOverviewPage() {
       />
       <h1 className="text-4xl font-bold mb-3">Components</h1>
       <p className="text-lg text-muted-foreground mb-2">
-        All {COMPONENT_COUNT} components, grouped the same way as the sidebar. Pages pair a live
-        playground with props tables, anti-patterns pulled from the manifest, accessibility notes
-        and browser-support guidance where the manifest defines them.
+        All {catalogTotal} documented components, grouped the same way as the sidebar and backed by{' '}
+        {COMPONENT_COUNT} manifests (CheckboxGroup shares the Checkbox manifest; Sources is documented
+        under the Source manifest). Pages pair a live playground with props tables, anti-patterns
+        pulled from the manifest, accessibility notes and browser-support guidance where the
+        manifest defines them.
       </p>
       <p className="mb-8 text-sm text-muted-foreground">
         Wiring a form? The{' '}
@@ -100,7 +130,7 @@ export default async function ComponentsOverviewPage() {
         </div>
       )}
 
-      <ComponentCatalog groups={catalogGroups} total={COMPONENT_COUNT} />
+      <ComponentCatalog groups={catalogGroups} total={catalogTotal} />
     </div>
   );
 }

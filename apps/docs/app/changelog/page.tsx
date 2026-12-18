@@ -51,8 +51,8 @@ export default async function ChangelogPage() {
           const highlights = release.version === '0.5.0' ? ui.release05 : release.highlights;
           const date = release.version === '0.5.0' ? ui.date05 : release.date;
           return (
-            <section key={release.version} className="mb-12">
-              <div className="flex items-center gap-3 mb-4">
+            <section key={release.version} className="mb-12 min-w-0">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
                 <h2 id={`release-${release.version}`} className="text-2xl font-semibold scroll-mt-24">
                   <a href={`#release-${release.version}`} className="hover:text-primary">
                     {release.version}
@@ -65,7 +65,7 @@ export default async function ChangelogPage() {
                   </span>
                 )}
               </div>
-              <ul className="list-disc pl-5 space-y-2 text-sm">
+              <ul className="list-disc space-y-2 break-words pl-5 text-sm">
                 {highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}

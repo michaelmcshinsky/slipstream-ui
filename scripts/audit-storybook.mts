@@ -24,7 +24,16 @@ if (!fs.existsSync(indexFile)) {
   process.exit(1);
 }
 
-const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
+type StoryEntry = { id: string; title: string; name: string; type?: string };
+type AxeViolation = {
+  id: string;
+  impact: string | null;
+  help: string;
+  nodes: { target: string[]; html: string; failureSummary?: string }[];
+};
+type StoryAuditResult = { story: StoryEntry; violations: AxeViolation[] };
+
+const index = JSON.parse(fs.readFileSync(indexFile, 'utf8')) as { entries?: Record<string, StoryEntry> };
 const stories = Object.values(index.entries ?? {}).filter((entry) => entry.type === 'story');
 
 const server = spawn(process.execPath, [path.join(root, 'scripts', 'serve-storybook.mjs')], {
@@ -47,10 +56,10 @@ async function waitForServer() {
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-const results = [];
+const results: StoryAuditResult[] = [];
 let cursor = 0;
 
-async function auditStory(story) {
+async function auditStory(story: StoryEntry): Promise<StoryAuditResult> {
   const page = await context.newPage();
   try {
     await page.goto(`${base}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`, {
@@ -72,16 +81,23 @@ async function auditStory(story) {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
         resultTypes: ['violations'],
       });
-      return results.violations.map((violation) => ({
-        id: violation.id,
-        impact: violation.impact,
-        help: violation.help,
-        nodes: violation.nodes.map((node) => ({
-          target: node.target,
-          html: node.html,
-          failureSummary: node.failureSummary,
-        })),
-      }));
+      return results.violations.map(
+        (violation: {
+          id: string;
+          impact: string | null;
+          help: string;
+          nodes: { target: string[]; html: string; failureSummary?: string }[];
+        }) => ({
+          id: violation.id,
+          impact: violation.impact,
+          help: violation.help,
+          nodes: violation.nodes.map((node) => ({
+            target: node.target,
+            html: node.html,
+            failureSummary: node.failureSummary,
+          })),
+        })
+      );
     });
     return { story, violations };
   } finally {

@@ -19,11 +19,17 @@
     "dev:docs": "turbo run dev --filter=@slipstream-ui-docs",
     "dev:playground": "turbo run dev --filter=slipstream-ui-playground",
     "build": "turbo run build",
-    "typecheck": "turbo run typecheck",
-    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck && tsc --noEmit",
+    "typecheck:scripts": "tsc --noEmit",
+    "lint": "turbo run lint --concurrency=2",
     "test": "turbo run test --concurrency=2",
+<<<<<<< HEAD
     "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
 >>>>>>> chore/audit-gates
+=======
+    "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-architecture.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
+    "check:architecture": "tsx scripts/check-architecture.ts",
+>>>>>>> chore/bump-jsdom
     "check:tokens": "tsx scripts/check-token-compliance.ts",
     "check:motion": "tsx scripts/check-motion.ts",
     "check:theme": "tsx scripts/check-theme-tokens.ts",

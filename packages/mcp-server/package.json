@@ -1,7 +1,7 @@
 {
   "name": "@slipstream-ui/mcp-server",
   "license": "MIT",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",
@@ -40,9 +40,20 @@
     "@slipstream-ui/vitest-config": "workspace:*",
     "@types/node": "^20.10.0",
     "eslint": "^8.57.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",
     "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

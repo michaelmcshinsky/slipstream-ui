@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { countCatalog, filterCatalog, type CatalogGroup } from './component-catalog';
+import {
+  buildCatalogSearch,
+  countCatalog,
+  filterCatalog,
+  packageLabel,
+  parseCatalogParams,
+  runtimeLabel,
+  type CatalogGroup,
+} from './component-catalog';
 
 const groups: CatalogGroup[] = [
   {
@@ -54,5 +62,52 @@ describe('filterCatalog', () => {
   it('returns an empty list for an unmatched query', () => {
     expect(filterCatalog(groups, 'zzz-no-match', 'all')).toEqual([]);
     expect(countCatalog([])).toBe(0);
+  });
+
+  it('matches curated use-case keywords in addition to names and descriptions', () => {
+    const withKeywords: CatalogGroup[] = [
+      {
+        title: 'AI chat',
+        items: [
+          {
+            label: 'PromptInput',
+            href: '/docs/components/prompt-input',
+            description: 'Message composer',
+            keywords: ['chat input', 'composer', 'stop generation'],
+          },
+          {
+            label: 'DataTable',
+            href: '/docs/components/data-table',
+            description: 'Rows and columns',
+            keywords: ['table with filters', 'sortable table'],
+          },
+        ],
+      },
+    ];
+    expect(filterCatalog(withKeywords, 'chat input', 'all')[0]?.items[0]?.label).toBe('PromptInput');
+    expect(filterCatalog(withKeywords, 'table with filters', 'all')[0]?.items[0]?.label).toBe('DataTable');
+    expect(filterCatalog(withKeywords, 'sortable nonexistent', 'all')).toEqual([]);
+  });
+
+  it('round-trips q and category through URL params and ignores unknown categories', () => {
+    expect(parseCatalogParams('?q=chat+input&category=AI+chat', groups)).toEqual({
+      query: 'chat input',
+      category: 'AI chat',
+    });
+    expect(parseCatalogParams('?category=no-such-group', groups)).toEqual({
+      query: '',
+      category: 'all',
+    });
+    expect(buildCatalogSearch('  table ', 'Actions')).toBe('?q=table&category=Actions');
+    expect(buildCatalogSearch('', 'all')).toBe('');
+  });
+
+  it('labels the package and runtime badges for catalog cards', () => {
+    expect(packageLabel('@slipstream-ui/core')).toBe('Core');
+    expect(packageLabel('@slipstream-ui/ai')).toBe('AI');
+    expect(packageLabel(undefined)).toBeUndefined();
+    expect(runtimeLabel('rsc-safe')).toBe('RSC-safe');
+    expect(runtimeLabel('client')).toBe('Client');
+    expect(runtimeLabel(undefined)).toBeUndefined();
   });
 });

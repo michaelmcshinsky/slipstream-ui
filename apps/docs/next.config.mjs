@@ -69,6 +69,11 @@ const storybookContentSecurityPolicy = contentSecurityPolicy.replace(
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Optional worker cap for constrained CI runners / Windows hosts where the
+  // default static-generation worker pool can hit native worker crashes.
+  experimental: process.env.NEXT_BUILD_CPUS
+    ? { cpus: Number(process.env.NEXT_BUILD_CPUS) }
+    : undefined,
   // Resolve workspace packages from the monorepo root. Without this,
   // Turbopack treats apps/docs as the root and cannot follow the
   // workspace-linked core package imported by the built ai bundle.

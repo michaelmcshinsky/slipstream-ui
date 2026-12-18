@@ -9,9 +9,31 @@ export type Release = {
 
 export const RELEASES = [
   {
+    version: '0.22.0',
+    date: 'December 16, 2026',
+    tag: 'current',
+    highlights: [
+      'AvatarGroup (core minor): an overlapping avatar row that collapses overflow into a counted +N bubble; max (default 4) counts the bubble itself and clamps below 1 to a bubble-only group, label (default "Group members") or aria-label names the role=group container, the bubble is aria-hidden and paired with visually hidden "and N more" text, and each Avatar keeps its own image alt and fallback text',
+      'AvatarGroup documentation and coverage: manifest with props, examples, anti-patterns, accessibility and composition rules; docs page and live demo at /docs/components/avatar-group with nav and search entries; generated Storybook story; route added to the accessibility audit; seven unit tests including axe and an end-to-end check of the collapsed bubble; component count is now 153 (136 core + 17 AI)',
+      'Release tooling: the validation benchmark cases were regenerated for the new manifest and the mock baseline is unchanged at 65.7% recall, 100% precision and 0 false positives across 100 cases',
+      'Versioned packages: core/ai 0.22.0 (minor), templates 0.1.4 (patch, dependency); themes 0.21.2, i18n 0.7.1, registry 0.3.1, cli 0.4.1 and mcp-server 0.6.4 unchanged',
+    ],
+  },
+  {
+    version: '0.21.2',
+    date: 'December 15, 2026',
+    tag: 'previous',
+    highlights: [
+      'AI components: CodeBlock announces successful copy in a polite live region so screen-reader users get confirmation without moving focus; InlineCitation tooltips are right-anchored and viewport-capped so they cannot cause horizontal overflow near the end of a line',
+      'Package architecture: every public package exposes an explicit exports map including ./package.json; runtime libraries declare sideEffects: false; CLI and MCP server declare Node engine metadata and export maps; the new scripts/check-architecture.ts gate in validate:manifests checks package metadata, export targets, layer boundaries and component barrels',
+      'Docs and site experience: the MCP reference includes an agent setup generator for six clients; all eight privacy locales disclose Cloudflare Web Analytics alongside GA4; responsive reflow, copy feedback, consent-button parity and Arabic RTL switching are covered by expanded Playwright e2e and axe audits',
+      'Versioned packages: core/ai/themes 0.21.2 (patch); i18n 0.7.1, registry 0.3.1, templates 0.1.3, cli 0.4.1, mcp-server 0.6.4 (patch)',
+    ],
+  },
+  {
     version: '0.21.0',
     date: 'December 11, 2026',
-    tag: 'current',
+    tag: 'previous',
     highlights: [
       'Motion contract (SLIP-329): createTheme({ motion }) overrides any duration, easing curve or the shared cadence; --motion-beat (500ms) joins the token set and maps to duration-beat in Tailwind 3 and 4; pnpm check:motion fails CI when a looping animation or moving transition lacks a reduced-motion guard, and the nine class lists it found (Button spinner, MetricCard skeleton, AppShell, Accordion, FilterPanel, Switch, Tabs, Reasoning) now collapse under prefers-reduced-motion',
       'Console character theme (SLIP-330): consoleTheme and consoleDarkTheme set sharp corners, compact density, a faster decisive motion set, amber signal color, graphite surfaces and an industrial monospace finish while keeping every component structure and accessibility contract; typography is now a theme token (typography.sans/mono to --font-sans-stack/--font-mono-stack, mapped to font-sans/font-mono), and the live theme switcher applies radius, density, motion and type together',

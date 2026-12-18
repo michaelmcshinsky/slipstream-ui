@@ -142,7 +142,7 @@ export function ThemeShowcase() {
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">Try the shipped themes</h3>
-        <div role="group" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
+        <div role="group" aria-label="Theme preset" className="flex flex-wrap gap-1 rounded-lg border border-border p-1">
           {PRESETS.map(({ name }) => (
             <button
               key={name}

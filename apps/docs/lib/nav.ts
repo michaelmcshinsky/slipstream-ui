@@ -249,6 +249,7 @@ export const NAV_SECTIONS: NavSection[] = [
         items: [
           { href: '/docs/components/badge', label: 'Badge' },
           { href: '/docs/components/avatar', label: 'Avatar' },
+          { href: '/docs/components/avatar-group', label: 'AvatarGroup' },
           { href: '/docs/components/card', label: 'Card' },
           { href: '/docs/components/list', label: 'List' },
           { href: '/docs/components/empty-state', label: 'EmptyState' },

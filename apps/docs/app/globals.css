@@ -160,6 +160,15 @@ pre code,
  * flags with data-scrolling), so the light-mode gutter never shows a dark
  * native scrollbar at rest.
  */
+/* Tailwind's .sr-only is position:absolute. Inside an unpositioned
+   overflow-x-auto wrapper (for example a wide docs table), those spans use
+   the viewport as their containing block, escape the scroll container's clip
+   and create phantom horizontal page scrolling. Position the scroll container
+   so sr-only descendants stay clipped. */
+.overflow-x-auto {
+  position: relative;
+}
+
 @layer utilities {
   .scrollbar-subtle {
     scrollbar-width: thin;

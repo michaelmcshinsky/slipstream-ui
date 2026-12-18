@@ -51,10 +51,10 @@ if (serverPackage && serverPackage.version !== mcpVersion) {
 // Keep the documented MCP tool list aligned with the registered handlers.
 const mcpIndexSource = fs.readFileSync(path.join(mcpDir, 'src', 'index.ts'), 'utf8');
 const handledTools = [...mcpIndexSource.matchAll(/case '([a-z_]+)':/g)].map((match) => match[1]);
-const documentedTools = [...MCP_TOOLS];
-if (handledTools.length !== documentedTools.length || handledTools.some((tool) => !documentedTools.includes(tool))) {
+const documentedTools = new Set<string>(MCP_TOOLS);
+if (handledTools.length !== documentedTools.size || handledTools.some((tool) => !documentedTools.has(tool))) {
   mismatches.push(
-    `mcp-server tools: registered [${handledTools.join(', ')}] != documented [${documentedTools.join(', ')}]`
+    `mcp-server tools: registered [${handledTools.join(', ')}] != documented [${[...documentedTools].join(', ')}]`
   );
 }
 

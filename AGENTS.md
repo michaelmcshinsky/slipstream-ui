@@ -10,18 +10,20 @@ Slipstream UI is an AI-first React component library. Every component ships a ma
 
 pnpm workspace + Turborepo. Work only in this checkout (`D:/Projects/slipstream-ui`). **Never** edit the stale copies at `D:/Projects/_modernization/slipstream-ui` or `D:/Documents/Projects/slipstream-ui`.
 
-- `packages/core` (`@slipstream-ui/core`) — atoms, molecules, overlays, forms, data display, app/marketing chrome, content typography
-- `packages/ai` (`@slipstream-ui/ai`) — 17 AI chat/agent components
-- `packages/themes` (`@slipstream-ui/themes`) — `createTheme()` + presets + CSS-variable contract
-- `packages/cli` (`@slipstream-ui/cli`) — `init` / `add` / `list` / `diff`
-- `packages/registry` (`@slipstream-ui/registry`) - manifest-registry resolution used by CLI + MCP
+- `packages/core` (`@slipstream-ui/core`) - atoms, molecules, overlays, forms, data display, app/marketing chrome, content typography
+- `packages/ai` (`@slipstream-ui/ai`) - 17 AI chat/agent components (depends on core)
+- `packages/themes` (`@slipstream-ui/themes`) - `createTheme()` + presets + CSS-variable contract
+- `packages/i18n` (`@slipstream-ui/i18n`) - locale provider, message catalogs, formatters and RTL support
+- `packages/cli` (`@slipstream-ui/cli`) - `init` / `add` / `list` / `diff` / `blocks` / `recipes` / `validate` (bundles registry)
+- `packages/registry` (`@slipstream-ui/registry`) - manifest-registry resolution, blocks and page recipes used by CLI + MCP
 - `packages/templates` (`@slipstream-ui/templates`) - typed page templates, route builders and CMS adapters
-- `packages/mcp-server` (`@slipstream-ui/mcp-server`) — five MCP tools
-- `apps/docs` — Next.js 16 App Router docs + marketing site (built with the library)
-- `apps/app` — reference dashboard (auth, billing, admin)
-- `apps/playground` — Vite sandbox
-- `tooling/*` — shared Tailwind preset, ESLint, TypeScript, Vitest configs (private)
-- `scripts/*` — manifest validation, registry/LLM generation, package audit, publish wrapper
+- `packages/mcp-server` (`@slipstream-ui/mcp-server`) - nine MCP tools (bundles registry)
+- `packages/db`, `packages/newsletter` - private app-support packages (not published)
+- `apps/docs` - Next.js 16 App Router docs + marketing site (built with the library)
+- `apps/app` - reference dashboard (auth, billing, admin)
+- `apps/playground` - Vite sandbox
+- `tooling/*` - shared Tailwind preset, ESLint, TypeScript, Vitest configs (private)
+- `scripts/*` - manifest validation, architecture checks, registry/LLM generation, package audit, publish wrapper
 
 ## Adding a component (the pipeline)
 
@@ -48,6 +50,8 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm validate:manifests
+pnpm check:architecture # package metadata, exports, layer boundaries, barrels
+pnpm typecheck:scripts  # root scripts TypeScript gate (also part of pnpm typecheck)
 pnpm generate:registry
 pnpm generate:llm-docs
 pnpm test:e2e        # built docs on :3114
@@ -100,19 +104,23 @@ Note: app package names are unscoped (`slipstream-ui-docs`, `slipstream-app`), s
 - Metadata per route (server components export `metadata`; client pages get a one-line layout)
 - Component pages pair `page.tsx` + `demo.tsx`; keep them in sync with the manifest
 - Articles live in `apps/docs/content/articles/*.md` with metadata in `articles.json`; the `/articles` routes, sitemap, footer link, search entries and llms.txt list are generated from that pair. Keep the metadata title identical to the markdown H1 (a unit test enforces it).
-- Site config (contact email/address) lives in `apps/docs/lib/site.ts`
-- Analytics is consent-gated: GA4 (`GA_MEASUREMENT_ID` in `lib/analytics.ts`, overridable per environment with `NEXT_PUBLIC_GA_MEASUREMENT_ID`), or a Plausible-style script via `NEXT_PUBLIC_ANALYTICS_SRC`; a Cloudflare Web Analytics beacon (`CF_WEB_ANALYTICS_TOKEN`, `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN` override) can load alongside either; never load before consent
+- Site config (contact email/address) lives in `apps/docs/lib/site.ts`; contact is handled through GitHub channels, not a form
+- Analytics is consent-gated: GA4 (`GA_MEASUREMENT_ID` in `lib/analytics.ts`, overridable per environment with `NEXT_PUBLIC_GA_MEASUREMENT_ID`), or a Plausible-style script via `NEXT_PUBLIC_ANALYTICS_SRC`; the cookieless Cloudflare Web Analytics beacon (`CF_WEB_ANALYTICS_TOKEN`, `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN` override) loads alongside either after consent; never load before consent, and keep all eight privacy locales in sync when processor details change
 - Search-engine verification: Bing (`msvalidate.01` meta in `app/layout.tsx` plus `app/BingSiteAuth.xml`); IndexNow key at `public/<key>.txt`, and the docs deploy submits the sitemap to IndexNow (`pnpm submit:indexnow`)
 
 ## MCP server
 
-`packages/mcp-server` exposes: `recommend_components`, `list_components`, `search_components`, `get_component_manifest`, `get_usage_examples`, `validate_usage`. Keep tool schemas and manifests consistent.
+`packages/mcp-server` exposes nine tools: `recommend_components`, `list_components`, `search_components`, `get_component_manifest`, `get_usage_examples`, `validate_usage`, `list_blocks`, `get_page_template`, `validate_page`. Keep tool schemas, `apps/docs/lib/site.ts` (`MCP_TOOLS`) and the MCP reference page consistent; `scripts/check-manifest-versions.ts` and `apps/docs/lib/public-claims.test.ts` enforce parity.
+
+## Package boundaries
+
+`scripts/check-architecture.ts` enforces the workspace layering: `core`, `themes` and `registry` are leaves; `ai` and `templates` may import `core`; `cli` and `mcp-server` may import `registry` (bundled at build time); `newsletter` may import `db`. Every public package must declare its license, repository directory, publishConfig provenance, `exports` map (including `./package.json`), `files: ["dist"]`, and `sideEffects: false` unless it is a CLI/server. Every component directory needs a barrel export re-exported from the package root.
 
 ## Releases
 
 Changesets with a linked `core`/`ai`/`themes` group. Add a changeset for any published-package change; CI publishes on version commits with provenance.
 
-Release metadata lives in `/release.json` (`releaseDate`, schema/manifest versions). Bump `releaseDate` there when cutting a release; `pnpm check:counts` and `scripts/check-manifest-versions.ts` fail if `llms.txt`, the registry, the LLM index, the README stats, or `packages/mcp-server/server.json` disagree with the packages.
+Release metadata lives in `/release.json` (`releaseDate`, schema/manifest versions). Bump `releaseDate` there when cutting a release; `pnpm check:counts` and `scripts/check-manifest-versions.ts` fail if `llms.txt`, the registry, the LLM index, the README stats, or `packages/mcp-server/server.json` disagree with the packages. The site release notes in `apps/docs/lib/releases.ts` must match the new version/date (`pnpm check:release`).
 
 ## Priority order
 

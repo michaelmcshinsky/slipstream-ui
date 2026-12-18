@@ -150,6 +150,17 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
       "manifest": "/llm/components/avatar.md"
     },
     {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "package": "@slipstream-ui/core",
+      "sourceDir": "avatar-group",
+      "axe": true,
+      "interaction": false,
+      "notes": 3,
+      "docs": "/docs/components/avatar-group",
+      "manifest": "/llm/components/avatar-group.md"
+    },
+    {
       "id": "badge",
       "name": "Badge",
       "package": "@slipstream-ui/core",
@@ -1680,10 +1691,10 @@ export const ACCESSIBILITY_SCORECARD: { rows: AccessibilityRow[]; summary: Acces
     }
   ],
   "summary": {
-    "total": 152,
-    "withAxe": 152,
+    "total": 153,
+    "withAxe": 153,
     "withInteraction": 57,
-    "withNotes": 152,
-    "totalNotes": 348
+    "withNotes": 153,
+    "totalNotes": 351
   }
 };

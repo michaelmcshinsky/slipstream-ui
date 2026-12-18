@@ -1,0 +1,142 @@
+{
+  "id": "avatar-group",
+  "name": "AvatarGroup",
+  "tier": "molecule",
+  "description": "An overlapping avatar row that collapses the overflow into a counted +N bubble.",
+  "designIntent": "People lists need one compact footprint without losing the sense that more people exist. AvatarGroup owns the overlap and the ring that separates each face from the one behind it, then replaces the tail with a +N bubble when the list exceeds max. Each avatar keeps its own image and fallback, so the group never replaces per-person accessible names.",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Avatar children. Only the first max - 1 render when the list overflows."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Most avatars to show before collapsing the rest into a +N bubble. Values below 1 are clamped to 1.",
+      "defaultValue": 4,
+      "examples": [
+        "2",
+        "4",
+        "6"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the group. Default \"Group members\".",
+      "defaultValue": "Group members",
+      "examples": [
+        "Project members",
+        "Reviewers"
+      ]
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for spacing, size or alignment."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Project members",
+      "code": "<AvatarGroup aria-label=\"Project members\" max={4}>\n  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>MK</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>JS</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>RD</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>TP</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>CW</AvatarFallback></Avatar>\n</AvatarGroup>",
+      "description": "Three faces and a +3 bubble; pass aria-label so the group is announced before its people."
+    },
+    {
+      "title": "Small team, no overflow",
+      "code": "<AvatarGroup aria-label=\"Design leads\">\n  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>MK</AvatarFallback></Avatar>\n</AvatarGroup>",
+      "description": "When the list fits inside max, every avatar renders and no bubble appears."
+    },
+    {
+      "title": "Collapsed list",
+      "code": "<AvatarGroup aria-label=\"Reviewers\" max={3}>\n  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>MK</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>JS</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>RD</AvatarFallback></Avatar>\n  <Avatar><AvatarFallback>TP</AvatarFallback></Avatar>\n</AvatarGroup>",
+      "description": "Two faces plus a +3 bubble; max includes the bubble itself."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "title": "Don't pass non-Avatar elements",
+      "explanation": "The group's negative spacing and ring target direct children, so buttons, badges or raw images break the overlap. Compose Avatar children only.",
+      "example": "// Avoid: a Badge inside the row\n<AvatarGroup><Avatar>...</Avatar><Badge>6</Badge></AvatarGroup>\n\n// Prefer: avatars only, with the count in the bubble\n<AvatarGroup max={4}><Avatar>...</Avatar></AvatarGroup>"
+    },
+    {
+      "title": "Don't rely on the bubble alone to name the list",
+      "explanation": "The +N bubble announces \"and N more\", but screen reader users still need to know what the set represents. Always pass label or aria-label.",
+      "example": "// Avoid: an unnamed group\n<AvatarGroup>{avatars}</AvatarGroup>\n\n// Prefer: name the set\n<AvatarGroup label=\"Project members\">{avatars}</AvatarGroup>"
+    },
+    {
+      "title": "Don't use the group when every person matters",
+      "explanation": "Collapsing hides names from sighted users. For approval lists or rosters that must show each person, render the avatars without max or use a table.",
+      "example": "// Avoid for approvals\n<AvatarGroup max={2}>{approvers}</AvatarGroup>\n\n// Prefer: each approver stays visible\n<div className=\"flex gap-2\">{approvers}</div>"
+    }
+  ],
+  "accessibility": [
+    {
+      "feature": "Group semantics",
+      "implementation": "Renders role=group with an aria-label (default \"Group members\"); an aria-label prop overrides the default",
+      "userRequirements": "Pass a label that describes the set, such as \"Project members\" or \"Reviewers\""
+    },
+    {
+      "feature": "Overflow announcement",
+      "implementation": "The +N bubble is aria-hidden and paired with visually hidden text \"and N more\"",
+      "userRequirements": "Keep the hidden text; don't replace the bubble with an image or icon"
+    },
+    {
+      "feature": "Per-avatar names",
+      "implementation": "Children keep their own AvatarImage alt and AvatarFallback text; the group does not override them",
+      "userRequirements": "Give each AvatarImage meaningful alt text or a readable fallback"
+    }
+  ],
+  "contentGuidelines": [
+    {
+      "contentType": "Group labels",
+      "guidelines": [
+        "Describe the set, not the widget (\"Project members\", not \"Avatars\")",
+        "Use sentence case like the rest of the interface",
+        "Skip the label only when a visible heading already names the same set via aria-labelledby"
+      ],
+      "goodExamples": [
+        "Project members",
+        "Reviewers",
+        "Assigned to"
+      ],
+      "badExamples": [
+        "Avatars",
+        "Some people",
+        "Click here"
+      ]
+    }
+  ],
+  "compositionRules": [
+    {
+      "component": "Avatar",
+      "relationship": "Direct children; each keeps its own image, fallback and size",
+      "example": "<AvatarGroup max={4}><Avatar><AvatarFallback>AL</AvatarFallback></Avatar></AvatarGroup>"
+    },
+    {
+      "component": "Badge",
+      "relationship": "Don't nest inside the group; show counts in the +N bubble or beside the group",
+      "example": "<AvatarGroup max={2}>{avatars}</AvatarGroup>"
+    },
+    {
+      "component": "Table",
+      "relationship": "For rosters where every person must stay visible, use Table or a plain flex row instead of collapsing",
+      "example": "<Table>...</Table>"
+    }
+  ],
+  "relatedComponents": [
+    "Avatar",
+    "Badge",
+    "Table"
+  ],
+  "package": "@slipstream-ui/core",
+  "importPath": "@slipstream-ui/core",
+  "version": "0.22.0",
+  "sourceDir": "avatar-group",
+  "exportName": "AvatarGroup"
+}

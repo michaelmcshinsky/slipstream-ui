@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { MessageKey } from '@slipstream-ui/i18n';
-import { useI18n } from '@slipstream-ui/i18n/react';
+import { LocaleSwitcher, useI18n } from '@slipstream-ui/i18n/react';
 import { PACKAGES, npmPackageUrl } from '@/lib/site';
 import { COMPONENT_COUNT } from '@/lib/component-count';
 import { VERSION } from '@/lib/version';
@@ -64,6 +64,7 @@ const COLUMNS: FooterColumn[] = [
       { labelKey: 'site.footer.helpTranslate', href: `${REPO_URL}/issues?q=label%3Ai18n`, external: true },
       { labelKey: 'site.footer.contact', href: '/contact' },
       { labelKey: 'site.footer.privacy', href: '/privacy' },
+      { labelKey: 'site.cookie.manageLink', href: '/privacy#preferences' },
       { labelKey: 'site.footer.terms', href: '/terms' },
     ],
   },
@@ -130,7 +131,11 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-muted-foreground">
           <span>{t('site.footer.copyright', { year: currentYear })}</span>
-          <span>{t('site.footer.builtStateless')}</span>
+          <span className="flex items-center gap-3">
+            <span>{t('site.footer.builtStateless')}</span>
+            {/* The header switcher is hidden on small screens; keep a reachable one here. */}
+            <LocaleSwitcher className="sm:hidden" />
+          </span>
         </div>
       </div>
     </footer>

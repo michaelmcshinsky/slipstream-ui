@@ -1,7 +1,7 @@
 {
   "name": "@slipstream-ui/i18n",
   "license": "MIT",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",
@@ -21,7 +21,8 @@
       "types": "./dist/react-entry.d.ts",
       "import": "./dist/react-entry.mjs",
       "require": "./dist/react-entry.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -54,5 +55,6 @@
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "sideEffects": false
 }

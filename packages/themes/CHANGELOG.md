@@ -1,5 +1,11 @@
 # @slipstream-ui/themes
 
+## 0.21.2
+
+### Patch Changes
+
+- 94ad985: Standardize published package manifests: explicit export maps including `./package.json`, `sideEffects: false` for runtime libraries, Node engine metadata for the CLI and MCP server, and verified export targets.
+
 ## 0.21.1
 
 ### Patch Changes

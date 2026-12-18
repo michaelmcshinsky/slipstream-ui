@@ -9,7 +9,7 @@ test.describe('homepage conversion surface', () => {
     await expect(page.getByRole('heading', { name: 'Questions developers ask first' })).toBeVisible();
     await expect(page.getByText('65.7% structural recall').first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Benchmark methodology' }).first()).toBeVisible();
-    await expect(page.getByText(/tools incl\. validate_usage/)).toBeVisible();
+    await expect(page.getByRole('cell', { name: /tools incl\. validate_usage/ })).toBeVisible();
 
     const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('\n');
     expect(jsonLd).toContain('FAQPage');
@@ -479,5 +479,231 @@ test.describe('agent integration guide', () => {
     ]) {
       await expect(page.getByRole('cell', { name: tool, exact: true })).toBeVisible();
     }
+  });
+});
+
+test.describe('homepage audit regressions', () => {
+  test('shows recall beside the claim, a complete legend and linked competitor columns', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.locator('main#main section').first();
+    await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(hero.getByText('65.7% structural recall').first()).toBeVisible();
+    await expect(hero.getByText('100 reviewed benchmark cases').first()).toBeVisible();
+
+    const legend = page.locator('p', { hasText: 'not provided for this purpose' });
+    const legendText = (await legend.textContent()) ?? '';
+    expect(legendText).toContain('✅');
+    expect(legendText).toContain('🟡');
+    expect(legendText).toContain('❌');
+    expect(legendText).toContain('December 2026');
+
+    const tableRegion = page.getByRole('region', { name: /How it compares table/ });
+    await expect(tableRegion).toBeVisible();
+    await expect(tableRegion.getByRole('link', { name: /shadcn\/ui \+ AI Elements/ })).toHaveAttribute(
+      'href',
+      'https://ui.shadcn.com/docs'
+    );
+    await expect(tableRegion.getByRole('link', { name: /assistant-ui/ })).toHaveAttribute(
+      'href',
+      'https://www.assistant-ui.com/docs'
+    );
+    await expect(tableRegion.getByRole('link', { name: /MUI/ })).toHaveAttribute(
+      'href',
+      'https://mui.com/material-ui/getting-started/'
+    );
+    await expect(tableRegion.getByRole('cell', { name: 'No native MCP server; registry CLI' })).toBeVisible();
+
+    await expect(page.locator('a[href="/docs/templates#streaming-chat"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/templates#agent-dashboard"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/templates#rag-citations"]').first()).toBeVisible();
+  });
+
+  test('keeps the sticky header opaque and exposes primary links on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto('/');
+    const header = page.locator('header').first();
+    const background = await header.evaluate((element) => getComputedStyle(element).backgroundColor);
+    expect(background.startsWith('rgba(')).toBe(false);
+
+    await expect(page.getByRole('link', { name: 'Docs', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Components', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Templates', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Changelog', exact: true }).first()).toBeVisible();
+
+    const themeToggle = page.getByRole('button', { name: /Switch to (dark|light)/ }).first();
+    await expect(themeToggle).toBeVisible();
+    const before = await page.locator('html').evaluate((element) => element.classList.contains('dark'));
+    await themeToggle.click();
+    await expect
+      .poll(() => page.locator('html').evaluate((element) => element.classList.contains('dark')))
+      .toBe(!before);
+    await expect(page.getByRole('button', { name: before ? /Switch to dark/ : /Switch to light/ }).first()).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('the hero chat demo accepts input and streams a reply', async ({ page }) => {
+    await page.goto('/');
+    const input = page.getByPlaceholder(/Try me/).first();
+    await expect(input).toBeVisible();
+    await input.fill('hello from the audit test');
+    await input.press('Enter');
+    await expect(page.getByText('hello from the audit test').first()).toBeVisible();
+    await expect(page.getByText(/production-ready components/).first()).toBeVisible({ timeout: 15_000 });
+  });
+});
+
+test.describe('component catalog URL state and search recovery', () => {
+  test('restores search and category from the URL and recovers from an empty result', async ({ page }) => {
+    await page.goto('/docs/components');
+    const filter = page.getByLabel('Find a component');
+    await filter.fill('chat input');
+    await expect(page.locator('main#main').getByRole('link', { name: /PromptInput/ })).toBeVisible();
+    await expect(page).toHaveURL(/[?&]q=chat\+input/);
+
+    await page.getByRole('group', { name: 'Filter by category' }).getByRole('button', { name: 'AI chat' }).click();
+    await expect(page).toHaveURL(/category=AI\+chat/);
+
+    await page.reload();
+    await expect(page.getByLabel('Find a component')).toHaveValue('chat input');
+    await expect(page.getByRole('group', { name: 'Filter by category' }).getByRole('button', { name: 'AI chat' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    await expect(page.locator('main#main').getByRole('link', { name: /PromptInput/ })).toBeVisible();
+    await expect(page.locator('main#main').getByRole('link', { name: /PromptInput/ })).toContainText('AI');
+
+    await page.getByLabel('Find a component').fill('zzz-no-such-component');
+    await expect(page.getByText('No component matches that search.')).toBeVisible();
+    await page.getByRole('button', { name: 'table', exact: true }).click();
+    await expect(page.getByLabel('Find a component')).toHaveValue('table');
+    await expect(page.locator('main#main').getByRole('link', { name: /DataTable/ })).toBeVisible();
+  });
+});
+
+test.describe('installation and MCP reference audit fixes', () => {
+  test('explains install path choice, init side effects and unstyled troubleshooting', async ({ page }) => {
+    await page.goto('/docs/installation');
+    await expect(page.getByRole('heading', { name: 'Which path should I use?' })).toBeVisible();
+    await expect(page.getByText(/does not install npm packages or add components/)).toBeVisible();
+    await expect(page.getByText(/To undo initialization/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Troubleshooting: components render unstyled' })).toBeVisible();
+    await expect(page.getByText(/React 19 \(tested\) or React 18/).first()).toBeVisible();
+  });
+
+  test('covers Claude Code, VS Code, verification and validator scope', async ({ page }) => {
+    await page.goto('/docs/mcp');
+    await expect(page.getByRole('heading', { name: 'Claude Code', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'VS Code / GitHub Copilot', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Verify the server starts', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What validation covers', exact: true })).toBeVisible();
+    await expect(page.getByText(/65\.7% structural recall/).first()).toBeVisible();
+  });
+
+  test('agent setup generator swaps config and rules files per client', async ({ page }) => {
+    await page.goto('/docs/mcp');
+    const generator = page.locator('[data-agent-setup]');
+    const select = page.getByLabel('MCP client');
+    await expect(generator.getByText('.mcp.json (repo root)')).toBeVisible();
+    await expect(generator.getByText('CLAUDE.md', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"mcpServers"/).first()).toBeVisible();
+
+    await select.selectOption('vscode');
+    await expect(generator.getByText('.vscode/mcp.json')).toBeVisible();
+    await expect(generator.getByText('.github/copilot-instructions.md', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"servers"/).first()).toBeVisible();
+    await expect(generator.getByText(/"type": "stdio"/).first()).toBeVisible();
+
+    await select.selectOption('opencode');
+    await expect(generator.getByText('opencode.json', { exact: true })).toBeVisible();
+    await expect(generator.getByText(/"enabled": true/).first()).toBeVisible();
+  });
+});
+
+test.describe('Arabic RTL locale', () => {
+  test('sets document direction and language from the locale cookie', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      document.cookie = 'slipstream-locale=ar; path=/';
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('the language selector switches locale, direction and reloads translated chrome', async ({ page }) => {
+    await page.goto('/');
+    const select = page.getByRole('combobox', { name: 'Language' });
+    await select.selectOption('ar');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+});
+
+test.describe('consent flow', () => {
+  test('loads no analytics before a choice and gives decline equal visual weight', async ({ page }) => {
+    const analyticsRequests: string[] = [];
+    page.on('request', (request) => {
+      if (/google-analytics|googletagmanager|cloudflareinsights/.test(request.url())) {
+        analyticsRequests.push(request.url());
+      }
+    });
+    await page.goto('/');
+    const banner = page.locator('[data-cookie-banner]');
+    await expect(banner).toBeVisible();
+    const decline = banner.getByRole('button', { name: 'Decline' });
+    const accept = banner.getByRole('button', { name: 'Accept all' });
+    await expect(decline).toBeVisible();
+    await expect(accept).toBeVisible();
+    expect(await decline.getAttribute('class')).toBe(await accept.getAttribute('class'));
+    await page.waitForTimeout(400);
+    expect(analyticsRequests).toEqual([]);
+
+    await decline.focus();
+    await page.keyboard.press('Enter');
+    await expect(banner).toHaveCount(0);
+    await page.waitForTimeout(400);
+    expect(analyticsRequests).toEqual([]);
+  });
+});
+
+test.describe('responsive reflow', () => {
+  test('key pages stay inside 305, 320, 768 and 1024px viewports', async ({ page }) => {
+    const routes = [
+      '/',
+      '/docs/installation',
+      '/docs/getting-started',
+      '/docs/mcp',
+      '/docs/templates',
+      '/docs/components',
+    ];
+    // 305px mirrors a 320px viewport with a classic 15px Linux scrollbar
+    // (the CI runner), so inline code overflow fails locally on Windows too.
+    for (const width of [305, 320, 768, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const route of routes) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+        await expect(page.locator('main#main, main').first()).toBeVisible();
+      }
+    }
+  });
+});
+
+test.describe('avatar group', () => {
+  test('shows the page and collapses the overflow', async ({ page }) => {
+    await page.goto('/docs/components/avatar-group');
+    await expect(page.getByRole('heading', { name: 'AvatarGroup', level: 1 })).toBeVisible();
+    await expect(page.getByText('+3').first()).toBeVisible();
+    await expect(page.getByText('and 3 more').first()).toHaveClass('sr-only');
+    await expect(page.getByRole('group', { name: 'Project members' })).toBeVisible();
   });
 });

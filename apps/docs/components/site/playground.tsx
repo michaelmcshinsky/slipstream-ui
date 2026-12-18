@@ -339,6 +339,7 @@ export function Playground() {
           return (
             <Select
               key={control.id}
+              className="w-full min-w-0"
               label={control.label}
               options={control.options.map((option) => ({ value: option, label: option }))}
               value={String(values[control.id] ?? '')}
@@ -408,7 +409,7 @@ export function Playground() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav aria-label="Playground components" className="rounded-xl border border-border bg-card p-2">
           <ul className="space-y-1">
             {PLAYGROUNDS.map((entry) => (
@@ -477,8 +478,8 @@ export function Playground() {
             </div>
           </section>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <section aria-labelledby="playground-controls" className="rounded-xl border border-border bg-card p-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section aria-labelledby="playground-controls" className="min-w-0 rounded-xl border border-border bg-card p-4">
               <div className="mb-4 flex items-center justify-between">
                 <h2 id="playground-controls" className="font-semibold">
                   Props

@@ -1,13 +1,13 @@
 # Slipstream UI — LLM Documentation Index
 
-> Version: 0.21.0 (2026-12-11) · manifest schema v1 · manifest v1
-> 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
+> Version: 0.22.0 (2026-12-16) · manifest schema v1 · manifest v1
+> 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
 > Recommendation recipes: https://slipstreamui.com/registry/recommendations.json
 > Install: `npx @slipstream-ui/cli@latest init`
 
-The AI-first React component library. 152 components, each shipping a
+The AI-first React component library. 153 components, each shipping a
 machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as markdown.
 
 - Library docs: https://slipstreamui.com/docs
@@ -16,7 +16,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - shadcn-compatible install: `npx shadcn@latest add https://slipstreamui.com/registry/<id>.json`
 - Changelog: https://slipstreamui.com/changelog
 
-## Core components (@slipstream-ui/core) — 135
+## Core components (@slipstream-ui/core) — 136
 
 - [Accordion](https://slipstreamui.com/llm/components/accordion.md) — Collapsible content sections with ARIA accordion semantics and keyboard navigation
 - [Alert](https://slipstreamui.com/llm/components/alert.md) — Inline alert for status messages with semantic variants (destructive, success, warning, info)
@@ -30,6 +30,7 @@ machine-readable COMPONENT_MANIFEST; this directory mirrors those manifests as m
 - [AuthorCard](https://slipstreamui.com/llm/components/author-card.md) — Author byline card with avatar, role, bio and social links for article pages.
 - [Autocomplete](https://slipstreamui.com/llm/components/autocomplete.md) — Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.
 - [Avatar](https://slipstreamui.com/llm/components/avatar.md) — A user profile image component with fallback support and accessible image loading
+- [AvatarGroup](https://slipstreamui.com/llm/components/avatar-group.md) — An overlapping avatar row that collapses the overflow into a counted +N bubble.
 - [Badge](https://slipstreamui.com/llm/components/badge.md) — A small status indicator component for displaying tags, counts, or status information
 - [BarChart](https://slipstreamui.com/llm/components/bar-chart.md) — Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.
 - [Block](https://slipstreamui.com/llm/components/block.md) — Semantic container (div by default, swappable element) — the structural counterpart to Text (p).

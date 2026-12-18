@@ -4,7 +4,7 @@ export const fr: MarketingCopy = {
   home: {
     whatsNew: 'nouveautés ',
     aiFirstBadge: 'Pensé pour l’IA · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: 'Attrape les props hallucinées',
     heroTitleHighlight: 'avant qu’elles ne partent en production',
     heroDescription:
@@ -13,17 +13,17 @@ export const fr: MarketingCopy = {
     starOnGithub: 'Étoile sur GitHub',
     copy: 'copier',
     copied: 'copié',
-    liveDemoNote: 'démo live · entièrement construite avec Slipstream UI',
+    liveDemoNote: 'Démo interactive · fonctionne avec les composants Slipstream UI',
     welcomeTitle: 'Posez une question sur Slipstream',
     welcomeSuggestions: ['Qu’est-ce qui le distingue ?', 'Comment fonctionne le manifeste ?'],
     promptPlaceholder: 'Essayez.',
     send: 'Envoyer',
-    agentStripLabel: 'Parle couramment à',
+    agentStripLabel: 'Fonctionne avec',
     aiAssistantsNote: 'Pour les assistants IA',
-    stats: ['composants', 'spécifications lisibles par machine', 'outils MCP pour les agents', 'faux positifs sur un usage valide'],
+    stats: ['composants', 'composants UI + IA', 'outils MCP pour les agents', 'faux positifs sur un usage valide (100 cas revus)'],
     featuresHeading: 'Conçu pour la façon dont on écrit le logiciel aujourd’hui',
     featuresIntro:
-      'La moitié de votre interface est écrite par des modèles. Slipstream leur donne mieux que des docs aspirées des données d’entraînement : une spécification qu’ils peuvent interroger et un garde-fou auquel ils peuvent se confronter.',
+      'De plus en plus d’interfaces sont écrites par des modèles. Slipstream leur donne mieux que des docs aspirées des données d’entraînement : une spécification qu’ils peuvent interroger et un garde-fou auquel ils peuvent se confronter.',
     features: [
       {
         title: 'Manifestes lisibles par machine',
@@ -42,8 +42,8 @@ export const fr: MarketingCopy = {
         body: 'Aucun verrouillage runtime. Apportez n’importe quel backend : Vercel AI SDK, LangGraph ou flux bruts. Les composants rendent ; vous possédez l’état.',
       },
       {
-        title: 'Accessibilité testée',
-        body: 'Suites jest-axe sur chaque composant, états de streaming aria-busy, annonces de fin en mode polite, variantes reduced-motion.',
+        title: 'Accessibilité, contrôles automatisés',
+        body: 'jest-axe s’exécute sur chaque composant, avec états de streaming aria-busy et variantes reduced-motion. Les contrôles automatisés ne couvrent qu’une partie des problèmes ; validate_usage vérifie la structure, pas la conformité WCAG : testez aussi avec des technologies d’assistance.',
       },
       {
         title: 'Thémable au token près',
@@ -51,7 +51,7 @@ export const fr: MarketingCopy = {
       },
     ],
     howHeading: 'Comment votre IA l’utilise',
-    howIntro: 'Trois étapes, sans fine-tuning, sans incantations de prompt.',
+    howIntro: 'Facultatif : trois étapes si vous connectez un client MCP. Sans fine-tuning, sans incantations de prompt.',
     steps: [
       {
         title: 'Connecter',
@@ -82,7 +82,7 @@ export const fr: MarketingCopy = {
     ],
     themesHeading: 'Des thèmes livrés avec la bibliothèque',
     themesIntro:
-      'Préréglages Default, Dark, Violet et Zinc inclus. Changez ci-dessous. C’est du thémage live, pas une capture d’écran.',
+      'Préréglages Default, Dark, Violet, Zinc et Console inclus. Choisissez un préréglage ci-dessous pour re-thémer de vrais composants en direct (JavaScript requis pour le sélecteur).',
     comparisonHeading: 'Comparaison',
     comparisonIntro: 'Les autres bibliothèques documentent pour les humains. Slipstream documente pour vous deux.',
     comparisonCapability: 'Capacité',
@@ -102,7 +102,7 @@ export const fr: MarketingCopy = {
       'Licence',
     ],
     comparisonFootnote:
-      'Reflète la documentation publique et les paquets publiés de chaque projet en novembre 2026 · ? fourni · ?? partiel ou modèle différent · n/c non fourni pour cet usage',
+      'Reflète la documentation publique et les paquets publiés de chaque projet en décembre 2026 · ✅ fourni · 🟡 partiel ou modèle différent · ❌ non fourni pour cet usage',
     comparisonCards: [
       {
         title: 'Choisir Slipstream',
@@ -115,6 +115,10 @@ export const fr: MarketingCopy = {
       {
         title: 'Choisir assistant-ui',
         body: 'Quand vous avez besoin d’un runtime de chat éprouvé : streaming, outils et UI générative comme cœur de produit.',
+      },
+      {
+        title: 'Choisir MUI',
+        body: 'Quand vous voulez une vaste bibliothèque Material Design avec un thème Emotion et des composants d’interface établis, sans composants de chat IA intégrés.',
       },
     ],
     comparisonRows: [
@@ -138,7 +142,7 @@ export const fr: MarketingCopy = {
       },
       {
         slipstream: 'Oui : 9 outils dont validate_usage',
-        shadcn: 'Partiel : parcourir/rechercher/installer',
+        shadcn: 'Pas de serveur MCP natif ; CLI du registre',
         assistantUi: 'Non',
         mui: 'Partiel : compétences d’agent',
       },
@@ -198,7 +202,7 @@ export const fr: MarketingCopy = {
       'Livrez la surface de chat de production (markdown en streaming, arrêt de génération, citations, approbations) avec des composants sans état, une couverture jest-axe et votre propre backend.',
     ctaHeading: 'Livrez vos interfaces IA plus vite',
     ctaBody:
-      '{componentCount} composants · {componentCount} spécifications lisibles par machine · validez l’usage généré avant qu’il ne parte en production.',
+      '{componentCount} composants ({coreComponentCount} UI + {aiComponentCount} IA), chacun avec un manifeste et un validateur MCP pour le JSX généré par les agents.',
     startBuilding: 'Commencer à construire',
     demo: {
       you: 'Vous',
@@ -510,7 +514,7 @@ Votre agent interroge les mêmes manifestes via MCP, lit le schéma des props et
         blocks: [
           {
             type: 'p',
-            text: 'La mesure d’audience est **désactivée par défaut**. Si vous choisissez « Tout accepter », nous chargeons Google Analytics 4 (identifiant `G-QDQXNJV9MD`). Il dépose des cookies `_ga` first-party et enregistre les pages vues, la page de provenance et des informations grossières sur l’appareil et le navigateur. GA4 ne journalise ni ne stocke les adresses IP, et nous désactivons Google Signals et les signaux de personnalisation publicitaire afin que la propriété ne produise que des rapports agrégés. Google traite ces données pour nous en tant que sous-traitant et peut les stocker hors de votre pays.',
+            text: 'La mesure d’audience est **désactivée par défaut**. Si vous choisissez « Tout accepter », nous chargeons Google Analytics 4 (identifiant `G-QDQXNJV9MD`) et le beacon Cloudflare Web Analytics sans cookies (données agrégées Core Web Vitals et performances). GA4 dépose des cookies `_ga` first-party et enregistre les pages vues, la page de provenance et des informations grossières sur l’appareil et le navigateur. GA4 ne journalise ni ne stocke les adresses IP, et nous désactivons Google Signals et les signaux de personnalisation publicitaire afin que la propriété ne produise que des rapports agrégés. Google et Cloudflare traitent ces données pour nous en tant que sous-traitants et peuvent les stocker hors de votre pays.',
           },
           {
             type: 'p',
@@ -532,11 +536,11 @@ Votre agent interroge les mêmes manifestes via MCP, lit le schéma des props et
         blocks: [
           {
             type: 'p',
-            text: 'Hormis le tag Google Analytics décrit ci-dessus, qui ne se charge qu’après acceptation de la mesure d’audience, le site n’effectue aucune requête tierce en votre nom. Les liens vers GitHub et npm (le bouton « Étoile sur GitHub », les noms de paquets, les liens du dépôt) sont des hyperliens ordinaires : ils ouvrent ces sites dans un nouvel onglet, et ces services reçoivent votre adresse IP et votre user agent selon leurs propres politiques, comme tout site que vous visitez.',
+            text: 'Hormis le tag Google Analytics et le beacon Cloudflare Web Analytics décrits ci-dessus, qui ne se chargent qu’après acceptation de la mesure d’audience, le site n’effectue aucune requête tierce en votre nom. Les liens vers GitHub et npm (le bouton « Étoile sur GitHub », les noms de paquets, les liens du dépôt) sont des hyperliens ordinaires : ils ouvrent ces sites dans un nouvel onglet, et ces services reçoivent votre adresse IP et votre user agent selon leurs propres politiques, comme tout site que vous visitez.',
           },
           {
             type: 'p',
-            text: 'Sous-traitants et finalité : notre hébergeur (journaux de requêtes) et Google (mesure d’audience, uniquement avec consentement). GitHub et npm ne sont pas des sous-traitants : ils ne voient votre visite que si vous choisissez de suivre un lien vers eux.',
+            text: 'Sous-traitants et finalité : notre hébergeur (journaux de requêtes), Cloudflare (hébergement/CDN et Web Analytics sans cookies, mesure d’audience uniquement avec consentement) et Google (mesure d’audience, uniquement avec consentement). GitHub et npm ne sont pas des sous-traitants : ils ne voient votre visite que si vous choisissez de suivre un lien vers eux.',
           },
         ],
       },

@@ -1,11 +1,11 @@
 {
   "name": "slipstream-ui",
-  "version": "0.21.0",
-  "releaseDate": "2026-12-11",
+  "version": "0.22.0",
+  "releaseDate": "2026-12-16",
   "schemaVersion": 1,
   "manifestVersion": 1,
-  "nodeCount": 152,
-  "edgeCount": 646,
+  "nodeCount": 153,
+  "edgeCount": 652,
   "docs": "https://slipstreamui.com/docs/ai-manifests",
   "nodes": [
     {
@@ -98,6 +98,13 @@
       "package": "@slipstream-ui/core",
       "tier": "atom",
       "docs": "https://slipstreamui.com/docs/components/avatar"
+    },
+    {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "package": "@slipstream-ui/core",
+      "tier": "molecule",
+      "docs": "https://slipstreamui.com/docs/components/avatar-group"
     },
     {
       "id": "badge",
@@ -1312,6 +1319,36 @@
     {
       "from": "autocomplete",
       "to": "select",
+      "type": "related"
+    },
+    {
+      "from": "avatar-group",
+      "to": "avatar",
+      "type": "composition"
+    },
+    {
+      "from": "avatar-group",
+      "to": "avatar",
+      "type": "related"
+    },
+    {
+      "from": "avatar-group",
+      "to": "badge",
+      "type": "composition"
+    },
+    {
+      "from": "avatar-group",
+      "to": "badge",
+      "type": "related"
+    },
+    {
+      "from": "avatar-group",
+      "to": "table",
+      "type": "composition"
+    },
+    {
+      "from": "avatar-group",
+      "to": "table",
       "type": "related"
     },
     {

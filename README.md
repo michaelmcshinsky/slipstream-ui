@@ -11,7 +11,7 @@ The AI-first React component library — your AI already knows how to use it.
 [![GitHub stars](https://img.shields.io/github/stars/michaelmcshinsky/slipstream-ui?style=flat&logo=github)](https://github.com/michaelmcshinsky/slipstream-ui/stargazers)
 
 <!-- generated:stats:start -->
-**152 components** · 152 machine-readable specs · MCP `validate_usage` · MIT
+**153 components** · 153 machine-readable specs · MCP `validate_usage` · MIT
 <!-- generated:stats:end -->
 
 [Docs](https://slipstreamui.com/docs) · [Changelog](https://slipstreamui.com/changelog) · [Templates](https://slipstreamui.com/docs/templates) · [Articles](https://slipstreamui.com/articles) · [MCP server](https://slipstreamui.com/docs/mcp)
@@ -89,7 +89,7 @@ A hand-written inventory used to live here; it drifted. The generated files are 
 - [`/registry/all.json`](https://slipstreamui.com/registry/all.json) — every manifest plus installer payload
 - [`/registry/graph.json`](https://slipstreamui.com/registry/graph.json) — composition/related edges for choosing a coherent set of components
 - [`/registry/recommendations.json`](https://slipstreamui.com/registry/recommendations.json) — the intent recipes behind `recommend_components`
-- **MCP server** - `recommend_components`, `list_components`, `search_components`, `get_component_manifest`, `get_usage_examples`, `validate_usage` ([setup](https://slipstreamui.com/docs/mcp), [trust model](https://github.com/michaelmcshinsky/slipstream-ui/blob/main/docs/MCP-TRUST.md))
+- **MCP server** - `recommend_components`, `list_components`, `search_components`, `get_component_manifest`, `get_usage_examples`, `validate_usage`, `list_blocks`, `get_page_template`, `validate_page` ([setup](https://slipstreamui.com/docs/mcp), [trust model](https://github.com/michaelmcshinsky/slipstream-ui/blob/main/docs/MCP-TRUST.md))
 
 ```tsx
 import { Button } from '@slipstream-ui/core';
@@ -119,8 +119,8 @@ export function ChatApp() {
 
 - Metadata per route (title/description, canonical, OG/Twitter cards, 1200×630 image), favicon set + web manifest
 - `robots.txt` + dynamic `sitemap.xml`
-- Legal pages (`/privacy`, `/terms`), `/about`, `/accessibility`, `/contact` (Netlify forms -> `/thank-you`), custom 404
-- Cookie consent banner that gates analytics — Google Analytics 4 by default; `NEXT_PUBLIC_GA_MEASUREMENT_ID` overrides the property, or set `NEXT_PUBLIC_ANALYTICS_SRC` plus optional `NEXT_PUBLIC_ANALYTICS_DOMAIN` for a Plausible-style script. Nothing loads without consent
+- Legal pages (`/privacy`, `/terms`), `/about`, `/accessibility`, `/contact` (GitHub channels), custom 404
+- Cookie consent banner that gates analytics - Google Analytics 4 by default; `NEXT_PUBLIC_GA_MEASUREMENT_ID` overrides the property, or set `NEXT_PUBLIC_ANALYTICS_SRC` plus optional `NEXT_PUBLIC_ANALYTICS_DOMAIN` for a Plausible-style script; the cookieless Cloudflare Web Analytics beacon loads alongside after consent. Nothing loads without consent
 - Structured data (Organization, WebSite, SoftwareApplication, BreadcrumbList) and hardened response headers (CSP in report-only, frame-ancestors, HSTS, Permissions-Policy); report vulnerabilities via `/.well-known/security.txt`
 - Contact details live in `apps/docs/lib/site.ts`
 
@@ -162,7 +162,7 @@ pnpm --filter slipstream-ui-docs audit:perf -- http://localhost:3111   # Lightho
 
 ## Quality gates
 
-CI runs on every push and PR: typecheck → lint → test → build → manifest validation → registry/LLM generation. The release workflow publishes with npm provenance on version commits.
+CI runs on every push and PR: typecheck (packages + root scripts), lint, test, build, architecture and manifest validation, and registry/LLM generation. The release workflow publishes with npm provenance on version commits.
 
 ## Release
 
@@ -174,7 +174,7 @@ pnpm version-packages     # bump versions + changelogs (needs GITHUB_TOKEN)
 git push                  # CI publishes all unpublished versions with provenance
 ```
 
-Published packages: `@slipstream-ui/{core,ai,themes,i18n,cli,registry,mcp-server,templates}`.
+Published packages: `@slipstream-ui/{core,ai,themes,i18n,cli,registry,mcp-server,templates}`. The workspace layering, export maps and package metadata are enforced by `pnpm check:architecture`.
 
 ## Adoption
 

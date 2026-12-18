@@ -4,7 +4,7 @@ export const ko: MarketingCopy = {
   home: {
     whatsNew: '새 소식 →',
     aiFirstBadge: 'AI 우선 · MIT',
-    reactBadge: 'React 18+',
+    reactBadge: 'React 18–19',
     heroTitleLead: '당신의 AI는 이미',
     heroTitleHighlight: '디자인 시스템을 알고 있습니다',
     heroDescription:
@@ -13,17 +13,17 @@ export const ko: MarketingCopy = {
     starOnGithub: 'GitHub에서 스타 주기',
     copy: '복사',
     copied: '복사됨',
-    liveDemoNote: '라이브 데모: 전부 Slipstream UI로 제작',
+    liveDemoNote: '대화형 데모 · Slipstream UI 컴포넌트로 동작',
     welcomeTitle: 'Slipstream에 대해 물어보기',
     welcomeSuggestions: ['무엇이 다른가요?', '매니페스트는 어떻게 동작하나요?'],
     promptPlaceholder: '직접 사용해 보세요…',
     send: '보내기',
-    agentStripLabel: '원활하게 연동',
+    agentStripLabel: '함께 작동',
     aiAssistantsNote: 'AI 어시스턴트용',
-    stats: ['컴포넌트', '기계 판독 명세', '에이전트용 MCP 도구', '유효한 사용의 오탐'],
+    stats: ['컴포넌트', 'UI + AI 컴포넌트', '에이전트용 MCP 도구', '유효한 사용의 오탐(검토된 사례 100건)'],
     featuresHeading: '지금의 소프트웨어 개발 방식에 맞춰',
     featuresIntro:
-      'UI의 절반은 모델이 작성합니다. Slipstream은 학습 데이터에서 긁어온 문서보다 나은 것을 제공합니다. 질의할 수 있는 명세와 스스로 검증할 수 있는 가드레일입니다.',
+      '점점 더 많은 UI를 모델이 작성합니다. Slipstream은 학습 데이터에서 긁어온 문서보다 나은 것을 제공합니다. 질의할 수 있는 명세와 스스로 검증할 수 있는 가드레일입니다.',
     features: [
       {
         title: '기계 판독 매니페스트',
@@ -42,8 +42,8 @@ export const ko: MarketingCopy = {
         body: '런타임 종속이 없습니다. Vercel AI SDK, LangGraph 또는 원시 스트림 등 어떤 백엔드도 사용하세요. 컴포넌트는 렌더링하고 상태는 당신이 소유합니다.',
       },
       {
-        title: '테스트된 접근성',
-        body: '모든 컴포넌트에 jest-axe 스위트, aria-busy 스트리밍 상태, 정중한 완료 알림, 동작 감소 변형.',
+        title: '접근성, 자동 검사',
+        body: '모든 컴포넌트에 jest-axe가 실행되며 aria-busy 스트리밍 상태와 동작 감소 변형을 포함합니다. 자동 검사는 문제의 일부만 다루며, validate_usage는 WCAG 준수가 아닌 구조를 검사하므로 보조 기술로도 테스트하세요.',
       },
       {
         title: '토큰까지 테마 적용',
@@ -51,7 +51,7 @@ export const ko: MarketingCopy = {
       },
     ],
     howHeading: 'AI가 사용하는 방법',
-    howIntro: '세 단계, 파인튜닝도 프롬프트 주문도 없습니다.',
+    howIntro: '선택 사항: MCP 클라이언트를 연결할 때 세 단계입니다. 파인튜닝도 프롬프트 주문도 없습니다.',
     steps: [
       {
         title: '연결',
@@ -75,7 +75,7 @@ export const ko: MarketingCopy = {
       { title: '3. 올바른 사용법', note: '문서, MCP 서버, 레지스트리가 제공하는 동일한 계약으로 검증되었습니다.' },
     ],
     themesHeading: '라이브러리에 포함된 테마',
-    themesIntro: 'Default, Violet, Zinc 프리셋이 포함됩니다. 아래에서 전환하세요. 스크린샷이 아닌 실제 테마입니다.',
+    themesIntro: 'Default, Dark, Violet, Zinc, Console 프리셋이 포함됩니다. 아래에서 프리셋을 골라 실제 컴포넌트의 테마를 바로 바꿔 보세요(전환기에는 JavaScript가 필요합니다).',
     comparisonHeading: '비교',
     comparisonIntro: '다른 라이브러리는 사람을 위해 문서화합니다. Slipstream은 둘 모두를 위해 문서화합니다.',
     comparisonCapability: '기능',
@@ -95,7 +95,7 @@ export const ko: MarketingCopy = {
       '라이선스',
     ],
     comparisonFootnote:
-      '2026년 11월 기준 각 프로젝트의 공개 문서와 공개 패키지를 반영 · ✅ 제공 · 🟡 부분 제공 또는 다른 모델 ·: 이 목적에는 미제공',
+      '2026년 12월 기준 각 프로젝트의 공개 문서와 공개 패키지를 반영 · ✅ 제공 · 🟡 부분 제공 또는 다른 모델 · ❌ 이 목적에는 미제공',
     comparisonCards: [
       {
         title: 'Slipstream 선택',
@@ -108,6 +108,10 @@ export const ko: MarketingCopy = {
       {
         title: 'assistant-ui 선택',
         body: '스트리밍, 도구, 생성 UI를 핵심 제품으로 하는 검증된 채팅 런타임이 필요할 때.',
+      },
+      {
+        title: 'MUI 선택',
+        body: 'Emotion 테마와 검증된 UI 컴포넌트가 포함된 폭넓은 Material Design 라이브러리가 필요하지만 AI 채팅 컴포넌트는 필요 없을 때.',
       },
     ],
     comparisonRows: [
@@ -131,7 +135,7 @@ export const ko: MarketingCopy = {
       },
       {
         slipstream: '예: validate_usage를 포함한 도구 5개',
-        shadcn: '일부: 탐색, 검색, 설치',
+        shadcn: '기본 MCP 서버 없음; 레지스트리 CLI',
         assistantUi: '아니요',
         mui: '일부: 에이전트 스킬',
       },
@@ -191,7 +195,7 @@ export const ko: MarketingCopy = {
       '스트리밍 Markdown, 생성 중지, 인용, 승인을 갖춘 프로덕션 채팅 화면을 무상태 컴포넌트, jest-axe 커버리지, 자체 백엔드로 출시하세요.',
     ctaHeading: 'AI 인터페이스를 더 빠르게 출시',
     ctaBody:
-      '{componentCount}개 컴포넌트 · {componentCount}개 기계 판독 명세 · 출시 전에 생성된 사용법을 검증하세요.',
+      '{componentCount}개 컴포넌트({coreComponentCount} UI + {aiComponentCount} AI), 각각 매니페스트와 에이전트 생성 JSX용 MCP 검증기를 갖췄습니다.',
     startBuilding: '빌드 시작',
     demo: {
       you: '당신',
@@ -486,7 +490,7 @@ export const ko: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '분석은 **기본적으로 꺼져 있습니다**. “모두 허용”을 선택하면 Google Analytics 4(측정 ID `G-QDQXNJV9MD`)를 불러옵니다. 자사 쿠키 `_ga`를 설정하고 페이지 조회, 참조 페이지, 대략적인 기기/브라우저 정보를 기록합니다. GA4는 IP 주소를 기록하거나 저장하지 않으며, Google 시그널과 광고 개인화 시그널을 사용하지 않도록 설정해 속성이 집계 보고서만 생성하도록 합니다. Google은 처리자로서 당사를 위해 이 데이터를 처리하며, 귀하의 국가 외부에 저장할 수 있습니다.',
+            text: '분석은 **기본적으로 꺼져 있습니다**. “모두 허용”을 선택하면 Google Analytics 4(측정 ID `G-QDQXNJV9MD`)와 쿠키를 사용하지 않는 Cloudflare Web Analytics 비콘(Core Web Vitals 및 성능 집계 데이터)을 불러옵니다. GA4는 자사 쿠키 `_ga`를 설정하고 페이지 조회, 참조 페이지, 대략적인 기기/브라우저 정보를 기록합니다. GA4는 IP 주소를 기록하거나 저장하지 않으며, Google 시그널과 광고 개인화 시그널을 사용하지 않도록 설정해 속성이 집계 보고서만 생성하도록 합니다. Google과 Cloudflare는 처리자로서 당사를 위해 이 데이터를 처리하며, 귀하의 국가 외부에 저장할 수 있습니다.',
           },
           {
             type: 'p',
@@ -508,7 +512,7 @@ export const ko: MarketingCopy = {
         blocks: [
           {
             type: 'p',
-            text: '위에 설명한 Google Analytics 태그(분석에 동의한 경우에만 로드됨)를 제외하고, 이 사이트는 사용자 대신 타사에 요청을 보내지 않습니다. GitHub와 npm 링크(“GitHub에서 스타 누르기” 버튼, 패키지 이름, 저장소 링크)는 일반 하이퍼링크로, 해당 사이트를 새 탭에서 열 뿐입니다. IP 주소와 사용자 에이전트는 방문하는 다른 웹사이트와 마찬가지로 해당 서비스의 개인정보 처리방침에 따라 노출됩니다.',
+            text: '위에 설명한 Google Analytics 태그와 Cloudflare Web Analytics 비콘(분석에 동의한 경우에만 로드됨)을 제외하고, 이 사이트는 사용자 대신 타사에 요청을 보내지 않습니다. GitHub와 npm 링크(“GitHub에서 스타 누르기” 버튼, 패키지 이름, 저장소 링크)는 일반 하이퍼링크로, 해당 사이트를 새 탭에서 열 뿐입니다. IP 주소와 사용자 에이전트는 방문하는 다른 웹사이트와 마찬가지로 해당 서비스의 개인정보 처리방침에 따라 노출됩니다. 처리자 및 목적: 호스팅 제공업체(요청 로그), Cloudflare(호스팅/CDN 및 쿠키 없는 Web Analytics, 분석은 동의 시에만), Google(분석, 동의 시에만).',
           },
         ],
       },

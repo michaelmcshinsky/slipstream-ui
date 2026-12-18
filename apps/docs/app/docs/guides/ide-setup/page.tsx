@@ -6,7 +6,7 @@ import { withSeo } from '@/lib/seo';
 export const metadata: Metadata = withSeo('/docs/guides/ide-setup', {
   title: 'Set up Claude Code, Cursor & Windsurf',
   description:
-    'Step-by-step MCP wiring for AI coding IDEs: .mcp.json for Claude Code, mcp.json for Cursor, Windsurf config, plus rules-file patterns that make agents reach for Slipstream first.',
+    'Step-by-step MCP wiring for AI coding IDEs: .mcp.json for Claude Code, Cursor, Windsurf, VS Code / GitHub Copilot, OpenCode and generic stdio clients, plus rules-file patterns that make agents reach for Slipstream first.',
 });
 
 export default function IdeSetupGuidePage() {
@@ -16,8 +16,9 @@ export default function IdeSetupGuidePage() {
         Set up Claude Code, Cursor &amp; Windsurf
       </h1>
       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-        Five minutes to give every agent in your toolchain the same component truth: install the MCP
-        server, add a rules file so it <em>knows</em> to call the tools, and verify with one prompt.
+        Give every agent in your toolchain the same component truth: install the MCP server, add a
+        rules file so it <em>knows</em> to call the tools, and verify with one prompt. Covers Claude
+        Code, Cursor, Windsurf, VS Code / GitHub Copilot, OpenCode, and any generic stdio client.
       </p>
 
       <h2 id="0-install" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">0. Install</h2>
@@ -88,8 +89,54 @@ npx -y @slipstream-ui/mcp-server </dev/null || true   # starts and waits for MCP
         />
       </div>
 
-      <h2 className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">
-        4. Teach the agent to <em>reach</em> for the tools
+      <h2 id="4-vs-code-copilot" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">
+        4. VS Code / GitHub Copilot
+      </h2>
+      <div className="mt-4">
+        <CodeBlock
+          language="json"
+          code={`// .vscode/mcp.json (VS Code uses "servers" and an explicit stdio type)
+{
+  "servers": {
+    "slipstream-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@slipstream-ui/mcp-server"]
+    }
+  }
+}`}
+        />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Check the tool picker in Copilot Chat&apos;s agent mode; enable the server for the workspace if it is listed but not called.
+      </p>
+
+      <h2 id="5-opencode-generic" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">
+        5. OpenCode and other stdio clients
+      </h2>
+      <div className="mt-4">
+        <CodeBlock
+          language="json"
+          code={`// opencode.json
+{
+  "mcp": {
+    "slipstream-ui": {
+      "type": "local",
+      "command": ["npx", "-y", "@slipstream-ui/mcp-server"],
+      "enabled": true
+    }
+  }
+}`}
+        />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Generic stdio clients launch <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">npx -y @slipstream-ui/mcp-server</code>;
+        project-scoped configs live in <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">.mcp.json</code> (Claude Code)
+        or your client&apos;s MCP settings.
+      </p>
+
+      <h2 id="6-teach-the-agent" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">
+        6. Teach the agent to <em>reach</em> for the tools
       </h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         MCP availability is not a habit. Add two sentences to your rules file
@@ -101,15 +148,21 @@ npx -y @slipstream-ui/mcp-server </dev/null || true   # starts and waits for MCP
         <CodeBlock
           language="markdown"
           code={`# UI components
-This project uses Slipstream UI. Before writing any component JSX:
-1. search_components / get_component_manifest for the component you need.
-2. Follow its props exactly: never invent prop names.
-3. Run validate_usage on the generated JSX before finishing.
-4. Respect anti-patterns and composition rules from the manifest.`}
+This project uses Slipstream UI. Use it before inventing custom UI.
+1. Search for an existing component first (search_components / recommend_components).
+2. Read the component manifest (get_component_manifest) before writing JSX.
+3. Use only documented props, defaults and enum values; never invent a prop.
+4. Respect composition requirements and anti-patterns from the manifest.
+5. Use theme tokens and semantic classes; never hardcode palette colors.
+6. Preserve accessibility requirements: labels, roles, keyboard behavior and focus.
+7. Run validate_usage on generated JSX and fix every reported issue before finishing.
+8. Prefer approved usage examples from get_usage_examples.
+9. Avoid unnecessary custom components when a Slipstream component fits.
+10. Run the project typecheck, lint and tests after integrating the code.`}
         />
       </div>
 
-      <h2 id="5-verify-with-one-prompt" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">5. Verify with one prompt</h2>
+      <h2 id="7-verify-with-one-prompt" className="mt-12 scroll-m-20 text-2xl font-semibold tracking-tight">7. Verify with one prompt</h2>
       <div className="mt-4">
         <CodeBlock
           language="text"

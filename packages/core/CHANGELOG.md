@@ -1,5 +1,17 @@
 # @slipstream-ui/core
 
+## 0.22.0
+
+### Minor Changes
+
+- [#351](https://github.com/michaelmcshinsky/slipstream-ui/pull/351) [`83a8fab`](https://github.com/michaelmcshinsky/slipstream-ui/commit/83a8fab34c68d37991e476a91ea5f45f936cf046) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add `AvatarGroup`, an overlapping avatar row that collapses overflow into a counted `+N` bubble. `max` (default 4) includes the bubble, `label`/`aria-label` names the group, and the hidden count is announced with visually hidden text so each avatar keeps its own accessible name.
+
+## 0.21.2
+
+### Patch Changes
+
+- 94ad985: Standardize published package manifests: explicit export maps including `./package.json`, `sideEffects: false` for runtime libraries, Node engine metadata for the CLI and MCP server, and verified export targets.
+
 ## 0.21.0
 
 ### Patch Changes

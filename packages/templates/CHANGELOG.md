@@ -1,5 +1,20 @@
 # @slipstream-ui/templates
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`83a8fab`](https://github.com/michaelmcshinsky/slipstream-ui/commit/83a8fab34c68d37991e476a91ea5f45f936cf046)]:
+  - @slipstream-ui/core@0.22.0
+
+## 0.1.3
+
+### Patch Changes
+
+- 94ad985: Standardize published package manifests: explicit export maps including `./package.json`, `sideEffects: false` for runtime libraries, Node engine metadata for the CLI and MCP server, and verified export targets.
+- Updated dependencies [94ad985]
+  - @slipstream-ui/core@0.21.2
+
 ## 0.1.2
 
 ### Patch Changes
