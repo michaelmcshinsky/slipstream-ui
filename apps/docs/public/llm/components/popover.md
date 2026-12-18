@@ -6,7 +6,11 @@ Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip an
 > Import: `import { Popover } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/popover
 > Registry: https://slipstreamui.com/registry/popover.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

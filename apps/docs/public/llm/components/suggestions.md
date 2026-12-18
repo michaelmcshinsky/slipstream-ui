@@ -6,7 +6,11 @@ Displays clickable follow-up prompts for AI interactions.
 > Import: `import { Suggestions } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/suggestions
 > Registry: https://slipstreamui.com/registry/suggestions.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

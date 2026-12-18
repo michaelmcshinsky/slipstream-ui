@@ -4,7 +4,11 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "share-bar",
   "exportName": "ShareBar",
   "description": "Share row for article and resource pages — copy-link with confirmation, native share sheet and labelled social intent links.",

@@ -4,7 +4,11 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "consent-banner",
   "exportName": "ConsentBanner",
   "description": "Styled cookie/consent banner: fixed bottom bar with accept, decline and an optional manage-preferences action. Pair it with the headless useConsent hook so the decision persists per-purpose in localStorage.",

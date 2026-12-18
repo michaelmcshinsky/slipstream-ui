@@ -6,7 +6,11 @@ A text input field with support for various input types and standard HTML input 
 > Import: `import { Input } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/input
 > Registry: https://slipstreamui.com/registry/input.json
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

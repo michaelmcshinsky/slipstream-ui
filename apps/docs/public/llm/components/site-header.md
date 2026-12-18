@@ -6,7 +6,11 @@ Marketing/site header: sticky bar with brand, horizontal navigation with prefix-
 > Import: `import { SiteHeader } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/site-header
 > Registry: https://slipstreamui.com/registry/site-header.json
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

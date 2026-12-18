@@ -4,7 +4,11 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "deal-card",
   "exportName": "DealCard",
   "description": "Deal opportunity card with sector, status, metrics, NDA/CIM badges and access actions.",

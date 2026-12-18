@@ -107,7 +107,11 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "text",
   "exportName": "Text"
 }

@@ -6,7 +6,11 @@ Fixed-aspect media cover that shows the image when present and a deterministic s
 > Import: `import { CoverImage } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/cover-image
 > Registry: https://slipstreamui.com/registry/cover-image.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

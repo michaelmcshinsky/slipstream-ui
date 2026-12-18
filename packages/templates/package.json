@@ -1,6 +1,10 @@
 {
   "name": "@slipstream-ui/templates",
+<<<<<<< HEAD
   "version": "0.1.6",
+=======
+  "version": "0.1.0",
+>>>>>>> release-0.20.0
   "license": "MIT",
   "repository": {
     "type": "git",

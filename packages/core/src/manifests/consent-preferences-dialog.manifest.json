@@ -4,7 +4,11 @@
   "tier": "organism",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "consent-preferences-dialog",
   "exportName": "ConsentPreferencesDialog",
   "description": "Granular cookie-preferences dialog: one labelled Switch per category, saved through the nearest ConsentProvider via consent.set. Required categories render checked and disabled. Open it from a footer 'Cookie settings' link or the banner's manage action.",

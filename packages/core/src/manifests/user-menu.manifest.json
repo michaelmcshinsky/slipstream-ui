@@ -4,7 +4,11 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "user-menu",
   "exportName": "UserMenu",
   "description": "Account trigger with avatar, name and a keyboard-accessible menu for profile actions and sign out.",
@@ -91,12 +95,15 @@
         "href",
         "to"
       ]
+<<<<<<< HEAD
     },
     {
       "name": "secondary",
       "type": "ReactNode",
       "required": false,
       "description": "Custom secondary line (plan, team, role); overrides email in the trigger and header."
+=======
+>>>>>>> release-0.20.0
     }
   ],
   "examples": [

@@ -9,6 +9,7 @@ export type Release = {
 
 export const RELEASES = [
   {
+<<<<<<< HEAD
     version: '0.23.0',
     date: 'December 17, 2026',
     tag: 'current',
@@ -77,13 +78,22 @@ export const RELEASES = [
     version: '0.20.0',
     date: 'December 10, 2026',
     tag: 'previous',
+=======
+    version: '0.20.0',
+    date: 'December 10, 2026',
+    tag: 'current',
+>>>>>>> release-0.20.0
     highlights: [
       'Application shell and menus (SLIP-076): Topbar composes the five regions of product chrome and wraps search to its own row below sm; UserMenu, NotificationMenu, SavedSearchMenu and InboxMenu build on Menu/Popover with arrow-key navigation, Escape dismissal, focus restore and text-announced unread counts; component count is now 152',
       'Content hub set (SLIP-075): FeaturedPost, PromoCard, TagFilter, AuthorCard, ShareBar and RelatedPosts add hero tiles, tag filters with counts and clear-all, author bylines, tracker-free share rows and a keep-reading section; component count grew from 141 to 147 before the shell set',
       'Localization and RTL (SLIP-087): core adds label overrides for the remaining hardcoded strings and switches the new surfaces to logical spacing/alignment utilities; i18n adds a French catalog with a components.* namespace, formatCurrency/formatPercent, English fallback with a development warning, and locale resolution for fr',
       'Page templates (SLIP-083): the new @slipstream-ui/templates package ships typed PageContent templates for landing, industry, resource, article, directory, profile, pricing, careers, lead form, calculator and dashboard pages, plus validateTemplateContent, buildMetadata, route builders and plain-function CMS adapters for WordPress REST (ACF + Yoast), Sanity, Contentful, Storyblok and Payload',
       'Accessibility: Storybook surfaced five contrast failures (Figure credit, disabled ListItem, PromoCard brand copy, Calendar and MonthSchedule outside days); they now use token pairs that clear WCAG 2.2 AA',
+<<<<<<< HEAD
       'Versioned packages: core/ai 0.20.0 (minor), i18n 0.7.0 (minor, complete translations), templates 0.1.0 (first release); themes 0.10.0, cli 0.4.0, registry 0.3.0 and mcp-server 0.6.0 unchanged',
+=======
+      'Versioned packages: core/ai 0.20.0 (minor), i18n 0.6.0 (minor), templates 0.1.0 (first release); themes 0.10.0, cli 0.4.0, registry 0.3.0 and mcp-server 0.6.0 unchanged',
+>>>>>>> release-0.20.0
     ],
   },
   {

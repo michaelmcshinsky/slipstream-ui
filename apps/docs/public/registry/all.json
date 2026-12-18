@@ -5,6 +5,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.0",
   "releaseDate": "2026-12-16",
 =======
@@ -19,6 +20,11 @@
   "releaseDate": "2026-12-17",
 >>>>>>> feat/manifest-validation-rules
   "count": 153,
+=======
+  "version": "0.20.0",
+  "releaseDate": "2026-12-10",
+  "count": 152,
+>>>>>>> release-0.20.0
   "counts": {
     "core": 136,
     "ai": 17

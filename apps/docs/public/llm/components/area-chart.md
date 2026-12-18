@@ -6,7 +6,11 @@ Accessible SVG area chart with filled series regions, gap handling for missing v
 > Import: `import { AreaChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/area-chart
 > Registry: https://slipstreamui.com/registry/area-chart.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

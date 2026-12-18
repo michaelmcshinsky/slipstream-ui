@@ -1,5 +1,6 @@
 # @slipstream-ui/core
 
+<<<<<<< HEAD
 ## 0.23.0
 
 ### Minor Changes
@@ -43,6 +44,8 @@
 
 - [#321](https://github.com/michaelmcshinsky/slipstream-ui/pull/321) [`048871b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/048871bc9539bfed0c7c70492740cda3ac5bd351) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add `secondaryExports` to the `app-shell`, `toast` and `source` manifests so props documented for a sibling component in the same directory (`Sidebar`, toast options, `Sources`) are no longer required when validating the primary export. This makes valid `<AppShell>`, `<ToastProvider>` and `<Source>` usage pass `validate_usage`.
 
+=======
+>>>>>>> release-0.20.0
 ## 0.20.0
 
 ### Minor Changes

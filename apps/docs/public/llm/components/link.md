@@ -6,7 +6,11 @@ Inline link primitive with default/muted/underline/arrow/external variants, asCh
 > Import: `import { Link } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/link
 > Registry: https://slipstreamui.com/registry/link.json
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

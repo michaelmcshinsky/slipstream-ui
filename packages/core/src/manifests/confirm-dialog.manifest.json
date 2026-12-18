@@ -4,7 +4,11 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
+<<<<<<< HEAD
   "version": "0.23.0",
+=======
+  "version": "0.20.0",
+>>>>>>> release-0.20.0
   "sourceDir": "confirm-dialog",
   "exportName": "ConfirmDialog",
   "description": "Accessible confirmation dialog with async pending state, destructive variant and cancellable actions, built on Dialog.",

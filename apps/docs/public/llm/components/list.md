@@ -6,7 +6,11 @@ Semantic list (ul/li) for rows of related items: settings, results, nav — with
 > Import: `import { List } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/list
 > Registry: https://slipstreamui.com/registry/list.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

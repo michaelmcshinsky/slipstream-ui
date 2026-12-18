@@ -6,7 +6,11 @@ Share row for article and resource pages — copy-link with confirmation, native
 > Import: `import { ShareBar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/share-bar
 > Registry: https://slipstreamui.com/registry/share-bar.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

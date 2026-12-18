@@ -6,7 +6,11 @@ Responsive marketing hero with badge, eyebrow, headline, copy, actions and an op
 > Import: `import { Hero } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/hero
 > Registry: https://slipstreamui.com/registry/hero.json
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

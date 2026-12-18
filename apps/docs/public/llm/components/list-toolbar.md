@@ -6,7 +6,11 @@ Slim result bar for filtered lists: count, page position, sort note, and slots f
 > Import: `import { ListToolbar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/list-toolbar
 > Registry: https://slipstreamui.com/registry/list-toolbar.json
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

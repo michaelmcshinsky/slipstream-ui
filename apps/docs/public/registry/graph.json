@@ -1,7 +1,12 @@
 {
   "name": "slipstream-ui",
+<<<<<<< HEAD
   "version": "0.23.0",
   "releaseDate": "2026-12-17",
+=======
+  "version": "0.20.0",
+  "releaseDate": "2026-12-10",
+>>>>>>> release-0.20.0
   "schemaVersion": 1,
   "manifestVersion": 1,
   "nodeCount": 153,

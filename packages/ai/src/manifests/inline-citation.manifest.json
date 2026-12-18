@@ -45,6 +45,7 @@
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.1",
 =======
   "version": "0.23.0",
@@ -60,4 +61,7 @@
       "fix": "Provide a source with non-empty id and title."
     }
   ]
+=======
+  "version": "0.20.0"
+>>>>>>> release-0.20.0
 }

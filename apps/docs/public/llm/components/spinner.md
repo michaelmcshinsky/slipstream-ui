@@ -6,7 +6,11 @@ Indeterminate loading indicator with accessible status semantics.
 > Import: `import { Spinner } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/spinner
 > Registry: https://slipstreamui.com/registry/spinner.json
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

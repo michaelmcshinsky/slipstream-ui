@@ -6,7 +6,11 @@ Video testimonial card with aspect frame, attribution and transcript slot
 > Import: `import { VideoTestimonial } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/video-testimonial
 > Registry: https://slipstreamui.com/registry/video-testimonial.json
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

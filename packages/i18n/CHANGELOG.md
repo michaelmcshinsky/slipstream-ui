@@ -1,5 +1,6 @@
 # @slipstream-ui/i18n
 
+<<<<<<< HEAD
 ## 0.7.1
 
 ### Patch Changes
@@ -14,6 +15,8 @@
 
 - [#319](https://github.com/michaelmcshinsky/slipstream-ui/pull/319) [`a0f05da`](https://github.com/michaelmcshinsky/slipstream-ui/commit/a0f05da753c2f6593a283f11d9680df95b83573e) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add French to `UI_LOCALES` and ship the complete French marketing, about, contact, accessibility, privacy and terms copy for the docs site. All eight switcher locales now have a full message catalog and a full marketing catalog; documentation bodies still fall back to English behind the translation notice.
 
+=======
+>>>>>>> release-0.20.0
 ## 0.6.0
 
 ### Minor Changes

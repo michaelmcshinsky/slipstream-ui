@@ -6,7 +6,11 @@ Accessible modal dialog with focus trap/restore, backdrop and Escape dismissal, 
 > Import: `import { Dialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/dialog
 > Registry: https://slipstreamui.com/registry/dialog.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -6,7 +6,11 @@ Free-text type-ahead input with a portalled listbox: static or async options, gr
 > Import: `import { Autocomplete } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/autocomplete
 > Registry: https://slipstreamui.com/registry/autocomplete.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

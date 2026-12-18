@@ -64,6 +64,7 @@
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.1",
 =======
   "version": "0.23.0",
@@ -77,4 +78,7 @@
       "fix": "Render Branch only when there are at least two variants."
     }
   ]
+=======
+  "version": "0.20.0"
+>>>>>>> release-0.20.0
 }

@@ -6,7 +6,11 @@ Accessible SVG bar chart with categorical or multi-series data, token-driven col
 > Import: `import { BarChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/bar-chart
 > Registry: https://slipstreamui.com/registry/bar-chart.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.0
+>>>>>>> release-0.20.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
