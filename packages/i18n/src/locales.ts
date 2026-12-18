@@ -1,9 +1,16 @@
 export const SUPPORTED_LOCALES = ['en', 'fr', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
 
 /**
+<<<<<<< HEAD
  * Locales offered by the bundled switcher. Every entry has a complete message
  * catalog and complete marketing copy; documentation bodies fall back to
  * English behind the translation notice until they are translated.
+=======
+ * Locales offered by the bundled switcher. French has a complete message
+ * catalog, but the docs marketing prose is still English, so it stays
+ * available to applications explicitly (e.g. `<I18nProvider locale="fr">`),
+ * without advertising a half-translated docs site.
+>>>>>>> feat/complete-translations
  */
 export const UI_LOCALES = ['en', 'fr', 'ar', 'es', 'ko', 'ja', 'ru', 'zh'] as const;
 
