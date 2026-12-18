@@ -406,6 +406,7 @@ test.describe('agent run console demo with reduced motion', () => {
     await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
   });
 });
+<<<<<<< HEAD
 
 test.describe('theme switcher', () => {
   test('applies a preset with pressed semantics and resets to the site theme', async ({ page }) => {
@@ -711,3 +712,5 @@ test.describe('avatar group', () => {
     await expect(page.getByRole('group', { name: 'Project members' })).toBeVisible();
   });
 });
+=======
+>>>>>>> feat/agent-run-console
