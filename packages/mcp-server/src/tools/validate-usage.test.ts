@@ -199,6 +199,131 @@ describe('validate_usage fix suggestions', () => {
   });
 });
 
+describe('validate_usage manifest validation rules', () => {
+  async function check(componentId: string, code: string) {
+    const result = await validateUsageTool.handler({ componentId, code });
+    return JSON.parse(result.content[0].text) as {
+      valid: boolean;
+      issues: { severity: string; message: string; fix?: string }[];
+    };
+  }
+
+  it('requires an accessible name on inputs, selects, switches, progress and dialogs', async () => {
+    const input = await check('input', '<Input placeholder="Email" />');
+    expect(input.valid).toBe(false);
+    expect(input.issues.some((issue) => issue.message.includes('no accessible name'))).toBe(true);
+    expect((await check('input', '<Input id="email" placeholder="Email" />')).valid).toBe(true);
+    expect((await check('input', '<Input aria-label="Email" placeholder="Email" />')).valid).toBe(true);
+    expect((await check('input', '<Input aria-label="" placeholder="Email" />')).valid).toBe(false);
+
+    expect((await check('progress', '<Progress value={40} />')).valid).toBe(false);
+    expect((await check('progress', '<Progress value={40} label="Upload progress" />')).valid).toBe(true);
+
+    expect((await check('select', '<Select options={[]} />')).valid).toBe(false);
+    expect((await check('select', '<Select label="Plan" options={[]} />')).valid).toBe(true);
+
+    expect((await check('switch', '<Switch checked />')).valid).toBe(false);
+    expect((await check('switch', '<Switch checked aria-label="Dark mode" />')).valid).toBe(true);
+
+    const dialog = await check(
+      'dialog',
+      '<Dialog open onOpenChange={() => {}}><DialogContent>Confirm</DialogContent></Dialog>'
+    );
+    expect(dialog.valid).toBe(false);
+    expect(dialog.issues.some((issue) => issue.message.includes('accessible title'))).toBe(true);
+    expect(
+      (await check('dialog', '<Dialog open onOpenChange={() => {}} title="Delete?" />')).valid
+    ).toBe(true);
+    expect(
+      (
+        await check(
+          'dialog',
+          '<Dialog open onOpenChange={() => {}}><DialogHeader><DialogTitle>Confirm</DialogTitle></DialogHeader></Dialog>'
+        )
+      ).valid
+    ).toBe(true);
+  });
+
+  it('rejects empty labels, names and accessible captions', async () => {
+    expect((await check('form-field', '<FormField id="email" label=" "><Input id="email" /></FormField>')).valid).toBe(false);
+    expect((await check('toast', '<ToastProvider label=""><App /></ToastProvider>')).valid).toBe(false);
+    expect((await check('command-palette', '<CommandPalette open onOpenChange={() => {}} commands={[]} onSelect={() => {}} dialogLabel="" />')).valid).toBe(false);
+    expect((await check('attachment', '<Attachment attachment={{ id: "1", name: "", status: "done" }} />')).valid).toBe(false);
+    expect((await check('attachment', '<Attachment attachment={{ id: "1", name: "spec.pdf", status: "done" }} />')).valid).toBe(true);
+    expect((await check('attachment', '<Attachment attachment={item} />')).valid).toBe(true);
+    expect((await check('inline-citation', '<InlineCitation source={{ id: "", title: "" }} />')).valid).toBe(false);
+    expect((await check('source', '<Source source={{ id: "1", title: "React docs" }} />')).valid).toBe(true);
+    expect((await check('streaming-indicator', '<StreamingIndicator isStreaming text="" />')).valid).toBe(false);
+    expect((await check('streaming-indicator', '<StreamingIndicator isStreaming />')).valid).toBe(true);
+  });
+
+  it('flags contradictory and incomplete message and tool-call state', async () => {
+    const both = await check(
+      'message',
+      '<Message message={{ id: "1", role: "assistant", content: "" }} isStreaming error="Network error" />'
+    );
+    expect(both.valid).toBe(false);
+    expect(both.issues.some((issue) => issue.message.includes('streaming and show an error'))).toBe(true);
+
+    expect(
+      (await check('message', '<Message message={{ id: "1", role: "assistant", content: "" }} isStreaming />')).valid
+    ).toBe(false);
+    expect(
+      (await check('message', '<Message message={{ id: "1", role: "assistant", content: "Hi" }} isStreaming />')).valid
+    ).toBe(true);
+    expect((await check('message', '<Message message={partial} isStreaming />')).valid).toBe(true);
+
+    expect(
+      (await check('tool-call', '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "completed" }} />')).valid
+    ).toBe(false);
+    expect(
+      (await check('tool-call', '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "completed", result: "ok" }} />')).valid
+    ).toBe(true);
+    expect(
+      (await check('tool-call', '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "failed" }} />')).valid
+    ).toBe(false);
+    expect(
+      (await check('tool-call', '<ToolCall toolCall={{ id: "1", name: "search", arguments: {}, status: "failed", error: "Timeout" }} />')).valid
+    ).toBe(true);
+    expect((await check('tool-call', '<ToolCall toolCall={toolCall} />')).valid).toBe(true);
+  });
+
+  it('flags unsupported reasoning, conversation, prompt and confirmation states', async () => {
+    expect((await check('reasoning', '<Reasoning steps={[]} isStreaming duration={1200} />')).valid).toBe(false);
+    expect((await check('reasoning', '<Reasoning steps={[]} isStreaming />')).valid).toBe(false);
+    expect(
+      (await check('reasoning', '<Reasoning steps={[{ id: "1", content: "Think" }]} isStreaming />')).valid
+    ).toBe(true);
+    expect((await check('conversation', '<Conversation messages={[]} streamingMessageId="m1" />')).valid).toBe(false);
+    expect((await check('conversation', '<Conversation messages={messages} streamingMessageId="m1" />')).valid).toBe(true);
+    expect((await check('prompt-input', '<PromptInput onSubmit={() => {}} isLoading hasError />')).valid).toBe(false);
+    expect((await check('prompt-input', '<PromptInput onSubmit={() => {}} isLoading />')).valid).toBe(true);
+    expect((await check('confirmation', '<Confirmation title="Delete?" status="approved" showActions />')).valid).toBe(false);
+    expect((await check('confirmation', '<Confirmation title="Delete?" status="pending" showActions />')).valid).toBe(true);
+  });
+
+  it('rejects empty response content and impossible counts or string multi-values', async () => {
+    expect((await check('response', '<Response>{""}</Response>')).valid).toBe(false);
+    expect((await check('response', '<Response>{null}</Response>')).valid).toBe(false);
+    expect((await check('response', '<Response>Content</Response>')).valid).toBe(true);
+    expect((await check('response', '<Response>{content}</Response>')).valid).toBe(true);
+
+    expect((await check('branch', '<Branch count={1} />')).valid).toBe(false);
+    expect((await check('branch', '<Branch count={2} />')).valid).toBe(true);
+    expect((await check('branch', '<Branch count={variants.length} />')).valid).toBe(true);
+
+    expect(
+      (await check('data-table', '<DataTable columns={[]} data={[]} rowId={() => "1"} pageSize={0} />')).valid
+    ).toBe(false);
+    expect(
+      (await check('data-table', '<DataTable columns={[]} data={[]} rowId={() => "1"} pageSize={10} />')).valid
+    ).toBe(true);
+
+    expect((await check('select', '<Select label="Channels" multiple value="email" options={[]} />')).valid).toBe(false);
+    expect((await check('select', '<Select label="Channels" multiple value={["email"]} options={[]} />')).valid).toBe(true);
+  });
+});
+
 describe('validate_usage whole-tree mode', () => {
   it('validates every file and reports the path of each failure', async () => {
     const result = await validateUsageTool.handler({

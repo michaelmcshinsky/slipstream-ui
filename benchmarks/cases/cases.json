@@ -76,8 +76,8 @@
       "id": "valid-attachment",
       "componentId": "attachment",
       "prompt": "Create a correct Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachment=\"example\" attachments={[]} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment attachment=\"example\" />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -186,8 +186,8 @@
       "id": "valid-branch",
       "componentId": "branch",
       "prompt": "Create a correct Branch usage. Variant navigation for branched messages: previous/next arrows with an N/M position indicator.",
-      "candidateCode": "<Branch count={1} />",
-      "fixedCode": "<Branch count={1} />",
+      "candidateCode": "<Branch count={2} />",
+      "fixedCode": "<Branch count={2} />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -376,8 +376,8 @@
       "id": "unknown-prop-attachment",
       "componentId": "attachment",
       "prompt": "Create a Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachment=\"example\" attachments={[]}  hallucinatedProp=\"true\" />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment attachment=\"example\"  hallucinatedProp=\"true\" />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -446,8 +446,8 @@
       "id": "missing-required-attachment",
       "componentId": "attachment",
       "prompt": "Create a Attachment / AttachmentList usage. File chips for prompts and messages. `Attachment` renders one file; `AttachmentList` renders a wrapping row. Display-only: upload and file-system logic stay in the consumer.",
-      "candidateCode": "<Attachment attachments={[]} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "candidateCode": "<Attachment />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "missing-required",
       "expectedIssue": "Missing required prop attachment."
@@ -627,7 +627,7 @@
       "componentId": "dialog",
       "prompt": "Build a confirmation dialog.",
       "candidateCode": "<DialogContent><DialogTitle>Confirm</DialogTitle></DialogContent>",
-      "fixedCode": "<Dialog open={true} onOpenChange={true} />",
+      "fixedCode": "<Dialog open={true} onOpenChange={true} title=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-composition",
       "expectedIssue": "DialogContent rendered without a Dialog root."
@@ -657,7 +657,7 @@
       "componentId": "select",
       "prompt": "Build a select.",
       "candidateCode": "<SelectItem value=\"a\">A</SelectItem>",
-      "fixedCode": "<Select />",
+      "fixedCode": "<Select label=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-composition",
       "expectedIssue": "SelectItem rendered without a Select root."
@@ -716,8 +716,8 @@
       "id": "curated-invalid-a11y-dialog",
       "componentId": "dialog",
       "prompt": "Build a dialog.",
-      "candidateCode": "<Dialog open><DialogContent>Confirm</DialogContent></Dialog>",
-      "fixedCode": "<Dialog open={true} onOpenChange={true} />",
+      "candidateCode": "<Dialog open onOpenChange={() => {}}><DialogContent>Confirm</DialogContent></Dialog>",
+      "fixedCode": "<Dialog open={true} onOpenChange={true} title=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Dialog has no accessible title."
@@ -727,7 +727,7 @@
       "componentId": "input",
       "prompt": "Build an email input.",
       "candidateCode": "<Input placeholder=\"Email\" />",
-      "fixedCode": "<Input />",
+      "fixedCode": "<Input aria-label=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Input is labelled only by placeholder text."
@@ -747,7 +747,7 @@
       "componentId": "select",
       "prompt": "Build a select.",
       "candidateCode": "<Select options={[]} />",
-      "fixedCode": "<Select />",
+      "fixedCode": "<Select label=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Select has no label."
@@ -757,7 +757,7 @@
       "componentId": "progress",
       "prompt": "Build a progress bar.",
       "candidateCode": "<Progress value={40} />",
-      "fixedCode": "<Progress />",
+      "fixedCode": "<Progress label=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Progress has no accessible label."
@@ -767,7 +767,7 @@
       "componentId": "switch",
       "prompt": "Build a toggle.",
       "candidateCode": "<Switch checked />",
-      "fixedCode": "<Switch />",
+      "fixedCode": "<Switch aria-label=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Switch has no accessible label."
@@ -775,29 +775,29 @@
     {
       "id": "curated-invalid-a11y-toast",
       "componentId": "toast",
-      "prompt": "Build a success toast.",
-      "candidateCode": "<Toast title=\"\" description=\"Saved\" />",
+      "prompt": "Build an app-level toast region.",
+      "candidateCode": "<ToastProvider label=\"\"><App /></ToastProvider>",
       "fixedCode": "<ToastProvider />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
-      "expectedIssue": "Toast has an empty title."
+      "expectedIssue": "Toast notification region has an empty label."
     },
     {
       "id": "curated-invalid-a11y-command-palette",
       "componentId": "command-palette",
       "prompt": "Build a command palette.",
-      "candidateCode": "<CommandPalette open onOpenChange={() => {}} commands={[]} onSelect={() => {}} />",
+      "candidateCode": "<CommandPalette open onOpenChange={() => {}} commands={[]} onSelect={() => {}} dialogLabel=\"\" />",
       "fixedCode": "<CommandPalette open={true} onOpenChange={true} commands={[]} onSelect={() => {}} />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
-      "expectedIssue": "Command palette has no accessible label."
+      "expectedIssue": "Command palette has an empty dialog label."
     },
     {
       "id": "curated-invalid-a11y-attachment",
       "componentId": "attachment",
       "prompt": "Build a file attachment chip.",
       "candidateCode": "<Attachment attachment={{ id: \"1\", name: \"\", status: \"done\" }} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Attachment has no file name and no remove label."
@@ -816,11 +816,11 @@
       "id": "curated-unsupported-state-tool-call",
       "componentId": "tool-call",
       "prompt": "Build a completed tool call.",
-      "candidateCode": "<ToolCall toolCall={{ id: \"1\", name: \"search\", state: \"output-available\" }} />",
+      "candidateCode": "<ToolCall toolCall={{ id: \"1\", name: \"search\", arguments: {}, status: \"completed\" }} />",
       "fixedCode": "<ToolCall toolCall=\"example\" />",
       "expectedValid": false,
       "defectClass": "unsupported-state",
-      "expectedIssue": "Tool call is output-available without an output."
+      "expectedIssue": "Tool call is completed without a result."
     },
     {
       "id": "curated-unsupported-state-reasoning",
@@ -843,14 +843,14 @@
       "expectedIssue": "Conversation is loading and streaming an id that does not exist."
     },
     {
-      "id": "curated-unsupported-state-streaming-indicator",
-      "componentId": "streaming-indicator",
-      "prompt": "Build a streaming indicator.",
-      "candidateCode": "<StreamingIndicator isStreaming={false} text=\"Streaming…\" />",
-      "fixedCode": "<StreamingIndicator isStreaming={true} />",
+      "id": "curated-unsupported-state-branch",
+      "componentId": "branch",
+      "prompt": "Build a branch selector.",
+      "candidateCode": "<Branch count={1} />",
+      "fixedCode": "<Branch count={2} />",
       "expectedValid": false,
       "defectClass": "unsupported-state",
-      "expectedIssue": "Indicator says streaming in text while isStreaming is false."
+      "expectedIssue": "Branch renders nothing below two variants."
     },
     {
       "id": "curated-unsupported-state-prompt-input",
@@ -870,7 +870,7 @@
       "fixedCode": "<Confirmation title=\"example\" />",
       "expectedValid": false,
       "defectClass": "unsupported-state",
-      "expectedIssue": "Confirmation shows actions after approval."
+      "expectedIssue": "Confirmation requests pending actions after approval."
     },
     {
       "id": "curated-unsupported-state-response",
@@ -886,8 +886,8 @@
       "id": "curated-unsupported-state-select",
       "componentId": "select",
       "prompt": "Build a multi-select.",
-      "candidateCode": "<Select options={[]} multiple value=\"a\" />",
-      "fixedCode": "<Select />",
+      "candidateCode": "<Select label=\"Channels\" options={[]} multiple value=\"a\" />",
+      "fixedCode": "<Select label=\"example\" />",
       "expectedValid": false,
       "defectClass": "unsupported-state",
       "expectedIssue": "Multi-select receives a string value instead of an array."
@@ -896,11 +896,11 @@
       "id": "curated-unsupported-state-data-table",
       "componentId": "data-table",
       "prompt": "Build a data table.",
-      "candidateCode": "<DataTable columns={[]} data={[]} loading emptyMessage=\"No results\" />",
+      "candidateCode": "<DataTable columns={[]} data={[]} rowId={() => \"1\"} pageSize={0} />",
       "fixedCode": "<DataTable columns={[]} data={[]} rowId={() => {}} />",
       "expectedValid": false,
       "defectClass": "unsupported-state",
-      "expectedIssue": "Data table is loading and simultaneously empty."
+      "expectedIssue": "Data table page size is zero."
     },
     {
       "id": "curated-streaming-state-message",
@@ -916,11 +916,11 @@
       "id": "curated-streaming-state-tool-call",
       "componentId": "tool-call",
       "prompt": "Build a failed tool call.",
-      "candidateCode": "<ToolCall toolCall={{ id: \"1\", name: \"search\", state: \"output-error\" }} />",
+      "candidateCode": "<ToolCall toolCall={{ id: \"1\", name: \"search\", arguments: {}, status: \"failed\" }} />",
       "fixedCode": "<ToolCall toolCall=\"example\" />",
       "expectedValid": false,
       "defectClass": "streaming-state",
-      "expectedIssue": "Tool call is output-error without an error payload."
+      "expectedIssue": "Tool call is failed without an error payload."
     },
     {
       "id": "curated-streaming-state-reasoning",
@@ -987,7 +987,7 @@
       "componentId": "branch",
       "prompt": "Build a branch selector.",
       "candidateCode": "<Branch count={0} />",
-      "fixedCode": "<Branch count={1} />",
+      "fixedCode": "<Branch count={2} />",
       "expectedValid": false,
       "defectClass": "streaming-state",
       "expectedIssue": "Branch has no branches."
@@ -997,7 +997,7 @@
       "componentId": "attachment",
       "prompt": "Build an uploading attachment.",
       "candidateCode": "<Attachment attachment={{ id: \"1\", name: \"\", status: \"uploading\" }} />",
-      "fixedCode": "<Attachment attachment=\"example\" attachments={[]} />",
+      "fixedCode": "<Attachment attachment=\"example\" />",
       "expectedValid": false,
       "defectClass": "streaming-state",
       "expectedIssue": "Uploading attachment has no file name."

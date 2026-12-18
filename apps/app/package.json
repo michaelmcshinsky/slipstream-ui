@@ -31,12 +31,17 @@
     "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.7.1",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.0",
 =======
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
 >>>>>>> chore/eslint-flat-config
+=======
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+>>>>>>> feat/manifest-validation-rules
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^3.4.0",

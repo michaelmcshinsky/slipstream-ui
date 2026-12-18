@@ -129,7 +129,18 @@
   ],
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "command-palette",
-  "exportName": "CommandPalette"
+  "exportName": "CommandPalette",
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "dialogLabel",
+        "listLabel"
+      ],
+      "message": "Command palette has an empty accessible label",
+      "fix": "Pass non-empty dialogLabel and listLabel values, or omit them to use the defaults."
+    }
+  ]
 }

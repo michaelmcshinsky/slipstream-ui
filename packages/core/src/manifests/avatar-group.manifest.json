@@ -137,10 +137,14 @@
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.0",
 =======
   "version": "0.21.2",
 >>>>>>> feat/avatar-group-v2
+=======
+  "version": "0.22.1",
+>>>>>>> feat/manifest-validation-rules
   "sourceDir": "avatar-group",
   "exportName": "AvatarGroup"
 }

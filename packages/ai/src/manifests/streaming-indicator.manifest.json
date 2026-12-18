@@ -71,7 +71,17 @@
   ],
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "streaming",
-  "exportName": "StreamingIndicator"
+  "exportName": "StreamingIndicator",
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "text"
+      ],
+      "message": "StreamingIndicator has an empty label",
+      "fix": "Pass a non-empty text label, or omit text to use the default \"Generating...\"."
+    }
+  ]
 }

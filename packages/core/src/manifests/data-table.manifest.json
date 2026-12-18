@@ -343,7 +343,16 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "data-table",
-  "exportName": "DataTable"
+  "exportName": "DataTable",
+  "validationRules": [
+    {
+      "kind": "minimum",
+      "prop": "pageSize",
+      "min": 1,
+      "message": "DataTable pageSize must be at least 1",
+      "fix": "Use a positive pageSize (the default is 10)."
+    }
+  ]
 }

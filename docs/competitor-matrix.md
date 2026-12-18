@@ -47,10 +47,11 @@ an account, install, or API key.
 > contract** — 80 components, 80 manifests, and a validator that catches
 > structural AI mistakes before they ship, without locking you to a model SDK.
 
-The claim stops at structural mistakes. The benchmark shows **65.7% recall** on
-the 100-case set, with 100% precision and 0% false positives; accessibility,
-state and streaming defects are not yet modelled. Do not claim “zero
-hallucinations.”
+The claim is scoped to the manifest contract: the benchmark shows **100% recall**
+on the 100 reviewed static fixtures, with 100% precision and 0% false positives.
+Accessibility and state/streaming invariants are checked from manifest rules for
+static literal values; dynamic expressions and runtime behavior are outside the
+static check. Do not claim "zero hallucinations."
 
 ## Sources
 

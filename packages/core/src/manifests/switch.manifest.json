@@ -102,7 +102,15 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "switch",
-  "exportName": "Switch"
+  "exportName": "Switch",
+  "validationRules": [
+    {
+      "kind": "accessibleName",
+      "allowId": true,
+      "message": "Switch has no accessible label",
+      "fix": "Pair with <Label htmlFor=\"id\"> and an id, or add aria-label."
+    }
+  ]
 }

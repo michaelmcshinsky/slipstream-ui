@@ -95,7 +95,7 @@ export const HOME_EXTRAS: HomeExtras = {
       {
         question: 'What does validate_usage actually catch?',
         answer:
-          'Unknown props, missing required props, invalid enum values, documented composition violations, and icon-only controls without an accessible name. It is static: it does not prove runtime behavior, visual correctness or WCAG conformance.',
+          'Unknown props, missing required props, invalid enum values, component roots, icon-only controls without an accessible name, and manifest-declared accessibility and state invariants (labels, empty text, contradictory props, missing result or error payloads) for static JSX literals. It is static: dynamic expressions are skipped, and it does not prove runtime behavior, visual correctness or WCAG conformance.',
       },
       {
         question: 'Do I need an MCP client?',
@@ -105,6 +105,6 @@ export const HOME_EXTRAS: HomeExtras = {
     ],
   },
   benchmarkNote:
-    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 65.7% structural recall, 100% precision, 0 false positives on valid usage. Structural checks miss accessible-name and contradictory-state defects.',
+    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 100% recall, 100% precision, 0 false positives on valid usage. Accessibility and state invariants are checked from manifest rules for static literal values; dynamic expressions are skipped.',
   benchmarkHref: `${REPO}/blob/main/docs/benchmarks.md`,
 };

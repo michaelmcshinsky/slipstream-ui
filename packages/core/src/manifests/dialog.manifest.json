@@ -163,7 +163,22 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "dialog",
-  "exportName": "Dialog"
+  "exportName": "Dialog",
+  "validationRules": [
+    {
+      "kind": "accessibleName",
+      "props": [
+        "title",
+        "ariaLabel",
+        "header"
+      ],
+      "descendants": [
+        "DialogTitle"
+      ],
+      "message": "Dialog has no accessible title",
+      "fix": "Add title=\"...\" (or ariaLabel, or a DialogTitle inside header) so the dialog is announced."
+    }
+  ]
 }

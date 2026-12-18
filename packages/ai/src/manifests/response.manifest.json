@@ -49,5 +49,12 @@
   "exportName": "Response",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0"
+  "version": "0.22.1",
+  "validationRules": [
+    {
+      "kind": "nonEmptyChildren",
+      "message": "Response has empty content",
+      "fix": "Provide non-empty children while rendering, or omit Response until content exists."
+    }
+  ]
 }

@@ -6,7 +6,7 @@ A clickable button component with variants for different visual styles and sizes
 > Import: `import { Button } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/button
 > Registry: https://slipstreamui.com/registry/button.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.0
+> Tier: atom · Package: @slipstream-ui/core@0.22.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -63,10 +63,10 @@ Compact size for dense interfaces
 
 ### Icon button
 
-Square button for icon-only actions
+Square button for icon-only actions; always give it an aria-label
 
 ```tsx
-<Button size="icon"><Icon /></Button>
+<Button size="icon" aria-label="Add item"><Icon /></Button>
 ```
 
 ### As link

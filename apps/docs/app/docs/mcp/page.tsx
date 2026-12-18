@@ -382,9 +382,10 @@ get_page_template(recipe="landing")
               {[
                 ['Structural props (names, required props, enum values)', 'Yes', 'TypeScript / runtime'],
                 ['Component roots, composition rules and anti-patterns', 'Yes (documented rules)', 'Rendering / tests'],
-                ['Icon-only controls without an accessible name', 'Yes', 'Manual screen-reader testing'],
+                ['Icon-only controls and manifest accessibility rules', 'Yes (static literals)', 'Manual screen-reader testing'],
+                ['Manifest-declared state and streaming invariants', 'Yes (static literals)', 'Integration tests'],
                 ['TypeScript expression and prop types', 'No', 'tsc'],
-                ['Runtime behavior, data fetching and state invariants', 'No', 'Integration tests'],
+                ['Runtime behavior, data fetching and dynamic state', 'No', 'Integration tests'],
                 ['Visual layout, responsive behavior and WCAG conformance', 'No', 'Playwright / axe / manual audit'],
               ].map(([check, validator, other]) => (
                 <tr key={check} className="border-t border-border">
@@ -397,10 +398,10 @@ get_page_template(recipe="landing")
           </table>
         </div>
         <p className="text-muted-foreground mb-4">
-          On the published 100-case benchmark the validator reaches 65.7% structural recall with 100% precision
-          and 0 false positives on valid cases (30 valid, 70 defective; deterministic mock provider). It reliably
-          catches unknown props, invalid enums, missing required props and missing roots; accessible-name and
-          contradictory-state checks remain partial. See the{' '}
+          On the published 100-case benchmark the validator reaches 100% recall with 100% precision
+          and 0 false positives on valid cases (30 valid, 70 defective; deterministic mock provider). It catches
+          unknown props, invalid enums, missing required props, absent roots, and manifest-declared accessibility
+          and state invariants for static JSX literals; dynamic expressions are skipped. See the{' '}
           <a
             className="text-primary underline underline-offset-4"
             href="https://github.com/michaelmcshinsky/slipstream-ui/blob/main/docs/benchmarks.md"
@@ -415,8 +416,9 @@ get_page_template(recipe="landing")
           <code className="rounded bg-muted px-1 py-0.5 text-sm">validate_usage</code> is a
           best-effort lint over the JSX text you pass it. <code className="rounded bg-muted px-1 py-0.5 text-sm">valid: true</code>{' '}
           means the code is consistent with the installed manifest&apos;s prop schema — it is not
-          a type check, a security check, or proof the code is correct. Spread props and
-          expression values are opaque to it, and it validates against whatever{' '}
+          a type check, a security check, or proof the code is correct. Spread props and dynamic
+          expression values are opaque to it; manifest validation rules evaluate static literals only,
+          and it validates against whatever{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/core</code> /{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/ai</code> version
           is installed alongside the server, which may differ from the server version. In

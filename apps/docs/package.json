@@ -48,12 +48,17 @@
     "axe-core": "^4.14.1",
     "chrome-launcher": "^1.2.3",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.1.0",
 =======
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
 >>>>>>> chore/eslint-flat-config
+=======
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+>>>>>>> feat/manifest-validation-rules
     "jsdom": "^31.3.0",
     "storybook": "^11.0.3",
     "lighthouse": "^13.8.0",

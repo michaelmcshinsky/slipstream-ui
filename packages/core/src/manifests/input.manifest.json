@@ -92,32 +92,32 @@
   "examples": [
     {
       "title": "Basic text input",
-      "code": "<Input placeholder=\"Enter your name\" />",
+      "code": "<Label htmlFor=\"name\">Your name</Label>\n<Input id=\"name\" placeholder=\"Enter your name\" />",
       "description": "Simple text input with placeholder"
     },
     {
       "title": "Email input",
-      "code": "<Input type=\"email\" placeholder=\"user@example.com\" />",
+      "code": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" placeholder=\"user@example.com\" />",
       "description": "Input optimized for email addresses"
     },
     {
       "title": "Password input",
-      "code": "<Input type=\"password\" placeholder=\"Enter password\" />",
+      "code": "<Label htmlFor=\"password\">Password</Label>\n<Input id=\"password\" type=\"password\" placeholder=\"Enter password\" />",
       "description": "Input that obscures text for passwords"
     },
     {
       "title": "Controlled input",
-      "code": "<Input \n  value={value}\n  onChange={(e) => setValue(e.target.value)}\n  placeholder=\"Controlled input\"\n/>",
+      "code": "<Label htmlFor=\"search\">Search</Label>\n<Input\n  id=\"search\"\n  value={value}\n  onChange={(e) => setValue(e.target.value)}\n  placeholder=\"Controlled input\"\n/>",
       "description": "Input with controlled state"
     },
     {
       "title": "Disabled input",
-      "code": "<Input disabled placeholder=\"Disabled input\" />",
+      "code": "<Label htmlFor=\"disabled\">Disabled field</Label>\n<Input id=\"disabled\" disabled placeholder=\"Disabled input\" />",
       "description": "Input that cannot be interacted with"
     },
     {
       "title": "File input",
-      "code": "<Input type=\"file\" />",
+      "code": "<Label htmlFor=\"file\">Upload file</Label>\n<Input id=\"file\" type=\"file\" />",
       "description": "Input for file uploads with styled file button"
     }
   ],
@@ -147,7 +147,7 @@
     {
       "feature": "Screen reader support",
       "implementation": "Input type and placeholder are announced. Use aria-label or aria-labelledby for additional context",
-      "userRequirements": "For inputs without visible labels, use aria-label"
+      "userRequirements": "Pair with <Label htmlFor> using an id, or use aria-label/aria-labelledby; placeholder text is not a label"
     },
     {
       "feature": "Form validation",
@@ -223,7 +223,15 @@
   ],
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "input",
-  "exportName": "Input"
+  "exportName": "Input",
+  "validationRules": [
+    {
+      "kind": "accessibleName",
+      "allowId": true,
+      "message": "Input has no accessible name; placeholder text is not a label",
+      "fix": "Pair with <Label htmlFor=\"id\"> and an id, or add aria-label/aria-labelledby."
+    }
+  ]
 }

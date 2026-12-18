@@ -44,5 +44,16 @@
   "exportName": "InlineCitation",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0"
+  "version": "0.22.1",
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "source.id",
+        "source.title"
+      ],
+      "message": "InlineCitation source is missing an id or title",
+      "fix": "Provide a source with non-empty id and title."
+    }
+  ]
 }

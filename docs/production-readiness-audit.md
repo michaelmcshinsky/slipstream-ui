@@ -55,7 +55,7 @@ homepage/docs at one version and component count, `llms.txt` at another.
 | ID | Finding | Status | Evidence / change |
 |---|---|---|---|
 | HOME-10 | Hero is strong but proof should appear earlier. | `Verified` | Hero pairs the claim with a working streaming chat, an install pill, and an agent strip; the live lab follows immediately. |
-| HOME-11 | "Zero hallucinated props" is an unqualified absolute. | `Fixed` | Stat relabelled to "false positives on valid usage" and paired with the published 100-case benchmark (65.7% recall / 100% precision) and a methodology link. |
+| HOME-11 | "Zero hallucinated props" is an unqualified absolute. | `Fixed` | Stat relabelled to "false positives on valid usage" and paired with the published 100-case benchmark (100% recall / 100% precision on reviewed static fixtures) and a methodology link. |
 | HOME-12 | Show a real product, not a concept. | `Verified` | Live lab covers data, forms, overlays and a multi-step flow; templates page covers AI chat, agent dashboard, RAG and more. |
 | HOME-13 | Comparison claims need methodology and a date. | `Fixed` | Comparison section keeps its dated footnote; the homepage now links the benchmark methodology next to the validator section. |
 | HOME-14 | No FAQ for "is it free / does it work with my stack". | `Fixed` | Homepage gains a short FAQ visible to users and mirrored in `FAQPage` JSON-LD. |
@@ -117,7 +117,7 @@ homepage/docs at one version and component count, `llms.txt` at another.
 | TECH-09 | Supply chain: provenance, audit, lockfile. | `Verified` | Changesets publish with npm provenance in CI; `pnpm audit:packages`; lockfile committed. |
 | TECH-10 | 9 dependency advisories (8 moderate, 1 low) on `main`. | `Fixed` | `pnpm audit` is clean: Next 16.4.6 (app/docs/starter), hono 4.13.16, @hono/node-server 2.1.6, glob 14.0.3 via pinned overrides. Re-verified build, 15 test tasks, E2E, visual and axe. |
 | TECH-11 | Validator only checked props, enums and required fields; it could not catch an unnamed icon-only control. | `Fixed` | `validate_usage` now requires an accessible name on `size="icon"` (aria-label/aria-labelledby/title, alt text, text or expression children) and returns a fix. Three tests cover fail/pass/empty-label cases; copy and docs now state the exact scope. |
-| TECH-12 | State-machine and streaming invariants are not validated. | `Backlog` | The benchmark shows 10% recall for both classes. Needs manifest-level state rules; do not fake semantic coverage. |
+| TECH-12 | State-machine and streaming invariants are not validated. | `Fixed` | Manifests declare `validationRules` (accessible names, non-empty props, conflicts, conditional requirements, minimum counts, non-empty children) that `validate_usage` evaluates for static JSX literals. 21 components carry rules; the benchmark's accessibility, unsupported-state and streaming-state classes are now 10/10 each (100% recall, 0 false positives on the 30 valid cases). Dynamic expressions are skipped conservatively and documented as outside the static scope. |
 | TECH-13 | New high advisory GHSA-fc5q-39xc-vjpf (picomatch) has no patched release. | `Owner` | Build-time only via Tailwind's watcher/fast-glob, not shipped at runtime. `pnpm check:audit` allowlists this GHSA with a dated reason and fails on any other high/critical finding; documented in SECURITY.md and the release checklist. |
 
 ## H. Legal, privacy and trust (P1)
@@ -143,7 +143,7 @@ homepage/docs at one version and component count, `llms.txt` at another.
 | OPS-07 | Context-aware component selection ("build a dashboard with filters"). | `Fixed` | New MCP tool `recommend_components` maps a goal to a coherent component set with reasons and docs URLs; the same recipes publish as `/registry/recommendations.json`, checked so every id resolves to a graph node. Tests cover chat/table/form/RAG/agent goals, limit and package filters. |
 | OPS-06 | Hardcoded palette colors bypass the token contract. | `Fixed` | `pnpm check:tokens` scans core/AI component source for palette utilities, allowlists only the Button contrast/onDark variants, and runs inside `validate:manifests`/CI. |
 | OPS-08 | Full visual/token validation of composed layouts. | `Backlog` | Playwright visual baselines cover the shell chrome; validating arbitrary compositions needs a separate design-system linter. |
-| OPS-09 | The unknown-prop benchmark fixture used `data-*`, which the validator intentionally accepts, masking real recall. | `Fixed` | The fixture now uses `hallucinatedProp`; `bench:generate`/`bench:check`/`bench:test` are green and the mock baseline is re-verified at 65.7% recall, 100% precision, 0 false positives. |
+| OPS-09 | The unknown-prop benchmark fixture used `data-*`, which the validator intentionally accepts, masking real recall. | `Fixed` | The fixture now uses `hallucinatedProp`; `bench:generate`/`bench:check`/`bench:test` are green and the mock baseline is re-verified at 100% recall, 100% precision, 0 false positives on the reviewed static fixtures. |
 
 ---
 

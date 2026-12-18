@@ -6,7 +6,7 @@ A component for displaying AI tool/function calls with status, arguments, and re
 > Import: `import { ToolCall } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/tool-call
 > Registry: https://slipstreamui.com/registry/tool-call.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.0
+> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -60,15 +60,7 @@ Tool call currently in progress
 Tool call that failed with error message
 
 ```tsx
-<ToolCall 
-  toolCall={{
-    id: '3',
-    name: 'api_request',
-    arguments: { endpoint: '/users' },
-    status: 'failed',
-    result: { error: 'Timeout' }
-  }}
-/>
+<ToolCall toolCall={{ id: '3', name: 'api_request', arguments: { endpoint: '/users' }, status: 'failed', error: 'Request timed out' }} />
 ```
 
 ### Without result

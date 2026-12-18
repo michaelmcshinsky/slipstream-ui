@@ -82,7 +82,7 @@ export const ROADMAP: RoadmapEntry[] = [
     state: 'shipped',
     focus: 'Proof, starters and consumer parity',
     items: [
-      'Validation benchmark: 100 cases across 7 defect classes and 4 conditions — published baseline of 65.7% structural recall, 100% precision and 0 false positives on valid cases',
+      'Validation benchmark: 100 cases across 7 defect classes and 4 conditions — published baseline of 62.9% structural recall, 100% precision and 0 false positives on valid cases',
       'Tailwind CSS v4 theme contract in @slipstream-ui/themes alongside v3.4, with a cross-platform compile fixture that verifies semantic utilities against real component sources',
       '@slipstream-ui/i18n: typed catalogs (en/fr/ar/es/ko/ja/ru/zh), RTL direction, plural selection and Intl formatters',
       'AI Chat Starter (apps/starters/ai-chat): streaming, reasoning, tool calls, human approvals, citations and local history over one SSE ChatEvent contract, with mock and OpenAI-compatible backends',
@@ -132,7 +132,7 @@ export const ROADMAP: RoadmapEntry[] = [
       'AvatarGroup: overlapping avatars with a counted +N bubble, named role=group with label/aria-label, visually hidden "and N more" count and per-avatar names preserved',
       'AvatarGroup manifest, docs page and demo, nav and search entries, generated Storybook story and a11y audit route; seven unit tests including axe and an e2e check of the collapsed bubble',
       'Component count is now 153 (136 core + 17 AI); registry, graph, LLM docs and compatibility artifacts regenerated',
-      'Benchmark ground truth regenerated for the new manifest; mock baseline unchanged at 65.7% recall, 100% precision and 0 false positives',
+      '0.22.1 manifest validity: every root-rendering manifest example passes validate_usage (Button icon aria-label, AttachmentList secondary export), guarded by a sweep test; benchmark re-baselined to 62.9% recall, 100% precision and 0 false positives after removing two false detections',
     ],
   },
   {

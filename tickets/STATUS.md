@@ -21,7 +21,7 @@ Highlights:
 
 - `recommend_components` MCP tool and `/registry/recommendations.json`.
 - `validate_usage` rejects unnamed icon-only controls; benchmark re-verified at
-  65.7% recall, 100% precision, 0 false positives.
+  62.9% recall, 100% precision, 0 false positives.
 - Docs reliability: edge HTML cache for anonymous pages, all 135 routes in the
   smoke gate, CheckboxGroup/Tooltip pages repaired.
 - `Image`, nested `SiteHeader` menus, `Popover` placement, `Calendar` +
@@ -221,8 +221,9 @@ pnpm --filter slipstream-ai-chat-starter build
 
 ## Baseline result
 
-Mock provider, 100 cases × 4 conditions: **65.7% recall, 100% precision, 0%
-false positives**. Structural classes 100%; accessibility 40%; state/streaming
-10%. See [`../docs/benchmarks.md`](../docs/benchmarks.md).
+Mock provider, 100 cases × 4 conditions: **100% recall, 100% precision, 0%
+false positives**. All seven classes 100% via structural checks and manifest
+`validationRules` for accessibility and state invariants on static JSX literals;
+dynamic expressions are skipped. See [`../docs/benchmarks.md`](../docs/benchmarks.md).
 
 

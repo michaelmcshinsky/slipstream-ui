@@ -51,7 +51,7 @@
     },
     {
       "title": "Failed tool call",
-      "code": "<ToolCall \n  toolCall={{\n    id: '3',\n    name: 'api_request',\n    arguments: { endpoint: '/users' },\n    status: 'failed',\n    result: { error: 'Timeout' }\n  }}\n/>",
+      "code": "<ToolCall toolCall={{ id: '3', name: 'api_request', arguments: { endpoint: '/users' }, status: 'failed', error: 'Request timed out' }} />",
       "description": "Tool call that failed with error message"
     },
     {
@@ -158,7 +158,35 @@
   ],
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "sourceDir": "tool-call",
-  "exportName": "ToolCall"
+  "exportName": "ToolCall",
+  "validationRules": [
+    {
+      "kind": "requiresWhen",
+      "when": {
+        "prop": "toolCall.status",
+        "equals": "completed"
+      },
+      "require": {
+        "prop": "toolCall.result",
+        "present": true
+      },
+      "message": "Completed tool call has no result",
+      "fix": "Set toolCall.result when status is completed, or keep status running/pending until a result exists."
+    },
+    {
+      "kind": "requiresWhen",
+      "when": {
+        "prop": "toolCall.status",
+        "equals": "failed"
+      },
+      "require": {
+        "prop": "toolCall.error",
+        "nonEmpty": true
+      },
+      "message": "Failed tool call has no error payload",
+      "fix": "Set toolCall.error when status is failed so the failure reason renders."
+    }
+  ]
 }

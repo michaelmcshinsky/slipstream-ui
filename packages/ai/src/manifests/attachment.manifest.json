@@ -54,9 +54,28 @@
       "implementation": "Preview images are aria-hidden; the file name carries the meaning."
     }
   ],
+  "secondaryExports": [
+    {
+      "exportName": "AttachmentList",
+      "props": [
+        "attachments",
+        "onRemove"
+      ]
+    }
+  ],
   "sourceDir": "attachment",
   "exportName": "Attachment",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
-  "version": "0.22.0"
+  "version": "0.22.1",
+  "validationRules": [
+    {
+      "kind": "nonEmpty",
+      "props": [
+        "attachment.name"
+      ],
+      "message": "Attachment has no file name",
+      "fix": "Give the attachment a non-empty name, even while uploading."
+    }
+  ]
 }

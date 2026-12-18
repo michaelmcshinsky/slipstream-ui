@@ -3,12 +3,17 @@
   "schemaVersion": 1,
   "manifestVersion": 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.0",
   "releaseDate": "2026-12-16",
 =======
   "version": "0.21.2",
   "releaseDate": "2026-12-15",
 >>>>>>> feat/avatar-group-v2
+=======
+  "version": "0.22.1",
+  "releaseDate": "2026-12-17",
+>>>>>>> feat/manifest-validation-rules
   "count": 153,
   "counts": {
     "core": 136,
