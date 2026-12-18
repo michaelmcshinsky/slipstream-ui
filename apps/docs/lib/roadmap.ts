@@ -153,6 +153,7 @@ export const ROADMAP: RoadmapEntry[] = [
       '21 core and AI manifests declare rules covering accessible labels, empty names and captions, contradictory streaming/loading/confirmation state, tool-call result and error payloads, streaming message content and reasoning steps, conversation streaming ids, impossible counts and empty Response children',
       'Input examples gain visible Label + id wiring and the failed ToolCall example includes the error payload the alert renders; curated benchmark fixtures align with real component prop contracts',
       'Benchmark: 100% recall, 100% precision, 0 false positives and 100% repair success (70 attempted) across all seven classes on the 100 reviewed static fixtures, with static-literal scope stated in the docs',
+      'Contract surfaces: published JSON Schema at /schemas/manifest-v1.json with a check:schema gate over 153 manifests and 154 registry payloads; Validation rules rendered on component docs pages, in /llm markdown, llms-full.txt and Copy for AI; localized labels in i18n 0.7.2',
     ],
   },
   {

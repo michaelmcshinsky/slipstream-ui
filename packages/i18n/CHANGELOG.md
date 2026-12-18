@@ -2,6 +2,15 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+## 0.7.2
+
+### Patch Changes
+
+- [#361](https://github.com/michaelmcshinsky/slipstream-ui/pull/361) [`52bb30d`](https://github.com/michaelmcshinsky/slipstream-ui/commit/52bb30ddcad6d79ecfcd2342c0ddc9b2b1d396c4) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add the localized "Validation rules" heading and static-literal scope description used by component docs pages to render manifest `validationRules`.
+
+>>>>>>> f77620c9fc7eed1e3e357b3673d07db5953bb0c8
 ## 0.7.1
 
 ### Patch Changes

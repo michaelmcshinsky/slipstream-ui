@@ -27,6 +27,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
 >>>>>>> chore/audit-gates
 =======
@@ -35,6 +36,10 @@
     "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-schema.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-architecture.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
     "check:schema": "tsx scripts/check-manifest-schema.ts",
 >>>>>>> feat/validation-rules-surfaces
+=======
+    "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-schema.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-architecture.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
+    "check:schema": "tsx scripts/check-manifest-schema.ts",
+>>>>>>> f77620c9fc7eed1e3e357b3673d07db5953bb0c8
     "check:architecture": "tsx scripts/check-architecture.ts",
 >>>>>>> chore/bump-jsdom
     "check:tokens": "tsx scripts/check-token-compliance.ts",

@@ -3,6 +3,7 @@
   "license": "MIT",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.7.1",
 =======
   "version": "0.6.0",
@@ -10,6 +11,9 @@
 =======
   "version": "0.7.0",
 >>>>>>> release-i18n-0.7.0
+=======
+  "version": "0.7.2",
+>>>>>>> f77620c9fc7eed1e3e357b3673d07db5953bb0c8
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",
