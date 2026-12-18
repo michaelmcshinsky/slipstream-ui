@@ -7,10 +7,14 @@ Edge sheet for secondary flows: slides from any side (sm/md/lg), with Dialog-gra
 > Docs: https://slipstreamui.com/docs/components/drawer
 > Registry: https://slipstreamui.com/registry/drawer.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -8,12 +8,20 @@
     "url": "https://github.com/michaelmcshinsky/slipstream-ui",
     "source": "github"
   },
+<<<<<<< HEAD
   "version": "0.7.0",
+=======
+  "version": "0.6.1",
+>>>>>>> release-0.20.1
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@slipstream-ui/mcp-server",
+<<<<<<< HEAD
       "version": "0.7.0",
+=======
+      "version": "0.6.1",
+>>>>>>> release-0.20.1
       "transport": {
         "type": "stdio"
       }

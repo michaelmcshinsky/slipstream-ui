@@ -7,10 +7,14 @@ Applied-filter summary with a live count, removable chips and an edit action.
 > Docs: https://slipstreamui.com/docs/components/applied-filters
 > Registry: https://slipstreamui.com/registry/applied-filters.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

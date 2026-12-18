@@ -7,10 +7,14 @@ Config-driven table: one component plus a columns config that owns shape, sortin
 > Docs: https://slipstreamui.com/docs/components/data-table
 > Registry: https://slipstreamui.com/registry/data-table.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

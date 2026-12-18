@@ -7,10 +7,14 @@ Dropdown menu with keyboard navigation, typeahead, and ARIA menu semantics
 > Docs: https://slipstreamui.com/docs/components/menu
 > Registry: https://slipstreamui.com/registry/menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

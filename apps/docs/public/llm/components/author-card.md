@@ -7,10 +7,14 @@ Author byline card with avatar, role, bio and social links for article pages.
 > Docs: https://slipstreamui.com/docs/components/author-card
 > Registry: https://slipstreamui.com/registry/author-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

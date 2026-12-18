@@ -7,10 +7,14 @@ Authentication surface with a centered card or a split form/aside layout, plus b
 > Docs: https://slipstreamui.com/docs/components/auth-layout
 > Registry: https://slipstreamui.com/registry/auth-layout.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

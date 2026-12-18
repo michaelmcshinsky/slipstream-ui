@@ -7,10 +7,14 @@ Groups related form controls in a native fieldset with a legend, optional descri
 > Docs: https://slipstreamui.com/docs/components/fieldset
 > Registry: https://slipstreamui.com/registry/fieldset.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

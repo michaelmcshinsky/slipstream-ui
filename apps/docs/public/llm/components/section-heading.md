@@ -7,10 +7,14 @@ Section heading block: eyebrow, title (level 2-4), description and actions, with
 > Docs: https://slipstreamui.com/docs/components/section-heading
 > Registry: https://slipstreamui.com/registry/section-heading.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

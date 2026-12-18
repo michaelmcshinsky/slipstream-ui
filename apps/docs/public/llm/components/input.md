@@ -7,10 +7,14 @@ A text input field with support for various input types and standard HTML input 
 > Docs: https://slipstreamui.com/docs/components/input
 > Registry: https://slipstreamui.com/registry/input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

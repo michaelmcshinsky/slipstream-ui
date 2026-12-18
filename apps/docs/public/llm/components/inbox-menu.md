@@ -7,10 +7,14 @@ Compact inbox trigger and panel for application chrome, with unread announcement
 > Docs: https://slipstreamui.com/docs/components/inbox-menu
 > Registry: https://slipstreamui.com/registry/inbox-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

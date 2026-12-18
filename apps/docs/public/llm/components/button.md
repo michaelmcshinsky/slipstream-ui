@@ -7,10 +7,14 @@ A clickable button component with variants for different visual styles and sizes
 > Docs: https://slipstreamui.com/docs/components/button
 > Registry: https://slipstreamui.com/registry/button.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

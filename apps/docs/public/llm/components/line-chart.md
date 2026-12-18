@@ -7,10 +7,14 @@ Accessible SVG line chart for ordered series with multi-series support, gap hand
 > Docs: https://slipstreamui.com/docs/components/line-chart
 > Registry: https://slipstreamui.com/registry/line-chart.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

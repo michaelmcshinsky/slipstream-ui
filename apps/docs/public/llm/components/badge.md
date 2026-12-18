@@ -7,10 +7,14 @@ A small status indicator component for displaying tags, counts, or status inform
 > Docs: https://slipstreamui.com/docs/components/badge
 > Registry: https://slipstreamui.com/registry/badge.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

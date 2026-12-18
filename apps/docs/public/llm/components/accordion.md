@@ -7,10 +7,14 @@ Collapsible content sections with ARIA accordion semantics and keyboard navigati
 > Docs: https://slipstreamui.com/docs/components/accordion
 > Registry: https://slipstreamui.com/registry/accordion.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

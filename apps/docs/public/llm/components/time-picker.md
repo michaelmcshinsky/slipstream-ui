@@ -7,10 +7,14 @@ Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM
 > Docs: https://slipstreamui.com/docs/components/time-picker
 > Registry: https://slipstreamui.com/registry/time-picker.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

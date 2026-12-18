@@ -1,6 +1,7 @@
 # @slipstream-ui/ai
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 ## 0.23.0
 
 ### Minor Changes
@@ -47,6 +48,8 @@
 - Updated dependencies [[`297058a`](https://github.com/michaelmcshinsky/slipstream-ui/commit/297058a7d333bc01b9801bd144a1063e5a083b5b)]:
   - @slipstream-ui/core@0.21.0
 
+=======
+>>>>>>> release-0.20.1
 ## 0.20.1
 
 ### Patch Changes
@@ -55,8 +58,11 @@
 - Updated dependencies [[`bde681b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/bde681b1733957f3ce9d05013a1df0cdbc05003f), [`048871b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/048871bc9539bfed0c7c70492740cda3ac5bd351)]:
   - @slipstream-ui/core@0.20.1
 
+<<<<<<< HEAD
 =======
 >>>>>>> release-0.20.0
+=======
+>>>>>>> release-0.20.1
 ## 0.20.0
 
 ### Patch Changes

@@ -7,10 +7,14 @@ Start/end date range with ISO strings and quick presets.
 > Docs: https://slipstreamui.com/docs/components/date-range-picker
 > Registry: https://slipstreamui.com/registry/date-range-picker.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

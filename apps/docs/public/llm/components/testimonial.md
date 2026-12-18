@@ -7,10 +7,14 @@ Semantic written testimonial with quote, person, role, company, avatar and logo 
 > Docs: https://slipstreamui.com/docs/components/testimonial
 > Registry: https://slipstreamui.com/registry/testimonial.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

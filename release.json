@@ -3,8 +3,12 @@
   "manifestVersion": 1,
   "registrySchemaVersion": 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
   "releaseDate": "2026-12-17"
 =======
   "releaseDate": "2026-12-10"
 >>>>>>> release-0.20.0
+=======
+  "releaseDate": "2026-12-11"
+>>>>>>> release-0.20.1
 }

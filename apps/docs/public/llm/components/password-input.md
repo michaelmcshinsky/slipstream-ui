@@ -7,10 +7,14 @@ Password field with an accessible show/hide toggle (aria-pressed), built on Inpu
 > Docs: https://slipstreamui.com/docs/components/password-input
 > Registry: https://slipstreamui.com/registry/password-input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

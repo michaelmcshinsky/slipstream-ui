@@ -7,10 +7,14 @@ Email capture block with inline or stacked layout, pending state, success and fa
 > Docs: https://slipstreamui.com/docs/components/newsletter
 > Registry: https://slipstreamui.com/registry/newsletter.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

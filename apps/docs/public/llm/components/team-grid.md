@@ -7,10 +7,14 @@ Responsive grid of person cards with avatar, role, bio and social links
 > Docs: https://slipstreamui.com/docs/components/team-grid
 > Registry: https://slipstreamui.com/registry/team-grid.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

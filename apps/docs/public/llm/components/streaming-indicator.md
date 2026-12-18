@@ -7,10 +7,14 @@ Shows that an AI response is currently streaming.
 > Docs: https://slipstreamui.com/docs/components/streaming-indicator
 > Registry: https://slipstreamui.com/registry/streaming-indicator.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

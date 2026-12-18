@@ -1,7 +1,11 @@
 {
   "name": "@slipstream-ui/mcp-server",
   "license": "MIT",
+<<<<<<< HEAD
   "version": "0.7.0",
+=======
+  "version": "0.6.1",
+>>>>>>> release-0.20.1
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",

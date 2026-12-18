@@ -4,6 +4,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Version: 0.22.0 (2026-12-16) · manifest schema v1 · manifest v1
 =======
 > Version: 0.21.2 (2026-12-15) · manifest schema v1 · manifest v1
@@ -17,6 +18,9 @@
 > 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 =======
 > Version: 0.20.0 (2026-12-10) · manifest schema v1 · manifest v1
+=======
+> Version: 0.20.1 (2026-12-11) · manifest schema v1 · manifest v1
+>>>>>>> release-0.20.1
 > 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 >>>>>>> release-0.20.0
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
@@ -262,10 +266,14 @@ Collapsible content sections with ARIA accordion semantics and keyboard navigati
 > Docs: https://slipstreamui.com/docs/components/accordion
 > Registry: https://slipstreamui.com/registry/accordion.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -338,10 +346,14 @@ Inline alert for status messages with semantic variants (destructive, success, w
 > Docs: https://slipstreamui.com/docs/components/alert
 > Registry: https://slipstreamui.com/registry/alert.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -425,10 +437,14 @@ Dismissible announcement bar with optional action, tone and sticky positioning.
 > Docs: https://slipstreamui.com/docs/components/announcement-bar
 > Registry: https://slipstreamui.com/registry/announcement-bar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -495,10 +511,14 @@ Application frame with a sectioned sidebar, sticky header and scrolling main; th
 > Docs: https://slipstreamui.com/docs/components/app-shell
 > Registry: https://slipstreamui.com/registry/app-shell.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -605,10 +625,14 @@ Applied-filter summary with a live count, removable chips and an edit action.
 > Docs: https://slipstreamui.com/docs/components/applied-filters
 > Registry: https://slipstreamui.com/registry/applied-filters.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -671,10 +695,14 @@ Accessible SVG area chart with filled series regions, gap handling for missing v
 > Docs: https://slipstreamui.com/docs/components/area-chart
 > Registry: https://slipstreamui.com/registry/area-chart.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -758,10 +786,14 @@ Linked article or resource card with media, eyebrow, title, summary and metadata
 > Docs: https://slipstreamui.com/docs/components/article-card
 > Registry: https://slipstreamui.com/registry/article-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -828,10 +860,14 @@ File chips for prompts and messages. `Attachment` renders one file; `AttachmentL
 > Docs: https://slipstreamui.com/docs/components/attachment
 > Registry: https://slipstreamui.com/registry/attachment.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -887,10 +923,14 @@ Audio player card with native controls, title and transcript slot
 > Docs: https://slipstreamui.com/docs/components/audio-embed
 > Registry: https://slipstreamui.com/registry/audio-embed.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -959,10 +999,14 @@ Authentication surface with a centered card or a split form/aside layout, plus b
 > Docs: https://slipstreamui.com/docs/components/auth-layout
 > Registry: https://slipstreamui.com/registry/auth-layout.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1029,10 +1073,14 @@ Author byline card with avatar, role, bio and social links for article pages.
 > Docs: https://slipstreamui.com/docs/components/author-card
 > Registry: https://slipstreamui.com/registry/author-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1106,10 +1154,14 @@ Free-text type-ahead input with a portalled listbox: static or async options, gr
 > Docs: https://slipstreamui.com/docs/components/autocomplete
 > Registry: https://slipstreamui.com/registry/autocomplete.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1226,10 +1278,14 @@ A user profile image component with fallback support and accessible image loadin
 > Docs: https://slipstreamui.com/docs/components/avatar
 > Registry: https://slipstreamui.com/registry/avatar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1437,10 +1493,14 @@ A small status indicator component for displaying tags, counts, or status inform
 > Docs: https://slipstreamui.com/docs/components/badge
 > Registry: https://slipstreamui.com/registry/badge.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1556,10 +1616,14 @@ Accessible SVG bar chart with categorical or multi-series data, token-driven col
 > Docs: https://slipstreamui.com/docs/components/bar-chart
 > Registry: https://slipstreamui.com/registry/bar-chart.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1651,10 +1715,14 @@ Semantic container (div by default, swappable element) — the structural counte
 > Docs: https://slipstreamui.com/docs/components/block
 > Registry: https://slipstreamui.com/registry/block.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1718,10 +1786,14 @@ Mobile bottom tab bar for the 3-5 primary destinations of an app shell, with an 
 > Docs: https://slipstreamui.com/docs/components/bottom-nav
 > Registry: https://slipstreamui.com/registry/bottom-nav.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1791,10 +1863,14 @@ Variant navigation for branched messages: previous/next arrows with an N/M posit
 > Docs: https://slipstreamui.com/docs/components/branch
 > Registry: https://slipstreamui.com/registry/branch.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1845,10 +1921,14 @@ Navigation breadcrumb trail with links and current-page indicator
 > Docs: https://slipstreamui.com/docs/components/breadcrumb
 > Registry: https://slipstreamui.com/registry/breadcrumb.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1923,10 +2003,14 @@ A clickable button component with variants for different visual styles and sizes
 > Docs: https://slipstreamui.com/docs/components/button
 > Registry: https://slipstreamui.com/registry/button.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2034,10 +2118,14 @@ Joins buttons into one segmented control: adjacent borders collapse, middle corn
 > Docs: https://slipstreamui.com/docs/components/button-group
 > Registry: https://slipstreamui.com/registry/button-group.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2122,10 +2210,14 @@ Month grid with ISO date keys, min/max bounds and full keyboard navigation.
 > Docs: https://slipstreamui.com/docs/components/calendar
 > Registry: https://slipstreamui.com/registry/calendar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2205,10 +2297,14 @@ A content container with header, body, and footer sections for grouping related 
 > Docs: https://slipstreamui.com/docs/components/card
 > Registry: https://slipstreamui.com/registry/card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2295,10 +2391,14 @@ Displays ordered reasoning steps with status indicators.
 > Docs: https://slipstreamui.com/docs/components/chain-thought
 > Registry: https://slipstreamui.com/registry/chain-thought.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2336,10 +2436,14 @@ A native checkbox input styled to match the design system, plus CheckboxGroup fo
 > Docs: https://slipstreamui.com/docs/components/checkbox
 > Registry: https://slipstreamui.com/registry/checkbox.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2444,10 +2548,14 @@ Syntax-highlighted code block with language label and copy-to-clipboard button.
 > Docs: https://slipstreamui.com/docs/components/code-block
 > Registry: https://slipstreamui.com/registry/code-block.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2490,10 +2598,14 @@ Cmd+K style command palette with lexical search, sectioned results and full keyb
 > Docs: https://slipstreamui.com/docs/components/command-palette
 > Registry: https://slipstreamui.com/registry/command-palette.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2577,10 +2689,14 @@ Marketing comparison table with check/dash boolean cells, a highlighted column a
 > Docs: https://slipstreamui.com/docs/components/comparison-table
 > Registry: https://slipstreamui.com/registry/comparison-table.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2646,10 +2762,14 @@ Accessible confirmation dialog with async pending state, destructive variant and
 > Docs: https://slipstreamui.com/docs/components/confirm-dialog
 > Registry: https://slipstreamui.com/registry/confirm-dialog.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2718,10 +2838,14 @@ Human-in-the-loop approval gate for agent actions. Pauses execution until the us
 > Docs: https://slipstreamui.com/docs/components/confirmation
 > Registry: https://slipstreamui.com/registry/confirmation.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2778,10 +2902,14 @@ Styled cookie/consent banner: fixed bottom bar with accept, decline and an optio
 > Docs: https://slipstreamui.com/docs/components/consent-banner
 > Registry: https://slipstreamui.com/registry/consent-banner.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2872,10 +3000,14 @@ Granular cookie-preferences dialog: one labelled Switch per category, saved thro
 > Docs: https://slipstreamui.com/docs/components/consent-preferences-dialog
 > Registry: https://slipstreamui.com/registry/consent-preferences-dialog.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2962,10 +3094,14 @@ React context provider that shares a single useConsent decision across the tree 
 > Docs: https://slipstreamui.com/docs/components/consent-provider
 > Registry: https://slipstreamui.com/registry/consent-provider.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3049,10 +3185,14 @@ Consent-gated script loader: injects an external <script src> or inline code int
 > Docs: https://slipstreamui.com/docs/components/consent-script
 > Registry: https://slipstreamui.com/registry/consent-script.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3132,10 +3272,14 @@ Compact labelled contact rows with optional icons and links.
 > Docs: https://slipstreamui.com/docs/components/contact-strip
 > Registry: https://slipstreamui.com/registry/contact-strip.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3196,10 +3340,14 @@ Centered, width-constrained page container with shared gutters and four width pr
 > Docs: https://slipstreamui.com/docs/components/container
 > Registry: https://slipstreamui.com/registry/container.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3254,10 +3402,14 @@ A container for displaying a list of chat messages with auto-scroll and loading 
 > Docs: https://slipstreamui.com/docs/components/conversation
 > Registry: https://slipstreamui.com/registry/conversation.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3390,10 +3542,14 @@ Fixed-aspect media cover that shows the image when present and a deterministic s
 > Docs: https://slipstreamui.com/docs/components/cover-image
 > Registry: https://slipstreamui.com/registry/cover-image.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3475,10 +3631,14 @@ Full-width conversion band with eyebrow, headline, supporting copy and actions.
 > Docs: https://slipstreamui.com/docs/components/cta-section
 > Registry: https://slipstreamui.com/registry/cta-section.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3558,10 +3718,14 @@ Currency amount input with a minor-unit value contract: value/onValueChange are 
 > Docs: https://slipstreamui.com/docs/components/currency-input
 > Registry: https://slipstreamui.com/registry/currency-input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3636,10 +3800,14 @@ Config-driven table: one component plus a columns config that owns shape, sortin
 > Docs: https://slipstreamui.com/docs/components/data-table
 > Registry: https://slipstreamui.com/registry/data-table.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3777,10 +3945,14 @@ Native date field with an ISO-string contract, min/max passthrough and an option
 > Docs: https://slipstreamui.com/docs/components/date-picker
 > Registry: https://slipstreamui.com/registry/date-picker.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3840,10 +4012,14 @@ Date field with a Calendar panel, ISO strings, min/max and keyboard selection.
 > Docs: https://slipstreamui.com/docs/components/date-picker-popover
 > Registry: https://slipstreamui.com/registry/date-picker-popover.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3932,10 +4108,14 @@ Start/end date range with ISO strings and quick presets.
 > Docs: https://slipstreamui.com/docs/components/date-range-picker
 > Registry: https://slipstreamui.com/registry/date-range-picker.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4001,10 +4181,14 @@ Deal opportunity card with sector, status, metrics, NDA/CIM badges and access ac
 > Docs: https://slipstreamui.com/docs/components/deal-card
 > Registry: https://slipstreamui.com/registry/deal-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4088,10 +4272,14 @@ Accessible modal dialog with focus trap/restore, backdrop and Escape dismissal, 
 > Docs: https://slipstreamui.com/docs/components/dialog
 > Registry: https://slipstreamui.com/registry/dialog.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4173,10 +4361,14 @@ Document row with file metadata, access status and an optional download action.
 > Docs: https://slipstreamui.com/docs/components/document-card
 > Registry: https://slipstreamui.com/registry/document-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4241,10 +4433,14 @@ Edge sheet for secondary flows: slides from any side (sm/md/lg), with Dialog-gra
 > Docs: https://slipstreamui.com/docs/components/drawer
 > Registry: https://slipstreamui.com/registry/drawer.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4347,10 +4543,14 @@ Placeholder for empty collections, zero-result searches and unconfigured feature
 > Docs: https://slipstreamui.com/docs/components/empty-state
 > Registry: https://slipstreamui.com/registry/empty-state.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4433,10 +4633,14 @@ Firm or member profile card with logo, type, location, stats, tags and actions.
 > Docs: https://slipstreamui.com/docs/components/entity-card
 > Registry: https://slipstreamui.com/registry/entity-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4509,10 +4713,14 @@ Grid of feature or benefit cards with an icon, title, copy and optional link.
 > Docs: https://slipstreamui.com/docs/components/feature-grid
 > Registry: https://slipstreamui.com/registry/feature-grid.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4574,10 +4782,14 @@ Alternating media and copy row for mid-page feature sections.
 > Docs: https://slipstreamui.com/docs/components/feature-row
 > Registry: https://slipstreamui.com/registry/feature-row.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4642,10 +4854,14 @@ Large hero tile for the top article or resource on a hub page.
 > Docs: https://slipstreamui.com/docs/components/featured-post
 > Registry: https://slipstreamui.com/registry/featured-post.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4713,10 +4929,14 @@ Groups related form controls in a native fieldset with a legend, optional descri
 > Docs: https://slipstreamui.com/docs/components/fieldset
 > Registry: https://slipstreamui.com/registry/fieldset.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4786,10 +5006,14 @@ Semantic figure wrapper with caption and credit line
 > Docs: https://slipstreamui.com/docs/components/figure
 > Registry: https://slipstreamui.com/registry/figure.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4861,10 +5085,14 @@ Drag-and-drop file picker with a removable file list and per-file progress bars.
 > Docs: https://slipstreamui.com/docs/components/file-upload
 > Registry: https://slipstreamui.com/registry/file-upload.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4929,10 +5157,14 @@ List-page filter strip: search field, filter controls, reset affordance and trai
 > Docs: https://slipstreamui.com/docs/components/filter-bar
 > Registry: https://slipstreamui.com/registry/filter-bar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5005,10 +5237,14 @@ Active-filter summary with removable chips and a clear-all action.
 > Docs: https://slipstreamui.com/docs/components/filter-chips
 > Registry: https://slipstreamui.com/registry/filter-chips.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5075,10 +5311,14 @@ Structured filter panel with collapsible sections and reset/apply actions.
 > Docs: https://slipstreamui.com/docs/components/filter-panel
 > Registry: https://slipstreamui.com/registry/filter-panel.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5150,10 +5390,14 @@ Typed flexbox container (direction/align/justify/wrap/gap) with FlexItem for per
 > Docs: https://slipstreamui.com/docs/components/flex
 > Registry: https://slipstreamui.com/registry/flex.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5232,10 +5476,14 @@ Semantic form element with even-spacing layouts: stacked (default), bordered car
 > Docs: https://slipstreamui.com/docs/components/form
 > Registry: https://slipstreamui.com/registry/form.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5312,10 +5560,14 @@ Focusable error summary for long forms: role=alert panel listing each error as a
 > Docs: https://slipstreamui.com/docs/components/form-error-summary
 > Registry: https://slipstreamui.com/registry/form-error-summary.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5381,10 +5633,14 @@ Label + control + hint/error in one unit with htmlFor, aria-describedby, and ari
 > Docs: https://slipstreamui.com/docs/components/form-field
 > Registry: https://slipstreamui.com/registry/form-field.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5475,10 +5731,14 @@ Groups form fields with even, tokenized spacing: vertical stack, horizontal row,
 > Docs: https://slipstreamui.com/docs/components/form-layout
 > Registry: https://slipstreamui.com/registry/form-layout.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5553,10 +5813,14 @@ Multi-step form container: Stepper progress, per-step content panels that stay m
 > Docs: https://slipstreamui.com/docs/components/form-wizard
 > Registry: https://slipstreamui.com/registry/form-wizard.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5650,10 +5914,14 @@ Typed CSS grid with column counts per breakpoint (literal utilities that survive
 > Docs: https://slipstreamui.com/docs/components/grid
 > Registry: https://slipstreamui.com/registry/grid.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5729,10 +5997,14 @@ Semantic heading (h1-h6) with a safe default scale and an optional visual-size o
 > Docs: https://slipstreamui.com/docs/components/heading
 > Registry: https://slipstreamui.com/registry/heading.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5790,10 +6062,14 @@ Responsive marketing hero with badge, eyebrow, headline, copy, actions and an op
 > Docs: https://slipstreamui.com/docs/components/hero
 > Registry: https://slipstreamui.com/registry/hero.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5934,10 +6210,14 @@ Consistent sizing and tinting wrapper for consumer-supplied SVG icons
 > Docs: https://slipstreamui.com/docs/components/icon
 > Registry: https://slipstreamui.com/registry/icon.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6013,10 +6293,14 @@ Square icon-only button built on Button with a required accessible label
 > Docs: https://slipstreamui.com/docs/components/icon-button
 > Registry: https://slipstreamui.com/registry/icon-button.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6091,10 +6375,14 @@ Tinted square surface for icons with an optional corner badge
 > Docs: https://slipstreamui.com/docs/components/icon-tile
 > Registry: https://slipstreamui.com/registry/icon-tile.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6162,10 +6450,14 @@ A resilient image with a two-step fallback chain, intrinsic dimensions, and an L
 > Docs: https://slipstreamui.com/docs/components/image
 > Registry: https://slipstreamui.com/registry/image.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6259,10 +6551,14 @@ Compact inbox trigger and panel for application chrome, with unread announcement
 > Docs: https://slipstreamui.com/docs/components/inbox-menu
 > Registry: https://slipstreamui.com/registry/inbox-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6343,10 +6639,14 @@ Perplexity-style inline citation chip that reveals the source title and snippet 
 > Docs: https://slipstreamui.com/docs/components/inline-citation
 > Registry: https://slipstreamui.com/registry/inline-citation.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6394,10 +6694,14 @@ A text input field with support for various input types and standard HTML input 
 > Docs: https://slipstreamui.com/docs/components/input
 > Registry: https://slipstreamui.com/registry/input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6523,10 +6827,14 @@ Composite input shell with flush left/right addons (icons, units, buttons) behin
 > Docs: https://slipstreamui.com/docs/components/input-group
 > Registry: https://slipstreamui.com/registry/input-group.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6620,10 +6928,14 @@ Escape-safe JSON-LD script renderer for schema.org structured data
 > Docs: https://slipstreamui.com/docs/components/json-ld
 > Registry: https://slipstreamui.com/registry/json-ld.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6697,10 +7009,14 @@ An accessible form label that associates with its control
 > Docs: https://slipstreamui.com/docs/components/label
 > Registry: https://slipstreamui.com/registry/label.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6763,10 +7079,14 @@ Accessible SVG line chart for ordered series with multi-series support, gap hand
 > Docs: https://slipstreamui.com/docs/components/line-chart
 > Registry: https://slipstreamui.com/registry/line-chart.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6851,10 +7171,14 @@ Inline link primitive with default/muted/underline/arrow/external variants, asCh
 > Docs: https://slipstreamui.com/docs/components/link
 > Registry: https://slipstreamui.com/registry/link.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6920,10 +7244,14 @@ Route-driven navigation tabs that render real links and mark the current path wi
 > Docs: https://slipstreamui.com/docs/components/link-tabs
 > Registry: https://slipstreamui.com/registry/link-tabs.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6995,10 +7323,14 @@ Semantic list (ul/li) for rows of related items: settings, results, nav — with
 > Docs: https://slipstreamui.com/docs/components/list
 > Registry: https://slipstreamui.com/registry/list.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7077,10 +7409,14 @@ Slim result bar for filtered lists: count, page position, sort note, and slots f
 > Docs: https://slipstreamui.com/docs/components/list-toolbar
 > Registry: https://slipstreamui.com/registry/list-toolbar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7160,10 +7496,14 @@ Load-more control with pending and end-of-list states.
 > Docs: https://slipstreamui.com/docs/components/load-more
 > Registry: https://slipstreamui.com/registry/load-more.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7219,10 +7559,14 @@ Trust strip for member, customer or partner logos with captions, columns and opt
 > Docs: https://slipstreamui.com/docs/components/logo-cloud
 > Registry: https://slipstreamui.com/registry/logo-cloud.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7287,10 +7631,14 @@ Aspect-ratio media frame with image fallback chain and caption/credit
 > Docs: https://slipstreamui.com/docs/components/media
 > Registry: https://slipstreamui.com/registry/media.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7372,10 +7720,14 @@ Media card for event, article and listing grids: CoverImage cover, title, descri
 > Docs: https://slipstreamui.com/docs/components/media-card
 > Registry: https://slipstreamui.com/registry/media-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7495,10 +7847,14 @@ Dropdown menu with keyboard navigation, typeahead, and ARIA menu semantics
 > Docs: https://slipstreamui.com/docs/components/menu
 > Registry: https://slipstreamui.com/registry/menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7581,10 +7937,14 @@ A chat message component that displays messages from users, assistants, or syste
 > Docs: https://slipstreamui.com/docs/components/message
 > Registry: https://slipstreamui.com/registry/message.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7722,10 +8082,14 @@ Feedback toolbar for an AI response: copy to clipboard, thumbs up/down rating, a
 > Docs: https://slipstreamui.com/docs/components/message-actions
 > Registry: https://slipstreamui.com/registry/message-actions.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7778,10 +8142,14 @@ KPI tile: label, value, directional delta (arrow + color) and supporting hint.
 > Docs: https://slipstreamui.com/docs/components/metric-card
 > Registry: https://slipstreamui.com/registry/metric-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7844,10 +8212,14 @@ Month grid that shows dated events inside each day, with a type legend and a sma
 > Docs: https://slipstreamui.com/docs/components/month-schedule
 > Registry: https://slipstreamui.com/registry/month-schedule.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7958,10 +8330,14 @@ Searchable multi-select filter with visible removable chips and a checkbox panel
 > Docs: https://slipstreamui.com/docs/components/multi-select
 > Registry: https://slipstreamui.com/registry/multi-select.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8036,10 +8412,14 @@ Email capture block with inline or stacked layout, pending state, success and fa
 > Docs: https://slipstreamui.com/docs/components/newsletter
 > Registry: https://slipstreamui.com/registry/newsletter.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8106,10 +8486,14 @@ Bell trigger with an unread badge and a notification panel that announces unread
 > Docs: https://slipstreamui.com/docs/components/notification-menu
 > Registry: https://slipstreamui.com/registry/notification-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8195,10 +8579,14 @@ Standard page heading: optional breadcrumbs, level-1 title, description, right-a
 > Docs: https://slipstreamui.com/docs/components/page-header
 > Registry: https://slipstreamui.com/registry/page-header.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8271,10 +8659,14 @@ Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or 
 > Docs: https://slipstreamui.com/docs/components/pagination
 > Registry: https://slipstreamui.com/registry/pagination.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8375,10 +8767,14 @@ Password field with an accessible show/hide toggle (aria-pressed), built on Inpu
 > Docs: https://slipstreamui.com/docs/components/password-input
 > Registry: https://slipstreamui.com/registry/password-input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8430,10 +8826,14 @@ Phone number input with a dial-code picker and an E.164 value contract: value/on
 > Docs: https://slipstreamui.com/docs/components/phone-input
 > Registry: https://slipstreamui.com/registry/phone-input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8508,10 +8908,14 @@ Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip an
 > Docs: https://slipstreamui.com/docs/components/popover
 > Registry: https://slipstreamui.com/registry/popover.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8625,10 +9029,14 @@ Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 > Docs: https://slipstreamui.com/docs/components/pricing-table
 > Registry: https://slipstreamui.com/registry/pricing-table.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8722,10 +9130,14 @@ Ordered process cards with derived step numbers or custom icons.
 > Docs: https://slipstreamui.com/docs/components/process-steps
 > Registry: https://slipstreamui.com/registry/process-steps.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8788,10 +9200,14 @@ A determinate progress bar with role=progressbar and exact value semantics
 > Docs: https://slipstreamui.com/docs/components/progress
 > Registry: https://slipstreamui.com/registry/progress.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8863,10 +9279,14 @@ Compact promotional panel with eyebrow, copy and action slot for hub sidebars an
 > Docs: https://slipstreamui.com/docs/components/promo-card
 > Registry: https://slipstreamui.com/registry/promo-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8934,10 +9354,14 @@ A textarea input for entering chat prompts with auto-resize, keyboard shortcuts,
 > Docs: https://slipstreamui.com/docs/components/prompt-input
 > Registry: https://slipstreamui.com/registry/prompt-input.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9091,10 +9515,14 @@ Self-contained long-form typography for rendered markdown/MDX: headings, links, 
 > Docs: https://slipstreamui.com/docs/components/prose
 > Registry: https://slipstreamui.com/registry/prose.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9147,10 +9575,14 @@ Native radio buttons grouped for mutually exclusive choices, with an accessible 
 > Docs: https://slipstreamui.com/docs/components/radio
 > Registry: https://slipstreamui.com/registry/radio.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9235,10 +9667,14 @@ Dual-thumb numeric range slider with labeled native inputs and formatted values.
 > Docs: https://slipstreamui.com/docs/components/range-slider
 > Registry: https://slipstreamui.com/registry/range-slider.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9309,10 +9745,14 @@ A collapsible component for displaying AI reasoning steps and chain-of-thought p
 > Docs: https://slipstreamui.com/docs/components/reasoning
 > Registry: https://slipstreamui.com/registry/reasoning.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9428,10 +9868,14 @@ Keep-reading rail for article and resource pages — a headed grid of ArticleCar
 > Docs: https://slipstreamui.com/docs/components/related-posts
 > Registry: https://slipstreamui.com/registry/related-posts.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9505,10 +9949,14 @@ Streaming-optimized markdown renderer for AI responses with GFM support, streami
 > Docs: https://slipstreamui.com/docs/components/response
 > Registry: https://slipstreamui.com/registry/response.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9562,10 +10010,14 @@ End-of-flow result panel: status-toned card announcing success/error/pending/inf
 > Docs: https://slipstreamui.com/docs/components/result-panel
 > Registry: https://slipstreamui.com/registry/result-panel.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9640,10 +10092,14 @@ Trigger and panel for applying or deleting a member's saved searches without lea
 > Docs: https://slipstreamui.com/docs/components/saved-search-menu
 > Registry: https://slipstreamui.com/registry/saved-search-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9741,10 +10197,14 @@ Select-with-search: type to filter a full-width dropdown of options, or arrow th
 > Docs: https://slipstreamui.com/docs/components/search
 > Registry: https://slipstreamui.com/registry/search.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9825,10 +10285,14 @@ Full-width page section with a surface tone, vertical rhythm and an optional cen
 > Docs: https://slipstreamui.com/docs/components/section
 > Registry: https://slipstreamui.com/registry/section.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9903,10 +10367,14 @@ Section heading block: eyebrow, title (level 2-4), description and actions, with
 > Docs: https://slipstreamui.com/docs/components/section-heading
 > Registry: https://slipstreamui.com/registry/section-heading.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9971,10 +10439,14 @@ Single- or multi-select segmented control for view and filter switches.
 > Docs: https://slipstreamui.com/docs/components/segmented-control
 > Registry: https://slipstreamui.com/registry/segmented-control.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10083,10 +10555,14 @@ Accessible select built on the native <select> with flat options, optgroups, a p
 > Docs: https://slipstreamui.com/docs/components/select
 > Registry: https://slipstreamui.com/registry/select.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10203,10 +10679,14 @@ Custom listbox select for rich options: descriptions, icons, groups, multi-selec
 > Docs: https://slipstreamui.com/docs/components/select-menu
 > Registry: https://slipstreamui.com/registry/select-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10296,10 +10776,14 @@ A visual divider between content blocks, decorative or semantic
 > Docs: https://slipstreamui.com/docs/components/separator
 > Registry: https://slipstreamui.com/registry/separator.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10367,10 +10851,14 @@ Share row for article and resource pages — copy-link with confirmation, native
 > Docs: https://slipstreamui.com/docs/components/share-bar
 > Registry: https://slipstreamui.com/registry/share-bar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10450,10 +10938,14 @@ Marketing footer: brand + tagline column, link columns and a legal bar; router-a
 > Docs: https://slipstreamui.com/docs/components/site-footer
 > Registry: https://slipstreamui.com/registry/site-footer.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10519,10 +11011,14 @@ Marketing/site header: sticky bar with brand, horizontal navigation with prefix-
 > Docs: https://slipstreamui.com/docs/components/site-header
 > Registry: https://slipstreamui.com/registry/site-header.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10635,10 +11131,14 @@ A loading placeholder that mirrors the shape of upcoming content
 > Docs: https://slipstreamui.com/docs/components/skeleton
 > Registry: https://slipstreamui.com/registry/skeleton.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10715,10 +11215,14 @@ Accessible row of outbound social and profile links
 > Docs: https://slipstreamui.com/docs/components/social-links
 > Registry: https://slipstreamui.com/registry/social-links.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10796,10 +11300,14 @@ Displays citations and references for an AI response. `Source` renders a single 
 > Docs: https://slipstreamui.com/docs/components/sources
 > Registry: https://slipstreamui.com/registry/source.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10856,10 +11364,14 @@ Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with
 > Docs: https://slipstreamui.com/docs/components/sparkline
 > Registry: https://slipstreamui.com/registry/sparkline.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10936,10 +11448,14 @@ Indeterminate loading indicator with accessible status semantics.
 > Docs: https://slipstreamui.com/docs/components/spinner
 > Registry: https://slipstreamui.com/registry/spinner.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10993,10 +11509,14 @@ Semantic description list of headline stats with labels, optional hints and colu
 > Docs: https://slipstreamui.com/docs/components/stat-band
 > Registry: https://slipstreamui.com/registry/stat-band.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11085,10 +11605,14 @@ Multi-step flow indicator: ordered list, aria-current step, text state for compl
 > Docs: https://slipstreamui.com/docs/components/stepper
 > Registry: https://slipstreamui.com/registry/stepper.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11192,10 +11716,14 @@ Shows that an AI response is currently streaming.
 > Docs: https://slipstreamui.com/docs/components/streaming-indicator
 > Registry: https://slipstreamui.com/registry/streaming-indicator.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11243,10 +11771,14 @@ Displays clickable follow-up prompts for AI interactions.
 > Docs: https://slipstreamui.com/docs/components/suggestions
 > Registry: https://slipstreamui.com/registry/suggestions.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11285,10 +11817,14 @@ A toggle switch for binary settings, with role=switch and aria-checked
 > Docs: https://slipstreamui.com/docs/components/switch
 > Registry: https://slipstreamui.com/registry/switch.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11362,10 +11898,14 @@ Semantic data table with headers, body, footer, and accessible caption
 > Docs: https://slipstreamui.com/docs/components/table
 > Registry: https://slipstreamui.com/registry/table.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11433,10 +11973,14 @@ Table shell with title/description, header actions, optional toolbar, edge-to-ed
 > Docs: https://slipstreamui.com/docs/components/table-card
 > Registry: https://slipstreamui.com/registry/table-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11512,10 +12056,14 @@ Sticky 'On this page' navigation with real anchor links, nested levels and aria-
 > Docs: https://slipstreamui.com/docs/components/table-of-contents
 > Registry: https://slipstreamui.com/registry/table-of-contents.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11593,10 +12141,14 @@ Tabbed content container with ARIA tablist semantics and keyboard navigation
 > Docs: https://slipstreamui.com/docs/components/tabs
 > Registry: https://slipstreamui.com/registry/tabs.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11677,10 +12229,14 @@ Selectable tag chips for filtering content-hub lists, with counts, single/multi 
 > Docs: https://slipstreamui.com/docs/components/tag-filter
 > Registry: https://slipstreamui.com/registry/tag-filter.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11756,10 +12312,14 @@ Responsive grid of person cards with avatar, role, bio and social links
 > Docs: https://slipstreamui.com/docs/components/team-grid
 > Registry: https://slipstreamui.com/registry/team-grid.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11836,10 +12396,14 @@ Semantic written testimonial with quote, person, role, company, avatar and logo 
 > Docs: https://slipstreamui.com/docs/components/testimonial
 > Registry: https://slipstreamui.com/registry/testimonial.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11904,10 +12468,14 @@ Semantic paragraph text with a controlled type scale; renders a real p (or span 
 > Docs: https://slipstreamui.com/docs/components/text
 > Registry: https://slipstreamui.com/registry/text.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11966,10 +12534,14 @@ A multi-line text input styled to match Input, wrapping the native textarea
 > Docs: https://slipstreamui.com/docs/components/textarea
 > Registry: https://slipstreamui.com/registry/textarea.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12038,10 +12610,14 @@ Presentational light/dark toggle with accessible labels and sun/moon state.
 > Docs: https://slipstreamui.com/docs/components/theme-toggle
 > Registry: https://slipstreamui.com/registry/theme-toggle.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12109,10 +12685,14 @@ Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM
 > Docs: https://slipstreamui.com/docs/components/time-picker
 > Registry: https://slipstreamui.com/registry/time-picker.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12181,10 +12761,14 @@ Vertical chronology for experience, activity and audit trails, built on an order
 > Docs: https://slipstreamui.com/docs/components/timeline
 > Registry: https://slipstreamui.com/registry/timeline.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12240,10 +12824,14 @@ Accessible notifications: tree-scoped provider/hook plus an imperative toast() A
 > Docs: https://slipstreamui.com/docs/components/toast
 > Registry: https://slipstreamui.com/registry/toast.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12334,10 +12922,14 @@ Placeholder card for archived, closed or unavailable marketplace items.
 > Docs: https://slipstreamui.com/docs/components/tombstone-card
 > Registry: https://slipstreamui.com/registry/tombstone-card.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12400,10 +12992,14 @@ A component for displaying AI tool/function calls with status, arguments, and re
 > Docs: https://slipstreamui.com/docs/components/tool-call
 > Registry: https://slipstreamui.com/registry/tool-call.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/ai@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/ai@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12515,10 +13111,14 @@ Hover/focus tooltip with aria-describedby association, delay, and Escape dismiss
 > Docs: https://slipstreamui.com/docs/components/tooltip
 > Registry: https://slipstreamui.com/registry/tooltip.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12589,10 +13189,14 @@ Horizontal application bar with leading control, breadcrumbs, search, actions an
 > Docs: https://slipstreamui.com/docs/components/topbar
 > Registry: https://slipstreamui.com/registry/topbar.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12677,10 +13281,14 @@ Account trigger with avatar, name and a keyboard-accessible menu for profile act
 > Docs: https://slipstreamui.com/docs/components/user-menu
 > Registry: https://slipstreamui.com/registry/user-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12768,10 +13376,14 @@ Video testimonial card with aspect frame, attribution and transcript slot
 > Docs: https://slipstreamui.com/docs/components/video-testimonial
 > Registry: https://slipstreamui.com/registry/video-testimonial.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: organism · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: organism · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: organism · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

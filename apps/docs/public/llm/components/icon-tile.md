@@ -7,10 +7,14 @@ Tinted square surface for icons with an optional corner badge
 > Docs: https://slipstreamui.com/docs/components/icon-tile
 > Registry: https://slipstreamui.com/registry/icon-tile.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -1,5 +1,6 @@
 # @slipstream-ui/mcp-server
 
+<<<<<<< HEAD
 ## 0.7.0
 
 ### Minor Changes
@@ -33,6 +34,8 @@
 
 - [#327](https://github.com/michaelmcshinsky/slipstream-ui/pull/327) [`f4337d9`](https://github.com/michaelmcshinsky/slipstream-ui/commit/f4337d99f71a2ebfd411522fa29e29f88d12b990) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now resolves namespace imports (`import * as UI from '@slipstream-ui/core'`), so `<UI.Button>` is validated against the Button manifest instead of being skipped.
 
+=======
+>>>>>>> release-0.20.1
 ## 0.6.1
 
 ### Patch Changes

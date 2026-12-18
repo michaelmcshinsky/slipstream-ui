@@ -10,6 +10,7 @@ export type Release = {
 export const RELEASES = [
   {
 <<<<<<< HEAD
+<<<<<<< HEAD
     version: '0.23.0',
     date: 'December 17, 2026',
     tag: 'current',
@@ -68,6 +69,11 @@ export const RELEASES = [
     version: '0.20.1',
     date: 'December 11, 2026',
     tag: 'previous',
+=======
+    version: '0.20.1',
+    date: 'December 11, 2026',
+    tag: 'current',
+>>>>>>> release-0.20.1
     highlights: [
       'validate_usage on real files (SLIP-321): ignores JSX in comments, quoted strings and template literals, skips local components and non-Slipstream imports that share a library name, ignores generic type arguments, skips abbreviated ... samples, treats spreads as opaque for required-prop checks, and stops requiring secondary-export props (Sidebar on AppShell, Sources on Source, toast options on ToastProvider)',
       'Manifest completeness (SLIP-323): IconButton now documents the props it inherits from Button (variant, asChild, loading, loadingLabel), and the drift checker resolves Omit<XProps,...> and extends XProps against the other component manifest so inherited props cannot go missing',
@@ -75,6 +81,7 @@ export const RELEASES = [
     ],
   },
   {
+<<<<<<< HEAD
     version: '0.20.0',
     date: 'December 10, 2026',
     tag: 'previous',
@@ -83,6 +90,11 @@ export const RELEASES = [
     date: 'December 10, 2026',
     tag: 'current',
 >>>>>>> release-0.20.0
+=======
+    version: '0.20.0',
+    date: 'December 10, 2026',
+    tag: 'previous',
+>>>>>>> release-0.20.1
     highlights: [
       'Application shell and menus (SLIP-076): Topbar composes the five regions of product chrome and wraps search to its own row below sm; UserMenu, NotificationMenu, SavedSearchMenu and InboxMenu build on Menu/Popover with arrow-key navigation, Escape dismissal, focus restore and text-announced unread counts; component count is now 152',
       'Content hub set (SLIP-075): FeaturedPost, PromoCard, TagFilter, AuthorCard, ShareBar and RelatedPosts add hero tiles, tag filters with counts and clear-all, author bylines, tracker-free share rows and a keep-reading section; component count grew from 141 to 147 before the shell set',

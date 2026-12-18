@@ -7,10 +7,14 @@ End-of-flow result panel: status-toned card announcing success/error/pending/inf
 > Docs: https://slipstreamui.com/docs/components/result-panel
 > Registry: https://slipstreamui.com/registry/result-panel.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

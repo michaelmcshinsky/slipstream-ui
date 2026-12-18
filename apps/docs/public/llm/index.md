@@ -4,6 +4,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Version: 0.22.0 (2026-12-16) · manifest schema v1 · manifest v1
 =======
 > Version: 0.21.2 (2026-12-15) · manifest schema v1 · manifest v1
@@ -17,6 +18,9 @@
 > 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 =======
 > Version: 0.20.0 (2026-12-10) · manifest schema v1 · manifest v1
+=======
+> Version: 0.20.1 (2026-12-11) · manifest schema v1 · manifest v1
+>>>>>>> release-0.20.1
 > 152 components: 135 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 >>>>>>> release-0.20.0
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp

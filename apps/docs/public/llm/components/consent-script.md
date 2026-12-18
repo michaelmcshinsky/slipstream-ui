@@ -7,10 +7,14 @@ Consent-gated script loader: injects an external <script src> or inline code int
 > Docs: https://slipstreamui.com/docs/components/consent-script
 > Registry: https://slipstreamui.com/registry/consent-script.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: atom · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: atom · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: atom · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -1,10 +1,14 @@
 {
   "name": "@slipstream-ui/core",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.23.0",
 =======
   "version": "0.20.0",
 >>>>>>> release-0.20.0
+=======
+  "version": "0.20.1",
+>>>>>>> release-0.20.1
   "repository": {
     "type": "git",
     "url": "git+https://github.com/michaelmcshinsky/slipstream-ui.git",

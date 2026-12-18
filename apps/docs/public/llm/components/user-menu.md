@@ -7,10 +7,14 @@ Account trigger with avatar, name and a keyboard-accessible menu for profile act
 > Docs: https://slipstreamui.com/docs/components/user-menu
 > Registry: https://slipstreamui.com/registry/user-menu.json
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.23.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.20.0
 >>>>>>> release-0.20.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+>>>>>>> release-0.20.1
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
