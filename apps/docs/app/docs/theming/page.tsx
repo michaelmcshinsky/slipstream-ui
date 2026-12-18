@@ -203,6 +203,7 @@ const brandConsole = createTheme({
           </li>
         </ul>
 
+<<<<<<< HEAD
         <h2 id="typography" className="text-2xl font-semibold mt-8 mb-4">Typography</h2>
         <p className="text-muted-foreground mb-4">
           A theme can carry its own type finish. <code className="rounded bg-muted px-1 py-0.5 text-sm">typography.sans</code>{' '}
@@ -231,6 +232,8 @@ const brandConsole = createTheme({
 
 =======
 >>>>>>> feat/console-theme
+=======
+>>>>>>> feat/motion-tokens
         <h2 id="dark-mode" className="text-2xl font-semibold mt-8 mb-4">Dark Mode</h2>
         <p className="text-muted-foreground mb-4">
           To enable dark mode, update the <code className="bg-muted px-2 py-1 rounded">{'<meta name="color-scheme">'}</code> element in the document head. This controls the CSS <code className="bg-muted px-2 py-1 rounded">color-scheme</code> property, which affects <code className="bg-muted px-2 py-1 rounded">light-dark()</code>, system colors, and native UI. Map the meta tag to CSS using the <code className="bg-muted px-2 py-1 rounded">:has()</code> selector:
