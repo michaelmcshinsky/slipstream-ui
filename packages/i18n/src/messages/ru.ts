@@ -207,6 +207,9 @@ export const ru = {
       markdownTitle: "Каноническая markdown-справка: {href}",
       antiPatterns: "Антипаттерны",
       antiPatternsDescription: "— это инструмент MCP, который отклоняет эти ошибки. Тот же список агенты видят через MCP и в каноническом markdown.",
+      validationRules: 'Правила проверки',
+      validationRulesDescription:
+        'validate_usage применяет эти правила манифеста к статическим литеральным значениям JSX; динамические выражения пропускаются.',
       accessibility: "Доступность",
       composition: "Композиция",
       composeWith: "Сочетать с {component}",

@@ -215,6 +215,9 @@ export const fr = {
       antiPatterns: 'Anti-modèles',
       antiPatternsDescription:
         'est l\'outil MCP qui rejette ces erreurs : la même liste que les agents voient via MCP et dans le markdown canonique.',
+      validationRules: 'Règles de validation',
+      validationRulesDescription:
+        'validate_usage applique ces règles du manifeste aux valeurs littérales JSX statiques ; les expressions dynamiques sont ignorées.',
       accessibility: 'Accessibilité',
       composition: 'Composition',
       composeWith: 'Composer avec {component}',

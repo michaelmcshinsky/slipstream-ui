@@ -30,6 +30,7 @@ export type RegistryManifest = {
   antiPatterns?: { title?: string; explanation?: string; example?: string }[];
   accessibility?: { feature?: string; implementation?: string }[];
   compositionRules?: { component?: string; relationship?: string; example?: string }[];
+  validationRules?: { kind?: string; message?: string; fix?: string }[];
   relatedComponents?: string[];
 };
 
@@ -74,6 +75,19 @@ export function buildAiInstruction(manifest: RegistryManifest, componentId: stri
 
   if (optional.length === 0 && props.length > 0) {
     lines.push('', 'All documented props are required.');
+  }
+
+  const validationRules = (manifest.validationRules ?? []).filter((rule) => rule.message || rule.fix);
+  if (validationRules.length > 0) {
+    lines.push(
+      '',
+      '## Validation rules',
+      '`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.'
+    );
+    for (const rule of validationRules) {
+      const kind = rule.kind ? `[${rule.kind}] ` : '';
+      lines.push(`- ${kind}${rule.message ?? 'Rule'}${rule.fix ? ` Fix: ${rule.fix}` : ''}`);
+    }
   }
 
   const examples = (manifest.examples ?? []).filter((example) => example.code).slice(0, 2);

@@ -6,7 +6,7 @@ A component for displaying AI tool/function calls with status, arguments, and re
 > Import: `import { ToolCall } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/tool-call
 > Registry: https://slipstreamui.com/registry/tool-call.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -85,6 +85,13 @@ Tool call with result hidden
 - **Status indication**: Status is shown with both color and text label for clarity
 - **Code readability**: Arguments and results are displayed in pre/code blocks with proper formatting
 - **Structure**: Tool call information is organized in clear sections (header, arguments, result)
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Completed tool call has no result — Set toolCall.result when status is completed, or keep status running/pending until a result exists.
+- **requiresWhen**: Failed tool call has no error payload — Set toolCall.error when status is failed so the failure reason renders.
 
 ## Composition
 

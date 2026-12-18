@@ -6,7 +6,7 @@ Accessible modal dialog with focus trap/restore, backdrop and Escape dismissal, 
 > Import: `import { Dialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/dialog
 > Registry: https://slipstreamui.com/registry/dialog.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -61,6 +61,12 @@ const [open, setOpen] = useState(false);
 - **Modal semantics**: role=dialog with aria-modal=true, aria-labelledby from the title, and aria-describedby when a description is provided.
 - **Focus management**: Initial focus moves into the dialog; Tab wraps between focusable elements; focus returns to the opener on close.
 - **Escape dismissal**: Escape closes the dialog via the onOpenChange callback.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Dialog has no accessible title — Add title="..." (or ariaLabel, or a DialogTitle inside header) so the dialog is announced.
 
 ## Composition
 

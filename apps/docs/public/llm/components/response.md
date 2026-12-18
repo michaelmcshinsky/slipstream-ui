@@ -6,7 +6,7 @@ Streaming-optimized markdown renderer for AI responses with GFM support, streami
 > Import: `import { Response } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/response
 > Registry: https://slipstreamui.com/registry/response.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -42,4 +42,10 @@ Render AI output as rich content without flicker or broken partial syntax while 
 
 - **Semantic HTML**: Headings, lists and tables are real elements announced correctly.
 - **Code blocks**: Routed through CodeBlock with accessible copy button.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmptyChildren**: Response has empty content — Provide non-empty children while rendering, or omit Response until content exists.
 

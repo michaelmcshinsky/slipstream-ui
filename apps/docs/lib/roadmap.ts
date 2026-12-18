@@ -136,8 +136,23 @@ export const ROADMAP: RoadmapEntry[] = [
     ],
   },
   {
+<<<<<<< HEAD
 =======
 >>>>>>> docs/public-accuracy
+=======
+    version: '0.23',
+    window: 'Shipped - December 2026',
+    state: 'shipped',
+    focus: 'Manifest-declared state and accessibility validation',
+    items: [
+      'Manifest validationRules: accessibleName, nonEmpty, conflict, requiresWhen, minimum and nonEmptyChildren rules validated by the manifest schema and evaluated generically by validate_usage for static JSX literals; dynamic expressions are skipped conservatively',
+      '21 core and AI manifests declare rules covering accessible labels, empty names and captions, contradictory streaming/loading/confirmation state, tool-call result and error payloads, streaming message content and reasoning steps, conversation streaming ids, impossible counts and empty Response children',
+      'Input examples gain visible Label + id wiring and the failed ToolCall example includes the error payload the alert renders; curated benchmark fixtures align with real component prop contracts',
+      'Benchmark: 100% recall, 100% precision, 0 false positives and 100% repair success (70 attempted) across all seven classes on the 100 reviewed static fixtures, with static-literal scope stated in the docs',
+    ],
+  },
+  {
+>>>>>>> feat/validation-rules-surfaces
     version: 'Next',
     window: 'In progress',
     state: 'next',

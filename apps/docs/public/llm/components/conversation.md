@@ -6,7 +6,7 @@ A container for displaying a list of chat messages with auto-scroll and loading 
 > Import: `import { Conversation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/conversation
 > Registry: https://slipstreamui.com/registry/conversation.json
-> Tier: organism · Package: @slipstream-ui/ai@0.22.1
+> Tier: organism · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -107,6 +107,12 @@ More compact conversation without avatars
 - **Live regions**: Consider adding aria-live to the container for screen readers to announce new messages
 - **Keyboard navigation**: Container is scrollable with keyboard. Focus management depends on parent component
 - **Loading announcement**: Loading state is visually indicated but not announced to screen readers by default
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Conversation streams a message id while messages is empty — Pass the messages that include streamingMessageId, or omit streamingMessageId.
 
 ## Composition
 

@@ -6,7 +6,7 @@ Config-driven table: one component plus a columns config that owns shape, sortin
 > Import: `import { DataTable } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/data-table
 > Registry: https://slipstreamui.com/registry/data-table.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -111,6 +111,12 @@ Below md (or the breakpoint you pass) each row becomes a card listing every colu
 - **Row interaction**: With onRowClick rows are tabIndex=0 and activate on Enter/Space with a visible ring
 - **Card layout**: Each row renders as a list item containing a definition list (dt labels from column headers, dd values); the table is display:none below the breakpoint so assistive tech sees only one layout at a time
 - **Pagination feedback**: The result count line is aria-live=polite and pagination reuses the Pagination nav (aria-current=page)
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: DataTable pageSize must be at least 1 — Use a positive pageSize (the default is 10).
 
 ## Composition
 

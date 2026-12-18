@@ -6,6 +6,7 @@
 <!-- generated:release:start -->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Version: 0.22.0 (2026-12-16) · manifest schema v1 · manifest v1
 =======
 > Version: 0.21.2 (2026-12-15) · manifest schema v1 · manifest v1
@@ -13,6 +14,9 @@
 =======
 > Version: 0.22.1 (2026-12-17) · manifest schema v1 · manifest v1
 >>>>>>> feat/manifest-validation-rules
+=======
+> Version: 0.23.0 (2026-12-17) · manifest schema v1 · manifest v1
+>>>>>>> feat/validation-rules-surfaces
 > 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json

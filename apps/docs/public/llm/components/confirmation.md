@@ -6,7 +6,7 @@ Human-in-the-loop approval gate for agent actions. Pauses execution until the us
 > Import: `import { Confirmation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/confirmation
 > Registry: https://slipstreamui.com/registry/confirmation.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -45,4 +45,10 @@ Make destructive or consequential tool calls require explicit user consent.
 
 - **Dialog semantics**: Pending state renders role=alertdialog labeled by the title.
 - **Outcome announcement**: Status chip text announces Approved/Rejected.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Confirmation shows pending actions after a decision — Remove showActions once status is approved or rejected; actions only render while pending.
 

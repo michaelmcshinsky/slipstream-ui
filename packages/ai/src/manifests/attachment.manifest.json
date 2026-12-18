@@ -67,7 +67,11 @@
   "exportName": "Attachment",
   "package": "@slipstream-ui/ai",
   "importPath": "@slipstream-ui/ai",
+<<<<<<< HEAD
   "version": "0.22.1",
+=======
+  "version": "0.23.0",
+>>>>>>> feat/validation-rules-surfaces
   "validationRules": [
     {
       "kind": "nonEmpty",

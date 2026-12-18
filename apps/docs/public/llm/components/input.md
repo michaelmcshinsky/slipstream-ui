@@ -6,7 +6,7 @@ A text input field with support for various input types and standard HTML input 
 > Import: `import { Input } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/input
 > Registry: https://slipstreamui.com/registry/input.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -100,6 +100,12 @@ Input for file uploads with styled file button
 - **Screen reader support**: Input type and placeholder are announced. Use aria-label or aria-labelledby for additional context
 - **Form validation**: Supports HTML5 validation attributes (required, pattern, min, max)
 - **Disabled state**: Disabled inputs are not focusable and screen readers announce as disabled
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Input has no accessible name; placeholder text is not a label — Pair with <Label htmlFor="id"> and an id, or add aria-label/aria-labelledby.
 
 ## Composition
 

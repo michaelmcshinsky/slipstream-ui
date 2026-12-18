@@ -71,6 +71,11 @@ interface ManifestCompositionRule {
   relationship: string;
   example?: string;
 }
+interface ManifestValidationRule {
+  kind: string;
+  message: string;
+  fix: string;
+}
 interface Manifest {
   id: string;
   name: string;
@@ -86,6 +91,7 @@ interface Manifest {
   antiPatterns?: ManifestAntiPattern[];
   accessibility?: ManifestAccessibility[];
   compositionRules?: ManifestCompositionRule[];
+  validationRules?: ManifestValidationRule[];
   relatedComponents?: string[];
 }
 
@@ -140,6 +146,18 @@ function accessibilitySection(requirements: ManifestAccessibility[] = []) {
   return (
     '## Accessibility\n\n' +
     requirements.map((req) => `- **${req.feature}**: ${req.implementation}`).join('\n') +
+    '\n'
+  );
+}
+
+function validationRulesSection(rules: ManifestValidationRule[] = []) {
+  if (rules.length === 0) return '';
+  return (
+    '## Validation rules\n\n' +
+    '`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.\n\n' +
+    rules
+      .map((rule) => `- **${rule.kind}**: ${rule.message}${rule.fix ? ` — ${rule.fix}` : ''}`)
+      .join('\n') +
     '\n'
   );
 }
@@ -222,7 +240,7 @@ function recipeToMarkdown(recipe: PageRecipe) {
 }
 
 function componentToMarkdown(manifest: Manifest) {
-  return [
+  const sections = [
     `# ${manifest.name}`,
     '',
     manifest.description,
@@ -244,8 +262,11 @@ function componentToMarkdown(manifest: Manifest) {
     examplesSection(manifest.examples),
     antiPatternsSection(manifest.antiPatterns),
     accessibilitySection(manifest.accessibility),
-    compositionSection(manifest.compositionRules, manifest.relatedComponents),
-  ].join('\n');
+  ];
+  const rulesSection = validationRulesSection(manifest.validationRules);
+  if (rulesSection) sections.push(rulesSection);
+  sections.push(compositionSection(manifest.compositionRules, manifest.relatedComponents));
+  return sections.join('\n');
 }
 
 /**

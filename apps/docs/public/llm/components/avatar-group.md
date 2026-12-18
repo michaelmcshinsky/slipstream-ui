@@ -8,6 +8,7 @@ An overlapping avatar row that collapses the overflow into a counted +N bubble.
 > Registry: https://slipstreamui.com/registry/avatar-group.json
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.22.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.21.2
@@ -15,6 +16,9 @@ An overlapping avatar row that collapses the overflow into a counted +N bubble.
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.22.1
 >>>>>>> feat/manifest-validation-rules
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
+>>>>>>> feat/validation-rules-surfaces
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

@@ -2,6 +2,7 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Version: 0.22.0 (2026-12-16) · manifest schema v1 · manifest v1
 =======
 > Version: 0.21.2 (2026-12-15) · manifest schema v1 · manifest v1
@@ -9,6 +10,9 @@
 =======
 > Version: 0.22.1 (2026-12-17) · manifest schema v1 · manifest v1
 >>>>>>> feat/manifest-validation-rules
+=======
+> Version: 0.23.0 (2026-12-17) · manifest schema v1 · manifest v1
+>>>>>>> feat/validation-rules-surfaces
 > 153 components: 136 in `@slipstream-ui/core` and 17 in `@slipstream-ui/ai`
 > Canonical docs: https://slipstreamui.com/docs · Registry: https://slipstreamui.com/registry/all.json · MCP: https://slipstreamui.com/docs/mcp
 > Relationship graph: https://slipstreamui.com/registry/graph.json
@@ -252,7 +256,7 @@ Collapsible content sections with ARIA accordion semantics and keyboard navigati
 > Import: `import { Accordion } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/accordion
 > Registry: https://slipstreamui.com/registry/accordion.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -324,7 +328,7 @@ Inline alert for status messages with semantic variants (destructive, success, w
 > Import: `import { Alert } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/alert
 > Registry: https://slipstreamui.com/registry/alert.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -407,7 +411,7 @@ Dismissible announcement bar with optional action, tone and sticky positioning.
 > Import: `import { AnnouncementBar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/announcement-bar
 > Registry: https://slipstreamui.com/registry/announcement-bar.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -473,7 +477,7 @@ Application frame with a sectioned sidebar, sticky header and scrolling main; th
 > Import: `import { AppShell } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/app-shell
 > Registry: https://slipstreamui.com/registry/app-shell.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -579,7 +583,7 @@ Applied-filter summary with a live count, removable chips and an edit action.
 > Import: `import { AppliedFilters } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/applied-filters
 > Registry: https://slipstreamui.com/registry/applied-filters.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -641,7 +645,7 @@ Accessible SVG area chart with filled series regions, gap handling for missing v
 > Import: `import { AreaChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/area-chart
 > Registry: https://slipstreamui.com/registry/area-chart.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -724,7 +728,7 @@ Linked article or resource card with media, eyebrow, title, summary and metadata
 > Import: `import { ArticleCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/article-card
 > Registry: https://slipstreamui.com/registry/article-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -790,7 +794,7 @@ File chips for prompts and messages. `Attachment` renders one file; `AttachmentL
 > Import: `import { Attachment } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/attachment
 > Registry: https://slipstreamui.com/registry/attachment.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -829,6 +833,12 @@ Show what files are part of a conversation turn (name, size, type, thumbnail, up
 - **Upload status**: Uploading state is announced via role=status.
 - **Decorative thumbnails**: Preview images are aria-hidden; the file name carries the meaning.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Attachment has no file name — Give the attachment a non-empty name, even while uploading.
+
 ---
 
 # AudioEmbed
@@ -839,7 +849,7 @@ Audio player card with native controls, title and transcript slot
 > Import: `import { AudioEmbed } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/audio-embed
 > Registry: https://slipstreamui.com/registry/audio-embed.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -907,7 +917,7 @@ Authentication surface with a centered card or a split form/aside layout, plus b
 > Import: `import { AuthLayout } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/auth-layout
 > Registry: https://slipstreamui.com/registry/auth-layout.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -973,7 +983,7 @@ Author byline card with avatar, role, bio and social links for article pages.
 > Import: `import { AuthorCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/author-card
 > Registry: https://slipstreamui.com/registry/author-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1046,7 +1056,7 @@ Free-text type-ahead input with a portalled listbox: static or async options, gr
 > Import: `import { Autocomplete } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/autocomplete
 > Registry: https://slipstreamui.com/registry/autocomplete.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1162,7 +1172,7 @@ A user profile image component with fallback support and accessible image loadin
 > Import: `import { Avatar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/avatar
 > Registry: https://slipstreamui.com/registry/avatar.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1260,6 +1270,7 @@ An overlapping avatar row that collapses the overflow into a counted +N bubble.
 > Registry: https://slipstreamui.com/registry/avatar-group.json
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.22.0
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.21.2
@@ -1267,6 +1278,9 @@ An overlapping avatar row that collapses the overflow into a counted +N bubble.
 =======
 > Tier: molecule · Package: @slipstream-ui/core@0.22.1
 >>>>>>> feat/manifest-validation-rules
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
+>>>>>>> feat/validation-rules-surfaces
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1365,7 +1379,7 @@ A small status indicator component for displaying tags, counts, or status inform
 > Import: `import { Badge } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/badge
 > Registry: https://slipstreamui.com/registry/badge.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1480,7 +1494,7 @@ Accessible SVG bar chart with categorical or multi-series data, token-driven col
 > Import: `import { BarChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/bar-chart
 > Registry: https://slipstreamui.com/registry/bar-chart.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1571,7 +1585,7 @@ Semantic container (div by default, swappable element) — the structural counte
 > Import: `import { Block } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/block
 > Registry: https://slipstreamui.com/registry/block.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1634,7 +1648,7 @@ Mobile bottom tab bar for the 3-5 primary destinations of an app shell, with an 
 > Import: `import { BottomNav } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/bottom-nav
 > Registry: https://slipstreamui.com/registry/bottom-nav.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1703,7 +1717,7 @@ Variant navigation for branched messages: previous/next arrows with an N/M posit
 > Import: `import { Branch } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/branch
 > Registry: https://slipstreamui.com/registry/branch.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1737,6 +1751,12 @@ Let users compare alternative AI responses without leaving the transcript flow.
 - **Boundary disabling**: Arrows disable at ends instead of wrapping silently.
 - **Position announcement**: N/M indicator uses aria-live=polite.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: Branch renders nothing when count is below 2 — Render Branch only when there are at least two variants.
+
 ---
 
 # Breadcrumb
@@ -1747,7 +1767,7 @@ Navigation breadcrumb trail with links and current-page indicator
 > Import: `import { Breadcrumb } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/breadcrumb
 > Registry: https://slipstreamui.com/registry/breadcrumb.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1821,7 +1841,7 @@ A clickable button component with variants for different visual styles and sizes
 > Import: `import { Button } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/button
 > Registry: https://slipstreamui.com/registry/button.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -1928,7 +1948,7 @@ Joins buttons into one segmented control: adjacent borders collapse, middle corn
 > Import: `import { ButtonGroup } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/button-group
 > Registry: https://slipstreamui.com/registry/button-group.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2012,7 +2032,7 @@ Month grid with ISO date keys, min/max bounds and full keyboard navigation.
 > Import: `import { Calendar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/calendar
 > Registry: https://slipstreamui.com/registry/calendar.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2091,7 +2111,7 @@ A content container with header, body, and footer sections for grouping related 
 > Import: `import { Card } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/card
 > Registry: https://slipstreamui.com/registry/card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2177,7 +2197,7 @@ Displays ordered reasoning steps with status indicators.
 > Import: `import { ChainThought } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/chain-thought
 > Registry: https://slipstreamui.com/registry/chain-thought.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2214,7 +2234,7 @@ A native checkbox input styled to match the design system, plus CheckboxGroup fo
 > Import: `import { Checkbox } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/checkbox
 > Registry: https://slipstreamui.com/registry/checkbox.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2318,7 +2338,7 @@ Syntax-highlighted code block with language label and copy-to-clipboard button.
 > Import: `import { CodeBlock } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/code-block
 > Registry: https://slipstreamui.com/registry/code-block.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2360,7 +2380,7 @@ Cmd+K style command palette with lexical search, sectioned results and full keyb
 > Import: `import { CommandPalette } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/command-palette
 > Registry: https://slipstreamui.com/registry/command-palette.json
-> Tier: organism · Package: @slipstream-ui/ai@0.22.1
+> Tier: organism · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2422,6 +2442,12 @@ useEffect(() => {
 - **Keyboard navigation**: Arrow keys cycle options, Enter selects, Escape closes; focus never leaves the input.
 - **Option semantics**: Each result is role=option with aria-selected marking the active item.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Command palette has an empty accessible label — Pass non-empty dialogLabel and listLabel values, or omit them to use the defaults.
+
 ## Composition
 
 - Compose with **PromptInput** — CommandPalette switches modes/actions; PromptInput captures free-form chat text.
@@ -2437,7 +2463,7 @@ Marketing comparison table with check/dash boolean cells, a highlighted column a
 > Import: `import { ComparisonTable } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/comparison-table
 > Registry: https://slipstreamui.com/registry/comparison-table.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2502,7 +2528,7 @@ Accessible confirmation dialog with async pending state, destructive variant and
 > Import: `import { ConfirmDialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/confirm-dialog
 > Registry: https://slipstreamui.com/registry/confirm-dialog.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2570,7 +2596,7 @@ Human-in-the-loop approval gate for agent actions. Pauses execution until the us
 > Import: `import { Confirmation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/confirmation
 > Registry: https://slipstreamui.com/registry/confirmation.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2610,6 +2636,12 @@ Make destructive or consequential tool calls require explicit user consent.
 - **Dialog semantics**: Pending state renders role=alertdialog labeled by the title.
 - **Outcome announcement**: Status chip text announces Approved/Rejected.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Confirmation shows pending actions after a decision — Remove showActions once status is approved or rejected; actions only render while pending.
+
 ---
 
 # ConsentBanner
@@ -2620,7 +2652,7 @@ Styled cookie/consent banner: fixed bottom bar with accept, decline and an optio
 > Import: `import { ConsentBanner } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-banner
 > Registry: https://slipstreamui.com/registry/consent-banner.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2710,7 +2742,7 @@ Granular cookie-preferences dialog: one labelled Switch per category, saved thro
 > Import: `import { ConsentPreferencesDialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-preferences-dialog
 > Registry: https://slipstreamui.com/registry/consent-preferences-dialog.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2796,7 +2828,7 @@ React context provider that shares a single useConsent decision across the tree 
 > Import: `import { ConsentProvider } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-provider
 > Registry: https://slipstreamui.com/registry/consent-provider.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2879,7 +2911,7 @@ Consent-gated script loader: injects an external <script src> or inline code int
 > Import: `import { ConsentScript } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/consent-script
 > Registry: https://slipstreamui.com/registry/consent-script.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -2958,7 +2990,7 @@ Compact labelled contact rows with optional icons and links.
 > Import: `import { ContactStrip } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/contact-strip
 > Registry: https://slipstreamui.com/registry/contact-strip.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3018,7 +3050,7 @@ Centered, width-constrained page container with shared gutters and four width pr
 > Import: `import { Container } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/container
 > Registry: https://slipstreamui.com/registry/container.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3072,7 +3104,7 @@ A container for displaying a list of chat messages with auto-scroll and loading 
 > Import: `import { Conversation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/conversation
 > Registry: https://slipstreamui.com/registry/conversation.json
-> Tier: organism · Package: @slipstream-ui/ai@0.22.1
+> Tier: organism · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3174,6 +3206,12 @@ More compact conversation without avatars
 - **Keyboard navigation**: Container is scrollable with keyboard. Focus management depends on parent component
 - **Loading announcement**: Loading state is visually indicated but not announced to screen readers by default
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Conversation streams a message id while messages is empty — Pass the messages that include streamingMessageId, or omit streamingMessageId.
+
 ## Composition
 
 - Compose with **Message** — Conversation renders multiple Message components internally
@@ -3198,7 +3236,7 @@ Fixed-aspect media cover that shows the image when present and a deterministic s
 > Import: `import { CoverImage } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/cover-image
 > Registry: https://slipstreamui.com/registry/cover-image.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3279,7 +3317,7 @@ Full-width conversion band with eyebrow, headline, supporting copy and actions.
 > Import: `import { CTASection } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/cta-section
 > Registry: https://slipstreamui.com/registry/cta-section.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3358,7 +3396,7 @@ Currency amount input with a minor-unit value contract: value/onValueChange are 
 > Import: `import { CurrencyInput } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/currency-input
 > Registry: https://slipstreamui.com/registry/currency-input.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3432,7 +3470,7 @@ Config-driven table: one component plus a columns config that owns shape, sortin
 > Import: `import { DataTable } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/data-table
 > Registry: https://slipstreamui.com/registry/data-table.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3538,6 +3576,12 @@ Below md (or the breakpoint you pass) each row becomes a card listing every colu
 - **Card layout**: Each row renders as a list item containing a definition list (dt labels from column headers, dd values); the table is display:none below the breakpoint so assistive tech sees only one layout at a time
 - **Pagination feedback**: The result count line is aria-live=polite and pagination reuses the Pagination nav (aria-current=page)
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: DataTable pageSize must be at least 1 — Use a positive pageSize (the default is 10).
+
 ## Composition
 
 - Compose with **Pagination** — Used internally when pageSize is set — you never need to wire it yourself
@@ -3563,7 +3607,7 @@ Native date field with an ISO-string contract, min/max passthrough and an option
 > Import: `import { DatePicker } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/date-picker
 > Registry: https://slipstreamui.com/registry/date-picker.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3622,7 +3666,7 @@ Date field with a Calendar panel, ISO strings, min/max and keyboard selection.
 > Import: `import { DatePickerPopover } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/date-picker-popover
 > Registry: https://slipstreamui.com/registry/date-picker-popover.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3710,7 +3754,7 @@ Start/end date range with ISO strings and quick presets.
 > Import: `import { DateRangePicker } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/date-range-picker
 > Registry: https://slipstreamui.com/registry/date-range-picker.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3775,7 +3819,7 @@ Deal opportunity card with sector, status, metrics, NDA/CIM badges and access ac
 > Import: `import { DealCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/deal-card
 > Registry: https://slipstreamui.com/registry/deal-card.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3858,7 +3902,7 @@ Accessible modal dialog with focus trap/restore, backdrop and Escape dismissal, 
 > Import: `import { Dialog } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/dialog
 > Registry: https://slipstreamui.com/registry/dialog.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3914,6 +3958,12 @@ const [open, setOpen] = useState(false);
 - **Focus management**: Initial focus moves into the dialog; Tab wraps between focusable elements; focus returns to the opener on close.
 - **Escape dismissal**: Escape closes the dialog via the onOpenChange callback.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Dialog has no accessible title — Add title="..." (or ariaLabel, or a DialogTitle inside header) so the dialog is announced.
+
 ## Composition
 
 - Compose with **Button** — Dialog footers use Button for primary/secondary actions.
@@ -3933,7 +3983,7 @@ Document row with file metadata, access status and an optional download action.
 > Import: `import { DocumentCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/document-card
 > Registry: https://slipstreamui.com/registry/document-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -3997,7 +4047,7 @@ Edge sheet for secondary flows: slides from any side (sm/md/lg), with Dialog-gra
 > Import: `import { Drawer } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/drawer
 > Registry: https://slipstreamui.com/registry/drawer.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4099,7 +4149,7 @@ Placeholder for empty collections, zero-result searches and unconfigured feature
 > Import: `import { EmptyState } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/empty-state
 > Registry: https://slipstreamui.com/registry/empty-state.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4181,7 +4231,7 @@ Firm or member profile card with logo, type, location, stats, tags and actions.
 > Import: `import { EntityCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/entity-card
 > Registry: https://slipstreamui.com/registry/entity-card.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4253,7 +4303,7 @@ Grid of feature or benefit cards with an icon, title, copy and optional link.
 > Import: `import { FeatureGrid } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/feature-grid
 > Registry: https://slipstreamui.com/registry/feature-grid.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4314,7 +4364,7 @@ Alternating media and copy row for mid-page feature sections.
 > Import: `import { FeatureRow } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/feature-row
 > Registry: https://slipstreamui.com/registry/feature-row.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4378,7 +4428,7 @@ Large hero tile for the top article or resource on a hub page.
 > Import: `import { FeaturedPost } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/featured-post
 > Registry: https://slipstreamui.com/registry/featured-post.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4445,7 +4495,7 @@ Groups related form controls in a native fieldset with a legend, optional descri
 > Import: `import { Fieldset } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/fieldset
 > Registry: https://slipstreamui.com/registry/fieldset.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4514,7 +4564,7 @@ Semantic figure wrapper with caption and credit line
 > Import: `import { Figure } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/figure
 > Registry: https://slipstreamui.com/registry/figure.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4585,7 +4635,7 @@ Drag-and-drop file picker with a removable file list and per-file progress bars.
 > Import: `import { FileUpload } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/file-upload
 > Registry: https://slipstreamui.com/registry/file-upload.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4649,7 +4699,7 @@ List-page filter strip: search field, filter controls, reset affordance and trai
 > Import: `import { FilterBar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/filter-bar
 > Registry: https://slipstreamui.com/registry/filter-bar.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4721,7 +4771,7 @@ Active-filter summary with removable chips and a clear-all action.
 > Import: `import { FilterChips } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/filter-chips
 > Registry: https://slipstreamui.com/registry/filter-chips.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4787,7 +4837,7 @@ Structured filter panel with collapsible sections and reset/apply actions.
 > Import: `import { FilterPanel } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/filter-panel
 > Registry: https://slipstreamui.com/registry/filter-panel.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4858,7 +4908,7 @@ Typed flexbox container (direction/align/justify/wrap/gap) with FlexItem for per
 > Import: `import { Flex } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/flex
 > Registry: https://slipstreamui.com/registry/flex.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -4936,7 +4986,7 @@ Semantic form element with even-spacing layouts: stacked (default), bordered car
 > Import: `import { Form } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form
 > Registry: https://slipstreamui.com/registry/form.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5012,7 +5062,7 @@ Focusable error summary for long forms: role=alert panel listing each error as a
 > Import: `import { FormErrorSummary } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-error-summary
 > Registry: https://slipstreamui.com/registry/form-error-summary.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5077,7 +5127,7 @@ Label + control + hint/error in one unit with htmlFor, aria-describedby, and ari
 > Import: `import { FormField } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-field
 > Registry: https://slipstreamui.com/registry/form-field.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5141,6 +5191,12 @@ Error replaces the hint, flips aria-invalid on the control, and announces via ro
 - **Invalid state**: Sets aria-invalid on the cloned control when error is present
 - **Required marker**: The asterisk is aria-hidden; native required semantics come from the control's own required attribute
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: FormField label is empty — Provide a non-empty label; use labelHidden to hide it visually while keeping its accessible name.
+
 ## Composition
 
 - Compose with **Input / Textarea / Select / Search / Autocomplete** — Wrap exactly one control — id/aria wiring is cloned onto it automatically
@@ -5161,7 +5217,7 @@ Groups form fields with even, tokenized spacing: vertical stack, horizontal row,
 > Import: `import { FormLayout } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-layout
 > Registry: https://slipstreamui.com/registry/form-layout.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5235,7 +5291,7 @@ Multi-step form container: Stepper progress, per-step content panels that stay m
 > Import: `import { FormWizard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-wizard
 > Registry: https://slipstreamui.com/registry/form-wizard.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5328,7 +5384,7 @@ Typed CSS grid with column counts per breakpoint (literal utilities that survive
 > Import: `import { Grid } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/grid
 > Registry: https://slipstreamui.com/registry/grid.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5403,7 +5459,7 @@ Semantic heading (h1-h6) with a safe default scale and an optional visual-size o
 > Import: `import { Heading } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/heading
 > Registry: https://slipstreamui.com/registry/heading.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5460,7 +5516,7 @@ Responsive marketing hero with badge, eyebrow, headline, copy, actions and an op
 > Import: `import { Hero } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/hero
 > Registry: https://slipstreamui.com/registry/hero.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5600,7 +5656,7 @@ Consistent sizing and tinting wrapper for consumer-supplied SVG icons
 > Import: `import { Icon } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/icon
 > Registry: https://slipstreamui.com/registry/icon.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5675,7 +5731,7 @@ Square icon-only button built on Button with a required accessible label
 > Import: `import { IconButton } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/icon-button
 > Registry: https://slipstreamui.com/registry/icon-button.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5749,7 +5805,7 @@ Tinted square surface for icons with an optional corner badge
 > Import: `import { IconTile } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/icon-tile
 > Registry: https://slipstreamui.com/registry/icon-tile.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5816,7 +5872,7 @@ A resilient image with a two-step fallback chain, intrinsic dimensions, and an L
 > Import: `import { Image } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/image
 > Registry: https://slipstreamui.com/registry/image.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5909,7 +5965,7 @@ Compact inbox trigger and panel for application chrome, with unread announcement
 > Import: `import { InboxMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/inbox-menu
 > Registry: https://slipstreamui.com/registry/inbox-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -5989,7 +6045,7 @@ Perplexity-style inline citation chip that reveals the source title and snippet 
 > Import: `import { InlineCitation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/inline-citation
 > Registry: https://slipstreamui.com/registry/inline-citation.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6020,6 +6076,12 @@ Attribute individual claims inside a response to their source without leaving th
 - **Keyboard access**: Trigger is a focusable button; card opens on focus-within.
 - **Tooltip semantics**: Card has role=tooltip linked via aria-describedby.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: InlineCitation source is missing an id or title — Provide a source with non-empty id and title.
+
 ---
 
 # Input
@@ -6030,7 +6092,7 @@ A text input field with support for various input types and standard HTML input 
 > Import: `import { Input } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/input
 > Registry: https://slipstreamui.com/registry/input.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6125,6 +6187,12 @@ Input for file uploads with styled file button
 - **Form validation**: Supports HTML5 validation attributes (required, pattern, min, max)
 - **Disabled state**: Disabled inputs are not focusable and screen readers announce as disabled
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Input has no accessible name; placeholder text is not a label — Pair with <Label htmlFor="id"> and an id, or add aria-label/aria-labelledby.
+
 ## Composition
 
 - Compose with **Label** — Inputs should always have associated labels for accessibility
@@ -6149,7 +6217,7 @@ Composite input shell with flush left/right addons (icons, units, buttons) behin
 > Import: `import { InputGroup } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/input-group
 > Registry: https://slipstreamui.com/registry/input-group.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6242,7 +6310,7 @@ Escape-safe JSON-LD script renderer for schema.org structured data
 > Import: `import { JsonLd } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/json-ld
 > Registry: https://slipstreamui.com/registry/json-ld.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6315,7 +6383,7 @@ An accessible form label that associates with its control
 > Import: `import { Label } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/label
 > Registry: https://slipstreamui.com/registry/label.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6377,7 +6445,7 @@ Accessible SVG line chart for ordered series with multi-series support, gap hand
 > Import: `import { LineChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/line-chart
 > Registry: https://slipstreamui.com/registry/line-chart.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6461,7 +6529,7 @@ Inline link primitive with default/muted/underline/arrow/external variants, asCh
 > Import: `import { Link } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/link
 > Registry: https://slipstreamui.com/registry/link.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6526,7 +6594,7 @@ Route-driven navigation tabs that render real links and mark the current path wi
 > Import: `import { LinkTabs } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/link-tabs
 > Registry: https://slipstreamui.com/registry/link-tabs.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6597,7 +6665,7 @@ Semantic list (ul/li) for rows of related items: settings, results, nav — with
 > Import: `import { List } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/list
 > Registry: https://slipstreamui.com/registry/list.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6675,7 +6743,7 @@ Slim result bar for filtered lists: count, page position, sort note, and slots f
 > Import: `import { ListToolbar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/list-toolbar
 > Registry: https://slipstreamui.com/registry/list-toolbar.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6754,7 +6822,7 @@ Load-more control with pending and end-of-list states.
 > Import: `import { LoadMore } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/load-more
 > Registry: https://slipstreamui.com/registry/load-more.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6809,7 +6877,7 @@ Trust strip for member, customer or partner logos with captions, columns and opt
 > Import: `import { LogoCloud } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/logo-cloud
 > Registry: https://slipstreamui.com/registry/logo-cloud.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6873,7 +6941,7 @@ Aspect-ratio media frame with image fallback chain and caption/credit
 > Import: `import { Media } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/media
 > Registry: https://slipstreamui.com/registry/media.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -6954,7 +7022,7 @@ Media card for event, article and listing grids: CoverImage cover, title, descri
 > Import: `import { MediaCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/media-card
 > Registry: https://slipstreamui.com/registry/media-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7073,7 +7141,7 @@ Dropdown menu with keyboard navigation, typeahead, and ARIA menu semantics
 > Import: `import { Menu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/menu
 > Registry: https://slipstreamui.com/registry/menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7155,7 +7223,7 @@ A chat message component that displays messages from users, assistants, or syste
 > Import: `import { Message } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/message
 > Registry: https://slipstreamui.com/registry/message.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7256,6 +7324,13 @@ Message with avatar hidden for more compact display
 - **Color contrast**: User and assistant messages have distinct background colors with proper contrast
 - **Semantic structure**: Message is rendered as a div with proper ARIA attributes for role identification
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Message cannot be streaming and show an error at the same time — Clear isStreaming when error is set, or clear error while streaming.
+- **requiresWhen**: Streaming message has no content — Provide the partial content in message.content while streaming, or omit isStreaming until content is available.
+
 ## Composition
 
 - Compose with **Conversation** — Messages are typically rendered within a Conversation component that manages the message list
@@ -7285,7 +7360,7 @@ Feedback toolbar for an AI response: copy to clipboard, thumbs up/down rating, a
 > Import: `import { MessageActions } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/message-actions
 > Registry: https://slipstreamui.com/registry/message-actions.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7337,7 +7412,7 @@ KPI tile: label, value, directional delta (arrow + color) and supporting hint.
 > Import: `import { MetricCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/metric-card
 > Registry: https://slipstreamui.com/registry/metric-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7399,7 +7474,7 @@ Month grid that shows dated events inside each day, with a type legend and a sma
 > Import: `import { MonthSchedule } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/month-schedule
 > Registry: https://slipstreamui.com/registry/month-schedule.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7509,7 +7584,7 @@ Searchable multi-select filter with visible removable chips and a checkbox panel
 > Import: `import { MultiSelect } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/multi-select
 > Registry: https://slipstreamui.com/registry/multi-select.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7583,7 +7658,7 @@ Email capture block with inline or stacked layout, pending state, success and fa
 > Import: `import { Newsletter } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/newsletter
 > Registry: https://slipstreamui.com/registry/newsletter.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7649,7 +7724,7 @@ Bell trigger with an unread badge and a notification panel that announces unread
 > Import: `import { NotificationMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/notification-menu
 > Registry: https://slipstreamui.com/registry/notification-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7734,7 +7809,7 @@ Standard page heading: optional breadcrumbs, level-1 title, description, right-a
 > Import: `import { PageHeader } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/page-header
 > Registry: https://slipstreamui.com/registry/page-header.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7806,7 +7881,7 @@ Numeric pagination with prev/next and boundary jumps; accepts page/pageCount or 
 > Import: `import { Pagination } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/pagination
 > Registry: https://slipstreamui.com/registry/pagination.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7906,7 +7981,7 @@ Password field with an accessible show/hide toggle (aria-pressed), built on Inpu
 > Import: `import { PasswordInput } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/password-input
 > Registry: https://slipstreamui.com/registry/password-input.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -7957,7 +8032,7 @@ Phone number input with a dial-code picker and an E.164 value contract: value/on
 > Import: `import { PhoneInput } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/phone-input
 > Registry: https://slipstreamui.com/registry/phone-input.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8031,7 +8106,7 @@ Floating panel anchored to a trigger or a PopoverAnchor, with placement, flip an
 > Import: `import { Popover } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/popover
 > Registry: https://slipstreamui.com/registry/popover.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8144,7 +8219,7 @@ Pricing tier cards with monthly/annual toggle, highlight badge and feature lists
 > Import: `import { PricingTable } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/pricing-table
 > Registry: https://slipstreamui.com/registry/pricing-table.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8237,7 +8312,7 @@ Ordered process cards with derived step numbers or custom icons.
 > Import: `import { ProcessSteps } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/process-steps
 > Registry: https://slipstreamui.com/registry/process-steps.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8299,7 +8374,7 @@ A determinate progress bar with role=progressbar and exact value semantics
 > Import: `import { Progress } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/progress
 > Registry: https://slipstreamui.com/registry/progress.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8345,6 +8420,12 @@ Progress through a finite set of steps
 - **Progressbar semantics**: role="progressbar" with aria-valuenow/min/max
 - **Exact values**: aria-valuenow reflects the clamped value
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Progress has no accessible label — Add label="Task name" so screen readers announce what is progressing.
+
 ## Composition
 
 - Compose with **Skeleton** — Use Skeleton for unknown-length content, Progress for known-length tasks
@@ -8364,7 +8445,7 @@ Compact promotional panel with eyebrow, copy and action slot for hub sidebars an
 > Import: `import { PromoCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/promo-card
 > Registry: https://slipstreamui.com/registry/promo-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8431,7 +8512,7 @@ A textarea input for entering chat prompts with auto-resize, keyboard shortcuts,
 > Import: `import { PromptInput } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/prompt-input
 > Registry: https://slipstreamui.com/registry/prompt-input.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8554,6 +8635,12 @@ Shows loading state and disables while AI is responding
 - **Form validation**: Button is disabled when input is empty, preventing invalid submissions
 - **Auto-resize**: Textarea automatically grows with content up to max-height
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: PromptInput cannot be loading and in an error state at the same time — Clear hasError when isLoading is set, or clear isLoading before showing an error.
+
 ## Composition
 
 - Compose with **Conversation** — PromptInput is typically used below a Conversation component to add new messages
@@ -8578,7 +8665,7 @@ Self-contained long-form typography for rendered markdown/MDX: headings, links, 
 > Import: `import { Prose } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/prose
 > Registry: https://slipstreamui.com/registry/prose.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8630,7 +8717,7 @@ Native radio buttons grouped for mutually exclusive choices, with an accessible 
 > Import: `import { Radio } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/radio
 > Registry: https://slipstreamui.com/registry/radio.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8714,7 +8801,7 @@ Dual-thumb numeric range slider with labeled native inputs and formatted values.
 > Import: `import { RangeSlider } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/range-slider
 > Registry: https://slipstreamui.com/registry/range-slider.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8784,7 +8871,7 @@ A collapsible component for displaying AI reasoning steps and chain-of-thought p
 > Import: `import { Reasoning } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/reasoning
 > Registry: https://slipstreamui.com/registry/reasoning.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8868,6 +8955,13 @@ Reasoning steps with timing information
 - **Keyboard navigation**: Collapsible button is keyboard accessible with Enter/Space to toggle
 - **Visual hierarchy**: Steps are numbered and visually distinct with clear hierarchy
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Reasoning cannot report a duration while streaming — Clear duration until streaming completes.
+- **requiresWhen**: Streaming reasoning has no steps — Provide at least one reasoning step while streaming, or omit isStreaming.
+
 ## Composition
 
 - Compose with **Message** — Reasoning is typically displayed before or within an assistant's message to show thought process
@@ -8892,7 +8986,7 @@ Keep-reading rail for article and resource pages — a headed grid of ArticleCar
 > Import: `import { RelatedPosts } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/related-posts
 > Registry: https://slipstreamui.com/registry/related-posts.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -8965,7 +9059,7 @@ Streaming-optimized markdown renderer for AI responses with GFM support, streami
 > Import: `import { Response } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/response
 > Registry: https://slipstreamui.com/registry/response.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9002,6 +9096,12 @@ Render AI output as rich content without flicker or broken partial syntax while 
 - **Semantic HTML**: Headings, lists and tables are real elements announced correctly.
 - **Code blocks**: Routed through CodeBlock with accessible copy button.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmptyChildren**: Response has empty content — Provide non-empty children while rendering, or omit Response until content exists.
+
 ---
 
 # ResultPanel
@@ -9012,7 +9112,7 @@ End-of-flow result panel: status-toned card announcing success/error/pending/inf
 > Import: `import { ResultPanel } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/result-panel
 > Registry: https://slipstreamui.com/registry/result-panel.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9086,7 +9186,7 @@ Trigger and panel for applying or deleting a member's saved searches without lea
 > Import: `import { SavedSearchMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/saved-search-menu
 > Registry: https://slipstreamui.com/registry/saved-search-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9183,7 +9283,7 @@ Select-with-search: type to filter a full-width dropdown of options, or arrow th
 > Import: `import { Search } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/search
 > Registry: https://slipstreamui.com/registry/search.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9263,7 +9363,7 @@ Full-width page section with a surface tone, vertical rhythm and an optional cen
 > Import: `import { Section } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/section
 > Registry: https://slipstreamui.com/registry/section.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9337,7 +9437,7 @@ Section heading block: eyebrow, title (level 2-4), description and actions, with
 > Import: `import { SectionHeading } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/section-heading
 > Registry: https://slipstreamui.com/registry/section-heading.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9401,7 +9501,7 @@ Single- or multi-select segmented control for view and filter switches.
 > Import: `import { SegmentedControl } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/segmented-control
 > Registry: https://slipstreamui.com/registry/segmented-control.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9509,7 +9609,7 @@ Accessible select built on the native <select> with flat options, optgroups, a p
 > Import: `import { Select } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/select
 > Registry: https://slipstreamui.com/registry/select.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9603,6 +9703,13 @@ When the option list is already JSX (dynamic labels, optgroups from data), pass 
 - **Label association**: A visible label is connected with htmlFor/id; without one, aria-label is forwarded to the native select.
 - **Platform keyboard and screen-reader support**: Built on the native select element, inheriting its full support matrix.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Select has no accessible label — Add label="..." or pair an id with <Label htmlFor>, or add aria-label.
+- **conflict**: Select with multiple cannot take a single string value — Pass value as string[] when multiple is set, or remove multiple.
+
 ## Composition
 
 - Compose with **Button** — Pair Select with Button in filter toolbars; Button submits, Select filters.
@@ -9618,7 +9725,7 @@ Custom listbox select for rich options: descriptions, icons, groups, multi-selec
 > Import: `import { SelectMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/select-menu
 > Registry: https://slipstreamui.com/registry/select-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9707,7 +9814,7 @@ A visual divider between content blocks, decorative or semantic
 > Import: `import { Separator } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/separator
 > Registry: https://slipstreamui.com/registry/separator.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9774,7 +9881,7 @@ Share row for article and resource pages — copy-link with confirmation, native
 > Import: `import { ShareBar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/share-bar
 > Registry: https://slipstreamui.com/registry/share-bar.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9853,7 +9960,7 @@ Marketing footer: brand + tagline column, link columns and a legal bar; router-a
 > Import: `import { SiteFooter } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/site-footer
 > Registry: https://slipstreamui.com/registry/site-footer.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -9918,7 +10025,7 @@ Marketing/site header: sticky bar with brand, horizontal navigation with prefix-
 > Import: `import { SiteHeader } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/site-header
 > Registry: https://slipstreamui.com/registry/site-header.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10030,7 +10137,7 @@ A loading placeholder that mirrors the shape of upcoming content
 > Import: `import { Skeleton } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/skeleton
 > Registry: https://slipstreamui.com/registry/skeleton.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10106,7 +10213,7 @@ Accessible row of outbound social and profile links
 > Import: `import { SocialLinks } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/social-links
 > Registry: https://slipstreamui.com/registry/social-links.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10183,7 +10290,7 @@ Displays citations and references for an AI response. `Source` renders a single 
 > Import: `import { Source } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/sources
 > Registry: https://slipstreamui.com/registry/source.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10223,6 +10330,12 @@ Make generated answers transparent by showing where information came from.
 - **Link semantics**: References use native links with rel=noopener when URLs are provided.
 - **Decorative markers**: [n] citation markers are aria-hidden; titles are read as link text.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Source is missing an id or title — Provide a source with non-empty id and title.
+
 ---
 
 # Sparkline
@@ -10233,7 +10346,7 @@ Minimal inline SVG sparkline for dense UIs — axis-free trend at a glance, with
 > Import: `import { Sparkline } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/sparkline
 > Registry: https://slipstreamui.com/registry/sparkline.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10309,7 +10422,7 @@ Indeterminate loading indicator with accessible status semantics.
 > Import: `import { Spinner } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/spinner
 > Registry: https://slipstreamui.com/registry/spinner.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10362,7 +10475,7 @@ Semantic description list of headline stats with labels, optional hints and colu
 > Import: `import { StatBand } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/stat-band
 > Registry: https://slipstreamui.com/registry/stat-band.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10450,7 +10563,7 @@ Multi-step flow indicator: ordered list, aria-current step, text state for compl
 > Import: `import { Stepper } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/stepper
 > Registry: https://slipstreamui.com/registry/stepper.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10553,7 +10666,7 @@ Shows that an AI response is currently streaming.
 > Import: `import { StreamingIndicator } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/streaming-indicator
 > Registry: https://slipstreamui.com/registry/streaming-indicator.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10584,6 +10697,12 @@ Give users immediate feedback while generated content is arriving.
 
 - **Status text**: The state includes human-readable text in addition to animation.
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: StreamingIndicator has an empty label — Pass a non-empty text label, or omit text to use the default "Generating...".
+
 ---
 
 # Suggestions
@@ -10594,7 +10713,7 @@ Displays clickable follow-up prompts for AI interactions.
 > Import: `import { Suggestions } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/suggestions
 > Registry: https://slipstreamui.com/registry/suggestions.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10632,7 +10751,7 @@ A toggle switch for binary settings, with role=switch and aria-checked
 > Import: `import { Switch } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/switch
 > Registry: https://slipstreamui.com/registry/switch.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10680,6 +10799,12 @@ Switch driven by parent state
 - **Switch semantics**: role="switch" with aria-checked announces on/off state
 - **Keyboard toggle**: Space and Enter toggle the switch
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Switch has no accessible label — Pair with <Label htmlFor="id"> and an id, or add aria-label.
+
 ## Composition
 
 - Compose with **Label** — Pair with Label or aria-label
@@ -10699,7 +10824,7 @@ Semantic data table with headers, body, footer, and accessible caption
 > Import: `import { Table } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/table
 > Registry: https://slipstreamui.com/registry/table.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10766,7 +10891,7 @@ Table shell with title/description, header actions, optional toolbar, edge-to-ed
 > Import: `import { TableCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/table-card
 > Registry: https://slipstreamui.com/registry/table-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10841,7 +10966,7 @@ Sticky 'On this page' navigation with real anchor links, nested levels and aria-
 > Import: `import { TableOfContents } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/table-of-contents
 > Registry: https://slipstreamui.com/registry/table-of-contents.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10918,7 +11043,7 @@ Tabbed content container with ARIA tablist semantics and keyboard navigation
 > Import: `import { Tabs } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/tabs
 > Registry: https://slipstreamui.com/registry/tabs.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -10998,7 +11123,7 @@ Selectable tag chips for filtering content-hub lists, with counts, single/multi 
 > Import: `import { TagFilter } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/tag-filter
 > Registry: https://slipstreamui.com/registry/tag-filter.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11073,7 +11198,7 @@ Responsive grid of person cards with avatar, role, bio and social links
 > Import: `import { TeamGrid } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/team-grid
 > Registry: https://slipstreamui.com/registry/team-grid.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11149,7 +11274,7 @@ Semantic written testimonial with quote, person, role, company, avatar and logo 
 > Import: `import { Testimonial } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/testimonial
 > Registry: https://slipstreamui.com/registry/testimonial.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11213,7 +11338,7 @@ Semantic paragraph text with a controlled type scale; renders a real p (or span 
 > Import: `import { Text } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/text
 > Registry: https://slipstreamui.com/registry/text.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11271,7 +11396,7 @@ A multi-line text input styled to match Input, wrapping the native textarea
 > Import: `import { Textarea } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/textarea
 > Registry: https://slipstreamui.com/registry/textarea.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11339,7 +11464,7 @@ Presentational light/dark toggle with accessible labels and sun/moon state.
 > Import: `import { ThemeToggle } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/theme-toggle
 > Registry: https://slipstreamui.com/registry/theme-toggle.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11406,7 +11531,7 @@ Time field with an HH:MM contract: a native 24h input or a 12h hour/minute/AM-PM
 > Import: `import { TimePicker } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/time-picker
 > Registry: https://slipstreamui.com/registry/time-picker.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11474,7 +11599,7 @@ Vertical chronology for experience, activity and audit trails, built on an order
 > Import: `import { Timeline } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/timeline
 > Registry: https://slipstreamui.com/registry/timeline.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11529,7 +11654,7 @@ Accessible notifications: tree-scoped provider/hook plus an imperative toast() A
 > Import: `import { ToastProvider } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/toast
 > Registry: https://slipstreamui.com/registry/toast.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11589,6 +11714,12 @@ toast({ title: 'Saved' });
 - **Dismiss control**: Every toast has a labelled dismiss button (Dismiss <title>)
 - **Auto-dismiss timing**: 5s default; duration 0 keeps sticky toasts
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Toast live region label is empty — Pass a non-empty label such as "Notifications", or omit it for the default.
+
 ## Composition
 
 - Compose with **Toaster** — Mount once near the app root next to your router; keep it outside transforms so fixed positioning is not affected
@@ -11613,7 +11744,7 @@ Placeholder card for archived, closed or unavailable marketplace items.
 > Import: `import { TombstoneCard } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/tombstone-card
 > Registry: https://slipstreamui.com/registry/tombstone-card.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11675,7 +11806,7 @@ A component for displaying AI tool/function calls with status, arguments, and re
 > Import: `import { ToolCall } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/tool-call
 > Registry: https://slipstreamui.com/registry/tool-call.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11755,6 +11886,13 @@ Tool call with result hidden
 - **Code readability**: Arguments and results are displayed in pre/code blocks with proper formatting
 - **Structure**: Tool call information is organized in clear sections (header, arguments, result)
 
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **requiresWhen**: Completed tool call has no result — Set toolCall.result when status is completed, or keep status running/pending until a result exists.
+- **requiresWhen**: Failed tool call has no error payload — Set toolCall.error when status is failed so the failure reason renders.
+
 ## Composition
 
 - Compose with **Message** — ToolCall components are typically displayed within assistant messages to show tool usage
@@ -11779,7 +11917,7 @@ Hover/focus tooltip with aria-describedby association, delay, and Escape dismiss
 > Import: `import { Tooltip } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/tooltip
 > Registry: https://slipstreamui.com/registry/tooltip.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11849,7 +11987,7 @@ Horizontal application bar with leading control, breadcrumbs, search, actions an
 > Import: `import { Topbar } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/topbar
 > Registry: https://slipstreamui.com/registry/topbar.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -11933,7 +12071,7 @@ Account trigger with avatar, name and a keyboard-accessible menu for profile act
 > Import: `import { UserMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/user-menu
 > Registry: https://slipstreamui.com/registry/user-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -12020,7 +12158,7 @@ Video testimonial card with aspect frame, attribution and transcript slot
 > Import: `import { VideoTestimonial } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/video-testimonial
 > Registry: https://slipstreamui.com/registry/video-testimonial.json
-> Tier: organism · Package: @slipstream-ui/core@0.22.1
+> Tier: organism · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

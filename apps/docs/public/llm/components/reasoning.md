@@ -6,7 +6,7 @@ A collapsible component for displaying AI reasoning steps and chain-of-thought p
 > Import: `import { Reasoning } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/reasoning
 > Registry: https://slipstreamui.com/registry/reasoning.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -89,6 +89,13 @@ Reasoning steps with timing information
 - **Collapsible state**: Uses aria-expanded to communicate collapsible state to screen readers
 - **Keyboard navigation**: Collapsible button is keyboard accessible with Enter/Space to toggle
 - **Visual hierarchy**: Steps are numbered and visually distinct with clear hierarchy
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Reasoning cannot report a duration while streaming — Clear duration until streaming completes.
+- **requiresWhen**: Streaming reasoning has no steps — Provide at least one reasoning step while streaming, or omit isStreaming.
 
 ## Composition
 

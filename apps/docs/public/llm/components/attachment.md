@@ -6,7 +6,7 @@ File chips for prompts and messages. `Attachment` renders one file; `AttachmentL
 > Import: `import { Attachment } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/attachment
 > Registry: https://slipstreamui.com/registry/attachment.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -44,4 +44,10 @@ Show what files are part of a conversation turn (name, size, type, thumbnail, up
 - **Remove control**: Icon-only remove button has an aria-label including the file name.
 - **Upload status**: Uploading state is announced via role=status.
 - **Decorative thumbnails**: Preview images are aria-hidden; the file name carries the meaning.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Attachment has no file name — Give the attachment a non-empty name, even while uploading.
 

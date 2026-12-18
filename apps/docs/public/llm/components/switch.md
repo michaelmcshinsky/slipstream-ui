@@ -6,7 +6,7 @@ A toggle switch for binary settings, with role=switch and aria-checked
 > Import: `import { Switch } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/switch
 > Registry: https://slipstreamui.com/registry/switch.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -53,6 +53,12 @@ Switch driven by parent state
 
 - **Switch semantics**: role="switch" with aria-checked announces on/off state
 - **Keyboard toggle**: Space and Enter toggle the switch
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Switch has no accessible label — Pair with <Label htmlFor="id"> and an id, or add aria-label.
 
 ## Composition
 

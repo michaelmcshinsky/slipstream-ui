@@ -6,7 +6,7 @@ Variant navigation for branched messages: previous/next arrows with an N/M posit
 > Import: `import { Branch } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/branch
 > Registry: https://slipstreamui.com/registry/branch.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -39,4 +39,10 @@ Let users compare alternative AI responses without leaving the transcript flow.
 
 - **Boundary disabling**: Arrows disable at ends instead of wrapping silently.
 - **Position announcement**: N/M indicator uses aria-live=polite.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **minimum**: Branch renders nothing when count is below 2 — Render Branch only when there are at least two variants.
 

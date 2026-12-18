@@ -4,6 +4,7 @@
   "manifestVersion": 1,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.0",
   "releaseDate": "2026-12-16",
 =======
@@ -12,6 +13,9 @@
 >>>>>>> feat/avatar-group-v2
 =======
   "version": "0.22.1",
+=======
+  "version": "0.23.0",
+>>>>>>> feat/validation-rules-surfaces
   "releaseDate": "2026-12-17",
 >>>>>>> feat/manifest-validation-rules
   "count": 153,

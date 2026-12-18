@@ -6,7 +6,7 @@ A textarea input for entering chat prompts with auto-resize, keyboard shortcuts,
 > Import: `import { PromptInput } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/prompt-input
 > Registry: https://slipstreamui.com/registry/prompt-input.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -128,6 +128,12 @@ Shows loading state and disables while AI is responding
 - **Screen reader support**: Textarea has proper label and placeholder. Button state is announced
 - **Form validation**: Button is disabled when input is empty, preventing invalid submissions
 - **Auto-resize**: Textarea automatically grows with content up to max-height
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: PromptInput cannot be loading and in an error state at the same time — Clear hasError when isLoading is set, or clear isLoading before showing an error.
 
 ## Composition
 

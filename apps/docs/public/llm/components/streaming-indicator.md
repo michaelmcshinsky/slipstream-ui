@@ -6,7 +6,7 @@ Shows that an AI response is currently streaming.
 > Import: `import { StreamingIndicator } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/streaming-indicator
 > Registry: https://slipstreamui.com/registry/streaming-indicator.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -36,4 +36,10 @@ Give users immediate feedback while generated content is arriving.
 ## Accessibility
 
 - **Status text**: The state includes human-readable text in addition to animation.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: StreamingIndicator has an empty label — Pass a non-empty text label, or omit text to use the default "Generating...".
 

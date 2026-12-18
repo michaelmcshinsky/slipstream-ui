@@ -1,0 +1,733 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slipstreamui.com/schemas/manifest-v1.json",
+  "title": "Slipstream UI component manifest and registry payload (schema v1)",
+  "description": "Describes a source COMPONENT_MANIFEST, a generated /registry/<id>.json component payload, or the shared /registry/utils.json item. Registry payloads reference this schema through $schema.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/componentManifest"
+    },
+    {
+      "$ref": "#/$defs/registryComponent"
+    },
+    {
+      "$ref": "#/$defs/registryUtil"
+    }
+  ],
+  "$defs": {
+    "literal": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stringList": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/stringArray"
+        }
+      ]
+    },
+    "propSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "defaultValue": true,
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "enum": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "examples": {
+          "type": "array"
+        }
+      }
+    },
+    "usageExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "code"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "antiPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "explanation"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "example": {
+          "type": "string"
+        }
+      }
+    },
+    "accessibilityRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature",
+        "implementation"
+      ],
+      "properties": {
+        "feature": {
+          "type": "string"
+        },
+        "implementation": {
+          "type": "string"
+        },
+        "userRequirements": {
+          "type": "string"
+        }
+      }
+    },
+    "contentGuideline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contentType",
+        "guidelines"
+      ],
+      "properties": {
+        "contentType": {
+          "type": "string"
+        },
+        "guidelines": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "goodExamples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stringList"
+          }
+        },
+        "badExamples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stringList"
+          }
+        }
+      }
+    },
+    "compositionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "relationship"
+      ],
+      "properties": {
+        "component": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        },
+        "example": {
+          "type": "string"
+        }
+      }
+    },
+    "secondaryExport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exportName",
+        "props"
+      ],
+      "properties": {
+        "exportName": {
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "validationPredicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prop"
+      ],
+      "minProperties": 2,
+      "properties": {
+        "prop": {
+          "type": "string"
+        },
+        "equals": {
+          "$ref": "#/$defs/literal"
+        },
+        "in": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/literal"
+          }
+        },
+        "present": {
+          "type": "boolean"
+        },
+        "truthy": {
+          "type": "boolean"
+        },
+        "falsy": {
+          "type": "boolean"
+        },
+        "nonEmpty": {
+          "type": "boolean"
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "array",
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "validationRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "accessibleName"
+            },
+            "props": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "allowId": {
+              "type": "boolean"
+            },
+            "allowChildren": {
+              "type": "boolean"
+            },
+            "descendants": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "props",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "nonEmpty"
+            },
+            "props": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "when",
+            "other",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "conflict"
+            },
+            "when": {
+              "$ref": "#/$defs/validationPredicate"
+            },
+            "other": {
+              "$ref": "#/$defs/validationPredicate"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "when",
+            "require",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "requiresWhen"
+            },
+            "when": {
+              "$ref": "#/$defs/validationPredicate"
+            },
+            "require": {
+              "$ref": "#/$defs/validationPredicate"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "prop",
+            "min",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "minimum"
+            },
+            "prop": {
+              "type": "string"
+            },
+            "min": {
+              "type": "number"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "message",
+            "fix"
+          ],
+          "properties": {
+            "kind": {
+              "const": "nonEmptyChildren"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "componentManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tier",
+        "description",
+        "designIntent",
+        "props",
+        "examples",
+        "accessibility",
+        "package",
+        "importPath",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "atom",
+            "molecule",
+            "organism",
+            "pattern"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "designIntent": {
+          "type": "string"
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propSchema"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/usageExample"
+          }
+        },
+        "antiPatterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/antiPattern"
+          }
+        },
+        "accessibility": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/accessibilityRequirement"
+          }
+        },
+        "contentGuidelines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentGuideline"
+          }
+        },
+        "compositionRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionRule"
+          }
+        },
+        "validationRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationRule"
+          }
+        },
+        "relatedComponents": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "secondaryExports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/secondaryExport"
+          }
+        },
+        "package": {
+          "type": "string",
+          "enum": [
+            "@slipstream-ui/core",
+            "@slipstream-ui/ai"
+          ]
+        },
+        "importPath": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sourceDir": {
+          "type": "string"
+        },
+        "exportName": {
+          "type": "string"
+        }
+      }
+    },
+    "registryFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "content",
+        "type"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "registryComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$schema",
+        "id",
+        "name",
+        "tier",
+        "description",
+        "designIntent",
+        "props",
+        "examples",
+        "accessibility",
+        "package",
+        "importPath",
+        "version",
+        "componentId",
+        "schemaVersion",
+        "manifestVersion",
+        "packageVersion",
+        "docs",
+        "type",
+        "dependencies",
+        "registryDependencies",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "atom",
+            "molecule",
+            "organism",
+            "pattern"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "designIntent": {
+          "type": "string"
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propSchema"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/usageExample"
+          }
+        },
+        "antiPatterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/antiPattern"
+          }
+        },
+        "accessibility": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/accessibilityRequirement"
+          }
+        },
+        "contentGuidelines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentGuideline"
+          }
+        },
+        "compositionRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionRule"
+          }
+        },
+        "validationRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationRule"
+          }
+        },
+        "relatedComponents": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "secondaryExports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/secondaryExport"
+          }
+        },
+        "package": {
+          "type": "string",
+          "enum": [
+            "@slipstream-ui/core",
+            "@slipstream-ui/ai"
+          ]
+        },
+        "importPath": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sourceDir": {
+          "type": "string"
+        },
+        "exportName": {
+          "type": "string"
+        },
+        "$schema": {
+          "const": "https://slipstreamui.com/schemas/manifest-v1.json"
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "number"
+        },
+        "manifestVersion": {
+          "type": "number"
+        },
+        "packageVersion": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "string"
+        },
+        "type": {
+          "const": "registry:component"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "registryDependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/registryFile"
+          }
+        }
+      }
+    },
+    "registryUtil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$schema",
+        "name",
+        "type",
+        "dependencies",
+        "files"
+      ],
+      "properties": {
+        "$schema": {
+          "const": "https://slipstreamui.com/schemas/manifest-v1.json"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "const": "registry:utils"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/registryFile"
+          }
+        }
+      }
+    }
+  }
+}

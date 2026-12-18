@@ -206,6 +206,9 @@ export const en = {
       antiPatterns: 'Anti-patterns',
       antiPatternsDescription:
         'is the MCP tool that rejects these mistakes: the same list agents see over MCP and in the canonical markdown.',
+      validationRules: 'Validation rules',
+      validationRulesDescription:
+        'validate_usage enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.',
       accessibility: 'Accessibility',
       composition: 'Composition',
       composeWith: 'Compose with {component}',

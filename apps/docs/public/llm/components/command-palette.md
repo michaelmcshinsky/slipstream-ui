@@ -6,7 +6,7 @@ Cmd+K style command palette with lexical search, sectioned results and full keyb
 > Import: `import { CommandPalette } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/command-palette
 > Registry: https://slipstreamui.com/registry/command-palette.json
-> Tier: organism · Package: @slipstream-ui/ai@0.22.1
+> Tier: organism · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -67,6 +67,12 @@ useEffect(() => {
 - **Combobox pattern**: The input uses role=combobox with aria-expanded, aria-controls, aria-activedescendant and aria-autocomplete=list.
 - **Keyboard navigation**: Arrow keys cycle options, Enter selects, Escape closes; focus never leaves the input.
 - **Option semantics**: Each result is role=option with aria-selected marking the active item.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Command palette has an empty accessible label — Pass non-empty dialogLabel and listLabel values, or omit them to use the defaults.
 
 ## Composition
 

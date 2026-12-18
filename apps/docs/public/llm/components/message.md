@@ -6,7 +6,7 @@ A chat message component that displays messages from users, assistants, or syste
 > Import: `import { Message } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/message
 > Registry: https://slipstreamui.com/registry/message.json
-> Tier: molecule · Package: @slipstream-ui/ai@0.22.1
+> Tier: molecule · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -106,6 +106,13 @@ Message with avatar hidden for more compact display
 - **Screen reader support**: Message role and content are announced. Avatar has proper alt text from fallback or role
 - **Color contrast**: User and assistant messages have distinct background colors with proper contrast
 - **Semantic structure**: Message is rendered as a div with proper ARIA attributes for role identification
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **conflict**: Message cannot be streaming and show an error at the same time — Clear isStreaming when error is set, or clear error while streaming.
+- **requiresWhen**: Streaming message has no content — Provide the partial content in message.content while streaming, or omit isStreaming until content is available.
 
 ## Composition
 

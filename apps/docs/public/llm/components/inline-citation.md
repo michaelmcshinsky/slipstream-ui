@@ -6,7 +6,7 @@ Perplexity-style inline citation chip that reveals the source title and snippet 
 > Import: `import { InlineCitation } from '@slipstream-ui/ai'`
 > Docs: https://slipstreamui.com/docs/components/inline-citation
 > Registry: https://slipstreamui.com/registry/inline-citation.json
-> Tier: atom · Package: @slipstream-ui/ai@0.22.1
+> Tier: atom · Package: @slipstream-ui/ai@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -36,4 +36,10 @@ Attribute individual claims inside a response to their source without leaving th
 
 - **Keyboard access**: Trigger is a focusable button; card opens on focus-within.
 - **Tooltip semantics**: Card has role=tooltip linked via aria-describedby.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: InlineCitation source is missing an id or title — Provide a source with non-empty id and title.
 

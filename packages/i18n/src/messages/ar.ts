@@ -207,6 +207,9 @@ export const ar = {
       markdownTitle: "مرجع markdown الأساسي في {href}",
       antiPatterns: "الأنماط المضادة",
       antiPatternsDescription: "هي أداة MCP التي ترفض هذه الأخطاء: القائمة نفسها التي يراها الوكلاء عبر MCP وفي markdown الأساسي.",
+      validationRules: 'قواعد التحقق',
+      validationRulesDescription:
+        'يفرض validate_usage هذه القواعد من البيان على قيم JSX الثابتة؛ يتم تخطي التعبيرات الديناميكية.',
       accessibility: "إمكانية الوصول",
       composition: "التركيب",
       composeWith: "يُركَّب مع {component}",

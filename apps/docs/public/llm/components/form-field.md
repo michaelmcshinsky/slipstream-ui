@@ -6,7 +6,7 @@ Label + control + hint/error in one unit with htmlFor, aria-describedby, and ari
 > Import: `import { FormField } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-field
 > Registry: https://slipstreamui.com/registry/form-field.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -69,6 +69,12 @@ Error replaces the hint, flips aria-invalid on the control, and announces via ro
 - **Hint and error wiring**: aria-describedby points at the hint (or the error when present); errors render with role=alert
 - **Invalid state**: Sets aria-invalid on the cloned control when error is present
 - **Required marker**: The asterisk is aria-hidden; native required semantics come from the control's own required attribute
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: FormField label is empty — Provide a non-empty label; use labelHidden to hide it visually while keeping its accessible name.
 
 ## Composition
 

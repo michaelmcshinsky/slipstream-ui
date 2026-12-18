@@ -6,7 +6,7 @@ A determinate progress bar with role=progressbar and exact value semantics
 > Import: `import { Progress } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/progress
 > Registry: https://slipstreamui.com/registry/progress.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -51,6 +51,12 @@ Progress through a finite set of steps
 
 - **Progressbar semantics**: role="progressbar" with aria-valuenow/min/max
 - **Exact values**: aria-valuenow reflects the clamped value
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Progress has no accessible label — Add label="Task name" so screen readers announce what is progressing.
 
 ## Composition
 

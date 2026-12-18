@@ -305,6 +305,33 @@ test.describe('machine-readable surfaces', () => {
     expect(sitemap).toContain('/docs/components/button');
   });
 
+  test('publishes the manifest JSON Schema and renders validation rules across surfaces', async ({ page, request }) => {
+    const schemaResponse = await request.get('/schemas/manifest-v1.json');
+    expect(schemaResponse.ok()).toBe(true);
+    const schema = await schemaResponse.json();
+    expect(schema.$id).toBe('https://slipstreamui.com/schemas/manifest-v1.json');
+    expect(schema.$defs.validationRule.oneOf).toHaveLength(6);
+
+    const inputRegistry = await (await request.get('/registry/input.json')).json();
+    expect(inputRegistry.$schema).toBe(schema.$id);
+    expect(inputRegistry.validationRules.length).toBeGreaterThan(0);
+
+    const markdown = await (await request.get('/llm/components/input.md')).text();
+    expect(markdown).toContain('## Validation rules');
+    expect(markdown).toContain('Input has no accessible name');
+
+    await page.goto('/docs/components/input');
+    await expect(page.getByRole('heading', { name: 'Validation rules' })).toBeVisible();
+    await expect(
+      page.getByText('Input has no accessible name; placeholder text is not a label').first()
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: /Copy for AI/ }).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()), { timeout: 10_000 })
+      .toContain('## Validation rules');
+  });
+
   test('serves the per-component markdown with the release header', async ({ request }) => {
     const response = await request.get('/llm/components/button.md');
     expect(response.ok()).toBe(true);

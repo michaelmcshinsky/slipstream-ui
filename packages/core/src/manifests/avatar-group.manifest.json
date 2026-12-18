@@ -138,6 +138,7 @@
   "importPath": "@slipstream-ui/core",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "version": "0.22.0",
 =======
   "version": "0.21.2",
@@ -145,6 +146,9 @@
 =======
   "version": "0.22.1",
 >>>>>>> feat/manifest-validation-rules
+=======
+  "version": "0.23.0",
+>>>>>>> feat/validation-rules-surfaces
   "sourceDir": "avatar-group",
   "exportName": "AvatarGroup"
 }

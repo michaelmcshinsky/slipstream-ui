@@ -6,7 +6,7 @@ Accessible notifications: tree-scoped provider/hook plus an imperative toast() A
 > Import: `import { ToastProvider } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/toast
 > Registry: https://slipstreamui.com/registry/toast.json
-> Tier: molecule · Package: @slipstream-ui/core@0.22.1
+> Tier: molecule · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -65,6 +65,12 @@ toast({ title: 'Saved' });
 - **Polite live region**: Each toast renders role=status inside a labelled list; announcements never steal focus
 - **Dismiss control**: Every toast has a labelled dismiss button (Dismiss <title>)
 - **Auto-dismiss timing**: 5s default; duration 0 keeps sticky toasts
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **nonEmpty**: Toast live region label is empty — Pass a non-empty label such as "Notifications", or omit it for the default.
 
 ## Composition
 

@@ -6,7 +6,7 @@ Accessible select built on the native <select> with flat options, optgroups, a p
 > Import: `import { Select } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/select
 > Registry: https://slipstreamui.com/registry/select.json
-> Tier: atom · Package: @slipstream-ui/core@0.22.1
+> Tier: atom · Package: @slipstream-ui/core@0.23.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent
@@ -99,6 +99,13 @@ When the option list is already JSX (dynamic labels, optgroups from data), pass 
 
 - **Label association**: A visible label is connected with htmlFor/id; without one, aria-label is forwarded to the native select.
 - **Platform keyboard and screen-reader support**: Built on the native select element, inheriting its full support matrix.
+
+## Validation rules
+
+`validate_usage` enforces these manifest rules on static JSX literal values; dynamic expressions are skipped.
+
+- **accessibleName**: Select has no accessible label — Add label="..." or pair an id with <Label htmlFor>, or add aria-label.
+- **conflict**: Select with multiple cannot take a single string value — Pass value as string[] when multiple is set, or remove multiple.
 
 ## Composition
 
