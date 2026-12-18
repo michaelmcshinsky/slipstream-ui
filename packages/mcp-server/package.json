@@ -40,7 +40,11 @@
     "@slipstream-ui/vitest-config": "workspace:*",
     "@types/node": "^20.10.0",
     "eslint": "^8.57.1",
+<<<<<<< HEAD
     "jsdom": "^31.3.0",
+=======
+    "jsdom": "^31.0.1",
+>>>>>>> fix/eslint-10-revert
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",
     "vitest": "^5.1.2"
