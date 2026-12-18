@@ -59,6 +59,7 @@ function applyThemeToElement(element: HTMLElement, theme: Theme) {
   });
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   // Native chrome (scrollbars, form controls) follows the preset, not the
   // site: without this the Console preview keeps light-mode inputs.
   element.style.colorScheme = theme.colorScheme ?? '';
@@ -66,6 +67,11 @@ function applyThemeToElement(element: HTMLElement, theme: Theme) {
 >>>>>>> feat/console-theme
 =======
 >>>>>>> feat/ops-console-demo
+=======
+  // Native chrome (scrollbars, form controls) follows the preset, not the
+  // site: without this the Console preview keeps light-mode inputs.
+  element.style.colorScheme = theme.colorScheme ?? '';
+>>>>>>> fix/theme-switcher-semantics
 
   Object.entries(theme.colors).forEach(([key, value]) => {
     element.style.setProperty(`--${key}`, value ?? '');
@@ -143,11 +149,15 @@ export function ThemeShowcase() {
   return (
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fix/theme-switcher-semantics
     <div
       ref={containerRef}
       data-theme-demo=""
       className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm"
     >
+<<<<<<< HEAD
 =======
     <div ref={containerRef} className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm">
 >>>>>>> feat/console-theme
@@ -157,6 +167,11 @@ export function ThemeShowcase() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">Try the shipped themes</h3>
         <div role="group" aria-label="Theme preset" className="flex flex-wrap gap-1 rounded-lg border border-border p-1">
+=======
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold">Try the shipped themes</h3>
+        <div role="group" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
+>>>>>>> fix/theme-switcher-semantics
           {PRESETS.map(({ name }) => (
             <button
               key={name}

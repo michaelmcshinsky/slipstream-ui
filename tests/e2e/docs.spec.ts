@@ -461,6 +461,9 @@ test.describe('agent run console demo with reduced motion', () => {
   });
 });
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fix/theme-switcher-semantics
 
 test.describe('theme switcher', () => {
   test('applies a preset with pressed semantics and resets to the site theme', async ({ page }) => {
@@ -516,6 +519,7 @@ test.describe('theme switcher on a dark site', () => {
     expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('dark');
   });
 });
+<<<<<<< HEAD
 
 test.describe('agent integration guide', () => {
   test('documents the full MCP tool set', async ({ page }) => {
@@ -782,3 +786,5 @@ test.describe('avatar group', () => {
 >>>>>>> feat/avatar-group-v2
 =======
 >>>>>>> fix/mcp-tool-surface
+=======
+>>>>>>> fix/theme-switcher-semantics
