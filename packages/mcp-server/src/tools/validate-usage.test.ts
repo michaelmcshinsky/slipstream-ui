@@ -577,6 +577,7 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.issues).toEqual([]);
   });
 
+<<<<<<< HEAD
   it('validates aliased Slipstream imports', async () => {
     const result = await validateUsageTool.handler({
       files: [
@@ -667,6 +668,8 @@ describe('validate_usage whole-tree mode', () => {
 >>>>>>> feat/validate-usage-aliases
 =======
 >>>>>>> feat/validate-usage-namespaces
+=======
+>>>>>>> fix/inherited-manifest-props
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'
