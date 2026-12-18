@@ -160,9 +160,15 @@ literals; dynamic expressions are treated as unknown and skipped.
 | Missing required prop | 100% |
 | Invalid enum | 100% |
 | Missing component root | 100% |
+<<<<<<< HEAD
 | Accessibility | 100% |
 | Unsupported state | 100% |
 | Streaming state | 100% |
+=======
+| Accessibility | 40% |
+| Unsupported state | 10% |
+| Streaming state | 10% |
+>>>>>>> fix/article-claims
 
 The validator now checks both structural contract violations and the
 accessibility and state invariants each manifest declares. That is still a

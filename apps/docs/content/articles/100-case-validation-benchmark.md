@@ -48,6 +48,7 @@ Coverage by class:
 | Invalid enum | **100%** |
 | Missing required prop | **100%** |
 | Missing component root | **100%** |
+<<<<<<< HEAD
 | Accessibility | **100%** |
 | Unsupported state | **100%** |
 | Streaming state | **100%** |
@@ -63,6 +64,18 @@ accessible label or id, `Message` rejects `isStreaming` alongside `error`,
 `Conversation` cannot stream an id with an empty message list, completed tool
 calls need a result, failed tool calls need an error, `Response` rejects empty
 children, and so on.
+=======
+| Accessibility | **40%** |
+| Unsupported state | **10%** |
+| Streaming state | **10%** |
+
+## What this means
+
+The validator is good at the failure mode that produces the most obvious broken
+UI: a prop that does not exist, a value outside an enum, a required prop omitted,
+or a tabs usage whose `<Tabs>` root never appears. Those are exactly the errors
+a model makes when it guesses an API from training data.
+>>>>>>> fix/article-claims
 
 The rules are static and conservative. They evaluate JSX literals, not runtime
 values: an identifier, call expression or spread is treated as unknown and
