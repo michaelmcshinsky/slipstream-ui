@@ -135,7 +135,11 @@ export const zh: MarketingCopy = {
       },
       {
         slipstream: '是: 9 个工具，含 validate_usage',
+<<<<<<< HEAD
         shadcn: '无原生 MCP 服务器；注册表 CLI',
+=======
+        shadcn: '部分: 浏览、搜索、安装',
+>>>>>>> fix/mcp-tool-surface
         assistantUi: '否',
         mui: '部分: 代理技能',
       },

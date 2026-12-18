@@ -135,7 +135,11 @@ export const es: MarketingCopy = {
       },
       {
         slipstream: 'Sí: 9 herramientas, incl. validate_usage',
+<<<<<<< HEAD
         shadcn: 'Sin servidor MCP nativo; CLI del registro',
+=======
+        shadcn: 'Parcial: explorar, buscar e instalar',
+>>>>>>> fix/mcp-tool-surface
         assistantUi: 'No',
         mui: 'Parcial: skills para agentes',
       },

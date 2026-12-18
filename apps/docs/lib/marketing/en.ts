@@ -147,7 +147,11 @@ export const en: MarketingCopy = {
       },
       {
         slipstream: 'Yes: 9 tools incl. validate_usage',
+<<<<<<< HEAD
         shadcn: 'No native MCP server; registry CLI',
+=======
+        shadcn: 'Partial: browse/search/install',
+>>>>>>> fix/mcp-tool-surface
         assistantUi: 'No',
         mui: 'Partial: agent skills',
       },

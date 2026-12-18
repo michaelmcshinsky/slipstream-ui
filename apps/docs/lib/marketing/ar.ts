@@ -135,7 +135,11 @@ export const ar: MarketingCopy = {
       },
       {
         slipstream: 'نعم: 9 أدوات منها validate_usage',
+<<<<<<< HEAD
         shadcn: 'لا خادم MCP أصلي؛ سطر أوامر السجل',
+=======
+        shadcn: 'جزئيًا: التصفح والبحث والتثبيت',
+>>>>>>> fix/mcp-tool-surface
         assistantUi: 'لا',
         mui: 'جزئيًا: مهارات للوكلاء',
       },

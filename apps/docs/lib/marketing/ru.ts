@@ -135,7 +135,11 @@ export const ru: MarketingCopy = {
       },
       {
         slipstream: 'Да: 9 инструментов, включая validate_usage',
+<<<<<<< HEAD
         shadcn: 'Нет штатного MCP-сервера; CLI реестра',
+=======
+        shadcn: 'Частично: просмотр, поиск, установка',
+>>>>>>> fix/mcp-tool-surface
         assistantUi: 'Нет',
         mui: 'Частично: навыки для агентов',
       },

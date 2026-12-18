@@ -25,6 +25,9 @@ describe('public package claims', () => {
   });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fix/mcp-tool-surface
   it('lists every MCP tool on the agent guide and the MCP reference', () => {
     const toolsDir = join(ROOT, 'packages', 'mcp-server', 'src', 'tools');
     const toolNames = readdirSync(toolsDir)
@@ -51,8 +54,11 @@ describe('public package claims', () => {
     }
   });
 
+<<<<<<< HEAD
 =======
 >>>>>>> docs/public-accuracy
+=======
+>>>>>>> fix/mcp-tool-surface
   it('does not hardcode a stale component-page count in the docs-site blurb', () => {
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
     // The old hand-written "80 component pages" drifted from 153 actual pages.

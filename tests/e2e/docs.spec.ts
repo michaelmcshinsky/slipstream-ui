@@ -13,7 +13,11 @@ test.describe('homepage conversion surface', () => {
     await expect(page.getByText('62.9% structural recall').first()).toBeVisible();
 >>>>>>> fix/manifest-example-validity
     await expect(page.getByRole('link', { name: 'Benchmark methodology' }).first()).toBeVisible();
+<<<<<<< HEAD
     await expect(page.getByRole('cell', { name: /tools incl\. validate_usage/ })).toBeVisible();
+=======
+    await expect(page.getByText(/tools incl\. validate_usage/)).toBeVisible();
+>>>>>>> fix/mcp-tool-surface
 
     const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('\n');
     expect(jsonLd).toContain('FAQPage');
@@ -536,6 +540,7 @@ test.describe('agent integration guide', () => {
     }
   });
 });
+<<<<<<< HEAD
 
 test.describe('homepage audit regressions', () => {
   test('shows recall beside the claim, a complete legend and linked competitor columns', async ({ page }) => {
@@ -775,3 +780,5 @@ test.describe('avatar group', () => {
 >>>>>>> feat/agent-run-console
 =======
 >>>>>>> feat/avatar-group-v2
+=======
+>>>>>>> fix/mcp-tool-surface
