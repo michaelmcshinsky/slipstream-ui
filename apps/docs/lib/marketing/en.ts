@@ -8,7 +8,11 @@ export const en: MarketingCopy = {
     heroTitleLead: 'Catches hallucinated props',
     heroTitleHighlight: 'before they ship',
     heroDescription:
+<<<<<<< HEAD
       'Slipstream UI gives every component a machine-readable manifest, an MCP server, and a validator that checks agent-generated JSX against the spec: 100% recall with 0 false positives across 100 reviewed benchmark cases.',
+=======
+      'Slipstream UI gives every component a machine-readable manifest, an MCP server, and a validator that checks agent-generated JSX against the spec: 62.9% recall with 0 false positives across 100 reviewed benchmark cases.',
+>>>>>>> fix/manifest-example-validity
     getStarted: 'Get Started',
     starOnGithub: 'Star on GitHub',
     copy: 'copy',

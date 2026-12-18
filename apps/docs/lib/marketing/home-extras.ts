@@ -105,6 +105,10 @@ export const HOME_EXTRAS: HomeExtras = {
     ],
   },
   benchmarkNote:
+<<<<<<< HEAD
     'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 100% recall, 100% precision, 0 false positives on valid usage. Accessibility and state invariants are checked from manifest rules for static literal values; dynamic expressions are skipped.',
+=======
+    'Measured on 100 reviewed cases (30 valid, 70 defective; deterministic mock provider): 62.9% structural recall, 100% precision, 0 false positives on valid usage. Structural checks miss accessible-name and contradictory-state defects.',
+>>>>>>> fix/manifest-example-validity
   benchmarkHref: `${REPO}/blob/main/docs/benchmarks.md`,
 };

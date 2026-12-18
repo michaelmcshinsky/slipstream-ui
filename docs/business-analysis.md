@@ -25,7 +25,11 @@ published versions are `core`/`ai` 0.11.9, `themes` 0.10.0, `cli` 0.3.1, `regist
 
 **Status update (same day).** Several recommendations below have since shipped:
 the Tailwind v4 theme contract and a compile fixture (`pnpm verify:tailwind-v4`),
+<<<<<<< HEAD
 the 100-case benchmark (100% recall, 0% false positives on the reviewed static fixtures - see
+=======
+the 100-case benchmark (62.9% structural recall, 0% false positives — see
+>>>>>>> fix/manifest-example-validity
 [`benchmarks.md`](./benchmarks.md)), and the AI Chat Starter
 (`apps/starters/ai-chat`). The analysis is retained as the pre-implementation
 view; the compatibility matrix is the current source of truth.
@@ -174,6 +178,7 @@ class transformation does not solve.
 ### 1.6 Benchmark baseline (2026-11-05; updated 2026-12-17)
 
 The 100-case benchmark in [`docs/benchmarks.md`](./benchmarks.md) measured the
+<<<<<<< HEAD
 current validator before repair: **100% recall, 100% precision, 0% false
 positives** on the reviewed static fixtures. It checks unknown props, invalid
 enums, missing required primary props and absent component roots, plus
@@ -182,6 +187,14 @@ and state/streaming invariants (contradictory props, missing result or error
 payloads, empty streaming content, impossible counts) for static JSX literals.
 Dynamic expressions are skipped, so the "validation" wedge is **structural plus
 manifest-declared invariants**, not general semantic or runtime proof.
+=======
+current validator before repair: **62.9% recall, 100% precision, 0% false
+positives**. It catches unknown props, invalid enums, missing required primary
+props and absent component roots reliably, but only 30% of accessibility defects
+and 10% of state/streaming defects. The "validation" wedge is therefore **structural, not
+semantic** today. Closing that gap is the product work that would justify the
+stronger claim.
+>>>>>>> fix/manifest-example-validity
 
 ## 2. Customer insights
 

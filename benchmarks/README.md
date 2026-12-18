@@ -80,10 +80,17 @@ defective.
 
 | Metric | Value |
 |---|---|
+<<<<<<< HEAD
 | Recall (pre-repair) | 100% |
 | Precision | 100% |
 | False-positive rate | 0% |
 | Repair success | 100% (70 attempted) |
+=======
+| Recall (pre-repair) | 62.9% |
+| Precision | 100% |
+| False-positive rate | 0% |
+| Repair success | 100% (44 attempted) |
+>>>>>>> fix/manifest-example-validity
 
 | Defect class | Recall |
 |---|---|
@@ -91,9 +98,15 @@ defective.
 | invalid-enum | 100% |
 | missing-required | 100% |
 | invalid-composition | 100% |
+<<<<<<< HEAD
 | invalid-a11y | 100% |
 | unsupported-state | 100% |
 | streaming-state | 100% |
+=======
+| invalid-a11y | 30% |
+| unsupported-state | 10% |
+| streaming-state | 0% |
+>>>>>>> fix/manifest-example-validity
 
 Structural, accessibility and state classes are covered for static literal
 usages via manifest `validationRules`. Dynamic expressions are skipped

@@ -344,7 +344,11 @@ export default function LandingPage({ copy }: { copy: HomeCopy }) {
               <span className="text-primary">{copy.heroTitleHighlight}</span>
             </h1>
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground">
+<<<<<<< HEAD
               <span className="text-foreground">100% benchmark recall</span>
+=======
+              <span className="text-foreground">62.9% structural recall</span>
+>>>>>>> fix/manifest-example-validity
               <span aria-hidden="true">·</span>
               <span>0 false positives</span>
               <span aria-hidden="true">·</span>

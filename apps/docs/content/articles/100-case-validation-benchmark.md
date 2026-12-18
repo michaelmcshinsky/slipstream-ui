@@ -35,7 +35,11 @@ the validator**, not model quality. A live model run is a separate experiment.
 
 | Metric | Value |
 |---|---|
+<<<<<<< HEAD
 | Recall before repair | **100%** |
+=======
+| Recall before repair | **62.9%** |
+>>>>>>> fix/manifest-example-validity
 | Precision | **100%** |
 | False-positive rate | **0%** |
 | Repair success on detected defects | **100%** (70 attempted) |
@@ -48,6 +52,7 @@ Coverage by class:
 | Invalid enum | **100%** |
 | Missing required prop | **100%** |
 | Missing component root | **100%** |
+<<<<<<< HEAD
 <<<<<<< HEAD
 | Accessibility | **100%** |
 | Unsupported state | **100%** |
@@ -66,8 +71,11 @@ calls need a result, failed tool calls need an error, `Response` rejects empty
 children, and so on.
 =======
 | Accessibility | **40%** |
+=======
+| Accessibility | **30%** |
+>>>>>>> fix/manifest-example-validity
 | Unsupported state | **10%** |
-| Streaming state | **10%** |
+| Streaming state | **0%** |
 
 ## What this means
 
@@ -90,11 +98,16 @@ for static usage" is.
 
 ## Why publish the full method?
 
+<<<<<<< HEAD
 A 100% score is only meaningful with its limits attached. The mock provider
 isolates the validator, the dataset includes 30 valid usages as a
 false-positive guard, and the rules live in inspectable manifests rather than
 special cases in the validator. The benchmark still documents what sits outside
 the number:
+=======
+Because the misses are the roadmap. A benchmark that only reports the 100% rows
+is marketing. The low-recall rows tell us what to build next:
+>>>>>>> fix/manifest-example-validity
 
 1. Live model output, which includes dynamic expressions the static evaluator
    intentionally leaves alone.

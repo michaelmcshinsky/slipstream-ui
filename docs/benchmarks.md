@@ -50,10 +50,17 @@ pnpm bench -- --provider mock
 
 | Metric | Value |
 |---|---|
+<<<<<<< HEAD
 | Recall before repair | **100%** |
 | Precision | **100%** |
 | False-positive rate | **0%** |
 | Repair success | **100%** (70 attempted) |
+=======
+| Recall before repair | **62.9%** |
+| Precision | **100%** |
+| False-positive rate | **0%** |
+| Repair success | **100%** (44 attempted) |
+>>>>>>> fix/manifest-example-validity
 
 ### Coverage by defect class
 
@@ -63,14 +70,21 @@ pnpm bench -- --provider mock
 | Invalid enum | 10 | 10 | **100%** |
 | Missing required prop | 10 | 10 | **100%** |
 | Invalid composition (missing root) | 10 | 10 | **100%** |
+<<<<<<< HEAD
 | Invalid accessibility | 10 | 10 | **100%** |
 | Unsupported state | 10 | 10 | **100%** |
 | Invalid streaming state | 10 | 10 | **100%** |
+=======
+| Invalid accessibility | 10 | 3 | **30%** |
+| Unsupported state | 10 | 1 | **10%** |
+| Invalid streaming state | 10 | 0 | **0%** |
+>>>>>>> fix/manifest-example-validity
 
 ### Condition comparison
 
 | Condition | Recall | Validator-flagged after repair |
 |---|---|---|
+<<<<<<< HEAD
 | A - docs only | 100% | 70% |
 | B - TypeScript source | 100% | 70% |
 | C - manifest only | 100% | 70% |
@@ -79,6 +93,17 @@ pnpm bench -- --provider mock
 The mock provider returns the same output for A-C and the fixed output for D, so
 the identical recall is expected. The validator detects all 70 defective cases
 and every detected defect is repaired to a validator-clean usage in condition D.
+=======
+| A — docs only | 62.9% | 44% |
+| B — TypeScript source | 62.9% | 44% |
+| C — manifest only | 62.9% | 44% |
+| D — manifest + validator + repair | 62.9% | 0% |
+
+The mock provider returns the same output for A–C and the fixed output for D, so
+the identical recall is expected. The meaningful result is that the validator
+detects 62.9% of the defects and every detected defect is repaired; the remaining
+37.1% are classes the validator does not model.
+>>>>>>> fix/manifest-example-validity
 
 ## Interpretation
 

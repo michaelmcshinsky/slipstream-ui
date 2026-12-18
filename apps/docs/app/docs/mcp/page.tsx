@@ -398,10 +398,17 @@ get_page_template(recipe="landing")
           </table>
         </div>
         <p className="text-muted-foreground mb-4">
+<<<<<<< HEAD
           On the published 100-case benchmark the validator reaches 100% recall with 100% precision
           and 0 false positives on valid cases (30 valid, 70 defective; deterministic mock provider). It catches
           unknown props, invalid enums, missing required props, absent roots, and manifest-declared accessibility
           and state invariants for static JSX literals; dynamic expressions are skipped. See the{' '}
+=======
+          On the published 100-case benchmark the validator reaches 62.9% structural recall with 100% precision
+          and 0 false positives on valid cases (30 valid, 70 defective; deterministic mock provider). It reliably
+          catches unknown props, invalid enums, missing required props and missing roots; accessible-name and
+          contradictory-state checks remain partial. See the{' '}
+>>>>>>> fix/manifest-example-validity
           <a
             className="text-primary underline underline-offset-4"
             href="https://github.com/michaelmcshinsky/slipstream-ui/blob/main/docs/benchmarks.md"

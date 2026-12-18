@@ -3,7 +3,11 @@
 *Published 2026-11-18 · Slipstream UI*
 
 Our [100-case validation benchmark](/articles/validation-benchmark-100-cases)
+<<<<<<< HEAD
 reported the numbers: 100% recall, 100% precision, zero false positives. The
+=======
+reported the numbers: 62.9% recall, 100% precision, zero false positives. The
+>>>>>>> fix/manifest-example-validity
 numbers are easy to quote and hard to picture. This article walks through the
 actual cases: the broken JSX an agent produces, what the validator reports, and
 what a repair looks like.
@@ -115,10 +119,18 @@ points at the real problem.
 Input has no accessible name; placeholder text is not a label (usage).
 ```
 
+<<<<<<< HEAD
 The Input manifest declares an accessible-name rule: an `id` paired with a
 `Label`, `aria-label` or `aria-labelledby` satisfies it, and placeholder text
 does not. The same manifest-driven check covers `Select`, `Switch`, `Progress`
 and `Dialog` (`title`, `ariaLabel`, `header` or a `DialogTitle` descendant).
+=======
+This one is in the benchmark's honest-miss column. The validator does not yet
+catch accessible-name violations derived from the manifest's accessibility
+section: recall on that class is 30%. We publish the miss because it is the
+roadmap: accessible-name checks are next, and the same 100 cases will measure
+whether they work.
+>>>>>>> fix/manifest-example-validity
 
 ## 6. The contradictory state pair
 
@@ -161,6 +173,7 @@ literals; dynamic expressions are treated as unknown and skipped.
 | Invalid enum | 100% |
 | Missing component root | 100% |
 <<<<<<< HEAD
+<<<<<<< HEAD
 | Accessibility | 100% |
 | Unsupported state | 100% |
 | Streaming state | 100% |
@@ -169,6 +182,11 @@ literals; dynamic expressions are treated as unknown and skipped.
 | Unsupported state | 10% |
 | Streaming state | 10% |
 >>>>>>> fix/article-claims
+=======
+| Accessibility | 30% |
+| Unsupported state | 10% |
+| Streaming state | 0% |
+>>>>>>> fix/manifest-example-validity
 
 The validator now checks both structural contract violations and the
 accessibility and state invariants each manifest declares. That is still a

@@ -221,9 +221,15 @@ pnpm --filter slipstream-ai-chat-starter build
 
 ## Baseline result
 
+<<<<<<< HEAD
 Mock provider, 100 cases × 4 conditions: **100% recall, 100% precision, 0%
 false positives**. All seven classes 100% via structural checks and manifest
 `validationRules` for accessibility and state invariants on static JSX literals;
 dynamic expressions are skipped. See [`../docs/benchmarks.md`](../docs/benchmarks.md).
+=======
+Mock provider, 100 cases × 4 conditions: **62.9% recall, 100% precision, 0%
+false positives**. Structural classes 100%; accessibility 30%; unsupported state 10%; streaming
+0%. See [`../docs/benchmarks.md`](../docs/benchmarks.md).
+>>>>>>> fix/manifest-example-validity
 
 
