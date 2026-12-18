@@ -62,9 +62,13 @@ pnpm test:browsers   # cross-browser journeys (Chromium, Firefox, WebKit) agains
 pnpm check:tokens    # no hardcoded palette colors in component source
 pnpm check:motion    # every animation has a reduced-motion guard
 <<<<<<< HEAD
+<<<<<<< HEAD
 pnpm check:theme     # token sheets and Tailwind mappings match createTheme()
 =======
 >>>>>>> feat/motion-tokens
+=======
+pnpm check:theme     # token sheets and Tailwind mappings match createTheme()
+>>>>>>> fix/theme-token-drift
 pnpm check:release   # site release notes match packages + release.json
 ```
 

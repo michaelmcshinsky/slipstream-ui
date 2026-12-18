@@ -40,6 +40,9 @@ describe('themeToCssVariables', () => {
   });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fix/theme-token-drift
   it('emits a primary hover fill that differs from the base fill', () => {
     const light = createTheme();
     expect(light.colors['primary-hover']).toBe('224 89% 47%');
@@ -50,8 +53,11 @@ describe('themeToCssVariables', () => {
     expect(themeToCssVariables(dark)).toContain('--primary-hover: 224 89% 75%;');
   });
 
+<<<<<<< HEAD
 =======
 >>>>>>> feat/motion-tokens
+=======
+>>>>>>> fix/theme-token-drift
   it('falls back to the house beat when a theme omits it', () => {
     const theme = createTheme();
     expect(themeToCssVariables({ ...theme, motion: { ...theme.motion!, beat: undefined } })).toContain(
