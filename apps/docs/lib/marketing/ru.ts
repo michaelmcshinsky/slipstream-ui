@@ -130,7 +130,7 @@ export const ru: MarketingCopy = {
         mui: 'Нет',
       },
       {
-        slipstream: 'Да: 6 инструментов, включая validate_usage',
+        slipstream: 'Да: 9 инструментов, включая validate_usage',
         shadcn: 'Частично: просмотр, поиск, установка',
         assistantUi: 'Нет',
         mui: 'Частично: навыки для агентов',

@@ -80,9 +80,11 @@ detects 65.7% of the defects and every detected defect is repaired; the remainin
 ## Interpretation
 
 **What is proven:** the validator reliably catches the structural errors that
-cause most "this prop does not exist" failures — unknown props, invalid enums,
-missing required props, and compound components rendered without their root. It
-does so with no false positives on the 30 valid cases.
+cause most "this prop does not exist" failures - unknown props, invalid enums,
+missing required primary props, and cases where the requested component root is
+absent entirely. It does so with no false positives on the 30 valid cases.
+Generated missing-required cases ignore props owned by a secondary export, so
+the ground truth matches the primary component's API.
 
 **What is not proven:** accessibility, contradictory state, and streaming
 semantics. The validator passes those defective cases. This is the honest
@@ -101,9 +103,10 @@ then, marketing must not imply zero hallucinations.
 - The validator is a heuristic parser, not an AST/TypeScript checker. It does
   not evaluate expressions.
 - The ground truth is the authored case, not a human review of model output.
-- The validator checks props, required props, enums, missing compound roots and
+- The validator checks props, required primary props, enums, root presence and
   icon-only accessible names. It does not model most accessibility rules,
-  state-machine contradictions, or streaming semantics.
+  state-machine contradictions, streaming semantics, or which parts belong to
+  which compound root.
 - Scores are comparable only within the same dataset version, provider and model.
 
 ## Next steps

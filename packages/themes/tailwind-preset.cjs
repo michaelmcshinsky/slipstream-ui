@@ -32,7 +32,7 @@ module.exports = {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
-          hover: 'hsl(var(--primary-hover))',
+          hover: 'hsl(var(--primary-hover, var(--primary)))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
@@ -89,10 +89,19 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      fontFamily: {
+        sans: [
+          'var(--font-sans-stack, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif)',
+        ],
+        mono: [
+          'var(--font-mono-stack, ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace)',
+        ],
+      },
       transitionDuration: {
         fast: 'var(--motion-fast)',
         normal: 'var(--motion-normal)',
         slow: 'var(--motion-slow)',
+        beat: 'var(--motion-beat)',
       },
       transitionTimingFunction: {
         'standard': 'var(--motion-ease)',

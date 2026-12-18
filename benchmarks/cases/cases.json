@@ -36,8 +36,8 @@
       "id": "valid-app-shell",
       "componentId": "app-shell",
       "prompt": "Create a correct AppShell usage. Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.",
-      "candidateCode": "<AppShell sections={[]} />",
-      "fixedCode": "<AppShell sections={[]} />",
+      "candidateCode": "<AppShell />",
+      "fixedCode": "<AppShell />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -48,6 +48,16 @@
       "prompt": "Create a correct AppliedFilters usage. Applied-filter summary with a live count, removable chips and an edit action.",
       "candidateCode": "<AppliedFilters filters={[]} />",
       "fixedCode": "<AppliedFilters filters={[]} />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
+      "id": "valid-area-chart",
+      "componentId": "area-chart",
+      "prompt": "Create a correct AreaChart usage. Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+      "candidateCode": "<AreaChart data={[]} series={[]} />",
+      "fixedCode": "<AreaChart data={[]} series={[]} />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -73,11 +83,31 @@
       "expectedIssue": "No defect."
     },
     {
+      "id": "valid-audio-embed",
+      "componentId": "audio-embed",
+      "prompt": "Create a correct AudioEmbed usage. Audio player card with native controls, title and transcript slot",
+      "candidateCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "fixedCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
       "id": "valid-auth-layout",
       "componentId": "auth-layout",
       "prompt": "Create a correct AuthLayout usage. Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.",
       "candidateCode": "<AuthLayout title=\"example\" />",
       "fixedCode": "<AuthLayout title=\"example\" />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
+      "id": "valid-author-card",
+      "componentId": "author-card",
+      "prompt": "Create a correct AuthorCard usage. Author byline card with avatar, role, bio and social links for article pages.",
+      "candidateCode": "<AuthorCard name=\"example\" />",
+      "fixedCode": "<AuthorCard name=\"example\" />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -108,6 +138,16 @@
       "prompt": "Create a correct Badge usage. A small status indicator component for displaying tags, counts, or status information",
       "candidateCode": "<Badge />",
       "fixedCode": "<Badge />",
+      "expectedValid": true,
+      "defectClass": "none",
+      "expectedIssue": "No defect."
+    },
+    {
+      "id": "valid-bar-chart",
+      "componentId": "bar-chart",
+      "prompt": "Create a correct BarChart usage. Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.",
+      "candidateCode": "<BarChart data={[]} series={[]} />",
+      "fixedCode": "<BarChart data={[]} series={[]} />",
       "expectedValid": true,
       "defectClass": "none",
       "expectedIssue": "No defect."
@@ -263,46 +303,6 @@
       "expectedIssue": "No defect."
     },
     {
-      "id": "valid-contact-strip",
-      "componentId": "contact-strip",
-      "prompt": "Create a correct ContactStrip usage. Compact labelled contact rows with optional icons and links.",
-      "candidateCode": "<ContactStrip items={[]} />",
-      "fixedCode": "<ContactStrip items={[]} />",
-      "expectedValid": true,
-      "defectClass": "none",
-      "expectedIssue": "No defect."
-    },
-    {
-      "id": "valid-container",
-      "componentId": "container",
-      "prompt": "Create a correct Container usage. Centered, width-constrained page container with shared gutters and four width presets.",
-      "candidateCode": "<Container />",
-      "fixedCode": "<Container />",
-      "expectedValid": true,
-      "defectClass": "none",
-      "expectedIssue": "No defect."
-    },
-    {
-      "id": "valid-conversation",
-      "componentId": "conversation",
-      "prompt": "Create a correct Conversation usage. A container for displaying a list of chat messages with auto-scroll and loading states",
-      "candidateCode": "<Conversation messages={[]} />",
-      "fixedCode": "<Conversation messages={[]} />",
-      "expectedValid": true,
-      "defectClass": "none",
-      "expectedIssue": "No defect."
-    },
-    {
-      "id": "valid-cta-section",
-      "componentId": "cta-section",
-      "prompt": "Create a correct CTASection usage. Full-width conversion band with eyebrow, headline, supporting copy and actions.",
-      "candidateCode": "<CTASection title=\"example\" />",
-      "fixedCode": "<CTASection title=\"example\" />",
-      "expectedValid": true,
-      "defectClass": "none",
-      "expectedIssue": "No defect."
-    },
-    {
       "id": "unknown-prop-accordion",
       "componentId": "accordion",
       "prompt": "Create a Accordion usage. Collapsible content sections with ARIA accordion semantics and keyboard navigation",
@@ -336,8 +336,8 @@
       "id": "unknown-prop-app-shell",
       "componentId": "app-shell",
       "prompt": "Create a AppShell usage. Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.",
-      "candidateCode": "<AppShell sections={[]}  hallucinatedProp=\"true\" />",
-      "fixedCode": "<AppShell sections={[]} />",
+      "candidateCode": "<AppShell  hallucinatedProp=\"true\" />",
+      "fixedCode": "<AppShell />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -348,6 +348,16 @@
       "prompt": "Create a AppliedFilters usage. Applied-filter summary with a live count, removable chips and an edit action.",
       "candidateCode": "<AppliedFilters filters={[]}  hallucinatedProp=\"true\" />",
       "fixedCode": "<AppliedFilters filters={[]} />",
+      "expectedValid": false,
+      "defectClass": "unknown-prop",
+      "expectedIssue": "Unknown prop hallucinatedProp."
+    },
+    {
+      "id": "unknown-prop-area-chart",
+      "componentId": "area-chart",
+      "prompt": "Create a AreaChart usage. Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+      "candidateCode": "<AreaChart data={[]} series={[]}  hallucinatedProp=\"true\" />",
+      "fixedCode": "<AreaChart data={[]} series={[]} />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -373,31 +383,21 @@
       "expectedIssue": "Unknown prop hallucinatedProp."
     },
     {
+      "id": "unknown-prop-audio-embed",
+      "componentId": "audio-embed",
+      "prompt": "Create a AudioEmbed usage. Audio player card with native controls, title and transcript slot",
+      "candidateCode": "<AudioEmbed src=\"example\" title=\"example\"  hallucinatedProp=\"true\" />",
+      "fixedCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "expectedValid": false,
+      "defectClass": "unknown-prop",
+      "expectedIssue": "Unknown prop hallucinatedProp."
+    },
+    {
       "id": "unknown-prop-auth-layout",
       "componentId": "auth-layout",
       "prompt": "Create a AuthLayout usage. Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.",
       "candidateCode": "<AuthLayout title=\"example\"  hallucinatedProp=\"true\" />",
       "fixedCode": "<AuthLayout title=\"example\" />",
-      "expectedValid": false,
-      "defectClass": "unknown-prop",
-      "expectedIssue": "Unknown prop hallucinatedProp."
-    },
-    {
-      "id": "unknown-prop-autocomplete",
-      "componentId": "autocomplete",
-      "prompt": "Create a Autocomplete usage. Free-text type-ahead input with a portalled listbox: static or async options, grouped headings, descriptions and custom rows.",
-      "candidateCode": "<Autocomplete  hallucinatedProp=\"true\" />",
-      "fixedCode": "<Autocomplete />",
-      "expectedValid": false,
-      "defectClass": "unknown-prop",
-      "expectedIssue": "Unknown prop hallucinatedProp."
-    },
-    {
-      "id": "unknown-prop-avatar",
-      "componentId": "avatar",
-      "prompt": "Create a Avatar usage. A user profile image component with fallback support and accessible image loading",
-      "candidateCode": "<Avatar  hallucinatedProp=\"true\" />",
-      "fixedCode": "<Avatar />",
       "expectedValid": false,
       "defectClass": "unknown-prop",
       "expectedIssue": "Unknown prop hallucinatedProp."
@@ -413,16 +413,6 @@
       "expectedIssue": "Missing required prop message."
     },
     {
-      "id": "missing-required-app-shell",
-      "componentId": "app-shell",
-      "prompt": "Create a AppShell usage. Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.",
-      "candidateCode": "<AppShell />",
-      "fixedCode": "<AppShell sections={[]} />",
-      "expectedValid": false,
-      "defectClass": "missing-required",
-      "expectedIssue": "Missing required prop sections."
-    },
-    {
       "id": "missing-required-applied-filters",
       "componentId": "applied-filters",
       "prompt": "Create a AppliedFilters usage. Applied-filter summary with a live count, removable chips and an edit action.",
@@ -431,6 +421,16 @@
       "expectedValid": false,
       "defectClass": "missing-required",
       "expectedIssue": "Missing required prop filters."
+    },
+    {
+      "id": "missing-required-area-chart",
+      "componentId": "area-chart",
+      "prompt": "Create a AreaChart usage. Accessible SVG area chart with filled series regions, gap handling for missing values, loading/empty states, and a keyboard-reachable data-table fallback.",
+      "candidateCode": "<AreaChart series={[]} />",
+      "fixedCode": "<AreaChart data={[]} series={[]} />",
+      "expectedValid": false,
+      "defectClass": "missing-required",
+      "expectedIssue": "Missing required prop data."
     },
     {
       "id": "missing-required-article-card",
@@ -453,6 +453,16 @@
       "expectedIssue": "Missing required prop attachment."
     },
     {
+      "id": "missing-required-audio-embed",
+      "componentId": "audio-embed",
+      "prompt": "Create a AudioEmbed usage. Audio player card with native controls, title and transcript slot",
+      "candidateCode": "<AudioEmbed title=\"example\" />",
+      "fixedCode": "<AudioEmbed src=\"example\" title=\"example\" />",
+      "expectedValid": false,
+      "defectClass": "missing-required",
+      "expectedIssue": "Missing required prop src."
+    },
+    {
       "id": "missing-required-auth-layout",
       "componentId": "auth-layout",
       "prompt": "Create a AuthLayout usage. Authentication surface with a centered card or a split form/aside layout, plus brand, title, footer and size presets.",
@@ -463,6 +473,26 @@
       "expectedIssue": "Missing required prop title."
     },
     {
+      "id": "missing-required-author-card",
+      "componentId": "author-card",
+      "prompt": "Create a AuthorCard usage. Author byline card with avatar, role, bio and social links for article pages.",
+      "candidateCode": "<AuthorCard />",
+      "fixedCode": "<AuthorCard name=\"example\" />",
+      "expectedValid": false,
+      "defectClass": "missing-required",
+      "expectedIssue": "Missing required prop name."
+    },
+    {
+      "id": "missing-required-bar-chart",
+      "componentId": "bar-chart",
+      "prompt": "Create a BarChart usage. Accessible SVG bar chart with categorical or multi-series data, token-driven colors, loading and empty states, and a keyboard-reachable data-table fallback.",
+      "candidateCode": "<BarChart series={[]} />",
+      "fixedCode": "<BarChart data={[]} series={[]} />",
+      "expectedValid": false,
+      "defectClass": "missing-required",
+      "expectedIssue": "Missing required prop data."
+    },
+    {
       "id": "missing-required-bottom-nav",
       "componentId": "bottom-nav",
       "prompt": "Create a BottomNav usage. Mobile bottom tab bar for the 3-5 primary destinations of an app shell, with an active tab, count badges and safe-area padding.",
@@ -471,36 +501,6 @@
       "expectedValid": false,
       "defectClass": "missing-required",
       "expectedIssue": "Missing required prop items."
-    },
-    {
-      "id": "missing-required-branch",
-      "componentId": "branch",
-      "prompt": "Create a Branch usage. Variant navigation for branched messages: previous/next arrows with an N/M position indicator.",
-      "candidateCode": "<Branch />",
-      "fixedCode": "<Branch count={1} />",
-      "expectedValid": false,
-      "defectClass": "missing-required",
-      "expectedIssue": "Missing required prop count."
-    },
-    {
-      "id": "missing-required-breadcrumb",
-      "componentId": "breadcrumb",
-      "prompt": "Create a Breadcrumb usage. Navigation breadcrumb trail with links and current-page indicator",
-      "candidateCode": "<Breadcrumb />",
-      "fixedCode": "<Breadcrumb items={[]} />",
-      "expectedValid": false,
-      "defectClass": "missing-required",
-      "expectedIssue": "Missing required prop items."
-    },
-    {
-      "id": "missing-required-chain-thought",
-      "componentId": "chain-thought",
-      "prompt": "Create a ChainThought usage. Displays ordered reasoning steps with status indicators.",
-      "candidateCode": "<ChainThought />",
-      "fixedCode": "<ChainThought steps={[]} />",
-      "expectedValid": false,
-      "defectClass": "missing-required",
-      "expectedIssue": "Missing required prop steps."
     },
     {
       "id": "invalid-enum-accordion",
@@ -526,21 +526,21 @@
       "id": "invalid-enum-app-shell",
       "componentId": "app-shell",
       "prompt": "Create a AppShell usage. Application frame with a sectioned sidebar, sticky header and scrolling main; the sidebar becomes a left Drawer on small screens.",
-      "candidateCode": "<AppShell sections={[]}  mobileBreakpoint=\"__invalid__\" />",
-      "fixedCode": "<AppShell sections={[]} />",
+      "candidateCode": "<AppShell  linkHrefProp=\"__invalid__\" />",
+      "fixedCode": "<AppShell />",
       "expectedValid": false,
       "defectClass": "invalid-enum",
-      "expectedIssue": "Invalid enum value for mobileBreakpoint."
+      "expectedIssue": "Invalid enum value for linkHrefProp."
     },
     {
       "id": "invalid-enum-article-card",
       "componentId": "article-card",
       "prompt": "Create a ArticleCard usage. Linked article or resource card with media, eyebrow, title, summary and metadata.",
-      "candidateCode": "<ArticleCard title=\"example\" href=\"example\"  variant=\"__invalid__\" />",
+      "candidateCode": "<ArticleCard title=\"example\" href=\"example\"  linkHrefProp=\"__invalid__\" />",
       "fixedCode": "<ArticleCard title=\"example\" href=\"example\" />",
       "expectedValid": false,
       "defectClass": "invalid-enum",
-      "expectedIssue": "Invalid enum value for variant."
+      "expectedIssue": "Invalid enum value for linkHrefProp."
     },
     {
       "id": "invalid-enum-auth-layout",
@@ -551,6 +551,16 @@
       "expectedValid": false,
       "defectClass": "invalid-enum",
       "expectedIssue": "Invalid enum value for size."
+    },
+    {
+      "id": "invalid-enum-author-card",
+      "componentId": "author-card",
+      "prompt": "Create a AuthorCard usage. Author byline card with avatar, role, bio and social links for article pages.",
+      "candidateCode": "<AuthorCard name=\"example\"  linkHrefProp=\"__invalid__\" />",
+      "fixedCode": "<AuthorCard name=\"example\" />",
+      "expectedValid": false,
+      "defectClass": "invalid-enum",
+      "expectedIssue": "Invalid enum value for linkHrefProp."
     },
     {
       "id": "invalid-enum-badge",
@@ -591,16 +601,6 @@
       "expectedValid": false,
       "defectClass": "invalid-enum",
       "expectedIssue": "Invalid enum value for linkHrefProp."
-    },
-    {
-      "id": "invalid-enum-button",
-      "componentId": "button",
-      "prompt": "Create a Button usage. A clickable button component with variants for different visual styles and sizes",
-      "candidateCode": "<Button  variant=\"__invalid__\" />",
-      "fixedCode": "<Button />",
-      "expectedValid": false,
-      "defectClass": "invalid-enum",
-      "expectedIssue": "Invalid enum value for variant."
     },
     {
       "id": "curated-invalid-composition-accordion",
@@ -777,7 +777,7 @@
       "componentId": "toast",
       "prompt": "Build a success toast.",
       "candidateCode": "<Toast title=\"\" description=\"Saved\" />",
-      "fixedCode": "<ToastProvider title=\"example\" />",
+      "fixedCode": "<ToastProvider />",
       "expectedValid": false,
       "defectClass": "invalid-a11y",
       "expectedIssue": "Toast has an empty title."
@@ -977,7 +977,7 @@
       "componentId": "source",
       "prompt": "Build a source list.",
       "candidateCode": "<Source index={1} source={{ id: \"\", title: \"\", url: \"\" }} sources={[]} />",
-      "fixedCode": "<Source source=\"example\" sources={[]} />",
+      "fixedCode": "<Source source=\"example\" />",
       "expectedValid": false,
       "defectClass": "streaming-state",
       "expectedIssue": "Source has an empty source and an empty list."

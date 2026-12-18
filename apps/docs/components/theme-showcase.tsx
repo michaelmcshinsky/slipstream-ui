@@ -10,6 +10,8 @@ import {
   violetDarkTheme,
   zincTheme,
   zincDarkTheme,
+  consoleTheme,
+  consoleDarkTheme,
 } from '@slipstream-ui/themes';
 import type { Theme } from '@slipstream-ui/themes';
 
@@ -19,15 +21,46 @@ const PRESETS: Preset[] = [
   { name: 'Default', light: defaultTheme, dark: darkTheme },
   { name: 'Violet', light: violetTheme, dark: violetDarkTheme },
   { name: 'Zinc', light: zincTheme, dark: zincDarkTheme },
+  { name: 'Console', light: consoleTheme, dark: consoleDarkTheme },
 ];
+
+const MOTION_VARS = [
+  '--motion-fast',
+  '--motion-normal',
+  '--motion-slow',
+  '--motion-beat',
+  '--motion-ease',
+  '--motion-ease-in',
+  '--motion-ease-out',
+];
+const DENSITY_VARS = ['--density-space', '--density-control-height'];
+const TYPOGRAPHY_VARS = ['--font-sans-stack', '--font-mono-stack'];
 
 /** The CSS custom properties a preset sets, so "Reset" can clear exactly those. */
 function appliedVars(theme: Theme): string[] {
   const colorVars = Object.keys(theme.colors).map((k) => `--${k}`);
-  return [...colorVars, '--radius', '--radius-lg', '--radius-md', '--radius-sm'];
+  return [
+    ...colorVars,
+    '--radius',
+    '--radius-lg',
+    '--radius-md',
+    '--radius-sm',
+    ...(theme.motion ? MOTION_VARS : []),
+    ...(theme.density ? DENSITY_VARS : []),
+    ...(theme.typography ? TYPOGRAPHY_VARS : []),
+  ];
 }
 
 function applyThemeToElement(element: HTMLElement, theme: Theme) {
+  // Clear the optional families first: switching from Console back to Default
+  // must drop the monospace stacks instead of inheriting them.
+  [...MOTION_VARS, ...DENSITY_VARS, ...TYPOGRAPHY_VARS].forEach((name) => {
+    element.style.removeProperty(name);
+  });
+  // Native chrome (scrollbars, form controls) follows the preset, not the
+  // site: without this the Console preview keeps light-mode inputs.
+  element.style.colorScheme = theme.colorScheme ?? '';
+
   Object.entries(theme.colors).forEach(([key, value]) => {
     element.style.setProperty(`--${key}`, value ?? '');
   });
@@ -37,6 +70,25 @@ function applyThemeToElement(element: HTMLElement, theme: Theme) {
     element.style.setProperty('--radius-lg', radius.lg);
     element.style.setProperty('--radius-md', radius.md);
     element.style.setProperty('--radius-sm', radius.sm);
+  }
+  if (theme.density) {
+    element.style.setProperty('--density-space', theme.density.space);
+    element.style.setProperty('--density-control-height', theme.density.controlHeight);
+  }
+  if (theme.motion) {
+    element.style.setProperty('--motion-fast', theme.motion.fast);
+    element.style.setProperty('--motion-normal', theme.motion.normal);
+    element.style.setProperty('--motion-slow', theme.motion.slow);
+    element.style.setProperty('--motion-beat', theme.motion.beat ?? '500ms');
+    element.style.setProperty('--motion-ease', theme.motion.ease);
+    element.style.setProperty('--motion-ease-in', theme.motion.easeIn);
+    element.style.setProperty('--motion-ease-out', theme.motion.easeOut);
+  }
+  if (theme.typography?.sans) {
+    element.style.setProperty('--font-sans-stack', theme.typography.sans);
+  }
+  if (theme.typography?.mono) {
+    element.style.setProperty('--font-mono-stack', theme.typography.mono);
   }
 }
 
@@ -77,21 +129,25 @@ export function ThemeShowcase() {
     const preset = PRESETS.find((entry) => entry.name === active);
     if (container && preset) {
       appliedVars(preset.light).forEach((name) => container.style.removeProperty(name));
+      container.style.colorScheme = '';
     }
     setActive('');
   }
 
   return (
-    <div ref={containerRef} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+    <div
+      ref={containerRef}
+      data-theme-demo=""
+      className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm"
+    >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">Try the shipped themes</h3>
-        <div role="tablist" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
+        <div role="group" aria-label="Theme preset" className="flex gap-1 rounded-lg border border-border p-1">
           {PRESETS.map(({ name }) => (
             <button
               key={name}
               type="button"
-              role="tab"
-              aria-selected={active === name}
+              aria-pressed={active === name}
               onClick={() => setActive(name)}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                 active === name ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -102,8 +158,7 @@ export function ThemeShowcase() {
           ))}
           <button
             type="button"
-            role="tab"
-            aria-selected={active === ''}
+            aria-pressed={active === ''}
             onClick={resetTheme}
             className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
               active === '' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'

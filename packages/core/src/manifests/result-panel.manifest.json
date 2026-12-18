@@ -4,7 +4,7 @@
   "tier": "molecule",
   "package": "@slipstream-ui/core",
   "importPath": "@slipstream-ui/core",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "sourceDir": "result-panel",
   "exportName": "ResultPanel",
   "description": "End-of-flow result panel: status-toned card announcing success/error/pending/info via role=alert (error) or role=status (others), with slots for detail copy and next actions.",

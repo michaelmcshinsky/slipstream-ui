@@ -9,7 +9,7 @@ test.describe('homepage conversion surface', () => {
     await expect(page.getByRole('heading', { name: 'Questions developers ask first' })).toBeVisible();
     await expect(page.getByText('65.7% structural recall').first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Benchmark methodology' }).first()).toBeVisible();
-    await expect(page.getByText('6 tools incl. validate_usage')).toBeVisible();
+    await expect(page.getByText(/tools incl\. validate_usage/)).toBeVisible();
 
     const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('\n');
     expect(jsonLd).toContain('FAQPage');
@@ -241,6 +241,13 @@ test.describe('articles', () => {
     await expect(page.getByText('65.7%').first()).toBeVisible();
   });
 
+  test('renders the corrected missing-root example', async ({ page }) => {
+    await page.goto('/articles/seven-ways-ai-generated-ui-breaks');
+    await expect(page.getByRole('heading', { name: 'The missing component root', exact: false })).toBeVisible();
+    await expect(page.getByText('No <Dialog> usage found in the provided code.')).toBeVisible();
+    await expect(page.getByText('rendered without a <Dialog> root')).toHaveCount(0);
+  });
+
   test('lists article URLs in the sitemap', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('/articles');
@@ -355,5 +362,122 @@ test.describe('localization', () => {
     await page.goto('/docs/guides/localization');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.getByRole('heading', { name: 'Localization', level: 1 })).toBeVisible();
+  });
+});
+
+test.describe('agent run console demo', () => {
+  test('shares one beat across the trace and pauses on demand', async ({ page }) => {
+    await page.goto('/demos/agent-run');
+    await expect(page.getByRole('heading', { name: 'Agent run console', level: 1 })).toBeVisible();
+    await expect(page.getByText('1. Plan the run')).toBeVisible();
+    await expect(page.getByText('5. Validate usage')).toBeVisible();
+
+    const beat = await page
+      .locator('main#main')
+      .evaluate((element) => getComputedStyle(element).getPropertyValue('--motion-beat').trim());
+    expect(beat).toBe('500ms');
+
+    const position = page.getByText(/Position \d+ of 30 beats/);
+    await expect(position).toBeVisible();
+
+    await page.getByRole('button', { name: 'Pause run' }).click();
+    await expect(page.getByRole('button', { name: 'Resume run' })).toBeVisible();
+    const paused = await position.textContent();
+    await page.waitForTimeout(900);
+    await expect(position).toHaveText(paused ?? '');
+
+    await page.getByRole('button', { name: 'Resume run' }).click();
+    await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
+    await expect(position).not.toHaveText(paused ?? '', { timeout: 4000 });
+  });
+});
+
+test.describe('agent run console demo with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('starts paused and can be resumed explicitly', async ({ page }) => {
+    await page.goto('/demos/agent-run');
+    await expect(page.getByRole('button', { name: 'Resume run' })).toBeVisible();
+    await page.getByRole('button', { name: 'Resume run' }).click();
+    await expect(page.getByRole('button', { name: 'Pause run' })).toBeVisible();
+  });
+});
+
+test.describe('theme switcher', () => {
+  test('applies a preset with pressed semantics and resets to the site theme', async ({ page }) => {
+    await page.goto('/docs/theming');
+
+    const group = page.getByRole('group', { name: 'Theme preset' });
+    const demo = page.locator('[data-theme-demo]');
+    const defaultButton = group.getByRole('button', { name: 'Default' });
+    const consoleButton = group.getByRole('button', { name: 'Console' });
+
+    await expect(defaultButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(group.getByRole('tab')).toHaveCount(0);
+
+    await consoleButton.click();
+    await expect(consoleButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(defaultButton).toHaveAttribute('aria-pressed', 'false');
+
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack')))
+      .toContain('monospace');
+    expect(await demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--radius').trim())).toBe(
+      '0.25rem'
+    );
+    expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('light');
+
+    const reset = group.getByRole('button', { name: 'Reset' });
+    await reset.click();
+    await expect(reset).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack').trim()))
+      .toBe('');
+
+    await consoleButton.focus();
+    await page.keyboard.press('Enter');
+    await expect(consoleButton).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('theme switcher on a dark site', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('follows the dark variant and applies the Console finish', async ({ page }) => {
+    await page.goto('/docs/theming');
+
+    const group = page.getByRole('group', { name: 'Theme preset' });
+    const demo = page.locator('[data-theme-demo]');
+    await group.getByRole('button', { name: 'Console' }).click();
+    await expect(group.getByRole('button', { name: 'Console' })).toHaveAttribute('aria-pressed', 'true');
+
+    await expect
+      .poll(async () => demo.evaluate((element) => getComputedStyle(element).getPropertyValue('--font-sans-stack')))
+      .toContain('monospace');
+    expect(await demo.evaluate((element) => getComputedStyle(element).colorScheme)).toBe('dark');
+  });
+});
+
+test.describe('agent integration guide', () => {
+  test('documents the full MCP tool set', async ({ page }) => {
+    await page.goto('/docs/guides/agent-integration');
+    await expect(
+      page.getByRole('heading', { name: 'Connect an AI agent to your component library', level: 1 })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The tools', level: 2 })).toBeVisible();
+
+    for (const tool of [
+      'recommend_components',
+      'list_components',
+      'search_components',
+      'get_component_manifest',
+      'get_usage_examples',
+      'validate_usage',
+      'list_blocks',
+      'get_page_template',
+      'validate_page',
+    ]) {
+      await expect(page.getByRole('cell', { name: tool, exact: true })).toBeVisible();
+    }
   });
 });

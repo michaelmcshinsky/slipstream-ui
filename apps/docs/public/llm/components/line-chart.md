@@ -6,7 +6,7 @@ Accessible SVG line chart for ordered series with multi-series support, gap hand
 > Import: `import { LineChart } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/line-chart
 > Registry: https://slipstreamui.com/registry/line-chart.json
-> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+> Tier: molecule · Package: @slipstream-ui/core@0.21.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

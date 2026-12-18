@@ -15,10 +15,23 @@ function jsxValue(prop: ManifestProp): string {
   return '"example"';
 }
 
-/** Build a structurally valid usage: every required prop is present. */
+/**
+ * Props a caller must pass to the primary export. Manifests also list props
+ * owned by secondary exports (Sidebar inside AppShell, options on the toast
+ * provider) and may mark those required for the secondary component; they are
+ * not required, and usually not accepted, on the primary one.
+ */
+function primaryRequiredProps(manifest: Manifest): ManifestProp[] {
+  const secondary = new Set(
+    (manifest.secondaryExports ?? []).flatMap((entry) => entry.props ?? [])
+  );
+  return (manifest.props ?? []).filter((prop) => prop.required && !secondary.has(prop.name));
+}
+
+/** Build a structurally valid usage: every required primary prop is present. */
 export function buildValidCode(manifest: Manifest): string {
   const name = exportName(manifest);
-  const required = (manifest.props ?? []).filter((prop) => prop.required);
+  const required = primaryRequiredProps(manifest);
   const attrs: string[] = [];
   let hasChildren = false;
   for (const prop of required) {
@@ -134,7 +147,9 @@ const CURATED: CuratedInput[] = [
 
 function generatedCases(): BenchmarkCase[] {
   const manifests = loadManifests();
-  const withRequired = manifests.filter((manifest) => (manifest.props ?? []).some((prop) => prop.required && prop.name !== 'children'));
+  const withRequired = manifests.filter((manifest) =>
+    primaryRequiredProps(manifest).some((prop) => prop.name !== 'children')
+  );
   const withEnum = manifests.filter((manifest) => (manifest.props ?? []).some((prop) => prop.enum && prop.enum.length > 0));
   const pool = manifests.slice(0, 30);
 
@@ -170,7 +185,7 @@ function generatedCases(): BenchmarkCase[] {
   }
 
   for (const manifest of withRequired.slice(0, 10)) {
-    const required = (manifest.props ?? []).find((prop) => prop.required && prop.name !== 'children');
+    const required = primaryRequiredProps(manifest).find((prop) => prop.name !== 'children');
     if (!required) continue;
     const fixedCode = buildValidCode(manifest);
     const candidateCode = removeAttribute(fixedCode, required.name);

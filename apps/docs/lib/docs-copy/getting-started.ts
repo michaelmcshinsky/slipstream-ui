@@ -213,7 +213,7 @@ export const gettingStarted: DocsCopyByLocale = {
           },
           {
             title: 'The agent still invents props',
-            body: 'Confirm the MCP server is running and expose its six tools. Add a rules-file instruction that requires get_component_manifest and validate_usage before emitting JSX.',
+            body: 'Confirm the MCP server is running and expose its full tool set. Add a rules-file instruction that requires get_component_manifest and validate_usage before emitting JSX.',
           },
           {
             title: 'Dark mode flashes the wrong theme',

@@ -5,6 +5,7 @@
   "description": "The AI-first React component library — your AI already knows how to use it.",
   "license": "MIT",
   "scripts": {
+<<<<<<< HEAD
     "dev": "node scripts/turbo.mjs run dev",
     "dev:docs": "node scripts/turbo.mjs run dev --filter=@slipstream-ui-docs",
     "dev:playground": "node scripts/turbo.mjs run dev --filter=slipstream-ui-playground",
@@ -13,7 +14,19 @@
     "lint": "node scripts/turbo.mjs run lint",
     "test": "node scripts/turbo.mjs run test --concurrency=2",
     "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
+=======
+    "dev": "turbo run dev",
+    "dev:docs": "turbo run dev --filter=@slipstream-ui-docs",
+    "dev:playground": "turbo run dev --filter=slipstream-ui-playground",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test --concurrency=2",
+    "validate:manifests": "tsx scripts/validate-manifests.ts && tsx scripts/check-manifest-sync.ts && tsx scripts/check-manifest-versions.ts && tsx scripts/check-component-counts.ts && tsx scripts/check-token-compliance.ts && tsx scripts/check-motion.ts && tsx scripts/check-theme-tokens.ts && tsx scripts/check-release-readiness.ts && tsx scripts/check-docs-manifest-links.ts",
+>>>>>>> chore/audit-gates
     "check:tokens": "tsx scripts/check-token-compliance.ts",
+    "check:motion": "tsx scripts/check-motion.ts",
+    "check:theme": "tsx scripts/check-theme-tokens.ts",
     "check:release": "tsx scripts/check-release-readiness.ts",
     "check:docs-links": "tsx scripts/check-docs-manifest-links.ts",
     "check:audit": "tsx scripts/check-audit.ts",

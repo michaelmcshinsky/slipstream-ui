@@ -1,5 +1,19 @@
 # @slipstream-ui/themes
 
+## 0.21.1
+
+### Patch Changes
+
+- [#333](https://github.com/michaelmcshinsky/slipstream-ui/pull/333) [`ba36787`](https://github.com/michaelmcshinsky/slipstream-ui/commit/ba367876f6139fadb450aecd0c8d7c5ff1c15890) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `createTheme()` now emits `--primary-hover` (darker on light surfaces, lighter on dark), so the `hover:bg-primary-hover` utility the Tailwind preset already mapped resolves instead of compiling to invalid CSS; the mapping also falls back to `--primary` for hand-built themes. The hand-written token sheets in the docs, app, playground and chat starter were missing `--primary-ink`, `--success-ink` and the whole inverse ramp, which made text like `text-primary-ink` inherit its parent color; they are now complete in both light and dark blocks. A new `pnpm check:theme` gate (part of `validate:manifests`) fails CI when a Tailwind variable has no fallback and no emitted token, or when any token sheet drifts from the theme.
+
+## 0.21.0
+
+### Minor Changes
+
+- [#330](https://github.com/michaelmcshinsky/slipstream-ui/pull/330) [`fdf2c3f`](https://github.com/michaelmcshinsky/slipstream-ui/commit/fdf2c3f4bdd491d04d7e8564df7d6b96375b0a8f) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Add a Console character theme: `consoleTheme` and `consoleDarkTheme` set sharp corners, compact density, a faster decisive motion set and an industrial monospace finish while keeping every component's structure, markup and accessibility contract. Typography is now a theme token (`typography.sans` / `typography.mono`, emitted as `--font-sans-stack` / `--font-mono-stack` and mapped to `font-sans` / `font-mono`), so any theme can change its type character without forking components. Console is available in the live theme switcher on the theming page.
+
+- [#329](https://github.com/michaelmcshinsky/slipstream-ui/pull/329) [`297058a`](https://github.com/michaelmcshinsky/slipstream-ui/commit/297058a7d333bc01b9801bd144a1063e5a083b5b) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - Motion tokens are now a first-class part of the theme contract. `createTheme({ motion })` overrides individual durations, easing curves or the shared cadence, `--motion-beat` joins the emitted variables for coordinated telemetry, and Tailwind maps it to `duration-beat`. Button's loading spinner and MetricCard's skeleton now collapse under `prefers-reduced-motion`, and the new `check:motion` gate fails CI when an animation ships without a reduced-motion guard.
+
 ## 0.10.0
 
 ### Minor Changes

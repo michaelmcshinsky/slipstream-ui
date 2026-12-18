@@ -16,6 +16,12 @@ export type ThemeColors = {
    * normal-size text on white.
    */
   'primary-ink': string;
+  /**
+   * Primary fill on hover: a touch darker on light surfaces, a touch lighter
+   * on dark ones. Optional for hand-built themes; Tailwind falls back to
+   * `--primary` when it is absent.
+   */
+  'primary-hover'?: string;
   secondary: string;
   'secondary-foreground': string;
   muted: string;
@@ -81,20 +87,47 @@ export type Theme = {
     controlHeight: string;
   };
   /** Motion tokens for transitions and animations. */
-  motion?: {
-    /** Fast transition duration (default '150ms'). */
-    fast: string;
-    /** Normal transition duration (default '250ms'). */
-    normal: string;
-    /** Slow transition duration (default '400ms'). */
-    slow: string;
-    /** Standard easing curve (default 'cubic-bezier(0.4, 0, 0.2, 1)'). */
-    ease: string;
-    /** Entrance/exit easing curve (default 'cubic-bezier(0.0, 0, 0.2, 1)'). */
-    easeIn: string;
-    /** Spring-like easing for emphasis (default 'cubic-bezier(0.34, 1.56, 0.64, 1)'). */
-    easeOut: string;
-  };
+  motion?: ThemeMotion;
+  /**
+   * Font stacks for the type finish. Emitted as `--font-sans-stack` and
+   * `--font-mono-stack`; Tailwind maps them to `font-sans` / `font-mono`, so a
+   * theme can switch the type character without forking component markup.
+   */
+  typography?: ThemeTypography;
+};
+
+/** Font stacks that carry a theme's type character. */
+export type ThemeTypography = {
+  /** Body/UI stack (`--font-sans-stack`). */
+  sans?: string;
+  /** Code, data and monospace stack (`--font-mono-stack`). */
+  mono?: string;
+};
+
+/**
+ * Motion tokens. Components and telemetry surfaces should read these instead
+ * of raw millisecond values so a theme can slow everything down or speed it
+ * up in one place.
+ */
+export type ThemeMotion = {
+  /** Fast transition duration (default '150ms'). */
+  fast: string;
+  /** Normal transition duration (default '250ms'). */
+  normal: string;
+  /** Slow transition duration (default '400ms'). */
+  slow: string;
+  /**
+   * Shared cadence for repeating telemetry such as status plates, meters and
+   * live tables (default '500ms'). Coordinated panels read the same beat so
+   * they stay in phase instead of drifting apart.
+   */
+  beat?: string;
+  /** Standard easing curve (default 'cubic-bezier(0.4, 0, 0.2, 1)'). */
+  ease: string;
+  /** Entrance/exit easing curve (default 'cubic-bezier(0.0, 0, 0.2, 1)'). */
+  easeIn: string;
+  /** Spring-like easing for emphasis (default 'cubic-bezier(0.34, 1.56, 0.64, 1)'). */
+  easeOut: string;
 };
 
 export type ThemeConfig = {
@@ -114,4 +147,14 @@ export type ThemeConfig = {
    * Spacing density: 'compact' | 'normal' | 'relaxed'
    */
   density?: 'compact' | 'normal' | 'relaxed';
+  /**
+   * Override individual motion tokens. Omitted tokens keep the house
+   * defaults, so `{ motion: { slow: '600ms' } }` changes one duration.
+   */
+  motion?: Partial<ThemeMotion>;
+  /**
+   * Replace the body or monospace stack. Components pick it up through the
+   * Tailwind `font-sans` / `font-mono` utilities.
+   */
+  typography?: ThemeTypography;
 };

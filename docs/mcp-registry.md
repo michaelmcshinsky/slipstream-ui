@@ -49,7 +49,7 @@ should not imply the server type-checks or sandbox-verifies generated code.
 
 After publishing:
 
-- [ ] The listing resolves and shows six tools.
+- [ ] The listing resolves and shows the full tool set.
 - [ ] A fresh client can run `list_components` and `validate_usage`.
 - [ ] The listing links to `https://slipstreamui.com/docs/mcp`.
 - [ ] The version matches the published npm package.

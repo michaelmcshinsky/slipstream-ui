@@ -6,7 +6,7 @@ Trigger and panel for applying or deleting a member's saved searches without lea
 > Import: `import { SavedSearchMenu } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/saved-search-menu
 > Registry: https://slipstreamui.com/registry/saved-search-menu.json
-> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+> Tier: molecule · Package: @slipstream-ui/core@0.21.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

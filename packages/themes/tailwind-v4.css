@@ -27,6 +27,7 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-ink: hsl(var(--primary-ink));
+  --color-primary-hover: hsl(var(--primary-hover, var(--primary)));
 
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
@@ -79,9 +80,15 @@
   --spacing-density: var(--density-space);
   --spacing-control-height: var(--density-control-height);
 
+  --font-sans: var(--font-sans-stack, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif);
+  --font-mono: var(--font-mono-stack, ui-monospace, SFMono-Regular, Menlo, Consolas,
+      'Liberation Mono', monospace);
+
   --transition-duration-fast: var(--motion-fast);
   --transition-duration-normal: var(--motion-normal);
   --transition-duration-slow: var(--motion-slow);
+  --transition-duration-beat: var(--motion-beat);
 
   --ease-standard: var(--motion-ease);
   --ease-in: var(--motion-ease-in);

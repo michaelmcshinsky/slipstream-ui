@@ -18,6 +18,7 @@ export type Manifest = {
   package?: string;
   description?: string;
   props?: ManifestProp[];
+  secondaryExports?: { exportName: string; props?: string[] }[];
   examples?: { title: string; code: string }[];
   antiPatterns?: { title: string; explanation: string }[];
 };

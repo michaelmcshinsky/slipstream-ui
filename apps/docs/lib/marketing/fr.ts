@@ -137,7 +137,7 @@ export const fr: MarketingCopy = {
         mui: 'Non',
       },
       {
-        slipstream: 'Oui : 6 outils dont validate_usage',
+        slipstream: 'Oui : 9 outils dont validate_usage',
         shadcn: 'Partiel : parcourir/rechercher/installer',
         assistantUi: 'Non',
         mui: 'Partiel : compétences d’agent',
@@ -192,7 +192,7 @@ export const fr: MarketingCopy = {
     ],
     agentPathTitle: 'Pour les constructeurs d’agents ',
     agentPathBody:
-      'Branchez le serveur MCP dans Claude Code ou Cursor, lancez validate_usage avant l’émission, ou servez llms.txt et les routes markdown : six outils, trois chemins de consommation.',
+      'Branchez le serveur MCP dans Claude Code ou Cursor, lancez validate_usage avant l’émission, ou servez llms.txt et les routes markdown : l’ensemble des outils MCP, trois chemins de consommation.',
     productPathTitle: 'Pour les équipes produit ',
     productPathBody:
       'Livrez la surface de chat de production (markdown en streaming, arrêt de génération, citations, approbations) avec des composants sans état, une couverture jest-axe et votre propre backend.',

@@ -1,5 +1,21 @@
 # @slipstream-ui/mcp-server
 
+## 0.6.3
+
+### Patch Changes
+
+- [#336](https://github.com/michaelmcshinsky/slipstream-ui/pull/336) [`33a294e`](https://github.com/michaelmcshinsky/slipstream-ui/commit/33a294ed5deffab1e1e2cb754839c8c325b6ab92) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now reports a hallucinated component tag when its name is within a small edit distance of a real export, instead of silently skipping it: `<Buton>` comes back as an error whose fix renames it to `<Button>`, and namespace usage gets the same treatment (`<UI.Buton>` → `<UI.Button>`). The issue is reported at file level, counts toward `valid`, and leaves genuinely custom tags and local namespaces alone. The tool description and MCP docs now describe the checks that exist, and `docs/MCP-TRUST.md` documents the remaining limits: only close matches are caught, and there is still no parent/child composition rule.
+
+## 0.6.2
+
+### Patch Changes
+
+- [#324](https://github.com/michaelmcshinsky/slipstream-ui/pull/324) [`efac45b`](https://github.com/michaelmcshinsky/slipstream-ui/commit/efac45bd0c7de5d601de81b42a1f824077f37701) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `recommend_components` now has a dedicated pricing recipe (`PricingTable`, `ComparisonTable`, FAQ `Accordion`, CTA and footer) instead of folding "pricing" into the generic marketing set, and lexical fallback scores a component-name match above a description mention so exact names rank first.
+
+- [#326](https://github.com/michaelmcshinsky/slipstream-ui/pull/326) [`0236d66`](https://github.com/michaelmcshinsky/slipstream-ui/commit/0236d6603e3d8757534d7fc582b9cba11d0ddea1) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now resolves named import aliases, so `import { Button as PrimaryButton } from '@slipstream-ui/core'` validates `<PrimaryButton>` against the Button manifest instead of skipping it.
+
+- [#327](https://github.com/michaelmcshinsky/slipstream-ui/pull/327) [`f4337d9`](https://github.com/michaelmcshinsky/slipstream-ui/commit/f4337d99f71a2ebfd411522fa29e29f88d12b990) Thanks [@michaelmcshinsky](https://github.com/michaelmcshinsky)! - `validate_usage` whole-tree mode now resolves namespace imports (`import * as UI from '@slipstream-ui/core'`), so `<UI.Button>` is validated against the Button manifest instead of being skipped.
+
 ## 0.6.1
 
 ### Patch Changes

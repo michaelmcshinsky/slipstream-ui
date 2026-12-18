@@ -56,7 +56,7 @@ const Reasoning = React.forwardRef<HTMLDivElement, ReasoningProps>(
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"
-              className={cn('h-3.5 w-3.5 transition-transform', isExpanded ? 'rotate-90' : '')}
+              className={cn('h-3.5 w-3.5 transition-transform motion-reduce:transition-none', isExpanded ? 'rotate-90' : '')}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"

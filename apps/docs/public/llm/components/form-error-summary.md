@@ -6,7 +6,7 @@ Focusable error summary for long forms: role=alert panel listing each error as a
 > Import: `import { FormErrorSummary } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/form-error-summary
 > Registry: https://slipstreamui.com/registry/form-error-summary.json
-> Tier: molecule · Package: @slipstream-ui/core@0.20.1
+> Tier: molecule · Package: @slipstream-ui/core@0.21.0
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

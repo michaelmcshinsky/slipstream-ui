@@ -6,7 +6,7 @@ import { withSeo } from '@/lib/seo';
 export const metadata: Metadata = withSeo('/docs/guides/agent-integration', {
   title: 'MCP component library: connect your AI agent',
   description:
-    'Wire Claude Code, Cursor, or any MCP client to Slipstream UI: six MCP tools, validate_usage before emitting JSX, plus llms.txt and canonical markdown routes as fallbacks.',
+    'Wire Claude Code, Cursor, or any MCP client to Slipstream UI: the full MCP tool set, validate_usage before emitting JSX, plus llms.txt and canonical markdown routes as fallbacks.',
 });
 
 const TOOLS: { name: string; purpose: string }[] = [
@@ -16,6 +16,9 @@ const TOOLS: { name: string; purpose: string }[] = [
   { name: 'get_component_manifest', purpose: 'Full COMPONENT_MANIFEST: props, defaults, examples, a11y.' },
   { name: 'get_usage_examples', purpose: 'Usage examples, composition rules, and anti-patterns.' },
   { name: 'validate_usage', purpose: 'Validate generated JSX against the manifest before emitting.' },
+  { name: 'list_blocks', purpose: 'Page blocks (hero, pricing table, footer) that compose components into sections.' },
+  { name: 'get_page_template', purpose: 'Ordered section plan plus a JSX skeleton for a page recipe.' },
+  { name: 'validate_page', purpose: 'Validate a page spec against block manifests and recipes before writing JSX.' },
 ];
 
 export default function AgentIntegrationGuidePage() {
@@ -55,7 +58,7 @@ export default function AgentIntegrationGuidePage() {
         />
       </div>
 
-      <h2 id="the-six-tools" className="mt-10 scroll-m-20 text-2xl font-semibold tracking-tight">The six tools</h2>
+      <h2 id="the-tools" className="mt-10 scroll-m-20 text-2xl font-semibold tracking-tight">The tools</h2>
       <div className="mt-4 overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead className="bg-muted">

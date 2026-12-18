@@ -42,18 +42,18 @@ runtime.
 
 ```tsx
 // candidate
-<AppShell />
+<AreaChart series={[]} />
 
 // validate_usage
 {
   "valid": false,
   "issues": [
-    { "severity": "error", "message": "Missing required prop(s) on <AppShell> (usage): \"sections\"." }
+    { "severity": "error", "message": "Missing required prop(s) on <AreaChart> (usage): \"data\".", "fix": "Add data (ChartDatum[]) to <AreaChart>." }
   ]
 }
 
 // repaired
-<AppShell sections={[]} />
+<AreaChart data={[]} series={[]} />
 ```
 
 An omitted required prop usually surfaces as a runtime crash or a silently empty
@@ -69,7 +69,7 @@ region. Catching it statically turns a production bug into a pre-merge warning.
 {
   "valid": false,
   "issues": [
-    { "severity": "error", "message": "Invalid value \"__invalid__\" for prop \"tone\" on <AnnouncementBar>." }
+    { "severity": "error", "message": "Invalid value \"__invalid__\" for prop \"tone\" on <AnnouncementBar> (usage). Allowed values: muted, brand, inverse.", "fix": "Set tone to one of: muted, brand, inverse." }
   ]
 }
 
@@ -81,30 +81,29 @@ Enum drift is subtle: the code compiles, the component renders, and the variant
 falls back to a default the author did not choose. The manifest knows the legal
 values; the validator enforces them.
 
-## 4. The orphaned compound part
+## 4. The missing component root
+
+Component-mode calls validate the tag you asked for. Ask it to check a dialog
+while the dialog root never appears, and it reports exactly that:
 
 ```tsx
-// candidate
-<DialogContent><DialogTitle>Confirm</DialogTitle></DialogContent>
-
-// validate_usage
+// validate_usage(componentId: "dialog", code: "<DialogContent>...</DialogContent>")
 {
   "valid": false,
   "issues": [
-    { "severity": "error", "message": "<DialogContent> rendered without a <Dialog> root." }
+    { "severity": "warning", "message": "Found \"Dialog\" in code but not as a JSX element; verify it is used as <Dialog ... />.", "fix": "Replace the text reference with a rendered element, for example <Dialog />." },
+    { "severity": "error", "message": "No <Dialog> usage found in the provided code.", "fix": "Render the component as <Dialog ... /> in this file." }
   ]
 }
-
-// repaired
-<Dialog open={true} onOpenChange={true}>
-  <DialogContent><DialogTitle>Confirm</DialogTitle></DialogContent>
-</Dialog>
 ```
 
-Compound components are where agents fail most creatively. Rendering `TabPanel`
-without `Tabs`, or `DialogContent` without `Dialog`, produces markup that looks
-plausible and behaves incorrectly: context is missing, state is unreachable,
-and no type error points at the real problem.
+This is a root-presence check, not a parent/child parser: tree mode does not
+know that `DialogContent` belongs to `Dialog`. The benchmark class passes because
+each case is validated as the component the caller meant to build, and that
+root never appears. Orphaned parts are where agents fail most creatively:
+rendering `TabPanel` without `Tabs`, or `DialogContent` without `Dialog`, looks
+plausible and behaves incorrectly because context is missing and no type error
+points at the real problem.
 
 ## 5. The placeholder that is not a label
 
@@ -159,7 +158,7 @@ failure only appears mid-conversation.
 | Unknown prop | 100% |
 | Missing required prop | 100% |
 | Invalid enum | 100% |
-| Missing compound root | 100% |
+| Missing component root | 100% |
 | Accessibility | 40% |
 | Unsupported state | 10% |
 | Streaming state | 10% |

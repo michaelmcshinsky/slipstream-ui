@@ -147,7 +147,7 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
 TabsList.displayName = 'TabsList';
 
 const tabsTriggerVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap font-medium transition-all',
+  'inline-flex items-center justify-center whitespace-nowrap font-medium transition-all motion-reduce:transition-none',
   {
     variants: {
       variant: {

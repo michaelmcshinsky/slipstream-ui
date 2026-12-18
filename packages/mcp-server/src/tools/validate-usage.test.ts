@@ -228,6 +228,50 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.summary.skippedTags).toEqual(['MyWidget', 'SomethingElse']);
   });
 
+  it('reports a hallucinated component name with the nearest export', async () => {
+    const result = await validateUsageTool.handler({
+      files: [{ path: 'app/page.tsx', code: '<Buton variant="ghost">Go</Buton>' }],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].valid).toBe(false);
+    expect(payload.files[0].issues).toHaveLength(1);
+    expect(payload.files[0].issues[0].message).toContain('Unknown component <Buton>');
+    expect(payload.files[0].issues[0].fix).toContain('<Button>');
+    expect(payload.summary.errors).toBe(1);
+  });
+
+  it('reports a namespace-member typo and keeps the namespace prefix', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from '@slipstream-ui/core';\nexport const Page = () => <UI.Buton>Go</UI.Buton>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].issues[0].message).toContain('<UI.Buton>');
+    expect(payload.files[0].issues[0].fix).toContain('<UI.Button>');
+  });
+
+  it('stays quiet for local components and local namespaces', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from './ui';\nfunction Buton() { return null }\nexport const Page = () => <><Buton /><UI.Buton /></>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.files[0].issues).toEqual([]);
+    expect(payload.summary.errors).toBe(0);
+    expect(payload.summary.skippedTags).toEqual(['Buton', 'UI.Buton']);
+  });
+
   it('infers several components in one file', async () => {
     const result = await validateUsageTool.handler({
       files: [
@@ -406,6 +450,87 @@ describe('validate_usage whole-tree mode', () => {
     const payload = JSON.parse(result.content[0].text);
     expect(payload.valid).toBe(true);
     expect(payload.issues).toEqual([]);
+  });
+
+  it('validates aliased Slipstream imports', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button as PrimaryButton } from '@slipstream-ui/core';\nexport const Page = () => <PrimaryButton magic>Go</PrimaryButton>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+    expect(
+      payload.files[0].components[0].issues.some((issue: { message: string }) =>
+        issue.message.includes('"magic"')
+      )
+    ).toBe(true);
+  });
+
+  it('accepts valid usage through an alias', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import { Button as PrimaryButton } from '@slipstream-ui/core';\nexport const Page = () => <PrimaryButton variant=\"ghost\">Go</PrimaryButton>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+  });
+
+  it('validates namespace-member usage from a Slipstream namespace import', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from '@slipstream-ui/core';\nexport const Page = () => <UI.Button magic>Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(false);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+    expect(
+      payload.files[0].components[0].issues.some((issue: { message: string }) =>
+        issue.message.includes('"magic"')
+      )
+    ).toBe(true);
+  });
+
+  it('accepts valid namespace-member usage', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from '@slipstream-ui/core';\nexport const Page = () => <UI.Button variant=\"ghost\">Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.files[0].components[0].componentId).toBe('button');
+  });
+
+  it('skips namespace imports from another module', async () => {
+    const result = await validateUsageTool.handler({
+      files: [
+        {
+          path: 'app/page.tsx',
+          code: "import * as UI from './ui';\nexport const Page = () => <UI.Button magic>Go</UI.Button>;",
+        },
+      ],
+    });
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.valid).toBe(true);
+    expect(payload.summary.components).toBe(0);
+    expect(payload.summary.skippedTags).toContain('UI.Button');
   });
 
   it('throws when neither input mode is provided', async () => {

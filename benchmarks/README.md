@@ -103,4 +103,8 @@ not. That is the product gap, stated as a number instead of a claim.
 2. Run `pnpm bench:generate && pnpm bench:check && pnpm bench:test`.
 3. A case must have a ground-truth verdict; do not add cases whose correctness
    depends on taste.
+4. Generated required-prop cases use `primaryRequiredProps`: props owned by a
+   secondary export (Sidebar on AppShell, toast options on ToastProvider) may be
+   required for that export but are not required, and usually not accepted, on
+   the primary component.
 4. Keep 30 valid / 70 defective and at least 10 per class.

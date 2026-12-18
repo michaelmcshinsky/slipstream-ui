@@ -1,4 +1,20 @@
-import type { Theme, ThemeConfig, ThemeColors } from './types';
+import type { Theme, ThemeConfig, ThemeColors, ThemeMotion } from './types';
+
+/**
+ * House motion defaults: two short durations for interaction feedback, a slow
+ * duration for overlays, and one 500ms cadence for repeating telemetry.
+ * `easeOut` is deliberately spring-like; use it only for emphasis, never for
+ * something that moves repeatedly.
+ */
+export const DEFAULT_MOTION: ThemeMotion = {
+  fast: '150ms',
+  normal: '250ms',
+  slow: '400ms',
+  beat: '500ms',
+  ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
+  easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+};
 
 /**
  * Creates a custom theme from brand colors and configuration.
@@ -43,6 +59,11 @@ export function createTheme(config: ThemeConfig = {}): Theme {
     // Text-safe primary: darker on light surfaces (4.5:1 on white and on a
     // primary/10 tint), the already-lightened primary on dark surfaces.
     'primary-ink': darkMode ? lightenForDark(baseColor) : darkenForInk(baseColor),
+    // Hover fill: darker on light surfaces, lighter on dark ones. Kept
+    // separate from `primary` so `hover:bg-primary-hover` is a real utility.
+    'primary-hover': darkMode
+      ? shiftLightness(lightenForDark(baseColor), 5)
+      : shiftLightness(baseColor, -6),
 
     // Secondary / muted / accent
     secondary: darkMode ? '220 5% 16%' : '214 45% 96%',
@@ -112,13 +133,11 @@ export function createTheme(config: ThemeConfig = {}): Theme {
       controlHeight: config.density === 'compact' ? '2rem' : config.density === 'relaxed' ? '2.5rem' : '2.25rem',
     },
     motion: {
-      fast: '150ms',
-      normal: '250ms',
-      slow: '400ms',
-      ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
-      easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
-      easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      ...DEFAULT_MOTION,
+      ...config.motion,
+      beat: config.motion?.beat ?? DEFAULT_MOTION.beat,
     },
+    typography: config.typography,
   };
 }
 
@@ -152,6 +171,14 @@ function darkenForInk(hsl: string): string {
   const parsed = parseHsl(hsl);
   if (!parsed) return '224 89% 40%';
   const light = Math.min(45, Math.max(30, parsed.l - 18));
+  return `${Math.round(parsed.h)} ${Math.round(parsed.s)}% ${Math.round(light)}%`;
+}
+
+/** Shift HSL lightness by `delta` points, clamped to 0-100. */
+function shiftLightness(hsl: string, delta: number): string {
+  const parsed = parseHsl(hsl);
+  if (!parsed) return hsl;
+  const light = Math.min(100, Math.max(0, parsed.l + delta));
   return `${Math.round(parsed.h)} ${Math.round(parsed.s)}% ${Math.round(light)}%`;
 }
 
@@ -203,21 +230,28 @@ export function themeToCssVariables(theme: Theme): string {
   vars.push(`--density-space: ${density.space};`);
   vars.push(`--density-control-height: ${density.controlHeight};`);
 
-  // Motion tokens: durations and easing curves.
-  const motion = theme.motion ?? {
-    fast: '150ms',
-    normal: '250ms',
-    slow: '400ms',
-    ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
-    easeIn: 'cubic-bezier(0.0, 0, 0.2, 1)',
-    easeOut: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+  // Motion tokens: durations, one shared cadence and easing curves.
+  const motion = {
+    ...DEFAULT_MOTION,
+    ...theme.motion,
+    beat: theme.motion?.beat ?? DEFAULT_MOTION.beat,
   };
   vars.push(`--motion-fast: ${motion.fast};`);
   vars.push(`--motion-normal: ${motion.normal};`);
   vars.push(`--motion-slow: ${motion.slow};`);
+  vars.push(`--motion-beat: ${motion.beat};`);
   vars.push(`--motion-ease: ${motion.ease};`);
   vars.push(`--motion-ease-in: ${motion.easeIn};`);
   vars.push(`--motion-ease-out: ${motion.easeOut};`);
+
+  // Typography tokens: only emitted when the theme supplies a stack, so the
+  // Tailwind fallbacks stay in charge for the house defaults.
+  if (theme.typography?.sans) {
+    vars.push(`--font-sans-stack: ${theme.typography.sans};`);
+  }
+  if (theme.typography?.mono) {
+    vars.push(`--font-mono-stack: ${theme.typography.mono};`);
+  }
 
   return vars.join('\n  ');
 }

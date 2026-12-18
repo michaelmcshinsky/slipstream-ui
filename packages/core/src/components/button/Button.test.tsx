@@ -156,6 +156,8 @@ describe('Button aliases and loading', () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute('aria-busy', 'true');
     expect(screen.getByText('Loading')).toHaveClass('sr-only');
+    const spinner = button.querySelector('span[aria-hidden="true"]');
+    expect(spinner).toHaveClass('animate-spin', 'motion-reduce:animate-none');
   });
 
   it('asChild ignores loading chrome', () => {

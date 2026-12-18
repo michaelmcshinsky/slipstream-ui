@@ -64,7 +64,7 @@ export const MetricCard = React.forwardRef<HTMLDivElement, MetricCardProps>(func
           {heading && <p className="text-sm text-muted-foreground">{heading}</p>}
           {icon && <span className="text-muted-foreground [&_svg]:size-4">{icon}</span>}
         </div>
-        <span aria-hidden="true" className="mt-3 block h-7 w-24 animate-pulse rounded-md bg-muted" />
+        <span aria-hidden="true" className="mt-3 block h-7 w-24 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
         <span className="sr-only">Loading</span>
       </div>
     );

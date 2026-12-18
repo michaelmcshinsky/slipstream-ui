@@ -130,7 +130,7 @@ export const es: MarketingCopy = {
         mui: 'No',
       },
       {
-        slipstream: 'Sí: 6 herramientas, incl. validate_usage',
+        slipstream: 'Sí: 9 herramientas, incl. validate_usage',
         shadcn: 'Parcial: explorar, buscar e instalar',
         assistantUi: 'No',
         mui: 'Parcial: skills para agentes',
