@@ -58,11 +58,14 @@ function applyThemeToElement(element: HTMLElement, theme: Theme) {
     element.style.removeProperty(name);
   });
 <<<<<<< HEAD
+<<<<<<< HEAD
   // Native chrome (scrollbars, form controls) follows the preset, not the
   // site: without this the Console preview keeps light-mode inputs.
   element.style.colorScheme = theme.colorScheme ?? '';
 =======
 >>>>>>> feat/console-theme
+=======
+>>>>>>> feat/ops-console-demo
 
   Object.entries(theme.colors).forEach(([key, value]) => {
     element.style.setProperty(`--${key}`, value ?? '');
@@ -139,6 +142,7 @@ export function ThemeShowcase() {
 
   return (
 <<<<<<< HEAD
+<<<<<<< HEAD
     <div
       ref={containerRef}
       data-theme-demo=""
@@ -147,6 +151,9 @@ export function ThemeShowcase() {
 =======
     <div ref={containerRef} className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm">
 >>>>>>> feat/console-theme
+=======
+    <div ref={containerRef} className="font-sans rounded-xl border border-border bg-card p-6 shadow-sm">
+>>>>>>> feat/ops-console-demo
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">Try the shipped themes</h3>
         <div role="group" aria-label="Theme preset" className="flex flex-wrap gap-1 rounded-lg border border-border p-1">

@@ -89,6 +89,9 @@ export type Theme = {
   /** Motion tokens for transitions and animations. */
   motion?: ThemeMotion;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/ops-console-demo
   /**
    * Font stacks for the type finish. Emitted as `--font-sans-stack` and
    * `--font-mono-stack`; Tailwind maps them to `font-sans` / `font-mono`, so a
@@ -103,8 +106,11 @@ export type ThemeTypography = {
   sans?: string;
   /** Code, data and monospace stack (`--font-mono-stack`). */
   mono?: string;
+<<<<<<< HEAD
 =======
 >>>>>>> feat/motion-tokens
+=======
+>>>>>>> feat/ops-console-demo
 };
 
 /**
@@ -156,11 +162,17 @@ export type ThemeConfig = {
    */
   motion?: Partial<ThemeMotion>;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/ops-console-demo
   /**
    * Replace the body or monospace stack. Components pick it up through the
    * Tailwind `font-sans` / `font-mono` utilities.
    */
   typography?: ThemeTypography;
+<<<<<<< HEAD
 =======
 >>>>>>> feat/motion-tokens
+=======
+>>>>>>> feat/ops-console-demo
 };
