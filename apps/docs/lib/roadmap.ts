@@ -110,6 +110,7 @@ export const ROADMAP: RoadmapEntry[] = [
     ],
   },
   {
+<<<<<<< HEAD
     version: '0.21',
     window: 'Shipped — December 2026',
     state: 'shipped',
@@ -135,6 +136,8 @@ export const ROADMAP: RoadmapEntry[] = [
     ],
   },
   {
+=======
+>>>>>>> docs/public-accuracy
     version: 'Next',
     window: 'In progress',
     state: 'next',

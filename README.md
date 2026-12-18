@@ -174,7 +174,11 @@ pnpm version-packages     # bump versions + changelogs (needs GITHUB_TOKEN)
 git push                  # CI publishes all unpublished versions with provenance
 ```
 
+<<<<<<< HEAD
 Published packages: `@slipstream-ui/{core,ai,themes,i18n,cli,registry,mcp-server,templates}`. The workspace layering, export maps and package metadata are enforced by `pnpm check:architecture`.
+=======
+Published packages: `@slipstream-ui/{core,ai,themes,i18n,cli,registry,mcp-server,templates}`.
+>>>>>>> docs/public-accuracy
 
 ## Adoption
 

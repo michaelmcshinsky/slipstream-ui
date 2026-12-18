@@ -24,6 +24,7 @@ describe('public package claims', () => {
     expect(packages.filter((pkg) => !llms.includes(pkg.name)).map((pkg) => pkg.name)).toEqual([]);
   });
 
+<<<<<<< HEAD
   it('lists every MCP tool on the agent guide and the MCP reference', () => {
     const toolsDir = join(ROOT, 'packages', 'mcp-server', 'src', 'tools');
     const toolNames = readdirSync(toolsDir)
@@ -50,6 +51,8 @@ describe('public package claims', () => {
     }
   });
 
+=======
+>>>>>>> docs/public-accuracy
   it('does not hardcode a stale component-page count in the docs-site blurb', () => {
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
     // The old hand-written "80 component pages" drifted from 153 actual pages.
