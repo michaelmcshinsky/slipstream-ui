@@ -6,7 +6,11 @@ An overlapping avatar row that collapses the overflow into a counted +N bubble.
 > Import: `import { AvatarGroup } from '@slipstream-ui/core'`
 > Docs: https://slipstreamui.com/docs/components/avatar-group
 > Registry: https://slipstreamui.com/registry/avatar-group.json
+<<<<<<< HEAD
 > Tier: molecule · Package: @slipstream-ui/core@0.22.0
+=======
+> Tier: molecule · Package: @slipstream-ui/core@0.21.2
+>>>>>>> feat/avatar-group-v2
 > Manifest schema: v1 · manifest: v1
 
 ## Design intent

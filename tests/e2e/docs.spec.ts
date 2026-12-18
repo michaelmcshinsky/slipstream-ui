@@ -712,5 +712,8 @@ test.describe('avatar group', () => {
     await expect(page.getByRole('group', { name: 'Project members' })).toBeVisible();
   });
 });
+<<<<<<< HEAD
 =======
 >>>>>>> feat/agent-run-console
+=======
+>>>>>>> feat/avatar-group-v2
