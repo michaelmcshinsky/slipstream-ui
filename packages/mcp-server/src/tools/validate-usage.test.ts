@@ -610,6 +610,7 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.files[0].components[0].componentId).toBe('button');
   });
 
+<<<<<<< HEAD
   it('validates namespace-member usage from a Slipstream namespace import', async () => {
     const result = await validateUsageTool.handler({
       files: [
@@ -658,6 +659,8 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.summary.skippedTags).toContain('UI.Button');
   });
 
+=======
+>>>>>>> feat/validate-usage-aliases
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'

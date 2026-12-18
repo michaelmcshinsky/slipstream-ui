@@ -422,6 +422,7 @@ get_page_template(recipe="landing")
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/core</code> /{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">@slipstream-ui/ai</code> version
           is installed alongside the server, which may differ from the server version. In
+<<<<<<< HEAD
           whole-tree mode it resolves named or namespace import aliases (for example{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">Button as PrimaryButton</code> or{' '}
           <code className="rounded bg-muted px-1 py-0.5 text-sm">UI.Button</code>),
@@ -429,6 +430,12 @@ get_page_template(recipe="landing")
           treats props owned by a secondary export as optional for the primary component, and
           reports a file-level error when an unknown tag is within a small edit distance of a real
           export, with the nearest name in the fix.
+=======
+          whole-tree mode it resolves named import aliases (for example{' '}
+          <code className="rounded bg-muted px-1 py-0.5 text-sm">Button as PrimaryButton</code>),
+          ignores commented-out or quoted JSX and locally defined components with the same name,
+          and treats props owned by a secondary export as optional for the primary component.
+>>>>>>> feat/validate-usage-aliases
         </p>
         <p className="text-muted-foreground mb-4">
           Manifests are documentation, not instructions. Tool results carry manifest text
