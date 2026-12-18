@@ -175,6 +175,7 @@
         "duration"
       ]
     }
+<<<<<<< HEAD
   ],
   "validationRules": [
     {
@@ -185,5 +186,7 @@
       "message": "Toast live region label is empty",
       "fix": "Pass a non-empty label such as \"Notifications\", or omit it for the default."
     }
+=======
+>>>>>>> fix/validate-usage-real-files
   ]
 }

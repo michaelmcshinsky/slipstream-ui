@@ -567,6 +567,7 @@ describe('validate_usage whole-tree mode', () => {
     expect(payload.summary.components).toBe(1);
   });
 
+<<<<<<< HEAD
   it('accepts props inherited from another component manifest', async () => {
     const result = await validateUsageTool.handler({
       componentId: 'icon-button',
@@ -670,6 +671,8 @@ describe('validate_usage whole-tree mode', () => {
 >>>>>>> feat/validate-usage-namespaces
 =======
 >>>>>>> fix/inherited-manifest-props
+=======
+>>>>>>> fix/validate-usage-real-files
   it('throws when neither input mode is provided', async () => {
     await expect(validateUsageTool.handler({})).rejects.toThrow(
       'Provide componentId + code, or files'

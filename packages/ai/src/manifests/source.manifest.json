@@ -76,6 +76,7 @@
         "sources"
       ]
     }
+<<<<<<< HEAD
   ],
   "validationRules": [
     {
@@ -87,5 +88,7 @@
       "message": "Source is missing an id or title",
       "fix": "Provide a source with non-empty id and title."
     }
+=======
+>>>>>>> fix/validate-usage-real-files
   ]
 }

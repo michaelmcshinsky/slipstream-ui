@@ -54,8 +54,11 @@ export type RegistryManifest = {
   }[];
   /** Anti-patterns read by validation and docs tools. */
   antiPatterns?: { title: string; explanation: string; example?: string }[];
+<<<<<<< HEAD
   /** Manifest-declared static state and accessibility invariants. */
   validationRules?: ValidationRule[];
+=======
+>>>>>>> fix/validate-usage-real-files
   /**
    * Extra components exported from the same directory. Their props are
    * documented in this manifest for drift checks, but required-prop checks

@@ -209,6 +209,7 @@ function isGenericTypeArgument(code: string, index: number): boolean {
   return /[A-Za-z0-9_$]/.test(previous);
 }
 
+<<<<<<< HEAD
 /**
  * Tiny recursive-descent parser for static JS literals in JSX attributes:
  * strings, numbers, booleans, null, arrays and objects. Anything dynamic
@@ -392,6 +393,8 @@ function parseStaticLiteral(expression: string): ParsedValue {
   return new StaticLiteralParser(expression).parse();
 }
 
+=======
+>>>>>>> fix/validate-usage-real-files
 function parseAttributes(raw: string): ComponentAttribute[] {
   const attributes: ComponentAttribute[] = [];
   let index = 0;
@@ -1017,6 +1020,7 @@ function findLocalComponentNames(code: string): Set<string> {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> feat/validate-usage-namespaces
 /** Escape a tag name for use inside a RegExp (namespace tags contain dots). */
@@ -1062,6 +1066,8 @@ function findLibraryAliases(code: string): Map<string, string> {
   return aliases;
 }
 
+=======
+>>>>>>> fix/validate-usage-real-files
 function readSources(args: Record<string, unknown> | undefined): SourceFile[] {
   const raw = args?.files;
   if (!Array.isArray(raw) || raw.length === 0) return [];
@@ -1117,6 +1123,7 @@ export const validateUsageTool: McpTool = {
 
       const files = sources.map((file) => {
         const results: ComponentValidation[] = [];
+<<<<<<< HEAD
         const fileIssues: UsageIssue[] = [];
         const localNames = findLocalComponentNames(file.code);
         const aliases = findLibraryAliases(file.code);
@@ -1163,6 +1170,12 @@ export const validateUsageTool: McpTool = {
                 errors += 1;
               }
             }
+=======
+        const localNames = findLocalComponentNames(file.code);
+        for (const tag of findJsxTagNames(file.code)) {
+          const manifest = byExportName.get(tag);
+          if (!manifest || localNames.has(tag)) {
+>>>>>>> fix/validate-usage-real-files
             skippedTags.add(tag);
             continue;
           }
