@@ -175,7 +175,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -202,7 +202,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   apps/docs:
     dependencies:
@@ -248,7 +248,7 @@ importers:
         version: 11.0.3(storybook@11.0.3)
       '@storybook/react-vite':
         specifier: ^11.0.3
-        version: 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.4)
+        version: 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.5)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@3.4.19)
@@ -263,7 +263,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -308,7 +308,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
       wrangler:
         specifier: ^4.170.0
         version: 4.170.0(@types/node@22.20.5)(vitest@5.1.2)
@@ -445,7 +445,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/ai:
     dependencies:
@@ -518,7 +518,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/cli:
     dependencies:
@@ -561,7 +561,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/core:
     dependencies:
@@ -569,8 +569,8 @@ importers:
         specifier: ^1.3.4
         version: 1.3.4(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)
       '@radix-ui/react-slot':
-        specifier: ^1.5.0
-        version: 1.5.0(@types/react@19.3.0)(react@19.3.1)
+        specifier: ^1.5.4
+        version: 1.5.4(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.0
         version: 0.7.1
@@ -634,7 +634,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/db:
     dependencies:
@@ -692,7 +692,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/mcp-server:
     dependencies:
@@ -729,7 +729,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/newsletter:
     dependencies:
@@ -763,7 +763,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/registry:
     devDependencies:
@@ -790,7 +790,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/templates:
     dependencies:
@@ -842,7 +842,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/themes:
     dependencies:
@@ -873,7 +873,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   tests/tailwind-v4-next:
     dependencies:
@@ -1014,10 +1014,10 @@ importers:
     dependencies:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       vitest:
         specifier: '>=4.1.11'
-        version: 5.0.5(@types/node@22.20.5)(vite@8.4.4)
+        version: 5.0.5(@types/node@22.20.5)(vite@8.4.5)
 
 packages:
 
@@ -2195,7 +2195,7 @@ packages:
       chalk: 5.3.0
       dotenv: 16.3.1
       undici: 7.30.2
-      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
     dev: true
 
   /@cspotcode/source-map-support@0.8.1:
@@ -4085,19 +4085,6 @@ packages:
       react-dom: 19.3.1(react@19.3.1)
     dev: false
 
-  /@radix-ui/react-compose-refs@1.1.5(@types/react@19.3.0)(react@19.3.1):
-    resolution: {integrity: sha512-+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==}
-    peerDependencies:
-      '@types/react': ^19.0.0
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-    dependencies:
-      '@types/react': 19.3.0
-      react: 19.3.1
-    dev: false
-
   /@radix-ui/react-compose-refs@1.1.7(@types/react@19.3.0)(react@19.3.1):
     resolution: {integrity: sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q==}
     peerDependencies:
@@ -4144,20 +4131,6 @@ packages:
       react-dom: 19.3.1(react@19.3.1)
     dev: false
 
-  /@radix-ui/react-slot@1.5.0(@types/react@19.3.0)(react@19.3.1):
-    resolution: {integrity: sha512-tyYd9ddPXAysAbdbD9eYxgwpCSv6f3PncqVSNKQFSR5lcJVLz3cb/pANDoYrLiHBpXv7skortyUgGUWsYuPPFQ==}
-    peerDependencies:
-      '@types/react': ^19.0.0
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-    dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.3.0)(react@19.3.1)
-      '@types/react': 19.3.0
-      react: 19.3.1
-    dev: false
-
   /@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
     resolution: {integrity: sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==}
     peerDependencies:
@@ -4169,6 +4142,24 @@ packages:
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.0)(react@19.3.1)
       '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)
+      '@types/react': 19.3.0
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react-dom'
+      - react-dom
+    dev: false
+
+  /@radix-ui/react-slot@1.5.4(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
+    resolution: {integrity: sha512-S6syyy1ZBPCbkySPhdIPZ+3KrtQbghub6CE8tqioQr91yp7plc14vmv3tz28JPQrVk1mMxu24ypfFQCT5u1tIg==}
+    peerDependencies:
+      '@types/react': ^19.0.0
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.0)(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)
       '@types/react': 19.3.0
       react: 19.3.1
     transitivePeerDependencies:
@@ -4218,6 +4209,29 @@ packages:
 
   /@radix-ui/utils@0.0.5(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
     resolution: {integrity: sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==}
+    peerDependencies:
+      '@types/react': ^19.0.0
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+    dependencies:
+      '@types/react': 19.3.0
+      '@types/react-dom': 19.3.0(@types/react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    dev: false
+
+  /@radix-ui/utils@0.0.6(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
+    resolution: {integrity: sha512-gfiIWTTtCgsc9NdT89uJy7FVFpWQrmDUkhM1sPrT4t3EXuNTUzUH7g2HoLm3VH8IMOFoBCQ6E5bM8UMtIl+vzQ==}
     peerDependencies:
       '@types/react': ^19.0.0
       '@types/react-dom': '*'
@@ -5207,14 +5221,14 @@ packages:
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
     dev: true
 
-  /@storybook/builder-vite@11.0.3(storybook@11.0.3)(vite@8.4.4):
+  /@storybook/builder-vite@11.0.3(storybook@11.0.3)(vite@8.4.5):
     resolution: {integrity: sha512-tEN341X+iQQ3Jo5EDQK/wlSoH656/aMEHzAGmg31U6Epq8h3S8M6DgeYMAJw8Fi3ed5fLQjt1KZ3oB7rIeWpfg==}
     peerDependencies:
       storybook: ^11.0.3
       vite: '>=6.4.4'
     dependencies:
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: true
 
   /@storybook/global@5.0.0:
@@ -5229,7 +5243,7 @@ packages:
       react: 19.3.1
     dev: true
 
-  /@storybook/react-vite@11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.4):
+  /@storybook/react-vite@11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.5):
     resolution: {integrity: sha512-a9H7QOizYDXiPjwdL7DbkzaeZyw9Q6l7lvt9PVlN7Nfg3xRtfU3rXSBBzLt/4FekhEA9dSwFK7uh3RlaWjlVuQ==}
     peerDependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': ^0.7.0
@@ -5248,13 +5262,13 @@ packages:
       react-docgen-typescript:
         optional: true
     dependencies:
-      '@storybook/builder-vite': 11.0.3(storybook@11.0.3)(vite@8.4.4)
+      '@storybook/builder-vite': 11.0.3(storybook@11.0.3)(vite@8.4.5)
       '@storybook/react': 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
       typescript: 5.9.3
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
@@ -5496,7 +5510,7 @@ packages:
       dom-accessibility-api: 0.6.3
       picocolors: 1.1.1
       redent: 3.0.0
-      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
     dev: true
 
   /@testing-library/react@16.3.2(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
@@ -6228,7 +6242,7 @@ packages:
       vite: 8.4.1(@types/node@22.20.5)(tsx@4.23.15)
     dev: true
 
-  /@vitejs/plugin-react@6.3.1(vite@8.4.4):
+  /@vitejs/plugin-react@6.3.1(vite@8.4.5):
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -6245,9 +6259,9 @@ packages:
         optional: true
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
 
-  /@vitest/mocker@5.0.5(vite@8.4.4):
+  /@vitest/mocker@5.0.5(vite@8.4.5):
     resolution: {integrity: sha512-xLL3lkDegJZw+MGoGaCCsFayDZthGgpAtr3Vziyfc4p7xH89K7KRPcRBBh/kEYm0Aqkt5DtTmkYpBtRV/FrHZg==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
@@ -6262,7 +6276,7 @@ packages:
       '@vitest/spy': 5.0.5
       estree-walker: 3.0.3
       magic-string: 1.4.5
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: false
 
   /@vitest/mocker@5.1.2(vite@8.3.8):
@@ -6283,7 +6297,7 @@ packages:
       vite: 8.3.8(@types/node@22.20.5)(tsx@4.23.15)
     dev: true
 
-  /@vitest/mocker@5.1.2(vite@8.4.4):
+  /@vitest/mocker@5.1.2(vite@8.4.5):
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
@@ -6298,7 +6312,7 @@ packages:
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: true
 
   /@vitest/spy@5.0.5:
@@ -11764,8 +11778,8 @@ packages:
       napi-windows-process-start-time: 0.1.0
     dev: true
 
-  /vite@8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15):
-    resolution: {integrity: sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==}
+  /vite@8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15):
+    resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -11819,7 +11833,7 @@ packages:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  /vitest@5.0.5(@types/node@22.20.5)(vite@8.4.4):
+  /vitest@5.0.5(@types/node@22.20.5)(vite@8.4.5):
     resolution: {integrity: sha512-cPODOMF8YnkiiYtDdHo6n4wWmBrOBBbOIYH2d33M4l3CdNn72h+qMmO6uXffUN6A5AZFXNND/d+krS9mgkXRfg==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
@@ -11862,7 +11876,7 @@ packages:
     dependencies:
       '@types/chai': 5.2.3
       '@types/node': 22.20.5
-      '@vitest/mocker': 5.0.5(vite@8.4.4)
+      '@vitest/mocker': 5.0.5(vite@8.4.5)
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -11873,7 +11887,7 @@ packages:
       tinybench: 6.2.2
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
       why-is-node-running: 3.2.1
     transitivePeerDependencies:
       - msw
@@ -11940,7 +11954,7 @@ packages:
       - msw
     dev: true
 
-  /vitest@5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4):
+  /vitest@5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5):
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
@@ -11983,7 +11997,7 @@ packages:
     dependencies:
       '@types/chai': 5.2.3
       '@types/node': 22.20.5
-      '@vitest/mocker': 5.1.2(vite@8.4.4)
+      '@vitest/mocker': 5.1.2(vite@8.4.5)
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -11995,7 +12009,7 @@ packages:
       tinybench: 6.2.5
       tinyexec: 1.5.0
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
       why-is-node-running: 3.2.1
     transitivePeerDependencies:
       - msw
