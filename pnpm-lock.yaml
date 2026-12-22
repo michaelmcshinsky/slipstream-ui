@@ -104,8 +104,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1
       '@changesets/cli':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.2.0
+        version: 3.2.0
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
@@ -175,7 +175,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -202,7 +202,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   apps/docs:
     dependencies:
@@ -248,7 +248,7 @@ importers:
         version: 11.0.3(storybook@11.0.3)
       '@storybook/react-vite':
         specifier: ^11.0.3
-        version: 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.4)
+        version: 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.5)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@3.4.19)
@@ -263,7 +263,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -308,7 +308,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
       wrangler:
         specifier: ^4.170.0
         version: 4.170.0(@types/node@22.20.5)(vitest@5.1.2)
@@ -445,7 +445,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/ai:
     dependencies:
@@ -518,7 +518,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/cli:
     dependencies:
@@ -561,7 +561,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/core:
     dependencies:
@@ -634,7 +634,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/db:
     dependencies:
@@ -692,7 +692,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/mcp-server:
     dependencies:
@@ -729,7 +729,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/newsletter:
     dependencies:
@@ -763,7 +763,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/registry:
     devDependencies:
@@ -790,7 +790,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/templates:
     dependencies:
@@ -842,7 +842,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   packages/themes:
     dependencies:
@@ -873,7 +873,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+        version: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
 
   tests/tailwind-v4-next:
     dependencies:
@@ -1014,10 +1014,10 @@ importers:
     dependencies:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4)
+        version: 6.3.1(vite@8.4.5)
       vitest:
         specifier: '>=4.1.11'
-        version: 5.0.5(@types/node@22.20.5)(vite@8.4.4)
+        version: 5.0.5(@types/node@22.20.5)(vite@8.4.5)
 
 packages:
 
@@ -1820,7 +1820,7 @@ packages:
       debug: 4.4.3
       gensync: 1.0.0-beta.2
       json5: 2.2.3
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -1842,7 +1842,7 @@ packages:
       '@babel/helper-validator-option': 7.29.17
       browserslist: 4.29.6
       lru-cache: 5.1.1
-      semver: 6.3.1
+      semver: 6.3.2
 
   /@babel/helper-globals@7.29.17:
     resolution: {integrity: sha512-SeQUwFlH8hH1vjUmBFeqwxt6Nsjp01MKEZOtZPJ86lpA4GBdb/o0dShjC+Awf7v74/+84KIL1RiJ4TOJj6gU+A==}
@@ -1975,8 +1975,8 @@ packages:
       '@changesets/types': 7.1.0
     dev: true
 
-  /@changesets/cli@3.1.0:
-    resolution: {integrity: sha512-5kiOk7//PkF2M0kdSR/cAlGVSCRH7BGTLjoR3KL/AVUw5/mnT0xFsCh1atajczKbup8tKDnG4UIW2ZpFHn62fw==}
+  /@changesets/cli@3.2.0:
+    resolution: {integrity: sha512-nvhvc22zwAbkKSmI41TWmPRpd749zFxabr8rxl7cV8cUrp5N5d8o+I3QhOR3tjjypweY1QpV0b4Q2FEeqzeAfA==}
     engines: {node: ^22.11 || ^24 || >=26, npm: '>=10.9.0', pnpm: '>=10.0.0', yarn: '>=4.5.2'}
     hasBin: true
     dependencies:
@@ -1991,7 +1991,7 @@ packages:
       '@changesets/read': 1.1.0
       '@changesets/should-skip-package': 1.0.1
       '@changesets/types': 7.1.0
-      '@changesets/write': 1.1.0
+      '@changesets/write': 1.1.1
       '@clack/prompts': 1.9.0
       '@manypkg/get-packages': 3.1.0
       '@pnpm/deps.graph-sequencer': 1100.0.1
@@ -2000,7 +2000,7 @@ packages:
       launch-editor: 2.14.2
       package-manager-detector: 1.10.0
       semver: 7.8.6
-      tinyexec: 1.4.0
+      tinyexec: 1.6.0
     dev: true
 
   /@changesets/config@4.1.0:
@@ -2024,7 +2024,7 @@ packages:
     engines: {node: ^22.11 || ^24 || >=26}
     dependencies:
       package-manager-detector: 1.10.0
-      tinyexec: 1.5.0
+      tinyexec: 1.6.0
     dev: true
 
   /@changesets/get-dependents-graph@3.0.1:
@@ -2050,7 +2050,7 @@ packages:
       '@changesets/types': 7.1.0
       '@manypkg/get-packages': 3.1.0
       picomatch: 4.0.7
-      tinyexec: 1.5.0
+      tinyexec: 1.6.0
     dev: true
 
   /@changesets/parse@1.1.0:
@@ -2091,8 +2091,8 @@ packages:
     engines: {node: ^22.11 || ^24 || >=26}
     dev: true
 
-  /@changesets/write@1.1.0:
-    resolution: {integrity: sha512-kB0RCF6bybhXpkCi9Gc9gGksYRN/txIrTt6zJwMxhlcr1lCdZvhJz7QaMVLDaLPHBn+Jnr0CPivPPHfez5kLDA==}
+  /@changesets/write@1.1.1:
+    resolution: {integrity: sha512-IZOnD8uQMPUmVSYZcr7wKtZ31xDFuI1ftpAqZ7oHkKmy681jJstugmVqL/mlKU6s4CjC3r3gv2W9go6wancHPA==}
     engines: {node: ^22.11 || ^24 || >=26}
     dependencies:
       '@changesets/format': 0.1.3
@@ -2106,8 +2106,8 @@ packages:
     engines: {node: '>= 20.12.0'}
     dependencies:
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
     dev: true
 
   /@clack/prompts@1.9.0:
@@ -2116,8 +2116,8 @@ packages:
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
     dev: true
 
   /@cloudflare/kv-asset-handler@0.5.1:
@@ -2195,7 +2195,7 @@ packages:
       chalk: 5.3.0
       dotenv: 16.3.1
       undici: 7.30.2
-      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
     dev: true
 
   /@cspotcode/source-map-support@0.8.1:
@@ -5207,14 +5207,14 @@ packages:
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
     dev: true
 
-  /@storybook/builder-vite@11.0.3(storybook@11.0.3)(vite@8.4.4):
+  /@storybook/builder-vite@11.0.3(storybook@11.0.3)(vite@8.4.5):
     resolution: {integrity: sha512-tEN341X+iQQ3Jo5EDQK/wlSoH656/aMEHzAGmg31U6Epq8h3S8M6DgeYMAJw8Fi3ed5fLQjt1KZ3oB7rIeWpfg==}
     peerDependencies:
       storybook: ^11.0.3
       vite: '>=6.4.4'
     dependencies:
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: true
 
   /@storybook/global@5.0.0:
@@ -5229,7 +5229,7 @@ packages:
       react: 19.3.1
     dev: true
 
-  /@storybook/react-vite@11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.4):
+  /@storybook/react-vite@11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)(vite@8.4.5):
     resolution: {integrity: sha512-a9H7QOizYDXiPjwdL7DbkzaeZyw9Q6l7lvt9PVlN7Nfg3xRtfU3rXSBBzLt/4FekhEA9dSwFK7uh3RlaWjlVuQ==}
     peerDependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': ^0.7.0
@@ -5248,13 +5248,13 @@ packages:
       react-docgen-typescript:
         optional: true
     dependencies:
-      '@storybook/builder-vite': 11.0.3(storybook@11.0.3)(vite@8.4.4)
+      '@storybook/builder-vite': 11.0.3(storybook@11.0.3)(vite@8.4.5)
       '@storybook/react': 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@5.9.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       storybook: 11.0.3(@types/react@19.3.0)(react@19.3.1)
       typescript: 5.9.3
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
@@ -5496,7 +5496,7 @@ packages:
       dom-accessibility-api: 0.6.3
       picocolors: 1.1.1
       redent: 3.0.0
-      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4)
+      vitest: 5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5)
     dev: true
 
   /@testing-library/react@16.3.2(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0)(@types/react@19.3.0)(react-dom@19.3.1)(react@19.3.1):
@@ -6228,7 +6228,7 @@ packages:
       vite: 8.4.1(@types/node@22.20.5)(tsx@4.23.15)
     dev: true
 
-  /@vitejs/plugin-react@6.3.1(vite@8.4.4):
+  /@vitejs/plugin-react@6.3.1(vite@8.4.5):
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -6245,9 +6245,9 @@ packages:
         optional: true
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
 
-  /@vitest/mocker@5.0.5(vite@8.4.4):
+  /@vitest/mocker@5.0.5(vite@8.4.5):
     resolution: {integrity: sha512-xLL3lkDegJZw+MGoGaCCsFayDZthGgpAtr3Vziyfc4p7xH89K7KRPcRBBh/kEYm0Aqkt5DtTmkYpBtRV/FrHZg==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
@@ -6262,7 +6262,7 @@ packages:
       '@vitest/spy': 5.0.5
       estree-walker: 3.0.3
       magic-string: 1.4.5
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: false
 
   /@vitest/mocker@5.1.2(vite@8.3.8):
@@ -6283,7 +6283,7 @@ packages:
       vite: 8.3.8(@types/node@22.20.5)(tsx@4.23.15)
     dev: true
 
-  /@vitest/mocker@5.1.2(vite@8.4.4):
+  /@vitest/mocker@5.1.2(vite@8.4.5):
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
@@ -6298,7 +6298,7 @@ packages:
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
     dev: true
 
   /@vitest/spy@5.0.5:
@@ -7941,8 +7941,8 @@ packages:
     resolution: {integrity: sha512-I1PXwP5eAhlNlcdpjt9CgB59op2ZvZfxw+BkqGFVIUOgNpCVTcTqp3HhTX7brxj5vsip+nSY4nTvff+eIA76hg==}
     dev: false
 
-  /fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  /fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
     dependencies:
       fast-string-width: 3.0.2
     dev: true
@@ -10649,6 +10649,10 @@ packages:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
 
+  /semver@6.3.2:
+    resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
+    hasBin: true
+
   /semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -10853,8 +10857,8 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  /sisteransi@2.0.0:
-    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+  /sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
     dev: true
 
@@ -11233,13 +11237,13 @@ packages:
     engines: {node: '>=18'}
     dev: false
 
-  /tinyexec@1.4.0:
-    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
+  /tinyexec@1.5.0:
+    resolution: {integrity: sha512-3ceVRkbEofk74zXCqiwhSlbxt62E8qveDnmC7Fn1d9FZ1cIgk1/fcZWzq+vBpWg+GRpQ8jbzDCFS/ZasEbkp6w==}
     engines: {node: '>=18'}
     dev: true
 
-  /tinyexec@1.5.0:
-    resolution: {integrity: sha512-3ceVRkbEofk74zXCqiwhSlbxt62E8qveDnmC7Fn1d9FZ1cIgk1/fcZWzq+vBpWg+GRpQ8jbzDCFS/ZasEbkp6w==}
+  /tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
     dev: true
 
@@ -11764,8 +11768,8 @@ packages:
       napi-windows-process-start-time: 0.1.0
     dev: true
 
-  /vite@8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15):
-    resolution: {integrity: sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==}
+  /vite@8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15):
+    resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -11819,7 +11823,7 @@ packages:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  /vitest@5.0.5(@types/node@22.20.5)(vite@8.4.4):
+  /vitest@5.0.5(@types/node@22.20.5)(vite@8.4.5):
     resolution: {integrity: sha512-cPODOMF8YnkiiYtDdHo6n4wWmBrOBBbOIYH2d33M4l3CdNn72h+qMmO6uXffUN6A5AZFXNND/d+krS9mgkXRfg==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
@@ -11862,7 +11866,7 @@ packages:
     dependencies:
       '@types/chai': 5.2.3
       '@types/node': 22.20.5
-      '@vitest/mocker': 5.0.5(vite@8.4.4)
+      '@vitest/mocker': 5.0.5(vite@8.4.5)
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -11873,7 +11877,7 @@ packages:
       tinybench: 6.2.2
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
       why-is-node-running: 3.2.1
     transitivePeerDependencies:
       - msw
@@ -11940,7 +11944,7 @@ packages:
       - msw
     dev: true
 
-  /vitest@5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.4):
+  /vitest@5.1.2(@types/node@22.20.5)(jsdom@31.3.0)(vite@8.4.5):
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
@@ -11983,7 +11987,7 @@ packages:
     dependencies:
       '@types/chai': 5.2.3
       '@types/node': 22.20.5
-      '@vitest/mocker': 5.1.2(vite@8.4.4)
+      '@vitest/mocker': 5.1.2(vite@8.4.5)
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -11995,7 +11999,7 @@ packages:
       tinybench: 6.2.5
       tinyexec: 1.5.0
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(tsx@4.23.15)
       why-is-node-running: 3.2.1
     transitivePeerDependencies:
       - msw
