@@ -18,7 +18,7 @@
   "devDependencies": {
     "@slipstream-ui/eslint-config": "workspace:*",
     "@slipstream-ui/typescript-config": "workspace:*",
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^8.57.1",
