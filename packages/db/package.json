@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "prisma": "^5.19.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "@slipstream-ui/typescript-config": "workspace:*",
     "typescript": "^5.3.3"
   }
