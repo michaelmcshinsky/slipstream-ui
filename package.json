@@ -167,9 +167,6 @@
       "glob@>=9.0.0 <14.0.2": "^14.0.6",
       "glob@>=14.0.0 <15.0.0": "^14.0.6",
       "@types/node": "^22.0.0"
-    },
-    "patchedDependencies": {
-      "@opennextjs/aws@4.1.15": "patches/@opennextjs__aws@4.1.15.patch"
     }
   }
 }
