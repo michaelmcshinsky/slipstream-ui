@@ -15,7 +15,7 @@ const members = [
     name: 'Grace Hopper',
     role: 'VP Engineering',
     bio: 'Popularized the term "debugging" and led the COBOL effort.',
-    href: '/team/grace',
+    href: '#',
     social: [{ href: 'https://github.com', label: 'GitHub' }],
   },
   {

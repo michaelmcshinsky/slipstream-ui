@@ -19,7 +19,7 @@ export default function Demo() {
               breadcrumbs={
                 <Breadcrumb
                   items={[
-                    { label: 'Projects', href: '/projects' },
+                    { label: 'Projects', href: '#' },
                     { label: 'Atlas' },
                   ]}
                 />

@@ -12,12 +12,12 @@ type DanceEvent = {
 };
 
 const events: DanceEvent[] = [
-  { id: '1', date: '2026-03-07', title: 'Winter Showcase', kind: 'competition', href: '/events/winter-showcase' },
-  { id: '2', date: '2026-03-14', title: 'Fall Classic', kind: 'competition', href: '/events/fall-classic' },
-  { id: '3', date: '2026-03-14', title: 'Open Floor Social', kind: 'social', href: '/events/open-floor' },
-  { id: '4', date: '2026-03-21', title: 'Foxtrot Technique', kind: 'workshop', href: '/events/foxtrot-technique' },
-  { id: '5', date: '2026-03-21', title: 'Rumba Basics', kind: 'workshop', href: '/events/rumba-basics' },
-  { id: '6', date: '2026-03-28', title: 'Spring Social', kind: 'social', href: '/events/spring-social' },
+  { id: '1', date: '2026-03-07', title: 'Winter Showcase', kind: 'competition', href: '#winter-showcase' },
+  { id: '2', date: '2026-03-14', title: 'Fall Classic', kind: 'competition', href: '#fall-classic' },
+  { id: '3', date: '2026-03-14', title: 'Open Floor Social', kind: 'social', href: '#open-floor' },
+  { id: '4', date: '2026-03-21', title: 'Foxtrot Technique', kind: 'workshop', href: '#foxtrot-technique' },
+  { id: '5', date: '2026-03-21', title: 'Rumba Basics', kind: 'workshop', href: '#rumba-basics' },
+  { id: '6', date: '2026-03-28', title: 'Spring Social', kind: 'social', href: '#spring-social' },
 ];
 
 const legend = [

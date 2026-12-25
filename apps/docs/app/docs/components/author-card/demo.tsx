@@ -15,7 +15,7 @@ export default function Demo() {
                 name="Ada Lovelace"
                 role="Senior editor"
                 bio="Writes about computing history, analytical engines and the people who built them."
-                href="/authors/ada"
+                href="#"
                 links={[
                   { href: 'https://x.com/ada', label: 'X profile' },
                   { href: 'https://github.com/ada', label: 'GitHub profile' },

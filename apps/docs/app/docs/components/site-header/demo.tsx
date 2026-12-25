@@ -15,12 +15,12 @@ export default function Demo() {
               topBar={
                 <>
                   <span>English</span>
-                  <a href="/submit" className="hover:text-foreground">Submit an event</a>
+                  <a href="#" className="hover:text-foreground">Submit an event</a>
                 </>
               }
               items={[
                 { href: '/docs', label: 'Docs' },
-                { href: '/pricing', label: 'Pricing' },
+                { href: '#pricing', label: 'Pricing' },
                 { href: '/changelog', label: 'Changelog' },
                 { href: 'https://example.com', label: 'GitHub', external: true },
               ]}
@@ -101,25 +101,25 @@ type SiteHeaderProps = {
                 { href: '/docs', label: 'Docs' },
                 {
                   label: 'Products',
-                  href: '/products',
+                  href: '#products',
                   columns: [
                     {
                       heading: 'Build',
                       items: [
-                        { href: '/products/ui', label: 'Component library', description: 'Accessible React components' },
-                        { href: '/products/blocks', label: 'Blocks', description: 'Copy-paste section patterns' },
+                        { href: '/docs/components', label: 'Component library', description: 'Accessible React components' },
+                        { href: '/docs/blocks', label: 'Blocks', description: 'Copy-paste section patterns' },
                       ],
                     },
                     {
                       heading: 'Platform',
                       items: [
-                        { href: '/products/cli', label: 'CLI', description: 'Registry-driven installs' },
-                        { href: '/products/mcp', label: 'MCP server', description: 'Component manifests for agents' },
+                        { href: '/docs/cli', label: 'CLI', description: 'Registry-driven installs' },
+                        { href: '/docs/mcp', label: 'MCP server', description: 'Component manifests for agents' },
                       ],
                     },
                   ],
                 },
-                { href: '/pricing', label: 'Pricing' },
+                { href: '#pricing', label: 'Pricing' },
               ]}
               activeHref="/docs/components"
             />
