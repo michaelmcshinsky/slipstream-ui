@@ -17,7 +17,7 @@ export default function Demo() {
                 description="A field guide to conversion-ready forms, validation and error recovery."
                 actions={
                   <Button asChild>
-                    <a href="/guides/forms">Read the guide</a>
+                    <a href="#">Read the guide</a>
                   </Button>
                 }
               />
@@ -56,7 +56,7 @@ export default function Demo() {
               description="Thursday, 2pm ET."
               actions={
                 <Button variant="secondary" size="sm" asChild>
-                  <a href="/webinars/ds">Save a seat</a>
+                  <a href="#">Save a seat</a>
                 </Button>
               }
             />
@@ -67,7 +67,7 @@ export default function Demo() {
               description="Download the full analysis."
               actions={
                 <Button variant="outline" size="sm" asChild>
-                  <a href="/reports/market">Download</a>
+                  <a href="#">Download</a>
                 </Button>
               }
             />

@@ -19,7 +19,7 @@ export default function Demo() {
     const target = typeof href === 'string' ? href : '#';
     return (
       <a
-        href={target}
+        href="#"
         onClick={(event) => {
           event.preventDefault();
           setPath(target);

@@ -28,6 +28,13 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'daily' 
   { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
 ];
 
+/**
+ * Routes linked from the docs shell that are tools rather than search
+ * landing pages. They stay in the navigation but are kept out of the sitemap
+ * so crawlers are not handed redirects or duplicate catalog URLs.
+ */
+const SITEMAP_EXCLUSIONS = new Set(['/storybook', '/storybook/']);
+
 function priorityFor(href: string): number {
   if (href === '/docs') return 0.9;
   if (href === '/docs/getting-started' || href === '/docs/installation') return 0.85;
@@ -50,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const docsRoutes = FLAT_NAV.filter((item) => {
-    if (seen.has(item.href)) return false;
+    if (seen.has(item.href) || SITEMAP_EXCLUSIONS.has(item.href)) return false;
     seen.add(item.href);
     return item.href.startsWith('/');
   }).map((item) => ({

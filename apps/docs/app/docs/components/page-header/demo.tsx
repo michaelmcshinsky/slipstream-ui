@@ -21,7 +21,7 @@ export default function Demo() {
               breadcrumbs={
                 <Breadcrumb
                   items={[
-                    { label: 'Studio', href: '/studio' },
+                    { label: 'Studio', href: '#' },
                     { label: 'Classes' },
                   ]}
                 />

@@ -4,10 +4,10 @@ import { RelatedPosts } from '@slipstream-ui/core';
 import { DemoCard } from '@/components/demo-card';
 
 const posts = [
-  { title: 'How to plan a migration', href: '/articles/migration', description: 'A practical guide to planning the work.', meta: '8 min read' },
-  { title: 'What teams look for', href: '/articles/evaluation', description: 'The signals that shape a platform decision.', meta: '6 min read' },
-  { title: 'Tokens without tears', href: '/articles/tokens', description: 'Naming and structuring design tokens.', meta: '5 min read' },
-  { title: 'Docs that stay current', href: '/articles/docs', description: 'Keeping documentation aligned with code.', meta: '7 min read' },
+  { title: 'How to plan a migration', href: '#migration', description: 'A practical guide to planning the work.', meta: '8 min read' },
+  { title: 'What teams look for', href: '#evaluation', description: 'The signals that shape a platform decision.', meta: '6 min read' },
+  { title: 'Tokens without tears', href: '#tokens', description: 'Naming and structuring design tokens.', meta: '5 min read' },
+  { title: 'Docs that stay current', href: '#docs', description: 'Keeping documentation aligned with code.', meta: '7 min read' },
 ];
 
 export default function Demo() {

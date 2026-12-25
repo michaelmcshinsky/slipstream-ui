@@ -12,8 +12,8 @@ const options = [
 ];
 
 const posts = [
-  { title: 'How to plan a migration', href: '/articles/migration', description: 'A practical guide to planning the work.', meta: '8 min read' },
-  { title: 'What teams look for', href: '/articles/evaluation', description: 'The signals that shape a platform decision.', meta: '6 min read' },
+  { title: 'How to plan a migration', href: '#migration', description: 'A practical guide to planning the work.', meta: '8 min read' },
+  { title: 'What teams look for', href: '#evaluation', description: 'The signals that shape a platform decision.', meta: '6 min read' },
 ];
 
 export default function Demo() {

@@ -39,23 +39,42 @@
 /slipstream-lockup.png
   Cache-Control: public,max-age=3600,stale-while-revalidate=86400
 
-# Agent-facing corpus. Plain text and markdown, cached for an hour so a
-# regeneration is visible without a hard refresh.
+# Agent-facing corpus. Plain text, markdown and JSON are fetched by tools,
+# not search landing pages: keep them accessible to every crawler but out of
+# the search index so they do not accumulate as "Crawled - currently not
+# indexed". Cached for an hour so regeneration shows without a hard refresh.
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public,max-age=3600
+  X-Robots-Tag: noindex
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public,max-age=3600
+  X-Robots-Tag: noindex
 
 /llm/*
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public,max-age=3600
+  X-Robots-Tag: noindex
 
 /registry/*
   Content-Type: application/json; charset=utf-8
   Cache-Control: public,max-age=3600
+  X-Robots-Tag: noindex
+
+/schemas/*
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public,max-age=3600
+  X-Robots-Tag: noindex
+
+# The Storybook catalog is an interactive review tool, not documentation
+# content. Keep crawlers out (the static build also carries noindex meta).
+/storybook
+  X-Robots-Tag: noindex, nofollow
+
+/storybook/*
+  X-Robots-Tag: noindex, nofollow
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8

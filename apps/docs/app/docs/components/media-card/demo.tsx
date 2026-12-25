@@ -40,7 +40,7 @@ export default function Demo() {
             {events.map((event) => (
               <MediaCard
                 key={event.slug}
-                href={`/events/${event.slug}`}
+                href={`#${event.slug}`}
                 title={event.title}
                 description={event.description}
                 cover={{ alt: `${event.title} cover`, seed: event.slug, aspect: 'video' }}
@@ -84,7 +84,7 @@ export default function Demo() {
           <div className="flex w-full flex-col gap-4">
             <MediaCard
               layout="row"
-              href="/articles/first-competition"
+              href="#first-competition"
               title="Your first competition: a studio guide"
               description="What to expect from check-in to the final waltz."
               cover={{ alt: 'Article cover', seed: 'first-competition', aspect: 'square' }}
@@ -92,7 +92,7 @@ export default function Demo() {
             />
             <MediaCard
               layout="row"
-              href="/events/fall-classic"
+              href="#fall-classic"
               title="Fall Classic"
               description="Two days of waltz, foxtrot and Viennese."
               meta="Mar 14–15 · Salt Lake City"

@@ -63,7 +63,7 @@ export default function Demo() {
               brand={<span className="text-base font-bold">Example</span>}
               items={[
                 { href: '/docs', label: 'Docs' },
-                { href: '/pricing', label: 'Pricing' },
+                { href: '#pricing', label: 'Pricing' },
                 { href: '/changelog', label: 'Changelog' },
               ]}
             />
@@ -79,7 +79,7 @@ export default function Demo() {
                 { title: 'Product', links: [{ label: 'Docs', href: '/docs' }, { label: 'Components', href: '/docs/components' }] },
                 { title: 'Resources', links: [{ label: 'Changelog', href: '/changelog' }, { label: 'Articles', href: '/articles' }] },
                 { title: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' }] },
-                { title: 'Compare', links: [{ label: 'vs Radix', href: '/compare/radix' }, { label: 'vs shadcn', href: '/compare/shadcn' }] },
+                { title: 'Compare', links: [{ label: 'vs Radix', href: '#compare-radix' }, { label: 'vs shadcn', href: '#compare-shadcn' }] },
                 { title: 'Legal', links: [{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }] },
               ]}
               newsletter={<Newsletter title="Stay in the loop" description="Product updates, no noise." onSubmit={() => undefined} />}

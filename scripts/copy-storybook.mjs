@@ -12,6 +12,16 @@ if (!fs.existsSync(path.join(source, 'index.html'))) {
   process.exit(1);
 }
 
+/**
+ * Never copy a nested `storybook` directory from a stale build output. With
+ * the default Vite publicDir, a previous public/storybook target gets copied
+ * into storybook-static and then back again, recursively nesting the catalog.
+ */
+const filter = (src) => {
+  const relative = path.relative(source, src);
+  return relative !== 'storybook' && !relative.startsWith(`storybook${path.sep}`);
+};
+
 fs.rmSync(target, { recursive: true, force: true });
-fs.cpSync(source, target, { recursive: true });
+fs.cpSync(source, target, { recursive: true, filter });
 console.log(`Storybook copied to ${path.relative(root, target)} (served at /storybook).`);

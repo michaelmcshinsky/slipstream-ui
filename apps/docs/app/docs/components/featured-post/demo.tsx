@@ -11,7 +11,7 @@ export default function Demo() {
         preview={
           <Section padding="lg" className="rounded-lg">
             <FeaturedPost
-              href="/blog/state-of-design-systems"
+              href="#"
               eyebrow="Essay"
               title="The state of design systems"
               description="How teams keep one source of truth from tokens to documentation."
@@ -49,7 +49,7 @@ export default function Demo() {
           <div className="w-full max-w-2xl">
             <FeaturedPost
               level={3}
-              href="/guides/checkout"
+              href="#"
               eyebrow="Guide"
               title="Designing checkout flows that convert"
               description="Field notes from fifty onboarding teardowns."

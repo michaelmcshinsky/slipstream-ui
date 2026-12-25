@@ -2,6 +2,7 @@
 
 import { TemplateSections } from '@slipstream-ui/templates';
 import type { PageContent } from '@slipstream-ui/templates';
+import { neutralizeTemplateHrefs } from '@/lib/template-links';
 
 export function TemplatePreview({ content }: { content: PageContent }) {
   if (content.template === 'trends') {
@@ -14,7 +15,7 @@ export function TemplatePreview({ content }: { content: PageContent }) {
     );
   }
 
-  const preview = { ...content, chrome: undefined };
+  const preview = neutralizeTemplateHrefs({ ...content, chrome: undefined });
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-background">
       <TemplateSections content={preview} />

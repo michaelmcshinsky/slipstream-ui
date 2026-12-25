@@ -48,6 +48,11 @@ export function GET(): Response {
     '',
     'User-agent: *',
     'Allow: /',
+    // The Storybook catalog is a client-rendered tool; keeping crawlers out
+    // prevents thousands of iframe/query URLs from competing with docs pages.
+    // The named AI crawler groups below keep their own Allow: / rules.
+    'Disallow: /storybook',
+    'Disallow: /storybook/',
     '',
     ...AI_CRAWLERS.flatMap((agent) => [`User-agent: ${agent}`, 'Allow: /', '']),
     `Sitemap: ${SITE_URL}/sitemap.xml`,
