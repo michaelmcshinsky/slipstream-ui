@@ -53,7 +53,7 @@
     "lighthouse": "^13.8.0",
     "playwright-core": "^1.66.0",
     "postcss": "^8.5.35",
-    "storybook": "^11.0.3",
+    "storybook": "^11.1.0",
     "tailwindcss": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.23.15",
